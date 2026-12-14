@@ -354,7 +354,8 @@ export default function MapView() {
         radiusUnits: 'pixels',
         getPosition: (m) => [m.lon, m.lat],
         getRadius: (m) => radius(m.artists) * 2.2 + 8,
-        getFillColor: [...(colors[genre] ?? fallback), palette.glow],
+        // One chosen genre glows in its own colour; several share the accent.
+        getFillColor: [...(colors[genre] ?? palette.tour), palette.glow],
         updateTriggers: { getFillColor: [colors, genre, theme] },
       }),
     // A translucent ring marks a circle that holds several cities.

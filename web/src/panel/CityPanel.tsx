@@ -9,6 +9,7 @@ import { cityWindowFrame } from './frames'
 import GenrePortrait from './GenrePortrait'
 import Window from './Window'
 import CollapseButton from './CollapseButton'
+import { activeGenre } from '../genres'
 
 const PAGE = 40
 
@@ -72,7 +73,7 @@ export default function CityPanel() {
   // No city chosen: the list of a clicked cluster, if any.
   if (cityId === null) return <ClusterPanel />
   const city = allCities.find((c) => c.id === cityId)
-  const active = genres.find((g) => g.slug === genre)
+  const active = activeGenre(genres, genre)
   const total = artists?.length ?? 0
   const filtered = applyFilters(artists ?? [], filters)
   const list = filtered.filter((a) => a.id !== pinned?.id)
@@ -140,10 +141,10 @@ export default function CityPanel() {
             value={filters.text}
             onChange={(e) => set({ text: e.target.value })}
             placeholder="Найти в этом городе"
-            className="w-full rounded-lg border border-line bg-raised px-3 py-1.5 text-sm text-ink placeholder:text-ink-3 outline-none focus:border-accent"
+            className="h-9 w-full rounded-lg border border-line bg-raised px-3 text-sm text-ink placeholder:text-ink-3 outline-none focus:border-accent"
           />
-          <div className="flex flex-wrap items-center gap-1.5">
-            <div className="flex overflow-hidden rounded-lg border border-line text-xs">
+          <div className="flex gap-1.5">
+            <div className="flex flex-1 overflow-hidden rounded-lg border border-line text-xs">
               {(
                 [
                   ['all', 'Все'],
@@ -155,7 +156,7 @@ export default function CityPanel() {
                   key={value}
                   onClick={() => set({ kind: value })}
                   aria-pressed={filters.kind === value}
-                  className={`px-2.5 py-1 -outline-offset-2 ${
+                  className={`h-8 flex-auto px-2 text-center -outline-offset-2 ${
                     filters.kind === value ? 'bg-raised-2 text-ink' : 'text-ink-2 hover:bg-raised'
                   }`}
                 >
@@ -167,7 +168,7 @@ export default function CityPanel() {
               onClick={() => set({ withContacts: !filters.withContacts })}
               aria-pressed={filters.withContacts}
               title="Только те, у кого есть соцсети, сайт или контакт"
-              className={`rounded-lg border px-2.5 py-1 text-xs transition ${
+              className={`h-8 shrink-0 rounded-lg border px-2.5 text-xs ${
                 filters.withContacts
                   ? 'border-line-strong bg-raised-2 text-ink'
                   : 'border-line text-ink-2 hover:bg-raised'
@@ -176,7 +177,7 @@ export default function CityPanel() {
               С контактами
             </button>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5">
             <Select
               label="Где слушать"
               value={filters.platform}
@@ -255,7 +256,7 @@ function Select({
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="min-w-0 flex-1 rounded-lg border border-line bg-raised px-2 py-1 text-xs text-ink outline-none focus:border-accent"
+      className="h-8 w-full min-w-0 rounded-lg border border-line bg-raised px-2 text-xs text-ink outline-none focus:border-accent"
     >
       {options.map(([v, text]) => (
         <option key={v} value={v} className="bg-surface-solid">

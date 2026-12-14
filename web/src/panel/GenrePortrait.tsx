@@ -1,6 +1,7 @@
 import { useCityGenres, type CityGenre } from '../api'
 import { plural } from '../plural'
 import { useMapStore } from '../store'
+import { chosenGenres, toggleGenre } from '../genres'
 
 /** Below this many artists a city is too small a sample to compare with the country. */
 const MIN_ARTISTS = 8
@@ -54,7 +55,8 @@ export default function GenrePortrait({ cityId }: { cityId: number }) {
   const note = standout(data.artists, data.genres)
   const legend = data.genres.slice(0, LEGEND_SIZE)
   const rest = data.genres.length - legend.length
-  const filtered = data.genres.some((g) => g.slug === genre)
+  const chosen = chosenGenres(genre)
+  const filtered = data.genres.some((g) => chosen.includes(g.slug))
 
   return (
     <section aria-label="Жанры города" className="flex flex-col gap-1.5 border-b border-line px-3 py-2.5">
@@ -63,8 +65,8 @@ export default function GenrePortrait({ cityId }: { cityId: number }) {
         {data.genres.map((g) => (
           <button
             key={g.slug}
-            onClick={() => setGenre(genre === g.slug ? null : g.slug)}
-            aria-pressed={genre === g.slug}
+            onClick={() => setGenre(toggleGenre(genre, g.slug, data.genres))}
+            aria-pressed={chosen.includes(g.slug)}
             aria-label={`${g.name}: ${g.count}`}
             title={`${g.name}: ${g.count}`}
             // A genre with one artist next to hundreds still gets a few pixels to aim at.

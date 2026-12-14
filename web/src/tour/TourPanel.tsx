@@ -16,6 +16,7 @@ import { VENUE_KINDS } from './venueKinds'
 import { EMPTY_PLAN, STATUS_LABELS, encodePlan, type BookingStatus } from './tourStore'
 import { useTourStore } from './tourStore'
 import CollapseButton from '../panel/CollapseButton'
+import { activeGenre } from '../genres'
 
 const SIZES = [5, 7, 10] as const
 /** How many local artists are offered as a support act in each city. */
@@ -70,7 +71,7 @@ export default function TourPanel() {
   // A clicked cluster shows its cities in this window; closing the list brings the route back.
   if (cluster) return <ClusterPanel />
 
-  const active = genres.find((g) => g.slug === genre)
+  const active = activeGenre(genres, genre)
   // While the list for a new genre is loading, the old one would give a wrong route.
   const canSuggest = ranked.length > 0 && !isPlaceholderData
   const suggest = () => {

@@ -138,7 +138,7 @@ func (s *Store) Cities(ctx context.Context, country, genre string, year *int) ([
 			  AND ($2 = '' OR EXISTS (
 					SELECT 1 FROM artist_genres ag
 					JOIN genres g ON g.id = ag.genre_id
-					WHERE ag.artist_id = a.id AND g.slug = $2))
+					WHERE ag.artist_id = a.id AND g.slug = ANY(string_to_array($2, ','))))
 		), cnt AS (
 			SELECT city_id, count(*) AS n FROM a GROUP BY city_id
 		), top AS (
@@ -146,11 +146,13 @@ func (s *Store) Cities(ctx context.Context, country, genre string, year *int) ([
 			FROM a
 			JOIN artist_genres ag ON ag.artist_id = a.id
 			JOIN genres g ON g.id = ag.genre_id
+			-- With a filter, the colour of a city is the commonest of the chosen genres there.
+			WHERE $2 = '' OR g.slug = ANY(string_to_array($2, ','))
 			GROUP BY a.city_id, g.slug, g.sort
 			ORDER BY a.city_id, (g.slug = 'other'), count(*) DESC, g.sort
 		)
 		SELECT c.id, c.name, c.lat, c.lon, cnt.n,
-		       CASE WHEN $2 <> '' THEN $2 ELSE COALESCE(top.slug, 'other') END, c.population
+		       COALESCE(top.slug, 'other'), c.population
 		FROM cnt
 		JOIN cities c ON c.id = cnt.city_id
 		LEFT JOIN top ON top.city_id = c.id
@@ -363,7 +365,7 @@ func (s *Store) CityArtists(ctx context.Context, cityID int64, genre string, yea
 		  AND ($2 = '' OR EXISTS (
 				SELECT 1 FROM artist_genres ag
 				JOIN genres g ON g.id = ag.genre_id
-				WHERE ag.artist_id = a.id AND g.slug = $2))
+				WHERE ag.artist_id = a.id AND g.slug = ANY(string_to_array($2, ','))))
 		ORDER BY a.popularity DESC, a.name`, cityID, genre, year)
 	if err != nil {
 		return nil, err

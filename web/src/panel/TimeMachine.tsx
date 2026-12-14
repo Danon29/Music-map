@@ -3,6 +3,7 @@ import { useCities, useGenres, useYears } from '../api'
 import { plural } from '../plural'
 import { useMapStore } from '../store'
 import { useTourStore } from '../tour/tourStore'
+import { activeGenre } from '../genres'
 
 /** How long one year stays on screen while playing. */
 const STEP_MS = 300
@@ -99,7 +100,7 @@ export default function TimeMachine() {
   }
 
   const shown = cities?.reduce((sum, c) => sum + c.artist_count, 0)
-  const genreName = genres.find((g) => g.slug === genre)?.name
+  const genreName = activeGenre(genres, genre)?.name
 
   const toggleButton = (
     <button

@@ -166,8 +166,17 @@ type screenContext struct {
 // Anything it cannot confirm in the database is left out.
 func (c *Chat) describe(ctx context.Context, sc screenContext) string {
 	var lines []string
-	if _, title, err := c.tools.genre(ctx, sc.Genre); err == nil && title != "" {
-		lines = append(lines, "выбран жанр «"+title+"»")
+	// The filter may hold several genres, joined with commas.
+	var titles []string
+	for _, slug := range strings.Split(sc.Genre, ",") {
+		if _, title, err := c.tools.genre(ctx, slug); err == nil && title != "" && len(titles) < 12 {
+			titles = append(titles, "«"+title+"»")
+		}
+	}
+	if len(titles) == 1 {
+		lines = append(lines, "выбран жанр "+titles[0])
+	} else if len(titles) > 1 {
+		lines = append(lines, "выбраны жанры "+strings.Join(titles, ", "))
 	}
 	if sc.Year > 0 && sc.Year < 3000 {
 		lines = append(lines, fmt.Sprintf("«машина времени» стоит на %d годе", sc.Year))

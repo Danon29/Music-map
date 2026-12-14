@@ -122,6 +122,24 @@ func TestAPI(t *testing.T) {
 		}
 	})
 
+	t.Run("several genres: an artist of any of them counts", func(t *testing.T) {
+		var got []store.City
+		// Moscow has one rock and one pop artist, Kazan one rock artist.
+		get(t, h, "/api/cities?country=RU&genre=rock,pop", 200, &got)
+		if len(got) != 2 || got[0].Name != "Москва" || got[0].ArtistCount != 2 || got[1].ArtistCount != 1 || got[1].TopGenre != "rock" {
+			t.Fatalf("got %+v", got)
+		}
+		var artists []struct{ Name string }
+		get(t, h, "/api/cities/1/artists?genre=rock,pop", 200, &artists)
+		if len(artists) != 2 {
+			t.Fatalf("got %+v", artists)
+		}
+		get(t, h, "/api/cities/1/artists?genre=pop,nosuch", 200, &artists)
+		if len(artists) != 1 || artists[0].Name != "Бета" {
+			t.Fatalf("got %+v", artists)
+		}
+	})
+
 	t.Run("country defaults to Russia", func(t *testing.T) {
 		var got []store.City
 		get(t, h, "/api/cities", 200, &got)

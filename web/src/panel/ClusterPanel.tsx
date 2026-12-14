@@ -5,6 +5,7 @@ import { useTourStore } from '../tour/tourStore'
 import { cityWindowFrame } from './frames'
 import Window from './Window'
 import CollapseButton from './CollapseButton'
+import { activeGenre } from '../genres'
 
 /**
  * The cities inside a clicked cluster, biggest first. A click opens the city;
@@ -25,7 +26,7 @@ export default function ClusterPanel() {
   const { cities } = cluster
   const artists = cities.reduce((sum, c) => sum + c.artist_count, 0)
   const max = cities[0]?.artist_count ?? 1
-  const active = genres.find((g) => g.slug === genre)
+  const active = activeGenre(genres, genre)
 
   return (
     <Window id="city" initial={cityWindowFrame} minWidth={320} minHeight={260} mobileClassName="h-[55vh] w-full">
