@@ -1,14 +1,21 @@
-import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useGenres, useYears } from '../api'
+import CollapseButton from '../panel/CollapseButton'
 import Window from '../panel/Window'
 import { plural } from '../plural'
 import { useMapStore } from '../store'
 import { useTourStore } from '../tour/tourStore'
 import type { AppliedAction } from './actions'
 import { MAX_INPUT, useAssistantStore, type ChatMessage } from './assistantStore'
+import Capabilities from './Capabilities'
 import RichText from './RichText'
+import VoiceButton from './VoiceButton'
 
-const SUGGESTIONS = ['Собери рок-тур на 6 городов', 'Где больше всего хип-хопа?', 'Кого позвать на разогрев в Казани?']
+const SUGGESTIONS = [
+  'Собери рок-тур на 6 городов',
+  'Расставь даты на мой маршрут с 12 марта 2027 года',
+  'Кого позвать на разогрев в Казани?',
+]
 
 /** How close to the bottom still counts as "at the bottom", in pixels. */
 const STICK_PX = 48
@@ -79,6 +86,8 @@ function Chat() {
   }, [busy, status])
 
   const ready = status === 'ready'
+  // What went wrong with the microphone, shown above the input until the next try.
+  const [voiceError, setVoiceError] = useState('')
   const canSend = ready && !busy && draft.trim() !== ''
 
   const submit = (text: string) => {
@@ -130,6 +139,7 @@ function Chat() {
                 </svg>
               </button>
             )}
+            <CollapseButton id="assistant" />
             <button
               onClick={() => setOpen(false)}
               aria-label="Закрыть ассистента"
@@ -217,7 +227,13 @@ function Chat() {
           )}
         </div>
 
-        <form onSubmit={onSubmit} className="flex items-end gap-2 border-t border-line p-3">
+        {ready && <Capabilities disabled={busy} onPick={submit} />}
+        {voiceError && (
+          <p role="status" className="px-3 pt-2 text-xs text-danger">
+            {voiceError}
+          </p>
+        )}
+        <form onSubmit={onSubmit} className={`flex items-end gap-2 p-3 ${ready ? 'pt-2' : 'border-t border-line'}`}>
           <textarea
             ref={input}
             value={draft}
@@ -243,6 +259,16 @@ function Chat() {
               </svg>
             </button>
           ) : (
+            <>
+            <VoiceButton
+              disabled={!ready}
+              onInterim={setDraft}
+              onError={setVoiceError}
+              onFinal={(text) => {
+                setDraft('')
+                void send(text)
+              }}
+            />
             <button
               type="submit"
               disabled={!canSend}
@@ -254,6 +280,7 @@ function Chat() {
                 <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
               </svg>
             </button>
+            </>
           )}
         </form>
       </aside>
@@ -268,7 +295,7 @@ function Code({ children }: { children: string }) {
 /** The confirmation line for one applied action; '' when there is nothing to say. */
 function describe(action: AppliedAction, genreName: (slug: string) => string): string {
   if (action.kind === 'tour') {
-    return `Проложил маршрут: ${action.count} ${plural(action.count, 'город', 'города', 'городов')}`
+    return `${action.dated ? 'Проложил маршрут и расставил даты' : 'Проложил маршрут'}: ${action.count} ${plural(action.count, 'город', 'города', 'городов')}`
   }
   const parts: string[] = []
   if (action.genre !== undefined) parts.push(action.genre ? genreName(action.genre) : 'все жанры')

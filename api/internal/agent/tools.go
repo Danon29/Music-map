@@ -5,6 +5,7 @@ package agent
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -12,6 +13,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
 	"musicmap/internal/store"
 )
@@ -41,6 +43,8 @@ type Action struct {
 	// tour
 	Cities []store.City `json:"cities,omitempty"`
 	Title  string       `json:"title,omitempty"`
+	// Dates are the concert days (YYYY-MM-DD), one per city, when the tour has a schedule.
+	Dates []string `json:"dates,omitempty"`
 }
 
 type ActionCity struct {
@@ -169,6 +173,33 @@ func NewTools(st *store.Store, publicURL string) *Tools {
 				"title":  str("Название тура."),
 			}),
 			Run: t.suggestTour,
+		},
+		{
+			Name:  "city_venues",
+			Title: "Ищу площадки",
+			Description: "Площадки для выступлений в городе по данным OpenStreetMap: концертные площадки, клубы, залы, дома культуры, театры — с адресом, сайтом и телефоном, где они указаны. " +
+				"Цен аренды и, как правило, вместимости в данных нет: не называй их, если поля capacity нет.",
+			Schema: object([]string{"city"}, schema{
+				"city":  str("Название города по-русски."),
+				"limit": num("Сколько площадок вернуть, от 1 до 25. По умолчанию 10."),
+			}),
+			Run: t.cityVenues,
+		},
+		{
+			Name:  "schedule_tour",
+			Title: "Составляю расписание",
+			Description: "Расставляет даты концертов по городам маршрута в заданном порядке и показывает маршрут с датами на карте. " +
+				"Между концертами оставляет дни на дорогу: по одному на каждые max_km_per_day километров. " +
+				"Порядок городов не меняет: чтобы сначала подобрать порядок, вызови suggest_tour.",
+			Schema: object([]string{"cities", "start_date"}, schema{
+				"cities":         schema{"type": "array", "items": schema{"type": "string"}, "description": "Города маршрута по-русски, в порядке концертов."},
+				"start_date":     str("Дата первого концерта, ГГГГ-ММ-ДД."),
+				"end_date":       str("Последний допустимый день тура, ГГГГ-ММ-ДД. Если расписание не укладывается, инструмент скажет об этом."),
+				"max_km_per_day": num("Сколько километров можно проехать за день, от 100 до 3000. По умолчанию 700."),
+				"weekends_only":  flag("Ставить концерты только на пятницу, субботу и воскресенье."),
+				"title":          str("Название тура."),
+			}),
+			Run: t.scheduleTour,
 		},
 		{
 			Name:  "show_on_map",
@@ -638,6 +669,179 @@ func (t *Tools) suggestTour(ctx context.Context, args json.RawMessage) (Result, 
 		data["genre"] = title
 	}
 	return Result{Data: data, Action: action, Marked: marked}, nil
+}
+
+var venueKinds = map[string]string{
+	"music_venue":      "концертная площадка",
+	"concert_hall":     "концертный зал",
+	"nightclub":        "клуб",
+	"events_venue":     "зал для мероприятий",
+	"bar":              "бар с живой музыкой",
+	"arts_centre":      "арт-центр",
+	"community_centre": "дом культуры",
+	"theatre":          "театр",
+}
+
+func (t *Tools) cityVenues(ctx context.Context, args json.RawMessage) (Result, error) {
+	var in struct {
+		City  string `json:"city"`
+		Limit int    `json:"limit"`
+	}
+	if err := decode(args, &in); err != nil {
+		return Result{}, err
+	}
+	city, err := t.city(ctx, in.City)
+	if err != nil {
+		return Result{}, err
+	}
+	found, err := t.st.CityVenues(ctx, city.ID)
+	if err != nil {
+		return Result{}, err
+	}
+	if !found.Loaded {
+		return Result{Data: schema{"city": city.Name, "venues": []any{}, "note": "Площадки для этого города не загружены: они есть только для городов от 100 тысяч жителей."}}, nil
+	}
+	type row struct {
+		Name     string `json:"name"`
+		Kind     string `json:"kind"`
+		Address  string `json:"address,omitempty"`
+		Website  string `json:"website,omitempty"`
+		Phone    string `json:"phone,omitempty"`
+		Capacity *int   `json:"capacity,omitempty"`
+	}
+	limit := clamp(in.Limit, 10, 1, 25)
+	rows := make([]row, 0, limit)
+	for _, v := range found.Venues {
+		if len(rows) == limit {
+			break
+		}
+		kind := venueKinds[v.Kind]
+		if kind == "" {
+			kind = v.Kind
+		}
+		rows = append(rows, row{v.Name, kind, v.Address, v.Website, v.Phone, v.Capacity})
+	}
+	return Result{Data: schema{
+		"city":   city.Name,
+		"found":  len(found.Venues),
+		"venues": rows,
+		"source": "OpenStreetMap. Данные вносят добровольцы: список может быть неполным, а часть мест — не концертными площадками. Цены и условия уточняйте у площадки.",
+	}}, nil
+}
+
+var weekdays = [...]string{"воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"}
+
+// planParam packs the tour's title and dates the way the site reads them
+// from a link: base64 (URL alphabet, no padding) of a JSON object.
+func planParam(title string, cities []store.City, dates []string) string {
+	plans := map[string]schema{}
+	for i, c := range cities {
+		plans[strconv.FormatInt(c.ID, 10)] = schema{"date": dates[i], "venue": "", "note": "", "groupId": nil, "status": ""}
+	}
+	raw, _ := json.Marshal(schema{"title": title, "plans": plans})
+	return base64.RawURLEncoding.EncodeToString(raw)
+}
+
+func (t *Tools) scheduleTour(ctx context.Context, args json.RawMessage) (Result, error) {
+	var in struct {
+		Cities       []string `json:"cities"`
+		StartDate    string   `json:"start_date"`
+		EndDate      string   `json:"end_date"`
+		MaxKmPerDay  int      `json:"max_km_per_day"`
+		WeekendsOnly bool     `json:"weekends_only"`
+		Title        string   `json:"title"`
+	}
+	if err := decode(args, &in); err != nil {
+		return Result{}, err
+	}
+	if len(in.Cities) < 2 || len(in.Cities) > 12 {
+		return Result{}, userError("в расписании должно быть от 2 до 12 городов, а передано %d", len(in.Cities))
+	}
+	const layout = "2006-01-02"
+	day, err := time.Parse(layout, in.StartDate)
+	if err != nil {
+		return Result{}, userError("start_date должна быть в виде ГГГГ-ММ-ДД, например 2027-03-12")
+	}
+	var deadline time.Time
+	if in.EndDate != "" {
+		if deadline, err = time.Parse(layout, in.EndDate); err != nil {
+			return Result{}, userError("end_date должна быть в виде ГГГГ-ММ-ДД")
+		}
+		if deadline.Before(day) {
+			return Result{}, userError("end_date раньше, чем start_date")
+		}
+	}
+	perDay := clamp(in.MaxKmPerDay, 700, 100, 3000)
+
+	var route []store.City
+	seen := map[int64]bool{}
+	for _, name := range in.Cities {
+		c, err := t.city(ctx, name)
+		if err != nil {
+			return Result{}, err
+		}
+		if seen[c.ID] {
+			return Result{}, userError("город %s указан дважды", c.Name)
+		}
+		seen[c.ID] = true
+		route = append(route, c)
+	}
+
+	isConcertDay := func(d time.Time) bool {
+		wd := d.Weekday()
+		return !in.WeekendsOnly || wd == time.Friday || wd == time.Saturday || wd == time.Sunday
+	}
+	type stop struct {
+		Order      int    `json:"order"`
+		City       string `json:"city"`
+		Date       string `json:"date"`
+		Weekday    string `json:"weekday"`
+		KmPrev     *int   `json:"km_from_previous,omitempty"`
+		TravelDays *int   `json:"days_on_the_road,omitempty"`
+	}
+	stops := make([]stop, 0, len(route))
+	dates := make([]string, 0, len(route))
+	ids := make([]string, 0, len(route))
+	for i, c := range route {
+		s := stop{Order: i + 1, City: c.Name}
+		if i > 0 {
+			km := distanceKm(route[i-1], c)
+			// At least a day between two concerts, more for a long leg.
+			travel := max(1, int(math.Ceil(km/float64(perDay))))
+			day = day.AddDate(0, 0, travel)
+			rounded := int(math.Round(km))
+			s.KmPrev, s.TravelDays = &rounded, &travel
+		}
+		for !isConcertDay(day) {
+			day = day.AddDate(0, 0, 1)
+		}
+		s.Date, s.Weekday = day.Format(layout), weekdays[day.Weekday()]
+		stops = append(stops, s)
+		dates = append(dates, s.Date)
+		ids = append(ids, strconv.FormatInt(c.ID, 10))
+	}
+
+	title := strings.TrimSpace(in.Title)
+	q := "tour=" + strings.Join(ids, ",") + "&plan=" + planParam(title, route, dates)
+	first, _ := time.Parse(layout, dates[0])
+	data := schema{
+		"stops":       stops,
+		"first_date":  dates[0],
+		"last_date":   dates[len(dates)-1],
+		"days_total":  int(day.Sub(first).Hours()/24) + 1,
+		"map_link":    t.publicURL + "/?" + q,
+		"shown":       "Маршрут с датами показан на карте, даты записаны в план тура.",
+		"assumptions": fmt.Sprintf("Расстояния посчитаны по прямой; на дорогу отведён день на каждые %d км, но не меньше дня между концертами.", perDay),
+	}
+	if !deadline.IsZero() {
+		fits := !day.After(deadline)
+		data["fits_end_date"] = fits
+		if !fits {
+			over := int(day.Sub(deadline).Hours() / 24)
+			data["problem"] = fmt.Sprintf("Расписание выходит за %s на %d дн. Варианты: убрать город, увеличить max_km_per_day или сдвинуть сроки.", in.EndDate, over)
+		}
+	}
+	return Result{Data: data, Action: &Action{Kind: "tour", Cities: route, Title: title, Dates: dates}}, nil
 }
 
 func (t *Tools) showOnMap(ctx context.Context, args json.RawMessage) (Result, error) {

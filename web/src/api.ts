@@ -215,3 +215,30 @@ export function usePlaces(country: string, enabled = true) {
     staleTime: Infinity,
   })
 }
+
+/** A place to play, from OpenStreetMap. */
+export type Venue = {
+  id: number
+  name: string
+  /** The OpenStreetMap amenity, or "bar" for a place with live music. */
+  kind: string
+  address: string
+  website: string
+  phone: string
+  /** Null when OpenStreetMap does not give it, which is the usual case. */
+  capacity: number | null
+  lat: number
+  lon: number
+}
+
+/** `loaded` is false when venues were never fetched for the city: only big cities have them. */
+export type CityVenues = { loaded: boolean; venues: Venue[] }
+
+export function useCityVenues(cityId: number) {
+  return useQuery({
+    queryKey: ['city-venues', cityId],
+    queryFn: () => get<CityVenues>(`/cities/${cityId}/venues`),
+    staleTime: Infinity,
+    retry: false,
+  })
+}

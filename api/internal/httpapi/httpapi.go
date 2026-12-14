@@ -75,6 +75,15 @@ func New(st *store.Store, staticDir string, ai agent.Config) http.Handler {
 			v, err := st.CityGenres(r.Context(), id, year)
 			respond(w, v, err)
 		})
+		r.Get("/cities/{id}/venues", func(w http.ResponseWriter, r *http.Request) {
+			id, err := strconv.ParseInt(chi.URLParam(r, "id"), 10, 64)
+			if err != nil {
+				http.Error(w, `{"error":"bad city id"}`, http.StatusBadRequest)
+				return
+			}
+			v, err := st.CityVenues(r.Context(), id)
+			respond(w, v, err)
+		})
 		r.Get("/places", func(w http.ResponseWriter, r *http.Request) {
 			v, err := st.Places(r.Context(), country(r))
 			respond(w, v, err)

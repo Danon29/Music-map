@@ -7,6 +7,7 @@ import TourToggle from '../tour/TourToggle'
 import RandomCity from './RandomCity'
 import Search from './Search'
 import TopCities from './TopCities'
+import CollapseButton from './CollapseButton'
 import Window from './Window'
 
 export default function Sidebar() {
@@ -22,10 +23,17 @@ export default function Sidebar() {
   const total = cities.reduce((sum, c) => sum + c.artist_count, 0)
 
   return (
-    <Window id="sidebar" initial={() => ({ x: 12, y: 12, width: 320, height: 'auto' })} minWidth={260} mobileClassName="w-full">
+    <Window
+      id="sidebar"
+      initial={() => ({ x: 12, y: 12, width: 320, height: 'auto' })}
+      minWidth={260}
+      // The main panel stays where it is; only its size changes.
+      draggable={false}
+      mobileClassName="w-full"
+    >
     <aside className="scroll-thin flex h-full w-full flex-col gap-4 overflow-visible rounded-2xl border border-line bg-surface p-4 shadow-panel backdrop-blur-md sm:max-h-[calc(100dvh-1.5rem)] sm:overflow-y-auto">
       {/* Three buttons do not fit beside the title in a narrow sidebar, so they wrap under it. */}
-      <header className="window-drag flex flex-wrap items-start justify-between gap-x-3 gap-y-2 sm:cursor-move">
+      <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <div>
           <h1 className="text-lg leading-tight font-semibold text-ink">Музыкальная карта России</h1>
           <p className="mt-0.5 text-xs text-ink-2">
@@ -52,6 +60,7 @@ export default function Sidebar() {
             )}
           </svg>
         </button>
+        <CollapseButton id="sidebar" className="border border-line bg-raised" />
       </header>
 
       <Search />

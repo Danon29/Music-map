@@ -20,6 +20,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"musicmap/internal/osm"
 	"musicmap/internal/store"
 	"musicmap/seed"
 )
@@ -146,6 +147,7 @@ type artist struct {
 func main() {
 	countries := flag.String("countries", "RU,UZ", "comma-separated country codes to import")
 	reset := flag.Bool("reset", false, "delete all cities and artists before importing")
+	venuesOnly := flag.Bool("venues-only", false, "only load concert venues from OpenStreetMap for the big cities")
 	citiesOnly := flag.Bool("cities-only", false, "only import the big cities of each country, without touching artists")
 	legalOnly := flag.Bool("legal-only", false, "only apply seed/legal.json to the artists already in the database")
 	flag.Parse()
@@ -168,6 +170,14 @@ func main() {
 		return
 	}
 
+	if *venuesOnly {
+		for _, code := range strings.Split(*countries, ",") {
+			if err := importVenues(ctx, st, strings.ToUpper(strings.TrimSpace(code))); err != nil {
+				log.Fatalf("venues: %v", err)
+			}
+		}
+		return
+	}
 	if *citiesOnly {
 		for _, code := range strings.Split(*countries, ",") {
 			if err := importBigCities(ctx, st, strings.ToUpper(strings.TrimSpace(code))); err != nil {
@@ -308,6 +318,116 @@ func importBigCities(ctx context.Context, st *store.Store, country string) error
 	}
 	log.Printf("%s: %d big cities", country, len(seen))
 	return tx.Commit(ctx)
+}
+
+// How many venues are kept per city. Moscow has hundreds of theatres and
+// community centres; the list is for choosing a stage, not a directory.
+const venuesPerCity = 60
+
+// importVenues loads concert venues from OpenStreetMap for the big cities of
+// a country, a few cities per request. A batch that fails is reported and
+// skipped: its cities stay "not loaded" and a later run picks them up.
+func importVenues(ctx context.Context, st *store.Store, country string) error {
+	rows, err := st.Pool.Query(ctx, `
+		SELECT id, name, lat, lon, population FROM cities
+		WHERE country_code = $1 AND population >= $2 AND venues_loaded_at IS NULL
+		ORDER BY population DESC`, country, store.MinPlacePopulation)
+	if err != nil {
+		return err
+	}
+	type city struct {
+		osm.Place
+		name string
+	}
+	var cities []city
+	for rows.Next() {
+		var c city
+		var population int64
+		if err := rows.Scan(&c.ID, &c.name, &c.Lat, &c.Lon, &population); err != nil {
+			return err
+		}
+		// A bigger city spreads further from its centre.
+		switch {
+		case population >= 1_000_000:
+			c.RadiusM = 15000
+		case population >= 300_000:
+			c.RadiusM = 10000
+		default:
+			c.RadiusM = 7000
+		}
+		cities = append(cities, c)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	log.Printf("%s: venues to load for %d cities", country, len(cities))
+
+	priority := map[string]int{}
+	for i, k := range osm.Kinds {
+		priority[k] = i
+	}
+	const batchSize = 6
+	failed := 0
+	for i := 0; i < len(cities); i += batchSize {
+		batch := cities[i:min(i+batchSize, len(cities))]
+		places := make([]osm.Place, len(batch))
+		ids := make([]int64, len(batch))
+		for j, c := range batch {
+			places[j], ids[j] = c.Place, c.ID
+		}
+		venues, err := osm.Fetch(ctx, places)
+		if err != nil {
+			failed += len(batch)
+			log.Printf("venues: batch from %s skipped: %.200v", batch[0].name, err)
+			time.Sleep(10 * time.Second)
+			continue
+		}
+		// The best kinds first, then bigger halls, so the cut keeps the useful ones.
+		sort.SliceStable(venues, func(a, b int) bool {
+			if priority[venues[a].Kind] != priority[venues[b].Kind] {
+				return priority[venues[a].Kind] < priority[venues[b].Kind]
+			}
+			return venues[a].Capacity > venues[b].Capacity
+		})
+		tx, err := st.Pool.Begin(ctx)
+		if err != nil {
+			return err
+		}
+		if _, err := tx.Exec(ctx, `DELETE FROM venues WHERE city_id = ANY($1)`, ids); err != nil {
+			tx.Rollback(ctx)
+			return err
+		}
+		kept := map[int64]int{}
+		for _, v := range venues {
+			if kept[v.PlaceID] >= venuesPerCity {
+				continue
+			}
+			tag, err := tx.Exec(ctx, `
+				INSERT INTO venues (city_id, osm_id, name, kind, address, website, phone, capacity, lat, lon)
+				VALUES ($1, $2, $3, $4, NULLIF($5, ''), NULLIF($6, ''), NULLIF($7, ''), NULLIF($8, 0), $9, $10)
+				ON CONFLICT (osm_id) DO NOTHING`,
+				v.PlaceID, v.OSMID, v.Name, v.Kind, v.Address, v.Website, v.Phone, v.Capacity, v.Lat, v.Lon)
+			if err != nil {
+				tx.Rollback(ctx)
+				return fmt.Errorf("venue %s: %w", v.Name, err)
+			}
+			kept[v.PlaceID] += int(tag.RowsAffected())
+		}
+		if _, err := tx.Exec(ctx, `UPDATE cities SET venues_loaded_at = now() WHERE id = ANY($1)`, ids); err != nil {
+			tx.Rollback(ctx)
+			return err
+		}
+		if err := tx.Commit(ctx); err != nil {
+			return err
+		}
+		log.Printf("venues: %d/%d cities, last batch from %s: %d found", min(i+batchSize, len(cities)), len(cities), batch[0].name, len(venues))
+		time.Sleep(3 * time.Second) // be polite to the public server
+	}
+	if failed > 0 {
+		log.Printf("venues: %d cities not loaded; run again to retry them", failed)
+	}
+	return nil
 }
 
 // applyLegal sets the statuses from seed/legal.json: hidden artists stop

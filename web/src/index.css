@@ -204,3 +204,11 @@ select {
     font-size: 9pt;
   }
 }
+
+/* A folded window shows only its header. */
+[data-collapsed='true'] aside > :not(header) {
+  display: none !important;
+}
+[data-collapsed='true'] aside > header {
+  border-bottom-width: 0;
+}

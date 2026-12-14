@@ -1,6 +1,8 @@
 import { create } from 'zustand'
 import { applyAction, type AppliedAction } from './actions'
 import { readEvents } from './stream'
+import { useTourStore } from '../tour/tourStore'
+import { useMapStore } from '../store'
 
 export const MAX_INPUT = 2000
 /**
@@ -149,7 +151,16 @@ export const useAssistantStore = create<AssistantState>((set, get) => {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: sent }),
+          // What is on screen, so "поставь даты на мой маршрут" has something to
+          // refer to. Only ids and codes are sent; the server looks the names up.
+          body: JSON.stringify({
+            messages: sent,
+            context: {
+              tour_city_ids: useTourStore.getState().stops.map((c) => c.id),
+              genre: useMapStore.getState().genre ?? '',
+              year: useMapStore.getState().year ?? 0,
+            },
+          }),
           signal: abort.signal,
         })
 

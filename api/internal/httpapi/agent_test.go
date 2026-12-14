@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"bufio"
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -53,7 +54,8 @@ func callTool(t *testing.T, h http.Handler, name, args string) (string, bool) {
 }
 
 func TestMCP(t *testing.T) {
-	h := New(testStore(t), "", agent.Config{PublicURL: "http://map.test"})
+	st := testStore(t)
+	h := New(st, "", agent.Config{PublicURL: "http://map.test"})
 
 	t.Run("initialize keeps a version the client asked for", func(t *testing.T) {
 		res := rpc(t, h, "initialize", `{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"t","version":"1"}}`)
@@ -75,7 +77,7 @@ func TestMCP(t *testing.T) {
 
 	t.Run("tools are listed with schemas", func(t *testing.T) {
 		tools := rpc(t, h, "tools/list", `{}`)["tools"].([]any)
-		if len(tools) != 7 {
+		if len(tools) != 9 {
 			t.Fatalf("%d tools", len(tools))
 		}
 		for _, tool := range tools {
@@ -144,6 +146,98 @@ func TestMCP(t *testing.T) {
 		}
 	})
 
+	t.Run("a schedule leaves days for the road and keeps to weekends", func(t *testing.T) {
+		// Moscow to Kazan is about 720 km: two days at 500 km a day. 2027-03-12 is a Friday.
+		text, failed := callTool(t, h, "schedule_tour", `{"cities":["Москва","Казань"],"start_date":"2027-03-12","max_km_per_day":500,"weekends_only":true,"end_date":"2027-03-14","title":"Весна"}`)
+		if failed {
+			t.Fatal(text)
+		}
+		var out struct {
+			Stops []struct {
+				City, Date, Weekday string
+				TravelDays          *int `json:"days_on_the_road"`
+			}
+			Fits    *bool  `json:"fits_end_date"`
+			Problem string `json:"problem"`
+			MapLink string `json:"map_link"`
+		}
+		if err := json.Unmarshal([]byte(text), &out); err != nil {
+			t.Fatal(err)
+		}
+		// Friday the 12th, two days of road to Sunday the 14th: still inside the deadline.
+		if len(out.Stops) != 2 || out.Stops[0].Date != "2027-03-12" || out.Stops[0].Weekday != "пятница" ||
+			out.Stops[1].Date != "2027-03-14" || out.Stops[1].Weekday != "воскресенье" || *out.Stops[1].TravelDays != 2 ||
+			out.Fits == nil || !*out.Fits {
+			t.Fatalf("got %+v", out)
+		}
+		if !strings.HasPrefix(out.MapLink, "http://map.test/?tour=1,2&plan=") {
+			t.Errorf("link: %s", out.MapLink)
+		}
+
+		// One day later the second concert lands on Monday and moves to the next Friday, past the deadline.
+		text, _ = callTool(t, h, "schedule_tour", `{"cities":["Москва","Казань"],"start_date":"2027-03-13","max_km_per_day":500,"weekends_only":true,"end_date":"2027-03-15"}`)
+		if err := json.Unmarshal([]byte(text), &out); err != nil {
+			t.Fatal(err)
+		}
+		if out.Stops[1].Date != "2027-03-19" || *out.Fits || !strings.Contains(out.Problem, "на 4 дн") {
+			t.Fatalf("got %+v", out)
+		}
+
+		for _, bad := range []string{
+			`{"cities":["Москва"],"start_date":"2027-03-12"}`,
+			`{"cities":["Москва","Казань"],"start_date":"12 марта"}`,
+			`{"cities":["Москва","Москва"],"start_date":"2027-03-12"}`,
+		} {
+			if text, failed := callTool(t, h, "schedule_tour", bad); !failed {
+				t.Errorf("no error for %s: %s", bad, text)
+			}
+		}
+	})
+
+	t.Run("venues: loaded, empty and never loaded are told apart", func(t *testing.T) {
+		_, err := st.Pool.Exec(context.Background(), `
+			UPDATE cities SET venues_loaded_at = now() WHERE id IN (1, 3);
+			INSERT INTO venues (city_id, osm_id, name, kind, address, website, capacity, lat, lon) VALUES
+				(1, 'node/1', 'Театр на углу', 'theatre', NULL, NULL, NULL, 55.7, 37.6),
+				(1, 'node/2', 'Клуб «Подвал»', 'nightclub', 'Лесная 5', 'https://podval.example', 300, 55.7, 37.6),
+				(1, 'node/3', 'Зал', 'music_venue', NULL, NULL, NULL, 55.7, 37.6);`)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var api struct {
+			Loaded bool
+			Venues []struct {
+				Name, Kind string
+				Capacity   *int
+			}
+		}
+		// The kinds best suited to a concert come first.
+		get(t, h, "/api/cities/1/venues", 200, &api)
+		if !api.Loaded || len(api.Venues) != 3 || api.Venues[0].Name != "Зал" || api.Venues[1].Kind != "nightclub" ||
+			*api.Venues[1].Capacity != 300 || api.Venues[2].Kind != "theatre" || api.Venues[0].Capacity != nil {
+			t.Fatalf("got %+v", api)
+		}
+		get(t, h, "/api/cities/3/venues", 200, &api) // loaded, none found
+		if !api.Loaded || len(api.Venues) != 0 {
+			t.Fatalf("Tashkent: %+v", api)
+		}
+		get(t, h, "/api/cities/2/venues", 200, &api) // never loaded
+		if api.Loaded {
+			t.Fatalf("Kazan: %+v", api)
+		}
+		get(t, h, "/api/cities/abc/venues", 400, nil)
+
+		text, failed := callTool(t, h, "city_venues", `{"city":"Москва","limit":2}`)
+		if failed || !strings.Contains(text, "Клуб «Подвал»") || !strings.Contains(text, `"клуб"`) ||
+			strings.Contains(text, "Театр на углу") || !strings.Contains(text, "OpenStreetMap") {
+			t.Fatalf("failed=%v text=%s", failed, text)
+		}
+		text, failed = callTool(t, h, "city_venues", `{"city":"Казань"}`)
+		if failed || !strings.Contains(text, "не загружены") {
+			t.Fatalf("failed=%v text=%s", failed, text)
+		}
+	})
+
 	t.Run("unknown tool and unknown method are errors", func(t *testing.T) {
 		for _, body := range []string{
 			`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"nope","arguments":{}}}`,
@@ -205,7 +299,7 @@ func TestChat(t *testing.T) {
 		}
 		w.Header().Set("Content-Type", "application/json")
 		if calls.Add(1) == 1 {
-			sawTools.Store(len(req.Tools) == 7)
+			sawTools.Store(len(req.Tools) == 9)
 			w.Write([]byte(`{"choices":[{"message":{"role":"assistant","content":"","tool_calls":[
 				{"id":"a","type":"function","function":{"name":"city_artists","arguments":"{\"city\":\"Москва\"}"}},
 				{"id":"b","type":"function","function":{"name":"show_on_map","arguments":"{\"genre\":\"rock\",\"city\":\"Москва\"}"}}]}}]}`))

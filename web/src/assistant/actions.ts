@@ -16,7 +16,7 @@ export type AppliedAction =
       /** The name of the opened city. */
       city?: string
     }
-  | { kind: 'tour'; count: number }
+  | { kind: 'tour'; count: number; /** The agent also set the concert dates. */ dated: boolean }
 
 const isNumber = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)
 const isId = (x: unknown): x is number => Number.isInteger(x) && (x as number) > 0
@@ -84,9 +84,23 @@ export function applyAction(raw: unknown): AppliedAction | null {
     const tour = useTourStore.getState()
     tour.setStops(cities)
     if (typeof a.title === 'string' && a.title) tour.setTitle(a.title)
+    // A schedule comes as one date per city of the action, in the same order.
+    // Cities dropped above shift nothing: dates are matched by city id.
+    let dated = false
+    const dates: unknown[] = Array.isArray(a.dates) ? a.dates : []
+    if (dates.length === a.cities.length) {
+      a.cities.forEach((raw, i) => {
+        const id = (raw as { id?: unknown } | null)?.id
+        const date = dates[i]
+        if (isId(id) && seen.has(id) && typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+          tour.setPlan(id, { date })
+          dated = true
+        }
+      })
+    }
     // Also closes the city window, which shares its place with the route.
     tour.setActive(true)
-    return { kind: 'tour', count: cities.length }
+    return { kind: 'tour', count: cities.length, dated }
   }
 
   return null

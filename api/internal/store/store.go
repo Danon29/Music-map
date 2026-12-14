@@ -224,6 +224,94 @@ func (s *Store) FindCity(ctx context.Context, country, name string) (City, bool,
 	return c, true, nil
 }
 
+// CitiesByID returns the cities with the given ids, in the order of the ids;
+// ids that do not exist are left out. ArtistCount is the city's total of
+// published artists.
+func (s *Store) CitiesByID(ctx context.Context, ids []int64) ([]City, error) {
+	rows, err := s.Pool.Query(ctx, `
+		SELECT c.id, c.name, c.lat, c.lon,
+		       (SELECT count(*) FROM artists a WHERE a.city_id = c.id AND a.status = 'published'),
+		       c.population
+		FROM cities c
+		WHERE c.id = ANY($1)`, ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	byID := map[int64]City{}
+	for rows.Next() {
+		var c City
+		if err := rows.Scan(&c.ID, &c.Name, &c.Lat, &c.Lon, &c.ArtistCount, &c.Population); err != nil {
+			return nil, err
+		}
+		byID[c.ID] = c
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	out := make([]City, 0, len(ids))
+	for _, id := range ids {
+		if c, ok := byID[id]; ok {
+			out = append(out, c)
+			delete(byID, id) // an id given twice is used once
+		}
+	}
+	return out, nil
+}
+
+// Venue is a place to play, from OpenStreetMap.
+type Venue struct {
+	ID   int64  `json:"id"`
+	Name string `json:"name"`
+	// Kind is the OpenStreetMap amenity, or "bar" for a place with live music.
+	Kind    string `json:"kind"`
+	Address string `json:"address"`
+	Website string `json:"website"`
+	Phone   string `json:"phone"`
+	// Capacity is nil when OpenStreetMap does not give it, which is the usual case.
+	Capacity *int    `json:"capacity"`
+	Lat      float64 `json:"lat"`
+	Lon      float64 `json:"lon"`
+}
+
+// CityVenues is the venues of a city. Loaded is false when they were never
+// fetched for it, which is different from fetched and none found.
+type CityVenues struct {
+	Loaded bool    `json:"loaded"`
+	Venues []Venue `json:"venues"`
+}
+
+// CityVenues lists the venues of a city, the kinds best suited to a concert
+// first, bigger halls before smaller where the size is known.
+func (s *Store) CityVenues(ctx context.Context, cityID int64) (CityVenues, error) {
+	out := CityVenues{Venues: []Venue{}}
+	err := s.Pool.QueryRow(ctx, `SELECT venues_loaded_at IS NOT NULL FROM cities WHERE id = $1`, cityID).Scan(&out.Loaded)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return out, nil
+	}
+	if err != nil {
+		return out, err
+	}
+	rows, err := s.Pool.Query(ctx, `
+		SELECT id, name, kind, COALESCE(address, ''), COALESCE(website, ''), COALESCE(phone, ''), capacity, lat, lon
+		FROM venues
+		WHERE city_id = $1
+		ORDER BY array_position(ARRAY['music_venue','concert_hall','nightclub','events_venue','bar','arts_centre','community_centre','theatre'], kind),
+		         capacity DESC NULLS LAST, name`, cityID)
+	if err != nil {
+		return out, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var v Venue
+		if err := rows.Scan(&v.ID, &v.Name, &v.Kind, &v.Address, &v.Website, &v.Phone, &v.Capacity, &v.Lat, &v.Lon); err != nil {
+			return out, err
+		}
+		out.Venues = append(out.Venues, v)
+	}
+	return out, rows.Err()
+}
+
 type Artist struct {
 	ID          int64  `json:"id"`
 	Name        string `json:"name"`

@@ -4,6 +4,7 @@ import { useMapStore } from '../store'
 import { useTourStore } from '../tour/tourStore'
 import { cityWindowFrame } from './frames'
 import Window from './Window'
+import CollapseButton from './CollapseButton'
 
 /**
  * The cities inside a clicked cluster, biggest first. A click opens the city;
@@ -51,6 +52,8 @@ export default function ClusterPanel() {
               {active ? ` · ${active.name}` : ''} · {tour ? 'нажмите на город, чтобы добавить его в маршрут' : 'выберите город'}
             </p>
           </div>
+          <div className="flex shrink-0">
+          <CollapseButton id="city" />
           <button
             onClick={closePanel}
             aria-label={tour ? 'Закрыть список и вернуться к маршруту' : 'Закрыть'}
@@ -60,6 +63,7 @@ export default function ClusterPanel() {
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
+          </div>
         </header>
 
         <ol className="scroll-thin flex flex-1 flex-col gap-0.5 overflow-y-auto p-3">

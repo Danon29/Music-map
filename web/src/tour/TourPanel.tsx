@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { useCities, useCityArtists, useGenres, usePlaces, type City, type Genre } from '../api'
+import { useCities, useCityArtists, useCityVenues, useGenres, usePlaces, type City, type Genre } from '../api'
 import ArtistLinks from '../panel/ArtistLinks'
 import ClusterPanel from '../panel/ClusterPanel'
 import { AgentFootnote, AgentMark } from '../panel/ForeignAgent'
@@ -12,8 +12,10 @@ import { useMapStore } from '../store'
 import { distanceKm, routeKm, shortRoute } from './route'
 import { SHORTLIST, downloadText, loadSheet, toCsv, type TourSheet } from './export'
 import TourPrint from './TourPrint'
+import { VENUE_KINDS } from './venueKinds'
 import { EMPTY_PLAN, STATUS_LABELS, encodePlan, type BookingStatus } from './tourStore'
 import { useTourStore } from './tourStore'
+import CollapseButton from '../panel/CollapseButton'
 
 const SIZES = [5, 7, 10] as const
 /** How many local artists are offered as a support act in each city. */
@@ -52,6 +54,14 @@ export default function TourPanel() {
   const [printing, setPrinting] = useState<TourSheet | null>(null)
   const [exportState, setExportState] = useState<'idle' | 'loading' | 'failed'>('idle')
   const printed = useCallback(() => setPrinting(null), [])
+  // Stops folded to one line, by city id. A long route is hard to scroll otherwise.
+  const [folded, setFolded] = useState<ReadonlySet<number>>(new Set())
+  const toggleFolded = (cityId: number) =>
+    setFolded((prev) => {
+      const next = new Set(prev)
+      if (!next.delete(cityId)) next.add(cityId)
+      return next
+    })
 
   useEffect(() => {
     if (pendingIds && allCities) resolvePending(allCities)
@@ -112,6 +122,8 @@ export default function TourPanel() {
               {active ? ` · ${active.name}` : ''}
             </p>
           </div>
+          <div className="flex shrink-0">
+          <CollapseButton id="city" />
           <button
             onClick={() => setActive(false)}
             aria-label="Выйти из режима тура"
@@ -121,6 +133,7 @@ export default function TourPanel() {
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
+          </div>
         </header>
 
         {stops.length > 0 && (
@@ -153,6 +166,14 @@ export default function TourPanel() {
               >
                 Очистить
               </button>
+              {stops.length > 1 && (
+                <button
+                  onClick={() => setFolded(stops.every((c) => folded.has(c.id)) ? new Set() : new Set(stops.map((c) => c.id)))}
+                  className="rounded-lg border border-line px-2.5 py-1 text-xs text-ink-2 hover:bg-raised"
+                >
+                  {stops.every((c) => folded.has(c.id)) ? 'Развернуть все' : 'Свернуть все'}
+                </button>
+              )}
               <span role="status" className="text-xs text-ink-2">
                 {copy?.ok && 'Ссылка скопирована'}
                 {copy && !copy.ok && 'Скопируйте ссылку вручную:'}
@@ -239,6 +260,8 @@ export default function TourPanel() {
                   last={i === stops.length - 1}
                   fromPrevious={i > 0 ? distanceKm(stops[i - 1], city) : null}
                   previousCityId={i > 0 ? stops[i - 1].id : null}
+                  folded={folded.has(city.id)}
+                  onToggle={() => toggleFolded(city.id)}
                   genre={genre}
                   genreName={active?.name ?? genre}
                   genres={genres}
@@ -277,6 +300,10 @@ function SizePicker({ size, onChange }: { size: number; onChange: (size: (typeof
 const FIELD =
   'w-full rounded-lg border border-line bg-surface-solid px-2 py-1 text-xs text-ink outline-none focus:border-accent'
 
+/** "2027-03-14" as "14 марта"; noon keeps the day the same in any time zone. */
+const shortDate = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
+
 /** Whole days from one YYYY-MM-DD date to another; negative when the second is earlier. */
 function daysBetween(from: string, to: string) {
   return Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 86_400_000)
@@ -304,6 +331,8 @@ function Stop({
   last,
   fromPrevious,
   previousCityId,
+  folded,
+  onToggle,
   genre,
   genreName,
   genres,
@@ -315,6 +344,9 @@ function Stop({
   fromPrevious: number | null
   /** To count the days between the two concerts. */
   previousCityId: number | null
+  /** Folded, the stop shows its header and a one-line summary of the plan. */
+  folded: boolean
+  onToggle: () => void
   genre: string | null
   genreName: string | null
   genres: Genre[]
@@ -330,25 +362,48 @@ function Stop({
   // server sends the most popular first, so the head of the list is the shortlist.
   const { data: artists, isLoading, isError } = useCityArtists(city.id, genre)
   const shortlist = artists?.filter((a) => a.kind === 'group').slice(0, SHORTLIST) ?? []
+  // Venues from OpenStreetMap to pick from; typing a venue of one's own stays possible.
+  const { data: found } = useCityVenues(city.id)
+  const venues = found?.venues ?? []
+  const chosenVenue = venues.find((v) => v.name === plan.venue)
 
   return (
     <li className="rounded-xl border border-line bg-raised p-3">
       <div className="flex items-center gap-2">
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent-ink tabular-nums">
-          {order}
-        </span>
-        <div className="min-w-0 flex-1">
-          <h3 className="truncate font-medium text-ink">{city.name}</h3>
-          <p className="text-xs text-ink-3">
-            {fromPrevious === null ? 'Начало маршрута' : `${km(fromPrevious)} от предыдущего города`}
-          </p>
-        </div>
+        {/* The whole title folds the stop. Its mark is a triangle on the left,
+            well away from the arrows on the right, which move the stop in the route. */}
+        <button
+          onClick={onToggle}
+          aria-expanded={!folded}
+          title={folded ? 'Развернуть' : 'Свернуть'}
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-lg text-left hover:bg-raised-2"
+        >
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 10 10"
+            fill="currentColor"
+            aria-hidden="true"
+            className={`shrink-0 text-ink-3 transition-transform duration-150 ${folded ? '' : 'rotate-90'}`}
+          >
+            <path d="M3 1l5 4-5 4z" />
+          </svg>
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent-ink tabular-nums">
+            {order}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-medium text-ink">{city.name}</span>
+            <span className="block text-xs text-ink-3">
+              {fromPrevious === null ? 'Начало маршрута' : `${km(fromPrevious)} от предыдущего города`}
+            </span>
+          </span>
+        </button>
         <div className="flex shrink-0">
           <IconButton label={`Раньше в маршруте: ${city.name}`} disabled={order === 1} onClick={() => move(city.id, -1)}>
-            <path d="M6 15l6-6 6 6" />
+            <path d="M12 19V5M6 11l6-6 6 6" />
           </IconButton>
           <IconButton label={`Позже в маршруте: ${city.name}`} disabled={last} onClick={() => move(city.id, 1)}>
-            <path d="M6 9l6 6 6-6" />
+            <path d="M12 5v14M6 13l6 6 6-6" />
           </IconButton>
           <IconButton label={`Убрать из маршрута: ${city.name}`} onClick={() => remove(city.id)}>
             <path d="M6 6l12 12M18 6L6 18" />
@@ -356,6 +411,18 @@ function Stop({
         </div>
       </div>
 
+      {folded ? (
+        <p className="mt-2 truncate text-xs text-ink-2">
+          {[
+            plan.date ? shortDate(plan.date) : 'дата не выбрана',
+            plan.venue,
+            shortlist.find((a) => a.id === plan.groupId)?.name,
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+      ) : (
+      <>
       <div className="mt-3 grid grid-cols-2 gap-1.5">
         <label className="flex flex-col gap-0.5 text-[11px] text-ink-3">
           Дата концерта
@@ -372,9 +439,18 @@ function Stop({
             type="text"
             value={plan.venue}
             maxLength={120}
+            list={venues.length > 0 ? `venues-${city.id}` : undefined}
+            placeholder={venues.length > 0 ? 'Выберите или впишите' : undefined}
             onChange={(e) => setPlan(city.id, { venue: e.target.value })}
             className={FIELD}
           />
+          <datalist id={`venues-${city.id}`}>
+            {venues.map((v) => (
+              <option key={v.id} value={v.name}>
+                {VENUE_KINDS[v.kind] ?? v.kind}
+              </option>
+            ))}
+          </datalist>
         </label>
         <label className="col-span-2 flex flex-col gap-0.5 text-[11px] text-ink-3">
           Заметка
@@ -387,6 +463,34 @@ function Stop({
           />
         </label>
       </div>
+      {chosenVenue ? (
+        <p className="mt-1 text-xs text-ink-2">
+          {[
+            VENUE_KINDS[chosenVenue.kind] ?? chosenVenue.kind,
+            chosenVenue.address,
+            chosenVenue.capacity ? `до ${chosenVenue.capacity} чел.` : '',
+            chosenVenue.phone,
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+          {chosenVenue.website && (
+            <>
+              {' · '}
+              <a href={chosenVenue.website} target="_blank" rel="noopener noreferrer" className="text-accent-ink underline underline-offset-2 hover:no-underline">
+                сайт
+              </a>
+            </>
+          )}
+        </p>
+      ) : (
+        found?.loaded && (
+          <p className="mt-1 text-[11px] text-ink-3">
+            {venues.length > 0
+              ? `В списке площадок: ${venues.length}, по данным OpenStreetMap. Цены и условия уточняйте у площадки.`
+              : 'В OpenStreetMap площадок для этого города не нашлось. Впишите свою.'}
+          </p>
+        )
+      )}
       {gap !== null && (
         <p className={`mt-1 text-xs ${gap < 0 ? 'text-danger' : 'text-ink-3'}`}>
           {gap < 0
@@ -456,6 +560,8 @@ function Stop({
       )}
       {/* Required by law next to every name marked with an asterisk. */}
       <AgentFootnote artists={shortlist} className="mt-2" />
+      </>
+      )}
     </li>
   )
 }

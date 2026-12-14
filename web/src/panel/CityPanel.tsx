@@ -8,6 +8,7 @@ import ClusterPanel from './ClusterPanel'
 import { cityWindowFrame } from './frames'
 import GenrePortrait from './GenrePortrait'
 import Window from './Window'
+import CollapseButton from './CollapseButton'
 
 const PAGE = 40
 
@@ -108,6 +109,8 @@ export default function CityPanel() {
                 : ' '}
             </p>
           </div>
+          <div className="flex shrink-0">
+          <CollapseButton id="city" />
           <button
             onClick={closePanel}
             aria-label="Закрыть"
@@ -117,6 +120,7 @@ export default function CityPanel() {
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
+          </div>
         </header>
 
         {page ? (

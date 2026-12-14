@@ -47,7 +47,9 @@ const systemPrompt = `Ты — ассистент сайта «Музыкаль�
 
 Правила:
 - Любые факты об артистах, городах, жанрах и расстояниях бери только из инструментов. Не называй артистов, которых инструменты не вернули, и не придумывай ссылки.
-- Если просят маршрут или тур — вызови suggest_tour: он строит маршрут и сразу показывает его на карте. Если просят что-то показать на карте — вызови show_on_map.
+- Если просят маршрут или тур — вызови suggest_tour: он строит маршрут и сразу показывает его на карте.
+- Если спрашивают, где выступить, про площадки, клубы или залы — вызови city_venues. Цены аренды и вместимость не называй, если их нет в данных: скажи, что их нужно уточнить у площадки.
+- Если просят расписание, даты или календарь тура — вызови schedule_tour с городами в нужном порядке. Если порядок ещё не выбран, сначала suggest_tour, затем schedule_tour с его городами. Сегодняшнюю дату не выдумывай: если год или дата начала не названы, спроси. Если просят что-то показать на карте — вызови show_on_map.
 - Если в имени артиста стоит звёздочка (например «Земфира*»), обязательно сохрани её и в конце ответа приведи сноску из поля note.
 - ` + placeMeaning + ` Не утверждай, что артист живёт или сейчас работает в городе.
 - Отвечай по-русски, коротко и по делу: несколько предложений или короткий список. Можно выделять **жирным**, делать списки через «- » и давать ссылки в виде [текст](адрес). Таблицы и заголовки не используй.
@@ -119,6 +121,7 @@ func (c *Chat) Handle(w http.ResponseWriter, r *http.Request) {
 	}
 	var in struct {
 		Messages []chatMessage `json:"messages"`
+		Context  screenContext `json:"context"`
 	}
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 256<<10)).Decode(&in); err != nil {
 		writeJSON(w, http.StatusBadRequest, schema{"error": "bad_request", "message": "Запрос не разобран."})
@@ -140,7 +143,7 @@ func (c *Chat) Handle(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	if err := c.run(r.Context(), in.Messages, emit); err != nil {
+	if err := c.run(r.Context(), in.Messages, c.describe(r.Context(), in.Context), emit); err != nil {
 		if r.Context().Err() != nil {
 			return // the visitor pressed stop or left
 		}
@@ -148,6 +151,40 @@ func (c *Chat) Handle(w http.ResponseWriter, r *http.Request) {
 		emit(schema{"type": "error", "message": "Не удалось получить ответ от модели. Попробуйте ещё раз чуть позже."})
 	}
 	emit(schema{"type": "done"})
+}
+
+// screenContext is what the visitor has on screen when asking, so that
+// "поставь даты на мой маршрут" can refer to it. Only ids and codes come
+// from the browser; the names put before the model are read from the database.
+type screenContext struct {
+	TourCityIDs []int64 `json:"tour_city_ids"`
+	Genre       string  `json:"genre"`
+	Year        int     `json:"year"`
+}
+
+// describe turns the screen context into a note for the system prompt.
+// Anything it cannot confirm in the database is left out.
+func (c *Chat) describe(ctx context.Context, sc screenContext) string {
+	var lines []string
+	if _, title, err := c.tools.genre(ctx, sc.Genre); err == nil && title != "" {
+		lines = append(lines, "выбран жанр «"+title+"»")
+	}
+	if sc.Year > 0 && sc.Year < 3000 {
+		lines = append(lines, fmt.Sprintf("«машина времени» стоит на %d годе", sc.Year))
+	}
+	if n := len(sc.TourCityIDs); n > 0 && n <= 12 {
+		if cities, err := c.tools.st.CitiesByID(ctx, sc.TourCityIDs); err == nil && len(cities) > 0 {
+			names := make([]string, len(cities))
+			for i, city := range cities {
+				names[i] = city.Name
+			}
+			lines = append(lines, "в планировщике тура маршрут по порядку: "+strings.Join(names, ", "))
+		}
+	}
+	if len(lines) == 0 {
+		return ""
+	}
+	return "\n\nСейчас у пользователя на экране: " + strings.Join(lines, "; ") + ". Если он говорит «мой маршрут» или «этот тур», речь об этих городах."
 }
 
 func checkMessages(messages []chatMessage) string {
@@ -170,8 +207,8 @@ func checkMessages(messages []chatMessage) string {
 
 // run is the agent loop: ask the model, run the tools it asks for, repeat
 // until it answers in words.
-func (c *Chat) run(ctx context.Context, history []chatMessage, emit func(schema)) error {
-	messages := []llmMessage{{Role: "system", Content: systemPrompt}}
+func (c *Chat) run(ctx context.Context, history []chatMessage, onScreen string, emit func(schema)) error {
+	messages := []llmMessage{{Role: "system", Content: systemPrompt + onScreen}}
 	for _, m := range history {
 		messages = append(messages, llmMessage{Role: m.Role, Content: m.Content})
 	}
