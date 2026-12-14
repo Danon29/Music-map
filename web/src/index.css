@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+
+/*
+ * "Ночной эфир": a night sky in the dark theme, a paper atlas in the light
+ * one. All interface colours come from these variables; the map and its
+ * circles take theirs from src/theme.ts.
+ */
+:root {
+  color-scheme: light;
+  --page: #cfd5dc;
+  --surface: rgb(255 255 255 / 0.97);
+  --surface-solid: #ffffff;
+  --raised: rgb(34 44 96 / 0.06);
+  --raised-2: rgb(34 44 96 / 0.13);
+  --line: rgb(34 44 96 / 0.2);
+  --line-strong: rgb(34 44 96 / 0.42);
+  --ink: #1a2147;
+  --ink-2: #48527c;
+  --ink-3: #626b92;
+  --accent: #a85d00;
+  --accent-ink: #7f4500;
+  --accent-soft: rgb(214 132 0 / 0.16);
+  --accent-soft-2: rgb(214 132 0 / 0.27);
+  --danger: #b42318;
+  --shadow-panel: 0 18px 40px -14px rgb(34 44 96 / 0.45), 0 3px 10px -2px rgb(34 44 96 / 0.2);
+  --vignette: transparent;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b0f20;
+  --surface: rgb(17 23 48 / 0.92);
+  --surface-solid: #131a36;
+  --raised: rgb(170 185 245 / 0.07);
+  --raised-2: rgb(170 185 245 / 0.15);
+  --line: rgb(170 185 245 / 0.15);
+  --line-strong: rgb(170 185 245 / 0.42);
+  --ink: #eef0fb;
+  --ink-2: #aab2d3;
+  --ink-3: #8690b6;
+  --accent: #f5b544;
+  --accent-ink: #f8cf85;
+  --accent-soft: rgb(245 181 68 / 0.15);
+  --accent-soft-2: rgb(245 181 68 / 0.26);
+  --danger: #ff8a80;
+  --shadow-panel: 0 20px 44px -14px rgb(0 0 0 / 0.6), 0 2px 8px -2px rgb(0 0 0 / 0.35);
+  --vignette: rgb(6 8 20 / 0.6);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-raised: var(--raised);
+  --color-raised-2: var(--raised-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-2: var(--accent-soft-2);
+  --color-danger: var(--danger);
+  --shadow-panel: var(--shadow-panel);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+}
+
+::selection {
+  background: var(--accent-soft-2);
+  color: var(--ink);
+}
+
+/* One focus ring for every control, only for keyboard use. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button,
+a,
+select,
+input {
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+/* Thin scrollbars inside the panels. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.maplibregl-ctrl-attrib {
+  background: var(--surface) !important;
+  color: var(--ink-3);
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--ink-2) !important;
+}
+
+/* The corner a window is resized by. */
+.window-grip::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--line-strong);
+  border-bottom: 2px solid var(--line-strong);
+  border-bottom-right-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* The tour sheet for paper: hidden on screen, the only thing left in print. */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  #root {
+    display: none;
+  }
+  .print-sheet {
+    display: block;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+  .print-sheet h1 {
+    font-size: 18pt;
+    font-weight: 700;
+  }
+  .print-sheet h2 {
+    margin-top: 14pt;
+    font-size: 13pt;
+    font-weight: 700;
+  }
+  .print-sheet h3 {
+    margin-top: 6pt;
+    font-size: 10pt;
+    font-weight: 600;
+  }
+  .print-sheet section {
+    break-inside: avoid;
+  }
+  .print-sheet li {
+    margin-top: 5pt;
+    margin-left: 14pt;
+    list-style: disc;
+    font-size: 10pt;
+    overflow-wrap: anywhere;
+  }
+  .print-sheet .print-meta {
+    color: #444;
+    font-size: 10pt;
+  }
+  .print-sheet .print-note {
+    margin-top: 10pt;
+    color: #444;
+    font-size: 9pt;
+  }
+}

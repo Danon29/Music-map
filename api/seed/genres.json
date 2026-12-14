@@ -1,0 +1,14 @@
+[
+  { "slug": "rock", "name": "Рок", "color": "#ef4444", "keywords": ["rock", "grunge", "shoegaz"] },
+  { "slug": "metal", "name": "Метал", "color": "#cbd5e1", "keywords": ["metal", "grindcore", "djent"] },
+  { "slug": "punk", "name": "Панк", "color": "#f97316", "keywords": ["punk", "hardcore", "emo", "oi!"] },
+  { "slug": "pop", "name": "Поп", "color": "#ec4899", "keywords": ["pop", "estrada", "schlager", "teen"] },
+  { "slug": "hiphop", "name": "Хип-хоп", "color": "#eab308", "keywords": ["hip hop", "hip-hop", "rap", "grime", "rhythm and blues", "r&b"] },
+  { "slug": "electronic", "name": "Электроника", "color": "#06b6d4", "keywords": ["electro", "techno", "house", "trance", "synth", "edm", "drum and bass", "ambient", "dance", "disco", "industrial", "dubstep", "idm", "new wave", "downtempo", "trip hop", "breakbeat"] },
+  { "slug": "jazz", "name": "Джаз и блюз", "color": "#8b5cf6", "keywords": ["jazz", "blues", "soul", "funk", "swing"] },
+  { "slug": "folk", "name": "Фолк", "color": "#22c55e", "keywords": ["folk", "ethn", "world music", "traditional", "bard", "author song", "celtic", "country", "throat singing"] },
+  { "slug": "indie", "name": "Инди", "color": "#14b8a6", "keywords": ["indie", "alternative", "lo-fi", "dream", "experimental", "art "] },
+  { "slug": "classical", "name": "Классика", "color": "#d6c9a0", "keywords": ["classical", "opera", "symphon", "choral", "chamber", "baroque", "sacred", "orchestra"] },
+  { "slug": "chanson", "name": "Шансон", "color": "#a16207", "keywords": ["chanson", "blatnaya", "romance"] },
+  { "slug": "other", "name": "Другое", "color": "#64748b", "keywords": [] }
+]
