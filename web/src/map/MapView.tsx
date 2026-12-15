@@ -508,7 +508,15 @@ export default function MapView() {
       dragRotate={false}
       attributionControl={{ compact: true }}
       onMoveEnd={cameraStopped}
-      onLoad={(e) => setMap(e.target)}
+      onLoad={(e) => {
+        // The map data is OpenStreetMap's and the tiles are CARTO's; both
+        // licences require the credit to stay. It starts folded into its
+        // small "i" button, which opens it, instead of lying open.
+        const credit = e.target.getContainer().querySelector('.maplibregl-ctrl-attrib')
+        credit?.classList.remove('maplibregl-compact-show')
+        credit?.removeAttribute('open')
+        setMap(e.target)
+      }}
     >
       <DeckOverlay
         layers={layers}
