@@ -1,4 +1,5 @@
 import { useCities, useGenres } from '../api'
+import ApplyButton from '../apply/ApplyButton'
 import AssistantToggle from '../assistant/AssistantToggle'
 import { plural } from '../plural'
 import { useMapStore } from '../store'
@@ -103,6 +104,7 @@ export default function Sidebar() {
       </section>
 
       <TopCities cities={cities} genre={active} isError={isError} isPending={isPending} />
+      <ApplyButton />
     </aside>
     </Window>
   )

@@ -1,4 +1,5 @@
 import type { Artist, Genre } from '../api'
+import SupportBadge from '../apply/SupportBadge'
 import ArtistLinks from './ArtistLinks'
 import ArtistPhoto from './ArtistPhoto'
 import { AgentFootnote, AgentMark } from './ForeignAgent'
@@ -31,9 +32,17 @@ export default function ArtistCard({
             </button>
             <AgentMark artist={artist} />
           </h3>
-          <p className="text-xs text-ink-3">{artist.kind === 'group' ? 'Группа · основана здесь' : 'Исполнитель · родом отсюда'}{artist.year ? (artist.kind === 'group' ? ` · с ${artist.year}` : ` · на сцене с ${artist.year}`) : ''}</p>
-          <div className="mt-1.5">
+          <p className="text-xs text-ink-3">{artist.wikidata_id
+              ? artist.kind === 'group'
+                ? 'Группа · основана здесь'
+                : 'Исполнитель · родом отсюда'
+              : // Came through the application form: the city is where they are now.
+                artist.kind === 'group'
+                ? 'Группа · работает здесь'
+                : 'Исполнитель · живёт здесь'}{artist.year ? (artist.kind === 'group' ? ` · с ${artist.year}` : ` · на сцене с ${artist.year}`) : ''}</p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1">
             <GenreTags slugs={artist.genres} genres={genres} />
+            <SupportBadge artist={artist} />
           </div>
         </div>
       </div>

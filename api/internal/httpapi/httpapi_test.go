@@ -92,7 +92,7 @@ func get(t *testing.T, h http.Handler, path string, wantStatus int, into any) {
 
 func TestAPI(t *testing.T) {
 	st := testStore(t)
-	h := New(st, "", agent.Config{PublicURL: "http://map.test"})
+	h := New(st, "", agent.Config{PublicURL: "http://map.test"}, "")
 
 	t.Run("countries start with Russia", func(t *testing.T) {
 		var got []store.Country
@@ -366,6 +366,24 @@ func TestAPI(t *testing.T) {
 		// The hidden (1960) and the pending (1970) artist are not counted.
 		if got.Min == nil || *got.Min != 1985 || got.Max == nil || *got.Max != 2005 || got.Known != 2 || got.Unknown != 1 {
 			t.Fatalf("RU: got %+v", got)
+		}
+		// With a genre the span is that of the genre alone: the only dated pop artist started in 2005.
+		got = years{}
+		get(t, h, "/api/years?country=RU&genre=pop", 200, &got)
+		if got.Min == nil || *got.Min != 2005 || *got.Max != 2005 || got.Known != 1 || got.Unknown != 0 {
+			t.Fatalf("RU pop: got %+v", got)
+		}
+		// Rock: one dated artist (1985) and one without a year.
+		got = years{}
+		get(t, h, "/api/years?country=RU&genre=rock", 200, &got)
+		if got.Min == nil || *got.Min != 1985 || *got.Max != 1985 || got.Known != 1 || got.Unknown != 1 {
+			t.Fatalf("RU rock: got %+v", got)
+		}
+		// Several genres: the span covers them all.
+		got = years{}
+		get(t, h, "/api/years?country=RU&genre=rock,pop", 200, &got)
+		if got.Min == nil || *got.Min != 1985 || *got.Max != 2005 || got.Known != 2 {
+			t.Fatalf("RU rock,pop: got %+v", got)
 		}
 		got = years{}
 		get(t, h, "/api/years?country=UZ", 200, &got)

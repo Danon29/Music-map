@@ -1,3 +1,5 @@
+import ApplyWindow from './apply/ApplyWindow'
+import ModerationWindow from './apply/ModerationWindow'
 import AssistantWindow from './assistant/AssistantWindow'
 import MapView from './map/MapView'
 import CityPanel from './panel/CityPanel'
@@ -20,6 +22,9 @@ export default function App() {
         <TimeMachine />
         <Sidebar />
         <AssistantWindow />
+        <ApplyWindow />
+        {/* Renders only when the address has the "moderate" parameter. */}
+        <ModerationWindow />
         {/* The route and the city share the right-hand window. */}
         {tour ? <TourPanel /> : <CityPanel />}
       </div>

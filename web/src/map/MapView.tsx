@@ -14,6 +14,19 @@ import { useTourStore } from '../tour/tourStore'
 const BASEMAP = 'https://basemaps.cartocdn.com/gl/dark-matter-nolabels-gl-style/style.json'
 const RUSSIA = { longitude: 100, latitude: 62, zoom: 2.1 }
 
+/**
+ * How far the map can be moved and zoomed out: a box around Russia. The camera cannot leave it, which also sets
+ * the furthest zoom-out to "the whole box fits the window". The numbers are
+ * west, south, east, north.
+ *
+ * The east edge is past 180°: the country crosses the 180th meridian, and
+ * Chukotka's far end lies at about 190°. The west edge is well beyond the
+ * border (Kaliningrad is at 20°) on purpose: the sidebar covers the left
+ * quarter of a wide screen, and without the spare room the western cities
+ * could not be dragged out from under it at the furthest zoom-out.
+ */
+const RUSSIA_BOUNDS: [number, number, number, number] = [-35, 30, 195, 84]
+
 /** The stock style and the outline of the country, loaded once for both themes. */
 function useBasemapSource() {
   return useQuery({
@@ -490,7 +503,7 @@ export default function MapView() {
     <Map
       initialViewState={RUSSIA}
       mapStyle={basemap}
-      minZoom={0.5}
+      maxBounds={RUSSIA_BOUNDS}
       maxZoom={12}
       dragRotate={false}
       attributionControl={{ compact: true }}

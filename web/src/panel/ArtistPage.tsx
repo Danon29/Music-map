@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useArtistBio, type Artist, type Genre } from '../api'
+import SupportBadge from '../apply/SupportBadge'
 import ArtistLinks from './ArtistLinks'
 import ArtistPhoto from './ArtistPhoto'
 import { AgentFootnote, AgentMark } from './ForeignAgent'
@@ -82,10 +83,18 @@ export default function ArtistPage({
             <AgentMark artist={artist} />
           </h3>
           <p className="mt-1 text-sm text-ink-3">
-            {artist.kind === 'group' ? `Группа · место основания: ${cityName}` : `Исполнитель · место рождения: ${cityName}`}{artist.year ? (artist.kind === 'group' ? ` · с ${artist.year} года` : ` · на сцене с ${artist.year} года`) : ''}
+            {artist.wikidata_id
+              ? artist.kind === 'group'
+                ? `Группа · место основания: ${cityName}`
+                : `Исполнитель · место рождения: ${cityName}`
+              : // Came through the application form: the city is where they are now.
+                artist.kind === 'group'
+                ? `Группа · город: ${cityName}`
+                : `Исполнитель · город: ${cityName}`}{artist.year ? (artist.kind === 'group' ? ` · с ${artist.year} года` : ` · на сцене с ${artist.year} года`) : ''}
           </p>
-          <div className="mt-2">
+          <div className="mt-2 flex flex-wrap items-center gap-1">
             <GenreTags slugs={artist.genres} genres={genres} />
+            <SupportBadge artist={artist} />
           </div>
           <AgentFootnote artists={[artist]} className="mt-2" />
         </div>

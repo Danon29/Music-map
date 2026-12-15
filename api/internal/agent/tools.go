@@ -304,12 +304,19 @@ type artistOut struct {
 	Links  map[string]string `json:"links,omitempty"`
 	// Note is the footnote that must accompany the asterisk.
 	Note string `json:"note,omitempty"`
+	// Support is set for artists who applied to the map themselves and said
+	// they would open for a touring act.
+	Support string `json:"support,omitempty"`
+	Contact string `json:"contact,omitempty"`
 }
 
 const standardNote = "Внесён Минюстом России в реестр иностранных агентов."
 
 func artistView(a store.Artist, city string, genres map[string]string, marked map[string]string) artistOut {
-	out := artistOut{Name: a.Name, Kind: "группа", City: city, Since: a.Year, About: a.Description}
+	out := artistOut{Name: a.Name, Kind: "группа", City: city, Since: a.Year, About: a.Description, Contact: a.Contact}
+	if a.OpenToSupport {
+		out.Support = "готовы играть на разогреве"
+	}
 	if a.Kind == "person" {
 		out.Kind = "исполнитель"
 	}
@@ -632,6 +639,8 @@ func (t *Tools) suggestTour(ctx context.Context, args json.RawMessage) (Result, 
 		if err != nil {
 			return Result{}, err
 		}
+		// Groups that asked to open come first: they are the ones to write to.
+		sort.SliceStable(artists, func(a, b int) bool { return artists[a].OpenToSupport && !artists[b].OpenToSupport })
 		for _, a := range artists {
 			// Only groups: a group is tied to the city it was formed in, a solo
 			// artist only to a birthplace.
@@ -876,7 +885,7 @@ func (t *Tools) showOnMap(ctx context.Context, args json.RawMessage) (Result, er
 
 	switch {
 	case in.Year != nil && *in.Year > 0:
-		years, err := t.st.Years(ctx, country)
+		years, err := t.st.Years(ctx, country, "")
 		if err != nil {
 			return Result{}, err
 		}

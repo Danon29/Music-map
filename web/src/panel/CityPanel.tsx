@@ -200,8 +200,8 @@ export default function CityPanel() {
           {/* What "from this city" means here: the data knows no current address. */}
           {total > 0 && (
             <p className="px-1 text-[11px] leading-snug text-ink-3">
-              Группы показаны по городу основания, исполнители — по месту рождения. Где артист живёт сейчас, в данных
-              нет.
+              Артисты из Википедии показаны по городу основания группы или месту рождения исполнителя. Те, кто
+              добавился сам, указали свой нынешний город.
             </p>
           )}
           {pinned && <ArtistCard artist={pinned} genres={genres} highlighted onOpen={() => open(pinned)} />}

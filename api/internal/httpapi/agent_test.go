@@ -55,7 +55,7 @@ func callTool(t *testing.T, h http.Handler, name, args string) (string, bool) {
 
 func TestMCP(t *testing.T) {
 	st := testStore(t)
-	h := New(st, "", agent.Config{PublicURL: "http://map.test"})
+	h := New(st, "", agent.Config{PublicURL: "http://map.test"}, "")
 
 	t.Run("initialize keeps a version the client asked for", func(t *testing.T) {
 		res := rpc(t, h, "initialize", `{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"t","version":"1"}}`)
@@ -271,7 +271,7 @@ func TestChat(t *testing.T) {
 	st := testStore(t)
 
 	t.Run("without a model the chat says so", func(t *testing.T) {
-		h := New(st, "", agent.Config{})
+		h := New(st, "", agent.Config{}, "")
 		var status struct{ Configured bool }
 		get(t, h, "/api/chat/status", 200, &status)
 		if status.Configured {
@@ -310,7 +310,7 @@ func TestChat(t *testing.T) {
 		w.Write([]byte(`{"choices":[{"message":{"role":"assistant","content":"В Москве есть Бета и Альфа."}}]}`))
 	}))
 	defer model.Close()
-	h := New(st, "", agent.Config{BaseURL: model.URL + "/v1/", APIKey: "secret", Model: "test-model"})
+	h := New(st, "", agent.Config{BaseURL: model.URL + "/v1/", APIKey: "secret", Model: "test-model"}, "")
 
 	t.Run("status names the model", func(t *testing.T) {
 		var status struct {

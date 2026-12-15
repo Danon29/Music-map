@@ -28,6 +28,8 @@ export type Artist = {
   foreign_agent: boolean
   /** The footnote text to use instead of the standard one. */
   legal_note: string
+  /** The artist applied to the map and is willing to open for a touring act. Absent on an old server. */
+  open_to_support?: boolean
   genres: string[]
   links: Link[]
   /**
@@ -124,10 +126,17 @@ export type Years = {
   unknown: number
 }
 
-export function useYears(country: string) {
+/**
+ * The span of years the time machine can show. With a genre filter it is the
+ * span of those genres alone, so the slider does not start decades before
+ * their first artist.
+ */
+export function useYears(country: string, genre: string | null = null) {
   return useQuery({
-    queryKey: ['years', country],
-    queryFn: () => get<Years>('/years', { country }),
+    queryKey: ['years', country, genre],
+    queryFn: () => get<Years>('/years', { country, genre }),
+    // The old span stays on screen while the one for a new genre loads: the bar must not blink out.
+    placeholderData: keepPreviousData,
     // The time machine is an extra: if the request fails it is simply not offered, so there is nothing to retry for.
     retry: false,
     staleTime: 5 * 60_000,

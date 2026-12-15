@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict dqjfgZJiIYm5nJq8z0afmnBH6zZVOgtaIjQk3lpc215a2ZMkX7rUaGFoab3dzns
+\restrict 2I3snR7A1ZTrkcn3YpTy5YEXtTCY5y0aRR1kJQt44xvwjHHB2uKZlzVIg109VDU
 
 -- Dumped from database version 16.16
 -- Dumped by pg_dump version 16.16
@@ -62,6 +62,7 @@ CREATE TABLE public.artists (
     foreign_agent boolean DEFAULT false NOT NULL,
     legal_note text,
     year integer,
+    open_to_support boolean DEFAULT false NOT NULL,
     CONSTRAINT artists_kind_check CHECK ((kind = ANY (ARRAY['group'::text, 'person'::text]))),
     CONSTRAINT artists_status_check CHECK ((status = ANY (ARRAY['published'::text, 'pending'::text, 'hidden'::text])))
 );
@@ -8533,1804 +8534,1804 @@ COPY public.artist_links (artist_id, kind, url) FROM stdin;
 -- Data for Name: artists; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.artists (id, name, kind, city_id, description, image_url, contact, popularity, status, wikidata_id, created_at, foreign_agent, legal_note, year) FROM stdin;
-7	Сектор Газа	group	4	советская и российская рок-группа	\N	\N	22	published	Q74645	2026-12-14 16:58:53.900628+00	f	\N	1987
-8	Ловзар	group	5	\N	\N	\N	4	published	Q379419	2026-12-14 16:58:53.900628+00	f	\N	1983
-72	Бит Квартет Секрет	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Leonidov.jpg?width=300	\N	6	published	Q1961645	2026-12-14 16:58:53.900628+00	f	\N	1982
-863	Dzham	person	28	Hip Hop musician	\N	\N	2	published	Q4037737	2026-12-14 16:58:55.79084+00	f	\N	\N
-489	Iamthemorning	group	3	Russian progressive rock/chamber pop duo	https://commons.wikimedia.org/wiki/Special:FilePath/Iamthemorning%20Promo%20Photo.jpg?width=300	\N	9	published	Q18960265	2026-12-14 16:58:53.900628+00	f	\N	2010
-983	Илья Васильев	person	29	Russian singer	\N	\N	0	published	Q4104626	2026-12-14 16:58:55.79084+00	f	\N	\N
-778	The Peace Is There	group	9	neocrust band	\N	\N	0	published	Q141630020	2026-12-14 16:58:53.900628+00	f	\N	2010
-764	Тайна	group	105	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Aleksei%20Zharov%20group%20TAYNA%20acoustic%20live.jpg?width=300	\N	0	published	Q142556440	2026-12-14 16:58:53.900628+00	f	\N	2000
-779	группа Стаса Намина «Цветы»	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A6%D0%B2%D0%B5%D1%82%D1%8B%20%D0%B3%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%BB%D0%B8%20%D0%BF%D0%BE%20%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD%D0%B0%D0%BC.jpg?width=300	\N	5	published	Q32273	2026-12-14 16:58:53.900628+00	f	\N	1970
-790	Алсу	person	113	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D1%81%D1%83%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29.jpg?width=300	\N	57	published	Q270951	2026-12-14 16:58:55.79084+00	f	\N	1998
-780	Андрей Губин	person	10	российский исполнитель и музыкант	\N	\N	14	published	Q83643	2026-12-14 16:58:55.79084+00	f	\N	1989
-781	Анна Юрьевна Нетребко	person	25	российская, австрийская оперная певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anna%20Netrebko%20-%20Romy%202013%20a.jpg?width=300	\N	169	published	Q78516	2026-12-14 16:58:55.79084+00	f	\N	1993
-782	Владислав Витальевич Крутских	person	4	российский певец, теле- и радиоведущий, участник бой-бэнда «Герои»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%20%D0%9A%D1%80%D1%83%D1%82%D1%81%D0%BA%D0%B8%D1%85%20%D0%BD%D0%B0%20%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%20Teens.jpg?width=300	\N	4	published	Q218069	2026-12-14 16:58:55.79084+00	f	\N	2000
-783	Михаил Пунтов	person	4	российский певец, солист группы «Герои»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%88%D0%B0%20%D0%9F%D1%83%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%20Teens.jpg?width=300	\N	10	published	Q218504	2026-12-14 16:58:55.79084+00	f	\N	2007
-784	Елена Сергеевна Катина	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Lena%20Katina%202011.jpg?width=300	\N	45	published	Q228826	2026-12-14 16:58:55.79084+00	f	\N	1992
-785	Юлия Олеговна Волкова	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Julia%20Volkova%20at%20TEC%20Continent%20140920.jpg?width=300	\N	46	published	Q228832	2026-12-14 16:58:55.79084+00	f	\N	1994
-786	МакSим	person	20	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/MakSim%20%282024%29.png?width=300	\N	31	published	Q127252	2026-12-14 16:58:55.79084+00	f	\N	1998
-787	Нюша	person	2	российская певица, автор песен, композитор, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D1%8E%D1%88%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D1%81%D1%81%D0%B2%D0%BE%D0%BB%D0%B5%20%D0%BD%D0%B0%20Big%20Love%20Show%202018%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	36	published	Q125666	2026-12-14 16:58:55.79084+00	f	\N	1995
-809	Валерия	person	121	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Valeriya%206016.jpg?width=300	\N	26	published	Q302484	2026-12-14 16:58:55.79084+00	f	\N	1985
-876	Елена Беркова	person	90	телеведущая, актриса, певица и бывшая порноактриса	https://commons.wikimedia.org/wiki/Special:FilePath/Berkova1.jpg?width=300	\N	21	published	Q1275963	2026-12-14 16:58:55.79084+00	f	\N	2003
-882	Григорий Лепс	person	157	советский и российский эстрадный певец, композитор и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Grigory%20Leps%20LIVE%202025.jpg?width=300	\N	33	published	Q1187527	2026-12-14 16:58:55.79084+00	f	\N	1982
-872	Мария Архипова	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Arkona%20%40%20Black%20Troll%202010%20III-2.jpg?width=300	\N	11	published	Q3297252	2026-12-14 16:58:55.79084+00	f	\N	2000
-918	Кайгал-оол Ким-оолович Ховалыг	person	171	тувинский российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Kaigal-ool%20Khovalyg.jpg?width=300	\N	8	published	Q1011620	2026-12-14 16:58:55.79084+00	f	\N	1979
-921	Александр Николаевич Малинин	person	6	советский и российский эстрадный певец	\N	\N	12	published	Q620723	2026-12-14 16:58:55.79084+00	f	\N	1976
-996	Игорь Куприянов	person	2	Russian singer	\N	\N	2	published	Q4247587	2026-12-14 16:58:55.79084+00	f	\N	1986
-1009	Михаил Кочетков	person	2	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Kochetkov%20Mihail.jpg?width=300	\N	2	published	Q4236742	2026-12-14 16:58:55.79084+00	f	\N	\N
-1010	Кошка Сашка	person	2	Russian poet	\N	\N	1	published	Q4237054	2026-12-14 16:58:55.79084+00	f	\N	2002
-1011	Кристиан Рэй	person	2	российский певец	\N	\N	3	published	Q4241278	2026-12-14 16:58:55.79084+00	f	\N	\N
-1242	мартин	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Martin%20studio%202025.jpg?width=300	\N	11	published	Q20950063	2026-12-14 16:58:55.79084+00	f	\N	2013
-1245	Владислав Рамм	person	56	Певец	\N	\N	5	published	Q20069449	2026-12-14 16:58:55.79084+00	f	\N	2014
-1240	Константин Вениаминович Бурдаев	person	41	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Konstantin%20Burdaev.jpg?width=300	\N	2	published	Q21091827	2026-12-14 16:58:55.79084+00	f	\N	1998
-1266	Оксана Олешко	person	60	российская танцовщица и фотомодель	\N	\N	2	published	Q28664920	2026-12-14 16:58:55.79084+00	f	\N	\N
-1268	Людмила Ларина	person	67	\N	\N	\N	1	published	Q28528526	2026-12-14 16:58:55.79084+00	f	\N	1973
-1408	Soft Blade	person	2	\N	\N	\N	2	published	Q140129508	2026-12-14 16:58:55.79084+00	f	\N	\N
-1407	Тамара Сидорова	person	6	\N	\N	\N	1	published	Q140368816	2026-12-14 16:58:55.79084+00	f	\N	\N
-1482	Дмитрий Леонтьев	person	206	Russian musician	\N	\N	0	published	Q4259011	2026-12-14 16:58:55.79084+00	f	\N	\N
-1479	Андрей Кураев	person	336	Russian musician	\N	\N	2	published	Q4247706	2026-12-14 16:58:55.79084+00	f	\N	1987
-1560	Эрик Мирзоян	person	2	Музыкант, кларнетист	https://commons.wikimedia.org/wiki/Special:FilePath/Erik%20Mirzoyan%201.jpg?width=300	\N	2	published	Q111086175	2026-12-14 16:58:55.79084+00	f	\N	\N
-1579	OcularNebula	person	3	\N	\N	\N	1	published	Q141810566	2026-12-14 16:58:55.79084+00	f	\N	2010
-1588	Смоки Мо	person	3	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/SmokiMo.jpg?width=300	\N	7	published	Q4424911	2026-12-14 16:58:55.79084+00	f	\N	1997
-1613	Kizaru	person	3	российский рэпер	\N	\N	7	published	Q60969745	2026-12-14 16:58:55.79084+00	f	\N	2010
-1669	DJ Цветкоff	person	3	Russian composer	\N	\N	1	published	Q4036908	2026-12-14 16:58:55.79084+00	f	\N	\N
-1691	DJ Кефир	person	3	\N	\N	\N	1	published	Q124770330	2026-12-14 16:58:55.79084+00	f	\N	1988
-12	Тату	group	2	российская женская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/TatuGroupPhoto.jpg?width=300	\N	66	published	Q161723	2026-12-14 16:58:53.900628+00	f	\N	1999
-1759	Fromuz	group	393	band	\N	\N	4	published	Q529970	2026-12-14 16:58:58.416783+00	f	\N	2004
-1760	Ялла	group	393	узбекская группа с 1970	https://commons.wikimedia.org/wiki/Special:FilePath/Yalla%202021%20stamp%20of%20Uzbekistan.jpg?width=300	\N	13	published	Q1339087	2026-12-14 16:58:58.416783+00	f	\N	1970
-1761	Болалар	group	393	узбекская поп-рок-группа из Ташкента	https://commons.wikimedia.org/wiki/Special:FilePath/Bolalar%20Show%202019.jpg?width=300	\N	5	published	Q4090634	2026-12-14 16:58:58.416783+00	f	\N	1989
-1762	Iced Warm	group	393	Uzbek musical group	\N	\N	1	published	Q6446169	2026-12-14 16:58:58.416783+00	f	\N	2005
-1763	Ummon	group	393	узбекская гёрл-группа, созданная Захидом Рихсиевым. Группа получила известность в 2007—2008 годах с песней «Silent Night»	\N	\N	3	published	Q25530282	2026-12-14 16:58:58.416783+00	f	\N	2007
-1764	Жама Music	group	393	Узбекская поп-рок-группа из Ташкента	\N	\N	2	published	Q115794124	2026-12-14 16:58:58.416783+00	f	\N	2003
-1771	Ziyoda	person	393	Uzbek singer	\N	\N	12	published	Q2320913	2026-12-14 16:58:58.429816+00	f	\N	2005
-1772	Райхон Ганиева	person	393	Uzbekistani singer	https://commons.wikimedia.org/wiki/Special:FilePath/Rayhon%20G%CA%BBaniyeva%20in%202012.jpg?width=300	\N	16	published	Q2614900	2026-12-14 16:58:58.429816+00	f	\N	1980
-1773	Тохир Садыков	person	393	советский и узбекский музыкант и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Tohir%20Soqidov.jpg?width=300	\N	6	published	Q7813273	2026-12-14 16:58:58.429816+00	f	\N	1989
-1775	Ситора Фармонова	person	400	Uzbek film actress and singer	https://commons.wikimedia.org/wiki/Special:FilePath/Sitora%20Farmonova%20%281%29.jpg?width=300	\N	20	published	Q7531995	2026-12-14 16:58:58.429816+00	f	\N	2000
-1769	Жасур Гаипов	person	393	Uzbekistani singer	\N	\N	1	published	Q17279520	2026-12-14 16:58:58.429816+00	f	\N	2004
-1770	Махсет Отемуратов	person	398	Каракалпакский Музыкальный исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Maxset%20Otemuratov.jpg?width=300	\N	5	published	Q18907452	2026-12-14 16:58:58.429816+00	f	\N	1996
-1774	Озодбек Назарбеков	person	399	Узбекский певец и министр культуры (1974–)	https://commons.wikimedia.org/wiki/Special:FilePath/Ozodbek%20Nazarbekov.jpg?width=300	\N	11	published	Q4312092	2026-12-14 16:58:58.429816+00	f	\N	1994
-1765	Севара Назархан	person	394	узбекская певица, автор песен и дотарист (1976 г.р.)	https://commons.wikimedia.org/wiki/Special:FilePath/Sevara%20Nazarkhan%20Realworld%20Party%202006.jpg?width=300	\N	17	published	Q922238	2026-12-14 16:58:58.429816+00	f	\N	2000
-1766	Юлдуз Усманова	person	395	Народная артистка Узбекистана	https://commons.wikimedia.org/wiki/Special:FilePath/Yulduz%20Usmonova%20performing%20live%20in%20Dushanbe%2C%202017.jpg?width=300	\N	22	published	Q1395642	2026-12-14 16:58:58.429816+00	f	\N	1991
-1767	Севинч Муминова	person	396	Uzbekistani singer	https://commons.wikimedia.org/wiki/Special:FilePath/Sevinch%20Mo%27minova%20%28Aug%202021%29.png?width=300	\N	6	published	Q717006	2026-12-14 16:58:58.429816+00	f	\N	2000
-1768	Шахзода	person	396	узбекская актриса и певица	https://commons.wikimedia.org/wiki/Special:FilePath/Shahzoda%20in%202012.jpg?width=300	\N	30	published	Q1092624	2026-12-14 16:58:58.429816+00	f	\N	1998
-1777	Мансур Ганиевич Ташматов	person	393	советский и узбекистанский певец эстрады и джаза	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BD%D1%81%D1%83%D1%80%20%D1%82%D0%B0%D1%88%D0%BC%D0%B0%D1%82%D0%BE%D0%B2.jpg?width=300	\N	4	published	Q20534715	2026-12-14 16:58:58.429816+00	f	\N	1970
-1782	Согдиана	person	393	узбекская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D0%B3%D0%B4%D0%B8%D0%B0%D0%BD%D0%B0.jpg?width=300	\N	20	published	Q171821	2026-12-14 16:58:58.429816+00	f	\N	1998
-1783	Азиза	person	393	узбекская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Aziza1997.jpg?width=300	\N	12	published	Q259698	2026-12-14 16:58:58.429816+00	f	\N	1980
-1784	Лола Юлдашева	person	393	Uzbekistani singer	https://commons.wikimedia.org/wiki/Special:FilePath/Lola%20Yuldasheva%20%2823.03.2012%29.jpg?width=300	\N	17	published	Q609143	2026-12-14 16:58:58.429816+00	f	\N	1999
-1787	Тимур Алиханов	person	402	Узбекский блогер, музыкант, певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B8%D0%BC%D1%83%D1%80%20%D0%90%D0%BB%D0%B8%D1%85%D0%B0%D0%BD%D0%BE%D0%B2%2042.jpg?width=300	\N	2	published	Q113554309	2026-12-14 16:58:58.429816+00	f	\N	\N
-1785	Мухаммад Али Наврузов	person	393	певец	https://commons.wikimedia.org/wiki/Special:FilePath/Muhammad%20Ali%20Navruzov.jpg?width=300	\N	5	published	Q106471353	2026-12-14 16:58:58.429816+00	f	\N	2006
-1790	Хусан Садыков	person	393	советский и узбекский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Husan%20Sodiqov.jpg?width=300	\N	2	published	Q116920892	2026-12-14 16:58:58.429816+00	f	\N	1989
-866	Noize MC	person	150	российский рэп-рок-музыкант, композитор и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/2025-09-10%20DSC00577.jpg?width=300	\N	18	published	Q2026639	2026-12-14 16:58:55.79084+00	t	\N	1997
-1	Темнозорь	group	1	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Temnozor.jpg?width=300	\N	9	published	Q164725	2026-12-14 16:58:53.900628+00	f	\N	1996
-2	Слот	group	2	российская альтернативная рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A1%D0%BB%D0%BE%D1%82%202018.jpg?width=300	\N	20	published	Q127472	2026-12-14 16:58:53.900628+00	f	\N	2002
-3	Мельница	group	2	российская фолк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Helavisa4.jpg?width=300	\N	10	published	Q127939	2026-12-14 16:58:53.900628+00	f	\N	1999
-4	Ят-ха	group	2	тывинская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/2005-10-13%20Yat-Kha%20Live%20in%20Frankfurt.jpg?width=300	\N	14	published	Q137804	2026-12-14 16:58:53.900628+00	f	\N	1991
-5	Пикник	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Piknik%20in%20Tomsk%2020061119%2001.jpg?width=300	\N	19	published	Q127866	2026-12-14 16:58:53.900628+00	f	\N	1978
-14	7Б	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/7B%20in%20France.jpg?width=300	\N	8	published	Q269954	2026-12-14 16:58:53.900628+00	f	\N	2001
-9	Агата Кристи	group	6	советская и российская рок-группа	\N	\N	25	published	Q391042	2026-12-14 16:58:53.900628+00	f	\N	1988
-10	Кипелов	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D0%B8%D0%BF%D0%B5%D0%BB%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20Moscow%20Metal%20Meeting%202014.jpg?width=300	\N	10	published	Q386990	2026-12-14 16:58:53.900628+00	f	\N	2002
-19	On-The-Go	group	7	российская поп группа	https://commons.wikimedia.org/wiki/Special:FilePath/On-The-Go%20Yura-Maxim.jpg?width=300	\N	3	published	Q308089	2026-12-14 16:58:53.900628+00	f	\N	2007
-20	Serebro	group	2	российская женская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Serebro%20%28April%202016%29.jpg?width=300	\N	51	published	Q318882	2026-12-14 16:58:53.900628+00	f	\N	2006
-15	Бригадный подряд	group	3	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Brigadnyj%20Podryad%20%28band%29%20in%20Aurora%20concert%20hall%202025-11-16p%20%28cropped%29.jpg?width=300	\N	5	published	Q277267	2026-12-14 16:58:53.900628+00	f	\N	1985
-17	Markscheider Kunst	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Markscheider%20Kunst%20at%20Faces%20X%20%28965584556%29.jpg?width=300	\N	5	published	Q205913	2026-12-14 16:58:53.900628+00	f	\N	1992
-18	Kopelman Quartet	group	2	Russian string quartet founded in 2002 by Mikhail Kopelman	\N	\N	2	published	Q368669	2026-12-14 16:58:53.900628+00	f	\N	2002
-13	Тараканы!	group	2	российская панк-группа из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/Tarakany%21%20Kubana%202012%205.jpg?width=300	\N	6	published	Q499757	2026-12-14 16:58:53.900628+00	f	\N	1991
-28	Фабрика	group	2	российская женская поп фолк группа	https://commons.wikimedia.org/wiki/Special:FilePath/Fabrika%20band.jpg?width=300	\N	11	published	Q430826	2026-12-14 16:58:53.900628+00	f	\N	2002
-16	Butterfly Temple	group	2	российская метал-группа	\N	\N	4	published	Q356197	2026-12-14 16:58:53.900628+00	f	\N	1995
-25	АукцЫон	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Auctyon%20Concert%202009%20July%20SPb%2001.JPG?width=300	\N	11	published	Q771296	2026-12-14 16:58:53.900628+00	f	\N	1978
-22	Дискотека Авария	group	8	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%20%D0%90%D0%B2%D0%B0%D1%80%D0%B8%D1%8F%202013.jpg?width=300	\N	12	published	Q556269	2026-12-14 16:58:53.900628+00	f	\N	1990
-21	Ария	group	2	советская и российская хэви-метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Aria%20Vladivostok%202008.jpg?width=300	\N	37	published	Q785828	2026-12-14 16:58:53.900628+00	f	\N	1985
-27	Отпетые мошенники	group	3	российская музыкальная поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D1%82%D0%BF%D0%B5%D1%82%D1%8B%D0%B5%20%D0%BC%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8.jpg?width=300	\N	5	published	Q938834	2026-12-14 16:58:53.900628+00	f	\N	1996
-32	Кукрыниксы	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Kukryniksy%20in%20Kaliningrad%20%282016-12-17%29%2019.jpg?width=300	\N	4	published	Q1008422	2026-12-14 16:58:53.900628+00	f	\N	1997
-11	Аркона	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Arkona%20Party.San%20Metal%20Open%20Air%202019%2008.jpg?width=300	\N	36	published	Q673758	2026-12-14 16:58:53.900628+00	f	\N	2002
-24	Бони НЕМ	group	2	band	https://commons.wikimedia.org/wiki/Special:FilePath/Boney%20NEM.jpg?width=300	\N	4	published	Q744610	2026-12-14 16:58:53.900628+00	f	\N	1993
-29	ДДТ	group	10	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/DDT%20Caesarea%202012.JPG?width=300	\N	35	published	Q949424	2026-12-14 16:58:53.900628+00	f	\N	1980
-30	Мумий Тролль	group	11	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Mumiy%20Troll%202013.jpg?width=300	\N	26	published	Q948934	2026-12-14 16:58:53.900628+00	f	\N	1983
-31	Звуки Му	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Zvuki%20Mu%201988.jpg?width=300	\N	8	published	Q951225	2026-12-14 16:58:53.900628+00	f	\N	1981
-37	Spitfire	group	3	Russian ska band	https://commons.wikimedia.org/wiki/Special:FilePath/Spitfire%20%28Russian%20band%29%20%281050109919%29.jpg?width=300	\N	10	published	Q1311070	2026-12-14 16:58:53.900628+00	f	\N	1993
-91	Кубанский казачий хор	group	25	Russian choir	https://commons.wikimedia.org/wiki/Special:FilePath/GA%20Kuban%20Cossack%20Choir.jpg?width=300	\N	12	published	Q2473266	2026-12-14 16:58:53.900628+00	f	\N	\N
-40	Круиз	group	14	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D1%80%D1%83%D0%B8%D0%B7.jpg?width=300	\N	6	published	Q1550697	2026-12-14 16:58:53.900628+00	f	\N	1978
-46	Академический симфонический оркестр Московской филармонии	group	2	один из ведущих симфонических оркестров СССР, а затем и России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9%20%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D0%B8.jpg?width=300	\N	17	published	Q1329573	2026-12-14 16:58:53.900628+00	f	\N	1951
-47	Российский национальный оркестр	group	2	музыкальный коллектив из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/RNO-2018-2%20credit%20Sergei-Demidov.jpg?width=300	\N	14	published	Q1330105	2026-12-14 16:58:53.900628+00	f	\N	1990
-38	сёстры Толмачёвы	group	13	российский вокальный дуэт сестёр-близнецов	https://commons.wikimedia.org/wiki/Special:FilePath/The%20Tolmachevy%20Sisters%2C%20ESC2014%20Meet%20%26%20Greet%2028%20%28crop%29.jpg?width=300	\N	38	published	Q1140101	2026-12-14 16:58:53.900628+00	f	\N	2006
-23	Ленинград	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Leningrad%20in%20Prague%2C%2007.jpg?width=300	\N	28	published	Q909810	2026-12-14 16:58:53.900628+00	f	\N	1997
-36	ППК	group	12	российский музыкальный коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%9F%D0%9A%202011.png?width=300	\N	10	published	Q1313938	2026-12-14 16:58:53.900628+00	f	\N	1999
-53	Симфонический оркестр Санкт-Петербургской филармонии	group	3	старейший симфонический оркестр России	https://commons.wikimedia.org/wiki/Special:FilePath/San%20Petesburgo%2BPerianes%2024.jpg?width=300	\N	19	published	Q1373970	2026-12-14 16:58:53.900628+00	f	\N	\N
-54	Оле Лукойе	group	3	band	\N	\N	2	published	Q1376487	2026-12-14 16:58:53.900628+00	f	\N	1989
-35	Нож для фрау Мюллер	group	3	band	\N	\N	3	published	Q1295319	2026-12-14 16:58:53.900628+00	f	\N	1991
-52	Plazma	group	16	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Plazma%202018.jpg?width=300	\N	9	published	Q1631218	2026-12-14 16:58:53.900628+00	f	\N	2000
-55	Fail Emotions	group	17	Russian music band	https://commons.wikimedia.org/wiki/Special:FilePath/FAIL%20EMOTION.jpg?width=300	\N	2	published	Q1392941	2026-12-14 16:58:53.900628+00	f	\N	2008
-43	Hieronymus Bosch	group	2	российская музыкальная группа	\N	\N	3	published	Q1617530	2026-12-14 16:58:53.900628+00	f	\N	\N
-44	Пилот	group	3	российская рок-группа, образованная в 1997 году Ильёй Кнабенгофом (Илья Чёрт)	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%C2%AB%D0%9F%D0%B8%D0%BB%D0%BE%D1%82%C2%BB%20%D0%BD%D0%B0%20%D1%80%D0%BE%D0%BA-%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%C2%AB%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2%C2%BB%20%D0%B2%202013%20%D0%B3%D0%BE%D0%B4%D1%83.jpg?width=300	\N	7	published	Q1607878	2026-12-14 16:58:53.900628+00	f	\N	1997
-73	Кирпичи	group	3	российская рэп-рок-группа из Санкт-Петербурга	\N	\N	7	published	Q1963103	2026-12-14 16:58:53.900628+00	f	\N	1995
-74	Тролль гнёт ель	group	3	российская фолк-рок-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D1%8C%20%D0%B3%D0%BD%D1%91%D1%82%20%D0%B5%D0%BB%D1%8C.jpg?width=300	\N	8	published	Q1963339	2026-12-14 16:58:53.900628+00	f	\N	1999
-75	Психея	group	3	российская пост-индастриал группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%81%D0%B8%D1%85%D0%B5%D1%8F.jpg?width=300	\N	4	published	Q1967587	2026-12-14 16:58:53.900628+00	f	\N	1996
-86	Myllärit	group	24	карельская фолк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Myllarit%201997.jpg?width=300	\N	7	published	Q1975326	2026-12-14 16:58:53.900628+00	f	\N	1992
-76	Калинов Мост	group	19	советская и российская рок-группа из Новосибирска	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2%20%D0%BC%D0%BE%D1%81%D1%82%201987.jpg?width=300	\N	5	published	Q1961587	2026-12-14 16:58:53.900628+00	f	\N	1984
-88	Смысловые галлюцинации	group	6	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BC%D1%8B%D1%81%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%93%D0%B0%D0%BB%D0%BB%D1%8E%D1%86%D0%B8%D0%BD%D0%B0%D1%86%D0%B8%D0%B8%20%D0%BD%D0%B0%20%D0%A0%D0%BE%D0%BA%D0%B5%20%D0%BD%D0%B0%D0%B4%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B9-2013.jpg?width=300	\N	7	published	Q1972100	2026-12-14 16:58:53.900628+00	f	\N	1989
-89	Reflex	group	2	музыкальная поп-группа	\N	\N	7	published	Q1972284	2026-12-14 16:58:53.900628+00	f	\N	1999
-90	Чёрный обелиск	group	2	Советская и российская метал-группа	\N	\N	10	published	Q1973522	2026-12-14 16:58:53.900628+00	f	\N	1986
-42	Гости из будущего	group	3	российская поп-группа	\N	\N	5	published	Q1538633	2026-12-14 16:58:53.900628+00	f	\N	1996
-33	Парк Горького	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Gorky-Park-1988.jpg?width=300	\N	24	published	Q983830	2026-12-14 16:58:53.900628+00	f	\N	1987
-56	Крематорий	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Armen%20Grigoryan%2C%20Crematorium%20DSC%203779%20%28487017525%29.jpg?width=300	\N	12	published	Q1787891	2026-12-14 16:58:53.900628+00	f	\N	1983
-57	Messer Chups	group	3	российская группа	https://commons.wikimedia.org/wiki/Special:FilePath/Messer%20Chups%20-%20Le%20Confort%20Moderne%2C%20Poitiers%20%282011-11-19%2000.02.00%20by%20Xi%20WEG%29.jpg?width=300	\N	7	published	Q1678514	2026-12-14 16:58:53.900628+00	f	\N	1998
-39	Монгол Шуудан	group	2	Soviet/Russian Punk rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Mongol%20Shuudan%20In%20Saint%20Petersburg%2C%20May%2C%202015-2.jpg?width=300	\N	9	published	Q1757240	2026-12-14 16:58:53.900628+00	f	\N	1988
-87	Поющие гитары	group	3	советский и российский вокально-инструментальный ансамбль, организованный в 1966 году	\N	\N	7	published	Q2471678	2026-12-14 16:58:53.900628+00	f	\N	1966
-65	Терем-Квартет	group	3	музыкальный коллектив из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Terem-Quartet.jpg?width=300	\N	6	published	Q2077796	2026-12-14 16:58:53.900628+00	f	\N	1986
-45	Dark Princess	group	2	российская музыкальная группа	\N	\N	6	published	Q1166209	2026-12-14 16:58:53.900628+00	f	\N	2004
-41	Коррозия металла	group	2	Российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Korroziya%20Metalla.jpg?width=300	\N	9	published	Q1550776	2026-12-14 16:58:53.900628+00	f	\N	1982
-66	Буготак	group	19	сибирская группа, играющая фолк-рок и этническую музыку	\N	\N	3	published	Q1822041	2026-12-14 16:58:53.900628+00	f	\N	2010
-81	Звери	group	21	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Roman%20Bilyk%20in%20Baku%20%28Azerbaijan%29.jpg?width=300	\N	17	published	Q2493491	2026-12-14 16:58:53.900628+00	f	\N	2001
-63	Винтаж	group	2	российская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BB%D0%B5%D1%82%D0%BD%D1%91%D0%B2%D0%B0%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%B2%20%D0%9A%D1%80%D0%BE%D0%BA%D1%83%D1%81%D0%B5.jpg?width=300	\N	13	published	Q2255963	2026-12-14 16:58:53.900628+00	f	\N	2006
-79	Уральский государственный академический филармонический оркестр	group	6	музыкальный коллектив из Екатеринбурга	https://commons.wikimedia.org/wiki/Special:FilePath/Ural%20Philharmonic%20Orchestra%2C%20Dmitry%20Liss%2C%20Yekaterinburg%2C%202016%2C%20credit%20Sverdlovsk%20Philharmonic.jpg?width=300	\N	4	published	Q2115907	2026-12-14 16:58:53.900628+00	f	\N	1936
-77	Государственный симфонический оркестр Республики Татарстан	group	20	музыкальный коллектив из Казани	https://commons.wikimedia.org/wiki/Special:FilePath/State%20Symphonic%20Orchestra%20Tatarstan%20%282013-02-10%29%2003.jpg?width=300	\N	5	published	Q2324641	2026-12-14 16:58:53.900628+00	f	\N	1966
-80	Хор Турецкого	group	2	советский и российский музыкальный коллектив под руководством народного артиста России Михаила Турецкого	https://commons.wikimedia.org/wiki/Special:FilePath/Turetsky%20Choir%202011.jpg?width=300	\N	6	published	Q2110194	2026-12-14 16:58:53.900628+00	f	\N	1989
-92	Ранетки	group	2	российская музыкальная группа	\N	\N	14	published	Q2476634	2026-12-14 16:58:53.900628+00	f	\N	2005
-60	motorama	group	12	российская группа, исполняющая тви-поп и пост-панк	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%203983%20Motorama.jpg?width=300	\N	11	published	Q1948622	2026-12-14 16:58:53.900628+00	f	\N	2005
-100	Fferyllt	group	25	\N	\N	\N	2	published	Q3036911	2026-12-14 16:58:53.900628+00	f	\N	2003
-58	Иван Купала	group	3	российская фолк-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Ivan%20Kupala%20%28music%20band%29.jpg?width=300	\N	8	published	Q2310499	2026-12-14 16:58:53.900628+00	f	\N	1996
-78	Amatory	group	3	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Atlas%20Weekend-2017-07-02%20amatory%2002.jpg?width=300	\N	14	published	Q2414918	2026-12-14 16:58:53.900628+00	f	\N	2001
-48	Оригами	group	3	post-hardcore group	\N	\N	3	published	Q2030722	2026-12-14 16:58:53.900628+00	f	\N	\N
-49	Академический симфонический оркестр Санкт-Петербургской филармонии	group	3	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/Dar%C3%ADo%20Volont%C3%A9%20y%20Marina%20Silva%20en%20San%20Petersburgo%20%2818429196009%29.jpg?width=300	\N	11	published	Q2031245	2026-12-14 16:58:53.900628+00	f	\N	1931
-94	Калевала	group	2	российская фолк-группа	\N	\N	3	published	Q2450107	2026-12-14 16:58:53.900628+00	f	\N	2007
-101	Theodor Bastard	group	3	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/Theodor%20Bastard%20photo%20by%20Alexander%20Corvus.jpg?width=300	\N	11	published	Q2995998	2026-12-14 16:58:53.900628+00	f	\N	1996
-102	Lumen	group	10	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/2013-12-13.%20Lumen%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%20155.jpg?width=300	\N	13	published	Q2997032	2026-12-14 16:58:53.900628+00	f	\N	1998
-85	Illidiance	group	21	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Illidiance.png?width=300	\N	4	published	Q3148721	2026-12-14 16:58:53.900628+00	f	\N	2004
-82	Волколак	group	22	музыкальная группа	\N	\N	4	published	Q3113249	2026-12-14 16:58:53.900628+00	f	\N	1997
-61	Alkonost	group	18	российская фолк-метал группа из города Набережные Челны	https://commons.wikimedia.org/wiki/Special:FilePath/Alkonost%202016.jpg?width=300	\N	10	published	Q2633094	2026-12-14 16:58:53.900628+00	f	\N	1995
-62	Каста	group	12	российская рэп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/1%20%D0%9A%D0%B0%D1%81%D1%82%D0%B0%20photo%20%40katya%20mozina%20001.jpg?width=300	\N	9	published	Q2637627	2026-12-14 16:58:53.900628+00	f	\N	1999
-93	Шах	group	2	band that plays thrash metal	\N	\N	3	published	Q2276357	2026-12-14 16:58:53.900628+00	f	\N	1985
-64	Государственная академическая симфоническая капелла России	group	2	музыкальный коллектив из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/GASK-logo%20%281%29.png?width=300	\N	8	published	Q2634052	2026-12-14 16:58:53.900628+00	f	\N	1991
-70	Dominia	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Dominia%20Nosturi%2029032008%2001.JPG?width=300	\N	7	published	Q2621516	2026-12-14 16:58:53.900628+00	f	\N	1999
-95	Алиса	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Alisa%20autographs1.jpg?width=300	\N	20	published	Q2837199	2026-12-14 16:58:53.900628+00	f	\N	1983
-96	Otto Dix	group	26	Russian darkwave band	https://commons.wikimedia.org/wiki/Special:FilePath/Otto%20Dix%20Nocturnal%20Culture%20Night%2012%202017%2010.jpg?width=300	\N	12	published	Q2839744	2026-12-14 16:58:53.900628+00	f	\N	2004
-71	Коловрат	group	2	Русская рок-группа	\N	\N	11	published	Q2618888	2026-12-14 16:58:53.900628+00	f	\N	1994
-173	Банда четырёх	group	2	российская панк-рок-группа из Москвы	\N	\N	2	published	Q4077239	2026-12-14 16:58:53.900628+00	f	\N	1995
-69	Эпидемия	group	2	российская пауэр-метал-группа, основанная в 1993 году	https://commons.wikimedia.org/wiki/Special:FilePath/Epidemia-Israel2015-7.JPG?width=300	\N	8	published	Q2705590	2026-12-14 16:58:53.900628+00	f	\N	1993
-50	Большой симфонический оркестр имени П. И. Чайковского	group	2	один из крупнейших симфонических коллективов России и мира	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9%20%D1%81%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%9F.%D0%98.%20%D0%A7%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.%20%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%B0%D1%82%D1%80%2001.jpg?width=300	\N	12	published	Q1192963	2026-12-14 16:58:53.900628+00	f	\N	1930
-51	Любэ	group	15	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9B%D1%8E%D0%B1%D1%8D.jpg?width=300	\N	27	published	Q1192392	2026-12-14 16:58:53.900628+00	f	\N	1989
-67	Иванушки International	group	3	российский музыкальный поп-коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B2%D0%B0%D0%BD%D1%83%D1%88%D0%BA%D0%B8%20International%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D0%B8%20%D0%9B%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D1%8B%D0%A2%D0%B0%D0%B2%D1%80%D0%B8%D0%B4%D1%8B.jpg?width=300	\N	10	published	Q2383500	2026-12-14 16:58:53.900628+00	f	\N	1995
-103	Pagan Reign	group	27	folk-metal group	https://commons.wikimedia.org/wiki/Special:FilePath/Pagan%20Reign%20Japan%20tour.jpg?width=300	\N	2	published	Q3360410	2026-12-14 16:58:53.900628+00	f	\N	1997
-68	Браво	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Evgeniy%20Havtan%202008.jpg?width=300	\N	8	published	Q2382161	2026-12-14 16:58:53.900628+00	f	\N	1983
-83	Blackthorn	group	2	российская музыкальная группа	\N	\N	6	published	Q2919363	2026-12-14 16:58:53.900628+00	f	\N	2004
-97	Несчастный случай	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D1%81%D1%87%D0%B0%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%206%20%D0%B8%D1%8E%D0%BD%D1%8F%202010%20%D0%B3%D0%BE%D0%B4%D0%B0%20018%20%28%D0%B2%D1%8B%D0%BA%D0%B0%D0%B4%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%29.jpg?width=300	\N	6	published	Q3204092	2026-12-14 16:58:53.900628+00	f	\N	1983
-34	Icon in Me	group	2	российская метал-группа	\N	\N	11	published	Q1277763	2026-12-14 16:58:53.900628+00	f	\N	2007
-26	Uma2rman	group	9	российская поп-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Gruppa%20Uma2rmaH%20IMG%207127-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	14	published	Q1288444	2026-12-14 16:58:53.900628+00	f	\N	2003
-99	Автоматические удовлетворители	group	3	советская и российская панк-рок-группа	\N	\N	3	published	Q3335180	2026-12-14 16:58:53.900628+00	f	\N	1979
-84	Зарни Ань	group	23	\N	\N	\N	3	published	Q3484540	2026-12-14 16:58:53.900628+00	f	\N	1996
-161	Triangle Sun	group	2	Russian pop/downtempo band	https://commons.wikimedia.org/wiki/Special:FilePath/Triangle%20Sun%20%D0%BD%D0%B0%20%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%20Teens%202017.jpg?width=300	\N	3	published	Q4051732	2026-12-14 16:58:53.900628+00	f	\N	2003
-162	VIP77	group	2	Russian musical group	\N	\N	1	published	Q4052520	2026-12-14 16:58:53.900628+00	f	\N	2004
-163	VR13	group	2	\N	\N	\N	1	published	Q4052554	2026-12-14 16:58:53.900628+00	f	\N	2001
-132	Волга	group	2	этно-электронная группа из Москвы, Россия	\N	\N	2	published	Q4122877	2026-12-14 16:58:53.900628+00	f	\N	1997
-133	Воскресение	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%22%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5%22.jpg?width=300	\N	4	published	Q4126134	2026-12-14 16:58:53.900628+00	f	\N	1979
-134	ГДР	group	2	\N	\N	\N	1	published	Q4130674	2026-12-14 16:58:53.900628+00	f	\N	2005
-135	Государственный академический русский хор имени А. В. Свешникова	group	2	Russian choir founded in 1936	\N	\N	2	published	Q4146752	2026-12-14 16:58:53.900628+00	f	\N	1936
-136	Градусы	group	2	российская поп-группа из Ставрополя	\N	\N	7	published	Q4147471	2026-12-14 16:58:53.900628+00	f	\N	2008
-137	ДК	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D0%BD%D0%BA%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C%20%D0%94%D0%9A%2083.jpg?width=300	\N	6	published	Q4153390	2026-12-14 16:58:53.900628+00	f	\N	1980
-138	Дайте Два	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B0%D0%B9%D1%82%D0%B5%20%D0%94%D0%B2%D0%B0%20%D0%BD%D0%B0%20%D0%9D%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B8-2019.jpg?width=300	\N	3	published	Q4154092	2026-12-14 16:58:53.900628+00	f	\N	2007
-139	Девять	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%94%D0%B5%D0%B2%D1%8F%D1%82%D1%8C.jpg?width=300	\N	1	published	Q4156542	2026-12-14 16:58:53.900628+00	f	\N	2000
-140	Демо	group	2	российская музыкальная группа	\N	\N	1	published	Q4157621	2026-12-14 16:58:53.900628+00	f	\N	1998
-141	Дети Picasso	group	2	русско-армянская музыкальная группа из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/Wattican%20Punk%20Ballet%202013-09-20%206309.jpg?width=300	\N	3	published	Q4159329	2026-12-14 16:58:53.900628+00	f	\N	1997
-176	Total	group	36	российская рок группа	\N	\N	2	published	Q4051611	2026-12-14 16:58:53.900628+00	f	\N	2000
-142	Гран-КуражЪ	group	30	Российская хеви-пауер-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D0%B0%D0%BD-%D0%9A%D1%83%D1%80%D0%B0%D0%B6%D0%AA%20-%20%D0%9B%D1%91%D0%B4%20%D0%B8%20%D0%BF%D0%BB%D0%B0%D0%BC%D1%8F%20%28%D0%95%D0%A0%2C%202013%29.jpg?width=300	\N	3	published	Q4147683	2026-12-14 16:58:53.900628+00	f	\N	1999
-177	Top-Display!	group	3	Russian rock band	\N	\N	0	published	Q4051582	2026-12-14 16:58:53.900628+00	f	\N	\N
-145	Выход	group	3	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Vyhod.jpg?width=300	\N	3	published	Q4129886	2026-12-14 16:58:53.900628+00	f	\N	1981
-146	Дети	group	3	советская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/DETI%201989.jpg?width=300	\N	2	published	Q4159324	2026-12-14 16:58:53.900628+00	f	\N	1987
-147	Детский хор телевидения и радио Санкт-Петербурга	group	3	\N	\N	\N	1	published	Q4159489	2026-12-14 16:58:53.900628+00	f	\N	1955
-148	Джан ку	group	3	российская рок-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Jan%20Coo.jpg?width=300	\N	1	published	Q4159839	2026-12-14 16:58:53.900628+00	f	\N	1991
-149	Восточный синдром	group	31	Магаданская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%201988.jpg?width=300	\N	3	published	Q4126642	2026-12-14 16:58:53.900628+00	f	\N	1986
-151	Грот	group	32	Российская хип-хоп группа	\N	\N	3	published	Q4150352	2026-12-14 16:58:53.900628+00	f	\N	2009
-152	Северный русский народный хор	group	33	ансамбль народной музыки из Архангельска	https://commons.wikimedia.org/wiki/Special:FilePath/Sevhor%20hleb.jpg?width=300	\N	2	published	Q4146739	2026-12-14 16:58:53.900628+00	f	\N	1926
-153	Глас Пророка	group	28	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%93%D0%9B%D0%90%D0%A1%20%D0%9F%D0%A0%D0%9E%D0%A0%D0%9E%D0%9A%D0%90.jpg?width=300	\N	1	published	Q4139535	2026-12-14 16:58:53.900628+00	f	\N	2007
-183	VIA ЧАППА	group	10	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Via%20Chappa%20logo.png?width=300	\N	2	published	Q4052506	2026-12-14 16:58:53.900628+00	f	\N	1996
-154	Государственный академический ансамбль народного танца имени Файзи Гаскарова	group	10	Bashkir folk dance ensemble	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B0%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8F%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%A4%D0%B0%D0%B9%D0%B7%D0%B8%20%D0%93%D0%B0%D1%81%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	13	published	Q4146744	2026-12-14 16:58:53.900628+00	f	\N	1939
-258	Комбинация	group	50	советская и российская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Kombinaciya%20%28Apina%20and%20Ivanova%29-2.jpg?width=300	\N	8	published	Q3575621	2026-12-14 16:58:53.900628+00	f	\N	1988
-155	Вульгарный тоНН	group	11	Russian rap band	\N	\N	1	published	Q4128382	2026-12-14 16:58:53.900628+00	f	\N	2005
-237	Дом Кукол	group	20	российская рок-группа из Казани	https://commons.wikimedia.org/wiki/Special:FilePath/Dom%20kukol%202020.jpg?width=300	\N	2	published	Q4165316	2026-12-14 16:58:53.900628+00	f	\N	1997
-160	Абордаж	group	35	российская пауэр-метал-группа	\N	\N	2	published	Q4054841	2026-12-14 16:58:53.900628+00	f	\N	1992
-164	Znaki	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Znaki%20%28band%29.jpg?width=300	\N	3	published	Q4053597	2026-12-14 16:58:53.900628+00	f	\N	1990
-165	Автограф	group	2	советская рок-группа	\N	\N	6	published	Q4056204	2026-12-14 16:58:53.900628+00	f	\N	1979
-166	Амега	group	2	musical ensemble	\N	\N	1	published	Q4064113	2026-12-14 16:58:53.900628+00	f	\N	1998
-238	Динамик	group	2	Soviet rock group	\N	\N	1	published	Q4161772	2026-12-14 16:58:53.900628+00	f	\N	1982
-239	Доктор Ватсон	group	2	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%22%D0%94%D0%BE%D0%BA%D1%82%D0%BE%D1%80%20%D0%92%D0%B0%D1%82%D1%81%D0%BE%D0%BD%22%20-%D0%BC%D1%83%D0%B7%D0%B5%D0%B9%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D1%8B.jpg?width=300	\N	2	published	Q4164283	2026-12-14 16:58:53.900628+00	f	\N	1985
-175	Адаптация Пчёл	group	9	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Wik%20beesadaptic.jpg?width=300	\N	2	published	Q4057388	2026-12-14 16:58:53.900628+00	f	\N	2003
-178	АВИА	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/AVIA%20group.jpeg?width=300	\N	3	published	Q4053915	2026-12-14 16:58:53.900628+00	f	\N	1985
-180	Адо	group	37	Soviet Russian musical group	\N	\N	1	published	Q4057922	2026-12-14 16:58:53.900628+00	f	\N	1988
-247	Добраночь	group	3	folk music ensemble	https://commons.wikimedia.org/wiki/Special:FilePath/Dobranotch%20PG.jpg?width=300	\N	5	published	Q4163385	2026-12-14 16:58:53.900628+00	f	\N	1997
-181	АК-47	group	38	российская рэп-группа	\N	\N	4	published	Q4053982	2026-12-14 16:58:53.900628+00	f	\N	2004
-131	Чайф	group	6	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D0%B0%D0%B9%D1%84%202017.jpg?width=300	\N	6	published	Q3919607	2026-12-14 16:58:53.900628+00	f	\N	1985
-98	Весёлые ребята	group	2	советский и российский вокально-инструментальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B5%D1%81%D1%91%D0%BB%D1%8B%D0%B5%20%D1%80%D0%B5%D0%B1%D1%8F%D1%82%D0%B0%20.JPG?width=300	\N	9	published	Q3701523	2026-12-14 16:58:53.900628+00	f	\N	1966
-367	Корни	group	2	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%9A%D0%9E%D0%A0%D0%9D%D0%98%20%D0%BD%D0%B0%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B8%20%D0%B3%D0%B8%D0%BF%D0%B5%D1%80%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%B0%20%D0%AE%D0%96%D0%9D%D0%AB%D0%99%20%D0%B2%20%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BE%D0%B4%D0%B2%D0%B8%D0%BD%D1%81%D0%BA%D0%B5.jpg?width=300	\N	6	published	Q3816495	2026-12-14 16:58:53.900628+00	f	\N	2002
-201	Кооператив Ништяк	group	34	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Zlo.jpg?width=300	\N	1	published	Q4232134	2026-12-14 16:58:53.900628+00	f	\N	1983
-202	Культурная Революция	group	34	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D0%B0%D1%8F%20%D0%A0%D0%B5%D0%B2%D0%BE%D0%BB%D1%8E%D1%86%D0%B8%D1%8F.jpg?width=300	\N	1	published	Q4246710	2026-12-14 16:58:53.900628+00	f	\N	1987
-203	Курара	group	6	Российская инди-группа	https://commons.wikimedia.org/wiki/Special:FilePath/EJIK8301.jpg?width=300	\N	2	published	Q4247800	2026-12-14 16:58:53.900628+00	f	\N	2003
-206	Криница	group	25	\N	\N	\N	1	published	Q4241059	2026-12-14 16:58:53.900628+00	f	\N	1994
-313	Kim and Buran	group	3	Russian band	\N	\N	2	published	Q4042202	2026-12-14 16:58:53.900628+00	f	\N	2004
-207	Красноярский академический симфонический оркестр	group	43	музыкальный коллектив из России	\N	\N	2	published	Q4239245	2026-12-14 16:58:53.900628+00	f	\N	1976
-208	Камерный хор Московской консерватории	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%BC%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D1%85%D0%BE%D1%80%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B8.jpg?width=300	\N	2	published	Q4211521	2026-12-14 16:58:53.900628+00	f	\N	1994
-209	Кар-мэн	group	2	российская группа	https://commons.wikimedia.org/wiki/Special:FilePath/Car-Man%202010.jpg?width=300	\N	7	published	Q4213384	2026-12-14 16:58:53.900628+00	f	\N	1989
-210	Карнавал	group	2	Soviet rock music group	\N	\N	1	published	Q4215497	2026-12-14 16:58:53.900628+00	f	\N	1979
-211	Квартал	group	2	Soviet Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Gruppa%20Kvartal%200%20IMG%203708-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	2	published	Q4218519	2026-12-14 16:58:53.900628+00	f	\N	1987
-212	Кеды	group	2	российская рок-группа	\N	\N	1	published	Q4218903	2026-12-14 16:58:53.900628+00	f	\N	1999
-213	Комиссар	group	2	российская музыкальная группа	\N	\N	3	published	Q4229585	2026-12-14 16:58:53.900628+00	f	\N	1990
-214	Конец фильма	group	2	российская рок-группа	\N	\N	1	published	Q4230758	2026-12-14 16:58:53.900628+00	f	\N	1998
-215	Концертный эстрадный ансамбль Всесоюзного радио и Центрального телевидения	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ensemble%20Ludvikovsky.jpg?width=300	\N	1	published	Q4231904	2026-12-14 16:58:53.900628+00	f	\N	1966
-216	Кохинор и Рейсшинка	group	2	\N	\N	\N	1	published	Q4236550	2026-12-14 16:58:53.900628+00	f	\N	1953
-217	Красная плесень	group	2	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%B5%D1%81%D0%B5%D0%BD%D1%8C%20%D0%B2%20%D0%9E%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D0%B8%D0%BD%D0%B5.jpg?width=300	\N	6	published	Q4238140	2026-12-14 16:58:53.900628+00	f	\N	1989
-218	Кровосток	group	2	российская рэп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Krovostok%20in%20Saint%20Petersburg%2C%20November%2C%202014-1.jpg?width=300	\N	8	published	Q4241512	2026-12-14 16:58:53.900628+00	f	\N	2003
-219	Кенгуру	group	44	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Yuri%20Kozlov%20%28Kenguru%29%2001.jpg?width=300	\N	2	published	Q4219339	2026-12-14 16:58:53.900628+00	f	\N	1989
-220	Комба БАКХ	group	45	Komba BAKH is a group of musicians from Russia founded in the early 2000s	https://commons.wikimedia.org/wiki/Special:FilePath/Komba%20Bakh%20v%202012.jpg?width=300	\N	3	published	Q4229431	2026-12-14 16:58:53.900628+00	f	\N	2000
-221	КняZz	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D0%BD%D1%8FZz.jpg?width=300	\N	3	published	Q4224790	2026-12-14 16:58:53.900628+00	f	\N	2011
-222	Колибри	group	3	оригинальный музыкальный коллектив из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Colibri%20%28band%29.jpg?width=300	\N	4	published	Q4227888	2026-12-14 16:58:53.900628+00	f	\N	1988
-223	Кофе	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D0%BE%D1%84%D0%B5.jpg?width=300	\N	2	published	Q4236455	2026-12-14 16:58:53.900628+00	f	\N	1984
-224	Курылёв-бэнд	group	3	\N	\N	\N	1	published	Q4249099	2026-12-14 16:58:53.900628+00	f	\N	1999
-225	Комитет охраны тепла	group	46	Russian reggae group	\N	\N	1	published	Q4229720	2026-12-14 16:58:53.900628+00	f	\N	1987
-226	Кантеле	group	24	\N	\N	\N	5	published	Q4212623	2026-12-14 16:58:53.900628+00	f	\N	1936
-227	Карелия-Брасс	group	24	musical ensemble	https://commons.wikimedia.org/wiki/Special:FilePath/TcY-dGFJiHA.jpg?width=300	\N	2	published	Q4214895	2026-12-14 16:58:53.900628+00	f	\N	1973
-228	Коммунизм	group	32	советская и российская рок-группа	\N	\N	4	published	Q4229872	2026-12-14 16:58:53.900628+00	f	\N	1988
-229	Кувалда	group	47	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Kuvalda2003.jpg?width=300	\N	1	published	Q4244188	2026-12-14 16:58:53.900628+00	f	\N	1998
-297	Мёртвые Дельфины	group	55	российская рок-группа из Назрани	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BB%D1%8C%D1%84%D0%B8%D0%BD%D1%8B%202014%D0%B3.jpg?width=300	\N	2	published	Q4310506	2026-12-14 16:58:53.900628+00	f	\N	1996
-261	Мосаико	group	51	musical artist	\N	\N	2	published	Q4303546	2026-12-14 16:58:53.900628+00	f	\N	1999
-298	Мураками	group	20	российский музыкальный коллектив из Казани	https://commons.wikimedia.org/wiki/Special:FilePath/Murakami%20%28music%20group%29.tif?width=300	\N	3	published	Q4307821	2026-12-14 16:58:53.900628+00	f	\N	2004
-299	Народный татарский хор Казанского университета	group	20	\N	https://commons.wikimedia.org/wiki/Special:FilePath/TatChoirKFU.jpg?width=300	\N	2	published	Q4313399	2026-12-14 16:58:53.900628+00	f	\N	1967
-273	Coockoo	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Coockoo%20band.jpg?width=300	\N	2	published	Q4036519	2026-12-14 16:58:53.900628+00	f	\N	2009
-274	D.O.B. Community	group	2	Russian musical group	\N	\N	1	published	Q4036837	2026-12-14 16:58:53.900628+00	f	\N	1994
-275	DMJ	group	2	российская рэп-группа	\N	\N	3	published	Q4036916	2026-12-14 16:58:53.900628+00	f	\N	1989
-264	Пурген	group	2	советская и российская музыкальная панк-группа	\N	\N	6	published	Q4300625	2026-12-14 16:58:53.900628+00	f	\N	1989
-265	Московская хоровая капелла мальчиков	group	2	choral group	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%BF%D0%B5%D0%BB%D0%BB%D0%B0%20%D0%BC%D0%B0%D0%BB%D1%8C%D1%87%D0%B8%D0%BA%D0%BE%D0%B21.820x350.jpg?width=300	\N	2	published	Q4303974	2026-12-14 16:58:53.900628+00	f	\N	1957
-266	Московский ансамбль современной музыки	group	2	российский музыкальный коллектив, исполняющий музыку XX и XXI веков	https://commons.wikimedia.org/wiki/Special:FilePath/State%20Museum%20of%20Gulag%20History%20%282017-12-12%29%20-%2048.jpg?width=300	\N	2	published	Q4304036	2026-12-14 16:58:53.900628+00	f	\N	1990
-267	Московский государственный академический симфонический оркестр	group	2	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/Adrienne%20Arsht%20Center%20for%20the%20Performing%20Arts%20-%20Flickr%20-%20Knight%20Foundation%20%282%29.jpg?width=300	\N	11	published	Q4304072	2026-12-14 16:58:53.900628+00	f	\N	1943
-303	Мухоморы	group	2	Soviet art and musical collective	\N	\N	1	published	Q4308985	2026-12-14 16:58:53.900628+00	f	\N	1978
-304	На-На	group	2	российский музыкальный поп-коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Nana15.jpg?width=300	\N	6	published	Q4310876	2026-12-14 16:58:53.900628+00	f	\N	1989
-305	Небо Здесь	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D0%B1%D0%BE%20%D0%97%D0%B4%D0%B5%D1%81%D1%8C.jpg?width=300	\N	1	published	Q4315530	2026-12-14 16:58:53.900628+00	f	\N	1991
-306	Небо и земля	group	2	\N	\N	\N	1	published	Q4315535	2026-12-14 16:58:53.900628+00	f	\N	1987
-307	Небослов	group	2	\N	\N	\N	1	published	Q4315569	2026-12-14 16:58:53.900628+00	f	\N	2002
-308	Невидь	group	2	\N	\N	\N	1	published	Q4315774	2026-12-14 16:58:53.900628+00	f	\N	2004
-309	Николай Коперник	group	2	музыкальная группа из Москвы	\N	\N	1	published	Q4320671	2026-12-14 16:58:53.900628+00	f	\N	1981
-310	Новая коллекция	group	2	\N	\N	\N	1	published	Q4322423	2026-12-14 16:58:53.900628+00	f	\N	1986
-311	Ночной проспект	group	2	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Geometry%2010%20%2848%29.jpg?width=300	\N	3	published	Q4327792	2026-12-14 16:58:53.900628+00	f	\N	1985
-312	Обе две	group	2	российская инди-поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B1%D0%B5%20%D0%B4%D0%B2%D0%B5.%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	4	published	Q4329093	2026-12-14 16:58:53.900628+00	f	\N	2006
-276	F.P.G.	group	9	панк-рок группа из Нижнего Новгорода, созданная в 1998 году	https://commons.wikimedia.org/wiki/Special:FilePath/FPG.png?width=300	\N	3	published	Q4038488	2026-12-14 16:58:53.900628+00	f	\N	1998
-277	ESSE	group	12	рок-группа	\N	\N	2	published	Q4037827	2026-12-14 16:58:53.900628+00	f	\N	2006
-278	Deadушки	group	3	Russian band	\N	\N	1	published	Q4037103	2026-12-14 16:58:53.900628+00	f	\N	1996
-270	Морэ & Рэльсы	group	3	\N	\N	\N	1	published	Q4303525	2026-12-14 16:58:53.900628+00	f	\N	1998
-271	МультFильмы	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%83%D0%BB%D1%8C%D1%82F%D0%B8%D0%BB%D1%8C%D0%BC%D1%8B%2021.12.2019%20lave.jpg?width=300	\N	2	published	Q4306948	2026-12-14 16:58:53.900628+00	f	\N	1998
-316	НОМ	group	3	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Nom-photo.jpg?width=300	\N	5	published	Q4310714	2026-12-14 16:58:53.900628+00	f	\N	1986
-317	НЭП	group	3	Советская и российская рок-группа	\N	\N	2	published	Q4310872	2026-12-14 16:58:53.900628+00	f	\N	1988
-318	Нате!	group	3	Russian rock group	\N	\N	2	published	Q4314169	2026-12-14 16:58:53.900628+00	f	\N	1986
-319	Новые композиторы	group	3	российская музыкальная группа	\N	\N	1	published	Q4326498	2026-12-14 16:58:53.900628+00	f	\N	1983
-320	Облачный Край	group	3	советская и российская хард-рок-группа из Архангельска (1978–2011)	\N	\N	1	published	Q4329313	2026-12-14 16:58:53.900628+00	f	\N	1978
-272	Мужской хор Челябинского областного центра народного творчества	group	39	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sheremetyev%20male%20choir%208788.jpg?width=300	\N	1	published	Q4305900	2026-12-14 16:58:53.900628+00	f	\N	1994
-322	Национальный симфонический оркестр Республики Башкортостан	group	10	музыкальный коллектив из Уфы	\N	\N	3	published	Q4315079	2026-12-14 16:58:53.900628+00	f	\N	1992
-323	Нечто	group	10	\N	\N	\N	2	published	Q4318336	2026-12-14 16:58:53.900628+00	f	\N	1995
-324	Обе-Рек	group	4	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B1%D0%B5-%D0%A0%D0%B5%D0%BA.jpg?width=300	\N	2	published	Q4329092	2026-12-14 16:58:53.900628+00	f	\N	2004
-156	Башлам	group	5	\N	\N	\N	2	published	Q4080199	2026-12-14 16:58:53.900628+00	f	\N	1969
-184	Бекхан	group	5	\N	\N	\N	1	published	Q4081458	2026-12-14 16:58:53.900628+00	f	\N	1991
-185	Вайнах	group	5	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Building%20of%20Vainakh%20ensemble%2056.jpg?width=300	\N	7	published	Q4102476	2026-12-14 16:58:53.900628+00	f	\N	1939
-157	Ансамбль скрипачей Сибири	group	34	\N	\N	\N	1	published	Q4066915	2026-12-14 16:58:53.900628+00	f	\N	1978
-158	Апрельский марш	group	6	\N	\N	\N	1	published	Q4068228	2026-12-14 16:58:53.900628+00	f	\N	1986
-159	Ассоциация содействия возвращению заблудшей молодёжи на стезю добродетели	group	6	\N	\N	\N	1	published	Q4071509	2026-12-14 16:58:53.900628+00	f	\N	1986
-114	Narkotiki	group	2	\N	\N	\N	2	published	Q4045061	2026-12-14 16:58:53.900628+00	f	\N	2007
-115	Neoclubber	group	2	российская поп-группа	\N	\N	1	published	Q4045185	2026-12-14 16:58:53.900628+00	f	\N	2008
-204	Nonamerz	group	2	\N	\N	\N	1	published	Q4045456	2026-12-14 16:58:53.900628+00	f	\N	1998
-205	Princessa Avenue	group	2	\N	\N	\N	2	published	Q4047364	2026-12-14 16:58:53.900628+00	f	\N	2007
-167	Ансамбль песни и пляски имени В. С. Локтева	group	2	\N	\N	\N	2	published	Q4066913	2026-12-14 16:58:53.900628+00	f	\N	1937
-168	Ансамбль электромузыкальных инструментов под управлением Вячеслава Мещерина	group	2	Russian musical group	\N	\N	1	published	Q4066917	2026-12-14 16:58:53.900628+00	f	\N	1957
-169	Аракс	group	2	московская рок-группа 1970-х годов	\N	\N	1	published	Q4068464	2026-12-14 16:58:53.900628+00	f	\N	1968
-170	Арда	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%80%D0%B4%D0%B0%20%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE.jpg?width=300	\N	2	published	Q4068885	2026-12-14 16:58:53.900628+00	f	\N	2000
-171	Арктида	group	2	Russian musical group; heavy metal band	\N	\N	2	published	Q4069472	2026-12-14 16:58:53.900628+00	f	\N	2003
-172	Артерия	group	2	российская метал-группа	\N	\N	2	published	Q4070255	2026-12-14 16:58:53.900628+00	f	\N	2003
-174	Бахыт-Компот	group	2	советская и российская рок-группа из Москвы	\N	\N	2	published	Q4079995	2026-12-14 16:58:53.900628+00	f	\N	1989
-186	Беzумные Усилия	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Bezumnie%20usiliya.jpg?width=300	\N	1	published	Q4080388	2026-12-14 16:58:53.900628+00	f	\N	2002
-187	Беловодье	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%20%D0%9B%D0%B8%D0%BF%D0%B0%D1%82%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%8C%D0%B5%29.jpg?width=300	\N	0	published	Q4082274	2026-12-14 16:58:53.900628+00	f	\N	1998
-188	Биоконструктор	group	2	Soviet/Russian techno-pop group	\N	\N	2	published	Q4086884	2026-12-14 16:58:53.900628+00	f	\N	1986
-189	Бригада С	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/BrigadeS.jpg?width=300	\N	3	published	Q4096418	2026-12-14 16:58:53.900628+00	f	\N	1984
-190	Вежливый отказ	group	2	Russian rock group	https://commons.wikimedia.org/wiki/Special:FilePath/Vejliviy%20otkaz-live-Gogol-by-Gudkov%20Trio.jpg?width=300	\N	2	published	Q4105897	2026-12-14 16:58:53.900628+00	f	\N	1985
-191	Ветер Воды	group	2	российская фолк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Water%20wind%202010.jpg?width=300	\N	1	published	Q4109957	2026-12-14 16:58:53.900628+00	f	\N	1999
-192	Високосное Лето	group	2	советская рок-группа	\N	\N	4	published	Q4112229	2026-12-14 16:58:53.900628+00	f	\N	1972
-179	Балтийский симфонический оркестр	group	3	музыкальный коллектив из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Baltic%20Symphony%20Orchestra%20with%20Mikhail%20Leontyev.jpg?width=300	\N	2	published	Q4076930	2026-12-14 16:58:53.900628+00	f	\N	2010
-193	Бис-Квит	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Bis-Quit.jpg?width=300	\N	1	published	Q4087207	2026-12-14 16:58:53.900628+00	f	\N	2002
-194	Братья Жемчужные	group	3	\N	\N	\N	1	published	Q4096032	2026-12-14 16:58:53.900628+00	f	\N	1974
-195	Високосный год	group	40	российская поп-рок-группа	\N	\N	2	published	Q4112230	2026-12-14 16:58:53.900628+00	f	\N	1988
-182	Ариэль	group	39	советский и российский вокально-инструментальный ансамбль (ВИА), организованный в 1968 году в Челябинске	\N	\N	3	published	Q4069349	2026-12-14 16:58:53.900628+00	f	\N	1967
-196	Весёлый дилижанс	group	1	\N	\N	\N	1	published	Q4109931	2026-12-14 16:58:53.900628+00	f	\N	1988
-230	Purple Fog Side	group	41	\N	\N	\N	1	published	Q4047661	2026-12-14 16:58:53.900628+00	f	\N	1996
-197	Братья Грим	group	41	российская поп-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%80%D0%B0%D1%82%D1%8C%D1%8F%20%D0%93%D1%80%D0%B8%D0%BC%D0%BC.jpg?width=300	\N	6	published	Q4096028	2026-12-14 16:58:53.900628+00	f	\N	1998
-198	Виконт	group	42	Русская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%BA%D0%BE%D0%BD%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B02.jpg?width=300	\N	1	published	Q4110978	2026-12-14 16:58:53.900628+00	f	\N	2007
-199	Бигматур	group	10	\N	\N	\N	2	published	Q4086430	2026-12-14 16:58:53.900628+00	f	\N	\N
-231	Nord’n’Commander	group	4	Рок-группа из Воронежа	\N	\N	1	published	Q4045463	2026-12-14 16:58:53.900628+00	f	\N	2009
-200	Бутырка	group	4	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%83%D1%82%D1%8B%D1%80%D0%BA%D0%B0%201.jpg?width=300	\N	8	published	Q4100391	2026-12-14 16:58:53.900628+00	f	\N	2001
-232	Ивановская народная хоровая капелла текстильщиков	group	8	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%85%D0%BE%D1%80%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B8%D0%BB%D1%8C%D1%89%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D1%81%D1%86%D0%B5%D0%BD%D0%B5%20%D0%B2%201965%D0%B3.jpg?width=300	\N	1	published	Q4196596	2026-12-14 16:58:53.900628+00	f	\N	1959
-233	Зодчие	group	34	музыкальная рок-группа	\N	\N	1	published	Q4193030	2026-12-14 16:58:53.900628+00	f	\N	1980
-234	Инструкция по выживанию	group	34	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Instruktsiya%20po%20Vizhivaniyu%203.jpg?width=300	\N	6	published	Q4201903	2026-12-14 16:58:53.900628+00	f	\N	1985
-235	Иван-Кайф	group	19	\N	\N	\N	1	published	Q4195519	2026-12-14 16:58:53.900628+00	f	\N	1988
-236	Инфинити	group	48	российская музыкальная группа	\N	\N	3	published	Q4202210	2026-12-14 16:58:53.900628+00	f	\N	1999
-300	Kremlin	group	2	\N	\N	\N	3	published	Q4042351	2026-12-14 16:58:53.900628+00	f	\N	1991
-301	Louna	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Louna%20band.jpg?width=300	\N	8	published	Q4043205	2026-12-14 16:58:53.900628+00	f	\N	2008
-302	Manic Depression	group	2	российская трэш-метал-группа	\N	\N	2	published	Q4043685	2026-12-14 16:58:53.900628+00	f	\N	1999
-405	Mechanical Poet	group	2	российская прогрессив-метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Lex%20plotnikoff.jpg?width=300	\N	3	published	Q4043878	2026-12-14 16:58:53.900628+00	f	\N	2002
-406	Mooncake	group	2	\N	\N	\N	4	published	Q4044509	2026-12-14 16:58:53.900628+00	f	\N	2006
-240	Дым	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D1%8B%D0%BC.%203-%D0%B9%20%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2.jpg?width=300	\N	2	published	Q4171570	2026-12-14 16:58:53.900628+00	f	\N	1987
-241	Жёлтая ветка	group	2	российская андеграундная рэп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/LuckyProduction%20Fest%2010.jpg?width=300	\N	4	published	Q4182055	2026-12-14 16:58:53.900628+00	f	\N	2004
-242	Золотое кольцо	group	2	советский и российский эстрадный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/Nadieshda-p1040164.jpg?width=300	\N	3	published	Q4193419	2026-12-14 16:58:53.900628+00	f	\N	1988
-243	Каземат	group	2	\N	\N	\N	1	published	Q4208269	2026-12-14 16:58:53.900628+00	f	\N	1996
-244	Зазеркалье	group	12	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/1989%20%D0%9D%D0%9A%D0%92%D0%94%20-%20%D0%97%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B0%D1%8F%20%D0%97%D0%BE%D0%BD%D0%B0%2002.jpg?width=300	\N	2	published	Q4184131	2026-12-14 16:58:53.900628+00	f	\N	1987
-314	Krec	group	3	российский рэп-проект (2001—2026)	https://commons.wikimedia.org/wiki/Special:FilePath/Krec2.jpg?width=300	\N	5	published	Q4042346	2026-12-14 16:58:53.900628+00	f	\N	2001
-315	MONOЛИЗА	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/MONO%D0%9B%D0%98%D0%97%D0%90%20%D0%B2%202019.jpg?width=300	\N	1	published	Q4043457	2026-12-14 16:58:53.900628+00	f	\N	2007
-409	Misanthrope Count Mercyful	group	3	российская музыкальная группа	\N	\N	1	published	Q4044354	2026-12-14 16:58:53.900628+00	f	\N	2001
-248	Дубы-Колдуны	group	3	\N	\N	\N	1	published	Q4169921	2026-12-14 16:58:53.900628+00	f	\N	1993
-249	Есть Есть Есть	group	3	российская музыкальная группа	\N	\N	1	published	Q4177243	2026-12-14 16:58:53.900628+00	f	\N	2010
-250	Земляне	group	3	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/Zemlyane%20-%20Soviet%20Life%2C%20October%201984.jpg?width=300	\N	8	published	Q4191139	2026-12-14 16:58:53.900628+00	f	\N	1978
-251	Зимавсегда	group	3	российский музыкальный проект Евгения Кубынина	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%9A%D1%83%D0%B1%D1%8B%D0%BD%D0%B8%D0%BD%20%28%D0%97%D0%B8%D0%BC%D0%B0%D0%B2%D1%81%D0%B5%D0%B3%D0%B4%D0%B0%29%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%97%D0%B0%D1%82%D0%BE%D1%87%D0%BA%D0%B0%20%282024-08-22%29.jpg?width=300	\N	3	published	Q4191900	2026-12-14 16:58:53.900628+00	f	\N	2009
-252	Зимовье Зверей	group	3	российская рок-группа	\N	\N	2	published	Q4192092	2026-12-14 16:58:53.900628+00	f	\N	1994
-253	Зоопарк	group	3	советская рок-группа	\N	\N	7	published	Q4193910	2026-12-14 16:58:53.900628+00	f	\N	1981
-254	Ива Нова	group	3	Russian folk rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Horizonte%202013%201127.JPG?width=300	\N	4	published	Q4195457	2026-12-14 16:58:53.900628+00	f	\N	2002
-255	Игры	group	3	Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%98%D0%B3%D1%80%D1%8B%20-%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%2C%201980%D1%8B%D0%B5.png?width=300	\N	1	published	Q4197760	2026-12-14 16:58:53.900628+00	f	\N	1985
-256	Егор и Опизденевшие	group	32	психоделический сайд-проект Егора Летова	\N	\N	7	published	Q4173662	2026-12-14 16:58:53.900628+00	f	\N	1990
-321	Kauan	group	39	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/KAUAN%20playing%20live%20in%20Kyiv%2C%20Ukraine%20in%202017.jpg?width=300	\N	11	published	Q4042108	2026-12-14 16:58:53.900628+00	f	\N	2005
-410	Moon Far Away	group	33	российская нео-фолк группа из Архангельска	\N	\N	4	published	Q4044510	2026-12-14 16:58:53.900628+00	f	\N	1994
-257	Дюна	group	49	советская и российская музыкальная группа из Долгопрудного	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D1%8C%20%D0%A0%D1%8B%D0%B1%D0%B0%D0%BA%D0%B0%202023%20%D0%B2%20%D0%9C%D1%83%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%B5%2001.jpg?width=300	\N	5	published	Q4172257	2026-12-14 16:58:53.900628+00	f	\N	1987
-368	Торба-на-Круче	group	29	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%BE%D1%80%D0%B1%D0%B0-%D0%BD%D0%B0-%D0%9A%D1%80%D1%83%D1%87%D0%B5%202017.jpg?width=300	\N	2	published	Q4460950	2026-12-14 16:58:53.900628+00	f	\N	1998
-373	Собаки Качалова	group	6	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D0%B1%D0%B0%D0%BA%D0%B8%20%D0%9A%D0%B0%D1%87%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	2	published	Q4425725	2026-12-14 16:58:53.900628+00	f	\N	1996
-374	Трек	group	6	советская и российская рок-группа из Свердловска	https://commons.wikimedia.org/wiki/Special:FilePath/Trek%20Group%2031.jpg?width=300	\N	3	published	Q4462356	2026-12-14 16:58:53.900628+00	f	\N	1980
-378	Сёстры Шмелёвы	group	2	\N	\N	\N	1	published	Q4448762	2026-12-14 16:58:53.900628+00	f	\N	1950
-379	Танцы Минус	group	2	российская рок-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%204303%20Tantsy%20Minus.jpg?width=300	\N	3	published	Q4451340	2026-12-14 16:58:53.900628+00	f	\N	1995
-380	Театр Яда	group	2	Russian experimental rock band	\N	\N	1	published	Q4453449	2026-12-14 16:58:53.900628+00	f	\N	1997
-381	Технология	group	2	советско-российская синти-поп группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F.jpg?width=300	\N	6	published	Q4456889	2026-12-14 16:58:53.900628+00	f	\N	1990
-390	Там! Нет Ничего	group	12	\N	https://commons.wikimedia.org/wiki/Special:FilePath/1988%20Harkov%20Rock-club%20Fest%20TNN.jpg?width=300	\N	1	published	Q4450736	2026-12-14 16:58:53.900628+00	f	\N	1988
-391	Сонце-Хмари	group	3	rock band from Saint Petersburg	\N	\N	2	published	Q4428848	2026-12-14 16:58:53.900628+00	f	\N	2002
-392	Странные игры	group	3	советская и российская рок-группа	\N	\N	6	published	Q4443373	2026-12-14 16:58:53.900628+00	f	\N	1980
-393	Тамбурин	group	3	Russian rock group	\N	\N	1	published	Q4450902	2026-12-14 16:58:53.900628+00	f	\N	1982
-394	Телевизор	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%20Noon%20Against%20Putin%20asv2024-03-17%20img30.jpg?width=300	\N	5	published	Q4453964	2026-12-14 16:58:53.900628+00	f	\N	1983
-401	Стук Бамбука в XI часов	group	54	\N	\N	\N	1	published	Q4444613	2026-12-14 16:58:53.900628+00	f	\N	1989
-403	Триагрутрика	group	39	российская рэп-группа	\N	\N	2	published	Q4462919	2026-12-14 16:58:53.900628+00	f	\N	\N
-259	Сокол	group	2	первая советская рок-группа	\N	\N	5	published	Q3624943	2026-12-14 16:58:53.900628+00	f	\N	1964
-407	Mordor	group	2	Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Mordor%20Rock2009.jpg?width=300	\N	1	published	Q4044520	2026-12-14 16:58:53.900628+00	f	\N	2008
-105	Sandal	group	19	\N	\N	\N	1	published	Q4049036	2026-12-14 16:58:53.900628+00	f	\N	2006
-106	Silenzium	group	19	Russian musical group	\N	\N	1	published	Q4049485	2026-12-14 16:58:53.900628+00	f	\N	2004
-372	Тёплая Трасса	group	60	российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B0%D1%8F%20%D0%A2%D1%80%D0%B0%D1%81%D1%81%D0%B0%2028.03.2015.jpg?width=300	\N	1	published	Q4468123	2026-12-14 16:58:53.900628+00	f	\N	1991
-375	Уральский государственный академический русский народный хор	group	6	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A3%D0%93%D0%90%D0%A0%D0%9D%D0%A5.jpg?width=300	\N	2	published	Q4476749	2026-12-14 16:58:53.900628+00	f	\N	1943
-376	Урфин Джюс	group	6	советская рок-группа	\N	\N	1	published	Q4477438	2026-12-14 16:58:53.900628+00	f	\N	1980
-116	Rusquartet	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/RUSQ.jpg?width=300	\N	2	published	Q4048607	2026-12-14 16:58:53.900628+00	f	\N	2001
-117	Ruthless Order	group	2	\N	\N	\N	0	published	Q4048632	2026-12-14 16:58:53.900628+00	f	\N	2006
-118	Sakura	group	2	российская рок-группа	\N	\N	1	published	Q4048965	2026-12-14 16:58:53.900628+00	f	\N	2001
-119	Satarial	group	2	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Satarial.jpg?width=300	\N	4	published	Q4049072	2026-12-14 16:58:53.900628+00	f	\N	1993
-120	Silence Kit	group	2	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Silence%20Kit%20%40%20The%20Place%2C%20St%20Petersburg%2C%20Russia%2C%202009.01.23%20-%2016102252255.jpg?width=300	\N	2	published	Q4049473	2026-12-14 16:58:53.900628+00	f	\N	2002
-382	Ульи	group	2	Russian musical group	\N	\N	1	published	Q4474926	2026-12-14 16:58:53.900628+00	f	\N	1997
-383	Умка и Броневик	group	2	русская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Chicago-derevo.jpg?width=300	\N	3	published	Q4475506	2026-12-14 16:58:53.900628+00	f	\N	1995
-384	Унесённые ветром	group	2	российская музыкальная группа	\N	\N	2	published	Q4475690	2026-12-14 16:58:53.900628+00	f	\N	1997
-121	Stillife	group	12	\N	\N	\N	1	published	Q4050183	2026-12-14 16:58:53.900628+00	f	\N	1998
-125	S.P.O.R.T.	group	3	Russian musical group	\N	\N	1	published	Q4048667	2026-12-14 16:58:53.900628+00	f	\N	1993
-126	Sherwood	group	3	Russian musical group	\N	\N	1	published	Q4049394	2026-12-14 16:58:53.900628+00	f	\N	2001
-127	Santtu Karhu & Talvisovat	group	24	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Santtu%20Karhu%20Kirjakahvila%202011.jpg?width=300	\N	3	published	Q4049058	2026-12-14 16:58:53.900628+00	f	\N	1989
-395	Трэш-шапито КАЧ	group	3	российская рэп-группа	\N	\N	1	published	Q4464669	2026-12-14 16:58:53.900628+00	f	\N	2005
-128	Swanky Tunes	group	28	Russian EDM group	\N	\N	5	published	Q4050448	2026-12-14 16:58:53.900628+00	f	\N	1998
-104	AmneZia	group	27	Russian musical group	\N	\N	2	published	Q4033929	2026-12-14 16:58:53.900628+00	f	\N	1998
-107	Alai Oli	group	6	российская регги-ска группа	https://commons.wikimedia.org/wiki/Special:FilePath/Alaiolimoscow%20wiki.jpg?width=300	\N	4	published	Q4033661	2026-12-14 16:58:53.900628+00	f	\N	2004
-108	Atakama	group	2	российская ню-метал группа	https://commons.wikimedia.org/wiki/Special:FilePath/EGF%20-3.jpg?width=300	\N	2	published	Q4034511	2026-12-14 16:58:53.900628+00	f	\N	2004
-109	Bad Balance	group	2	российская рэп-группа	\N	\N	6	published	Q4034796	2026-12-14 16:58:53.900628+00	f	\N	1989
-110	Biting Elbows	group	2	Russian rock group	\N	\N	7	published	Q4035135	2026-12-14 16:58:53.900628+00	f	\N	2008
-111	Centr	group	2	российская рэп-группа	\N	\N	5	published	Q4035605	2026-12-14 16:58:53.900628+00	f	\N	2004
-112	Cabernet Deneuve	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Cabernet%20Deneuve%202021.jpg?width=300	\N	2	published	Q4035709	2026-12-14 16:58:53.900628+00	f	\N	1997
-113	Caprice	group	2	Moscow-based musical group	\N	\N	2	published	Q4035854	2026-12-14 16:58:53.900628+00	f	\N	1996
-129	Русский размер	group	3	Поп-группа из России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9%20%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80.jpg?width=300	\N	6	published	Q3453536	2026-12-14 16:58:53.900628+00	f	\N	1991
-122	Animal ДжаZ	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Animal%20%D0%94%D0%B6%D0%B0Z.jpg?width=300	\N	5	published	Q4034040	2026-12-14 16:58:53.900628+00	f	\N	2000
-123	Azeroth	group	3	Russian band	\N	\N	1	published	Q4034659	2026-12-14 16:58:53.900628+00	f	\N	1996
-124	Beerocephals	group	3	Бироцефалы	https://commons.wikimedia.org/wiki/Special:FilePath/BEEROCEPHALS.jpg?width=300	\N	2	published	Q4034959	2026-12-14 16:58:53.900628+00	f	\N	1989
-130	Xe-NONE	group	29	российская музыкальная группа	\N	\N	3	published	Q3475528	2026-12-14 16:58:53.900628+00	f	\N	2004
-408	Abominable Putridity	group	2	российская музыкальная группа	\N	\N	6	published	Q4668280	2026-12-14 16:58:53.900628+00	f	\N	2003
-419	Ольви	group	2	российская музыкальная группа	\N	\N	1	published	Q4334069	2026-12-14 16:58:53.900628+00	f	\N	2001
-420	Оркестр волынщиков Москвы	group	2	\N	\N	\N	1	published	Q4336494	2026-12-14 16:58:53.900628+00	f	\N	2004
-421	Оркестр интуитивной музыки	group	2	\N	\N	\N	1	published	Q4336495	2026-12-14 16:58:53.900628+00	f	\N	2001
-143	1.5 кг	group	3	российская поп-панк группа	\N	\N	1	published	Q4028111	2026-12-14 16:58:53.900628+00	f	\N	1997
-144	2H Company	group	3	российская рэп-группа	\N	\N	2	published	Q4030592	2026-12-14 16:58:53.900628+00	f	\N	2001
-245	4ехов	group	3	Russian band	\N	\N	0	published	Q4031578	2026-12-14 16:58:53.900628+00	f	\N	\N
-246	Abyssphere	group	3	российская музыкальная группа	\N	\N	3	published	Q4033181	2026-12-14 16:58:53.900628+00	f	\N	2003
-422	Пекин Роу-Роу	group	12	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Pekin.jpg?width=300	\N	2	published	Q4348112	2026-12-14 16:58:53.900628+00	f	\N	1989
-423	Опа!	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BF%D0%B0%21.jpg?width=300	\N	0	published	Q4335069	2026-12-14 16:58:53.900628+00	f	\N	2004
-424	Палата № 6	group	3	рок-группа, существовавшая в 1978—1981 годах в СССР	\N	\N	1	published	Q4342460	2026-12-14 16:58:53.900628+00	f	\N	1978
-425	Операция Пластилин	group	14	российская панк-рок-группа из Тамбова	https://commons.wikimedia.org/wiki/Special:FilePath/Op%20spb%20a2%202021.jpg?width=300	\N	3	published	Q4335327	2026-12-14 16:58:53.900628+00	f	\N	2002
-150	25/17	group	32	российская мультижанровая группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%2025.17.jpg?width=300	\N	5	published	Q4030352	2026-12-14 16:58:53.900628+00	f	\N	2002
-426	Оргазм Нострадамуса	group	63	российская панк-рок-группа	\N	\N	2	published	Q4335737	2026-12-14 16:58:53.900628+00	f	\N	1995
-369	Центр тяжести	group	29	\N	\N	\N	1	published	Q4504058	2026-12-14 16:58:53.900628+00	f	\N	2006
-370	Шахерезада	group	50	\N	\N	\N	1	published	Q4521181	2026-12-14 16:58:53.900628+00	f	\N	1990
-371	Чернозём	group	34	сибирская панк-рок-группа	\N	\N	1	published	Q4513974	2026-12-14 16:58:53.900628+00	f	\N	1980
-377	Хуго-Уго	group	7	musical artist	https://commons.wikimedia.org/wiki/Special:FilePath/Hugo-ugo%202006.jpg?width=300	\N	4	published	Q4502066	2026-12-14 16:58:53.900628+00	f	\N	1990
-385	Фортепианный дуэт Ирина Силиванова и Максим Пурыжинский	group	2	музыкальный коллектив исполнителей классической музыки для двух фортепиано и фортепиано в 4 руки	\N	\N	1	published	Q4492035	2026-12-14 16:58:53.900628+00	f	\N	1998
-386	Центр	group	2	советская, российская и американская рок-группа из Москвы и Лос-Анджелеса	https://commons.wikimedia.org/wiki/Special:FilePath/Vasily%20Shumov%20live%202006-11-17%20Moscow.jpg?width=300	\N	4	published	Q4503948	2026-12-14 16:58:53.900628+00	f	\N	1980
-387	Э. С. Т.	group	2	советская и российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%83%D1%85%D0%B8%D0%BD%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C36.jpg?width=300	\N	4	published	Q4529414	2026-12-14 16:58:53.900628+00	f	\N	1987
-388	Экс-ББ	group	2	ансамбль музыкальной эксцентрики и пародии	\N	\N	1	published	Q4530510	2026-12-14 16:58:53.900628+00	f	\N	1989
-389	Хроноп	group	9	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Geometry%2015%20%2809%29.jpg?width=300	\N	3	published	Q4501839	2026-12-14 16:58:53.900628+00	f	\N	1985
-411	Элизиум	group	9	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AD%D0%BB%D0%B8%D0%B7%D0%B8%D1%83%D0%BC%2007.03.2020%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0.jpg?width=300	\N	2	published	Q4531205	2026-12-14 16:58:53.900628+00	f	\N	1994
-396	Форум	group	3	советская и российская поп-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Members%20of%20Synthpop%20band%20%22Forum%22%20%281986%29.png?width=300	\N	2	published	Q4492071	2026-12-14 16:58:53.900628+00	f	\N	1983
-397	Химера	group	3	российский музыкальный коллектив из Санкт-Петербурга	\N	\N	6	published	Q4497671	2026-12-14 16:58:53.900628+00	f	\N	1990
-398	Хоронько-оркестр	group	3	джаз-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Horonko-orchestra.JPG?width=300	\N	2	published	Q4500065	2026-12-14 16:58:53.900628+00	f	\N	1995
-399	Хрустальный Шар	group	3	Soviet rock group led by Svyatoslav Zadery	\N	\N	1	published	Q4501865	2026-12-14 16:58:53.900628+00	f	\N	\N
-400	Электрические партизаны	group	3	российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Kurilev%202009.jpg?width=300	\N	2	published	Q4530811	2026-12-14 16:58:53.900628+00	f	\N	2003
-402	Чили	group	46	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D0%B8-%D0%9B%D0%B8%203.jpg?width=300	\N	6	published	Q4515545	2026-12-14 16:58:53.900628+00	f	\N	2005
-413	ЯйцЫ Фаберже	group	61	российская ска-панк-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%AF%D0%B9%D1%86%D1%8B%20%D0%A4%D0%B0%D0%B1%D0%B5%D1%80%D0%B6%D0%B5.jpg?width=300	\N	1	published	Q4536583	2026-12-14 16:58:53.900628+00	f	\N	2003
-404	Шесть мёртвых болгар	group	33	\N	\N	\N	1	published	Q4523448	2026-12-14 16:58:53.900628+00	f	\N	1994
-414	Tears of Mankind	group	62	\N	\N	\N	1	published	Q4050777	2026-12-14 16:58:53.900628+00	f	\N	2002
-415	Tesla Boy	group	2	Российская электропоп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Tesla%20Boy.jpg?width=300	\N	6	published	Q4050866	2026-12-14 16:58:53.900628+00	f	\N	2008
-416	Tequilajazzz	group	3	Russian alternative rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Tequilajazzz%20Berlin%20PANDA%20asv2024-04%20img03.jpg?width=300	\N	3	published	Q4050843	2026-12-14 16:58:53.900628+00	f	\N	1993
-417	The Dartz	group	3	Российский музыкальный рок-коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Dartz5.jpg?width=300	\N	2	published	Q4051040	2026-12-14 16:58:53.900628+00	f	\N	1997
-325	Лейся, песня	group	56	Советский вокально-инструментальный ансамбль	\N	\N	5	published	Q4257530	2026-12-14 16:58:53.900628+00	f	\N	1974
-326	Меридиан	group	8	\N	\N	\N	2	published	Q4290908	2026-12-14 16:58:53.900628+00	f	\N	1975
-344	Скипетр	group	50	Russian heavy metal band	\N	\N	5	published	Q4421870	2026-12-14 16:58:53.900628+00	f	\N	2006
-327	Мамульки бенд	group	17	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Mamulkibend.jpg?width=300	\N	2	published	Q4280071	2026-12-14 16:58:53.900628+00	f	\N	1999
-328	Маша и Медведи	group	25	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Masha%20i%20medvedi%202012.jpg?width=300	\N	4	published	Q4286066	2026-12-14 16:58:53.900628+00	f	\N	1997
-329	Л.О.М.О.	group	2	\N	\N	\N	1	published	Q4251542	2026-12-14 16:58:53.900628+00	f	\N	1995
-330	Ландыши	group	2	Российская рок-группа, играющая в стилях панк-рок, ска, индастриал,	https://commons.wikimedia.org/wiki/Special:FilePath/Landyshi%20performing%20in%20Saint%20Petersburg-2013-12-07-1.jpg?width=300	\N	1	published	Q4253919	2026-12-14 16:58:53.900628+00	f	\N	1998
-331	Легенды Про…	group	2	Russian musical group	\N	\N	1	published	Q4256943	2026-12-14 16:58:53.900628+00	f	\N	2009
-332	Лицей	group	2	российская женская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9B%D0%B8%D1%86%D0%B5%D0%B9%20%D0%B2%202018%20%D0%B3%D0%BE%D0%B4%D1%83%20%28cropped%29.jpeg?width=300	\N	4	published	Q4264306	2026-12-14 16:58:53.900628+00	f	\N	1991
-333	Манго-Манго	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Gruppa%20Mango-Mango%200%20IMG%206189-3%20by%20Alexey%20Nikishin.jpg?width=300	\N	3	published	Q4280229	2026-12-14 16:58:53.900628+00	f	\N	1991
-334	Мелодия	group	2	\N	\N	\N	1	published	Q4289674	2026-12-14 16:58:53.900628+00	f	\N	\N
-335	Мечтать	group	2	российская рок-группа	\N	\N	2	published	Q4292431	2026-12-14 16:58:53.900628+00	f	\N	1995
-336	Мираж	group	2	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Mirazh%20gruppa%201.jpg?width=300	\N	12	published	Q4295505	2026-12-14 16:58:53.900628+00	f	\N	1986
-337	Многоточие	group	2	российская рэп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/The%20concert%20of%20Mnogotochie%20Band%20in%20Minsk%202019%20%281%29.jpg?width=300	\N	6	published	Q4298915	2026-12-14 16:58:53.900628+00	f	\N	1998
-338	Мозаика	group	2	Russian rock band (1969-)	\N	\N	2	published	Q4299571	2026-12-14 16:58:53.900628+00	f	\N	1969
-345	Российский государственный симфонический оркестр кинематографии	group	2	музыкальный коллектив из Москвы	\N	\N	3	published	Q4398070	2026-12-14 16:58:53.900628+00	f	\N	1924
-346	Рыжов — Китаев	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sergei%20Ryzhov%20in%201982.jpg?width=300	\N	2	published	Q4401840	2026-12-14 16:58:53.900628+00	f	\N	1976
-347	Сабака	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sabaka.jpg?width=300	\N	1	published	Q4403406	2026-12-14 16:58:53.900628+00	f	\N	2006
-348	Самоцветы	group	2	советская и российская музыкальная группа (вокально-инструментальный ансамбль)	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%98%D0%90%20%C2%AB%D0%9F%D0%BB%D0%B0%D0%BC%D1%8F%C2%BB%201976.jpg?width=300	\N	6	published	Q4406987	2026-12-14 16:58:53.900628+00	f	\N	1971
-349	Свинцовый туман	group	2	российская рок-группа	\N	\N	1	published	Q4410770	2026-12-14 16:58:53.900628+00	f	\N	1988
-350	Седьмая раса	group	2	Russian band	\N	\N	2	published	Q4412987	2026-12-14 16:58:53.900628+00	f	\N	1997
-351	СерьГа	group	2	Российская рок-группа, лидер Сергей Галанин	https://commons.wikimedia.org/wiki/Special:FilePath/Gruppa%20Serga%20IMG%206736-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	5	published	Q4417879	2026-12-14 16:58:53.900628+00	f	\N	1994
-352	Симфонический оркестр Большого театра	group	2	музыкальный коллектив из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/2016-12-31%20-%20Nutcracker%20in%20Bolshoi%20Theatre%20-%20Photo%202.jpg?width=300	\N	2	published	Q4419927	2026-12-14 16:58:53.900628+00	f	\N	\N
-353	Ростовский академический симфонический оркестр	group	12	музыкальный коллектив из Ростова-на-Дону	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%90%D0%A1%D0%9E%20%28%D0%A8%D0%B0%D0%B1%D1%83%D1%80%D0%BE%D0%B2%2C%20%D0%9A%D0%97%20%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%29.jpg?width=300	\N	5	published	Q4398490	2026-12-14 16:58:53.900628+00	f	\N	1935
-339	Ленинградский диксиленд	group	3	один из старейших диксилендов в СССР	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B4%D0%B8%D0%BA%D1%81%D0%B8%D0%BB%D0%B5%D0%BD%D0%B4%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%A1%D0%B2%D0%B8%D0%BD%D0%B3%20%D0%B1%D0%B5%D0%BB%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%202024.jpg?width=300	\N	2	published	Q4258136	2026-12-14 16:58:53.900628+00	f	\N	1958
-340	Митьки	group	3	Russian art group	\N	\N	3	published	Q4296937	2026-12-14 16:58:53.900628+00	f	\N	1984
-354	Рок-группа	group	3	Russian supergroup	\N	\N	1	published	Q4396798	2026-12-14 16:58:53.900628+00	f	\N	2003
-355	Российский роговой оркестр	group	3	horn orchestra from Saint Petersburg	\N	\N	2	published	Q4398117	2026-12-14 16:58:53.900628+00	f	\N	2006
-356	Самое большое простое число	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%91%D0%9F%D0%A7.jpg?width=300	\N	5	published	Q4406661	2026-12-14 16:58:53.900628+00	f	\N	2006
-357	Санкт-Петербург	group	3	musical artist	https://commons.wikimedia.org/wiki/Special:FilePath/Saint%20Petersburg%20%28band%29.JPG?width=300	\N	3	published	Q4407647	2026-12-14 16:58:53.900628+00	f	\N	1969
-358	Санкт-Петербургский государственный академический симфонический оркестр	group	3	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/Mehdi%20Hosseini%20with%20Saint%20Petersburg%20State%20Academic%20Symphony%20Orchestra.jpg?width=300	\N	3	published	Q4407690	2026-12-14 16:58:53.900628+00	f	\N	1967
-359	Симфонический оркестр Капеллы Санкт-Петербурга	group	3	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/Glinka%20Capella%202004.jpg?width=300	\N	1	published	Q4419928	2026-12-14 16:58:53.900628+00	f	\N	1991
-360	Симфонический оркестр Мариинского театра	group	3	оркестр из Санкт-Петербурга, Россия	https://commons.wikimedia.org/wiki/Special:FilePath/Spb%2006-2012%20MariinskyTheatre.jpg?width=300	\N	9	published	Q4419936	2026-12-14 16:58:53.900628+00	f	\N	\N
-361	Скорая помощь	group	3	советская и российская рок-группа	\N	\N	1	published	Q4422198	2026-12-14 16:58:53.900628+00	f	\N	1980
-362	Саранча	group	58	\N	\N	\N	1	published	Q4408354	2026-12-14 16:58:53.900628+00	f	\N	2000
-363	Симфонический оркестр Карельской государственной филармонии	group	24	музыкальный коллектив из Петрозаводска	https://commons.wikimedia.org/wiki/Special:FilePath/Ruskeala%20Symphony%202023%2C%20%D0%A1%D0%9E%D0%9A%D0%A4%2C%20%D0%90.%20%D0%A0%D1%8B%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%2C%20%D0%95.%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%20%284%29.jpg?width=300	\N	2	published	Q4419933	2026-12-14 16:58:53.900628+00	f	\N	1933
-364	Симфонический оркестр Псковской областной филармонии	group	59	музыкальный коллектив из России	\N	\N	2	published	Q4419938	2026-12-14 16:58:53.900628+00	f	\N	1996
-341	Мама	group	57	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9C%D0%B0%D0%BC%D0%B0.jpg?width=300	\N	2	published	Q4279713	2026-12-14 16:58:53.900628+00	f	\N	1989
-365	Синяя птица	group	41	советский вокально-инструментальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%B0%20%D0%A1%D0%B8%D0%BD%D1%8F%D1%8F%20%D0%BF%D1%82%D0%B8%D1%86%D0%B0.jpg?width=300	\N	4	published	Q4420646	2026-12-14 16:58:53.900628+00	f	\N	1972
-342	МанифестЪ	group	10	российская рэп-группа	\N	\N	1	published	Q4280483	2026-12-14 16:58:53.900628+00	f	\N	2004
-366	Светотень	group	10	Светотень - это название рок-группы	\N	\N	1	published	Q4410546	2026-12-14 16:58:53.900628+00	f	\N	2003
-343	WelicoRuss	group	19	Russian symphonic black metal band	https://commons.wikimedia.org/wiki/Special:FilePath/Welicoruss%20lineup%202015.jpg?width=300	\N	11	published	Q3567165	2026-12-14 16:58:53.900628+00	f	\N	2001
-412	Sattuma	group	24	Karelian folk group	\N	\N	2	published	Q5393875	2026-12-14 16:58:53.900628+00	f	\N	2003
-260	Jukebox Trio	group	20	Russian musical group; a cappella trio	\N	\N	3	published	Q4041918	2026-12-14 16:58:53.900628+00	f	\N	2003
-262	Jah Division	group	2	российский музыкальный коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Jah%20Division%20at%20%22Jao%20Da%22%2C%20Moscow%2C%20April%2C%202014-1.jpg?width=300	\N	5	published	Q4041770	2026-12-14 16:58:53.900628+00	f	\N	1988
-263	KIT-I	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%20OEVMA%202010.jpg?width=300	\N	5	published	Q4041990	2026-12-14 16:58:53.900628+00	f	\N	2007
-268	Feedback	group	3	Бывшая российская группа(2006-2012)	\N	\N	1	published	Q4038676	2026-12-14 16:58:53.900628+00	f	\N	2006
-269	Ifwe	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ifwe%20cropped.jpg?width=300	\N	2	published	Q4041275	2026-12-14 16:58:53.900628+00	f	\N	2011
-279	Река	group	27	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A0%D0%B5%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9D%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5%202012.jpg?width=300	\N	1	published	Q4392769	2026-12-14 16:58:53.900628+00	f	\N	1995
-280	Рабфак	group	6	российская рок-группа	\N	\N	3	published	Q4386870	2026-12-14 16:58:53.900628+00	f	\N	2009
-281	Разнотравие	group	52	\N	\N	\N	1	published	Q4388687	2026-12-14 16:58:53.900628+00	f	\N	1996
-282	Песни нашего века	group	2	Творческий проект, созданный в 1998 году, собравший известных исполнителей, выступающих в жанре авторской (бардовской) песни.	https://commons.wikimedia.org/wiki/Special:FilePath/Songs%20of%20our%20age.jpg?width=300	\N	1	published	Q4359761	2026-12-14 16:58:53.900628+00	f	\N	1998
-283	Пилигрим	group	2	Russian musical group	\N	\N	2	published	Q4362700	2026-12-14 16:58:53.900628+00	f	\N	1989
-284	Пламя	group	2	советский и российский вокально-инструментальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%98%D0%90%20%C2%AB%D0%9F%D0%BB%D0%B0%D0%BC%D1%8F%C2%BB%201977.jpg?width=300	\N	3	published	Q4364372	2026-12-14 16:58:53.900628+00	f	\N	1975
-285	Поющие сердца	group	2	советский и российский вокально-инструментальный ансамбль (ВИА), организованный Виктором Векштейном	\N	\N	4	published	Q4375696	2026-12-14 16:58:53.900628+00	f	\N	1971
-286	Приключения Электроников	group	2	российская кавер-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Priklyucheniya%20Elektronikov%20at%20GlavClub%20141022.jpg?width=300	\N	3	published	Q4378447	2026-12-14 16:58:53.900628+00	f	\N	1999
-287	Путь Солнца	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%83%D1%82%D1%8C%20%D0%A1%D0%BE%D0%BB%D0%BD%D1%86%D0%B0.jpg?width=300	\N	1	published	Q4384422	2026-12-14 16:58:53.900628+00	f	\N	2006
-288	Рада и Терновник	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Rada%20i%20Ternovnik%20%282018-10-07%29%20in%20Alibi%2010.jpg?width=300	\N	2	published	Q4387094	2026-12-14 16:58:53.900628+00	f	\N	1991
-289	Регулярные части авантюристов	group	2	\N	\N	\N	2	published	Q4392050	2026-12-14 16:58:53.900628+00	f	\N	1996
-290	Последние танки в Париже	group	53	российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/PTVP%20Zal%20Ozhidaniya%20121108.jpg?width=300	\N	4	published	Q4373766	2026-12-14 16:58:53.900628+00	f	\N	1996
-291	Поп-механика	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D0%BF-%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%BA%D0%B0%206%20%D0%B4%D0%B5%D0%BA%201986.jpg?width=300	\N	3	published	Q4372149	2026-12-14 16:58:53.900628+00	f	\N	1984
-292	Разные люди	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/A.%20Ch.jpg?width=300	\N	5	published	Q4388697	2026-12-14 16:58:53.900628+00	f	\N	1987
-293	Птица Тылобурдо	group	54	женский музыкальный коллектив из Ижевска	\N	\N	1	published	Q4383092	2026-12-14 16:58:53.900628+00	f	\N	1998
-294	Револьвер	group	24	российская рок-группа	\N	\N	1	published	Q4391742	2026-12-14 16:58:53.900628+00	f	\N	1988
-295	Пик Клаксон	group	32	советская и российская рок-группа	\N	\N	3	published	Q4362535	2026-12-14 16:58:53.900628+00	f	\N	1979
-296	Посев	group	32	советская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%22%D0%9F%D0%BE%D1%81%D0%B5%D0%B2%22%2C%201984.jpg?width=300	\N	3	published	Q4373582	2026-12-14 16:58:53.900628+00	f	\N	1982
-427	Tinavie	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/2011.05.12%20Tinavie.JPG?width=300	\N	2	published	Q4051509	2026-12-14 16:58:53.900628+00	f	\N	2008
-428	Tintal	group	2	Российская фолк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/2011.03.18%20-%20%D0%912%20-%20%D0%A2%D0%B8%D0%BD%D1%82%D0%B0%D0%BB.JPG?width=300	\N	2	published	Q4051514	2026-12-14 16:58:53.900628+00	f	\N	2000
-418	The Glue	group	3	\N	\N	\N	0	published	Q4051100	2026-12-14 16:58:53.900628+00	f	\N	2004
-430	DeadXheaD	group	64	Russian thrash metal band	\N	\N	0	published	Q5245070	2026-12-14 16:58:53.900628+00	f	\N	2004
-431	Игудесман и Джу	group	3	musical comedy duo	https://commons.wikimedia.org/wiki/Special:FilePath/Hyung-ki%20Joo%20and%20Aleksey%20Igudesman%202012%20-%2001.jpg?width=300	\N	5	published	Q5968649	2026-12-14 16:58:53.900628+00	f	\N	\N
-429	Выборгские певчие братья	group	53	финский мужской хор	https://commons.wikimedia.org/wiki/Special:FilePath/Vlvkuoro.jpg?width=300	\N	3	published	Q5474604	2026-12-14 16:58:53.900628+00	f	\N	\N
-433	Мистер Твистер	group	2	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Mr%20Twister%20Main%20JPEG%2072.jpg?width=300	\N	3	published	Q6880321	2026-12-14 16:58:53.900628+00	f	\N	1985
-435	Национальный академический оркестр народных инструментов России имени Н. П. Осипова	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D1%85%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%9E%D1%81%D0%B8%D0%BF%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	3	published	Q7106856	2026-12-14 16:58:53.900628+00	f	\N	1919
-434	Русская филармония	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC%20%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%BC%20%D0%94%D0%BE%D0%BC%D0%B5%20%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B8.jpg?width=300	\N	6	published	Q6915477	2026-12-14 16:58:53.900628+00	f	\N	1995
-432	Katalepsy	group	2	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Katalepsy%20Party.San%20Metal%20Open%20Air%202016%2018.jpg?width=300	\N	6	published	Q6375048	2026-12-14 16:58:53.900628+00	f	\N	2003
-437	Jack Action	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Jack%20Action%202019%20New%20Album.jpg?width=300	\N	2	published	Q7486421	2026-12-14 16:58:53.900628+00	f	\N	1995
-438	The Trombone Show	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/The%20Trombone%20Show.jpg?width=300	\N	2	published	Q7488710	2026-12-14 16:58:53.900628+00	f	\N	2007
-436	Scald	group	17	российская музыкальная группа	\N	\N	2	published	Q7429697	2026-12-14 16:58:53.900628+00	f	\N	1993
-439	Stemvelta	group	2	Russian Trip hop group	\N	\N	0	published	Q7607428	2026-12-14 16:58:53.900628+00	f	\N	2008
-440	Hvarna	group	3	\N	\N	\N	3	published	Q9295292	2026-12-14 16:58:53.900628+00	f	\N	2010
-441	Vnuki Sviatoslava	group	17	\N	\N	\N	1	published	Q12678102	2026-12-14 16:58:53.900628+00	f	\N	2005
-446	Straight Jackin	group	3	Serbian musical group; rap-core band formed in Saint Petersburg in 1994	\N	\N	1	published	Q12759762	2026-12-14 16:58:53.900628+00	f	\N	1994
-444	Зия	group	2	\N	\N	\N	2	published	Q15650725	2026-12-14 16:58:53.900628+00	f	\N	1999
-445	Северный Флот	group	3	российская рок-группа	\N	\N	4	published	Q14751786	2026-12-14 16:58:53.900628+00	f	\N	2013
-483	Чувашский ансамбль песни и танца	group	74	musical artist	\N	\N	5	published	Q14042504	2026-12-14 16:58:53.900628+00	f	\N	1924
-448	Телефон	group	2	\N	\N	\N	2	published	Q16705279	2026-12-14 16:58:53.900628+00	f	\N	1979
-450	Родничок	group	66	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D0%BD%D1%86%D1%8B%200011.jpg?width=300	\N	1	published	Q16692319	2026-12-14 16:58:53.900628+00	f	\N	1969
-451	Христосы на паперти	group	32	советская рок-группа	\N	\N	1	published	Q16714784	2026-12-14 16:58:53.900628+00	f	\N	1989
-452	Цыганята и Я с Ильича	group	32	советская экспериментальная рок-группа	\N	\N	2	published	Q16716077	2026-12-14 16:58:53.900628+00	f	\N	1989
-453	Сказки Чёрного Города	group	4	\N	\N	\N	1	published	Q16698163	2026-12-14 16:58:53.900628+00	f	\N	2007
-484	Reiz	group	2	\N	\N	\N	1	published	Q16164121	2026-12-14 16:58:53.900628+00	f	\N	2011
-465	Интеграл	group	2	советский музыкальный коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Integral-tv.jpg?width=300	\N	2	published	Q16655778	2026-12-14 16:58:53.900628+00	f	\N	1962
-466	Дружба	group	3	Russian musical group	\N	\N	1	published	Q16646513	2026-12-14 16:58:53.900628+00	f	\N	1955
-467	Казаки России	group	66	\N	\N	\N	2	published	Q16656872	2026-12-14 16:58:53.900628+00	f	\N	\N
-459	Вороны клюют твои посевы, Джуzеппе	group	68	\N	\N	\N	1	published	Q16631823	2026-12-14 16:58:53.900628+00	f	\N	1988
-460	Год Змеи	group	10	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Gz%20photo6%20LowRes.jpg?width=300	\N	1	published	Q16637327	2026-12-14 16:58:53.900628+00	f	\N	2001
-468	Ингушетия	group	55	ансамбль народного танца Ингушетии	https://commons.wikimedia.org/wiki/Special:FilePath/Dance%20Ensemble%20Ingushetia%20at%20Olympic%20Park.jpg?width=300	\N	2	published	Q16655518	2026-12-14 16:58:53.900628+00	f	\N	1993
-461	Государственный ансамбль песни и танца "Тюльпан"	group	69	\N	\N	\N	2	published	Q16639023	2026-12-14 16:58:53.900628+00	f	\N	1937
-469	Ева	group	6	группа	\N	\N	1	published	Q16647519	2026-12-14 16:58:53.900628+00	f	\N	1986
-442	Даймохк	group	5	\N	\N	\N	2	published	Q15635240	2026-12-14 16:58:53.900628+00	f	\N	1999
-443	Пропаганда	group	2	российская женская поп-группа	\N	\N	5	published	Q15641564	2026-12-14 16:58:53.900628+00	f	\N	2001
-455	Echoes and Signals	group	67	\N	\N	\N	2	published	Q16834532	2026-12-14 16:58:53.900628+00	f	\N	2012
-447	Ярославский академический симфонический оркестр	group	17	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AF%D0%93%D0%A1%D0%9E%202014-02-04%2008-54.jpg?width=300	\N	2	published	Q16723450	2026-12-14 16:58:53.900628+00	f	\N	\N
-454	Therr Maitz	group	2	российская инди-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Therr%20Maitz%202019.jpg?width=300	\N	5	published	Q16495796	2026-12-14 16:58:53.900628+00	f	\N	2004
-449	Шестеро молодых	group	65	\N	\N	\N	1	published	Q16720120	2026-12-14 16:58:53.900628+00	f	\N	1974
-456	Absenth	group	4	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20Absenth%20-%20%D0%BF%D0%BE%D1%81%D1%82%D0%B5%D1%80.jpg?width=300	\N	2	published	Q16495738	2026-12-14 16:58:53.900628+00	f	\N	2001
-462	Glintshake	group	2	Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Glintshake.jpg?width=300	\N	6	published	Q16486828	2026-12-14 16:58:53.900628+00	f	\N	2012
-470	Непара	group	2	российская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Nepara%202022.jpg?width=300	\N	7	published	Q16930438	2026-12-14 16:58:53.900628+00	f	\N	2002
-471	АнимациЯ	group	72	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/AnimatsiYa%20band%20at%20the%20Ostrov%20rock%20festival%20%28Arkhangelsk%29.jpg?width=300	\N	4	published	Q16488450	2026-12-14 16:58:53.900628+00	f	\N	2000
-472	Арт-Проект «Артель»	group	73	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%80%D1%8214.jpg?width=300	\N	2	published	Q16488708	2026-12-14 16:58:53.900628+00	f	\N	2010
-463	Jack Wood	group	70	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Jack%20Wood.jpg?width=300	\N	1	published	Q16486888	2026-12-14 16:58:53.900628+00	f	\N	2010
-464	I Am Waiting for You Last Summer	group	71	\N	\N	\N	1	published	Q16486845	2026-12-14 16:58:53.900628+00	f	\N	2011
-473	Ансамбль песни и танца Республики Татарстан	group	20	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%BE%D0%BC%20%D1%82%D0%B5%D0%B0%D1%82%D1%80%20%D0%9A%D0%B0%D1%80%D0%B8%D0%BC%D0%B0%20%D0%A2%D0%B8%D0%BD%D1%87%D1%83%D1%80%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	3	published	Q16488475	2026-12-14 16:58:53.900628+00	f	\N	1937
-474	АлоэВера	group	6	музыкальная  поп-рок группа из Екатеринбурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%BE%D1%8D%D0%92%D0%B5%D1%80%D0%B0.jpg?width=300	\N	4	published	Q16488156	2026-12-14 16:58:53.900628+00	f	\N	2011
-475	Каникулы Гегеля	group	2	\N	\N	\N	1	published	Q16661351	2026-12-14 16:58:53.900628+00	f	\N	1998
-476	Новолуние	group	2	\N	\N	\N	1	published	Q16681412	2026-12-14 16:58:53.900628+00	f	\N	2000
-477	Общежитие	group	2	московская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%C2%AB%D0%9E%D0%B1%D1%89%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%D0%95%C2%BB.jpg?width=300	\N	2	published	Q16682243	2026-12-14 16:58:53.900628+00	f	\N	2004
-478	План Ломоносова	group	2	российская панк-группа	\N	\N	1	published	Q16686470	2026-12-14 16:58:53.900628+00	f	\N	2010
-479	Рарогъ	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Rarog%20live.jpg?width=300	\N	1	published	Q16691172	2026-12-14 16:58:53.900628+00	f	\N	2004
-457	Хор Новоспасского монастыря	group	2	\N	\N	\N	2	published	Q17420619	2026-12-14 16:58:53.900628+00	f	\N	1991
-480	3000 миль до рая	group	3	\N	\N	\N	1	published	Q16687216	2026-12-14 16:58:53.900628+00	f	\N	2005
-481	Контора Кука	group	41	Russian rock music group	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%82%D0%BE%D1%80%D0%B0%20%D0%9A%D1%83%D0%BA%D0%B0.JPG?width=300	\N	5	published	Q16665569	2026-12-14 16:58:53.900628+00	f	\N	1990
-482	Р-Клуб	group	6	Soviet Russian musical group	\N	\N	1	published	Q16690134	2026-12-14 16:58:53.900628+00	f	\N	1980
-488	Государственный симфонический оркестр Удмуртской Республики	group	54	музыкальный коллектив из Ижевска	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A3%D0%A0.jpg?width=300	\N	3	published	Q18816865	2026-12-14 16:58:53.900628+00	f	\N	1992
-458	Pompeya	group	2	Russian indie pop/rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Pompeya%20%2812319684573%29.jpg?width=300	\N	6	published	Q17485207	2026-12-14 16:58:53.900628+00	f	\N	2006
-491	Бром	group	2	московский ансамбль, исполняющий инструментальную музыку	https://commons.wikimedia.org/wiki/Special:FilePath/Collaboration%20concert%20in%20%22Jao%20Da%22%2019.jpg?width=300	\N	2	published	Q19907841	2026-12-14 16:58:53.900628+00	f	\N	2008
-492	Голубые гитары	group	2	вокально-инструментальный ансамбль	\N	\N	2	published	Q19908698	2026-12-14 16:58:53.900628+00	f	\N	1969
-493	Магелланово Облако	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%22%D0%9C%D0%B0%D0%B3%D0%B5%D0%BB%D0%BB%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%20%D0%9E%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE%22%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0.jpg?width=300	\N	2	published	Q19910015	2026-12-14 16:58:53.900628+00	f	\N	2010
-496	Anacondaz	group	76	российская рэп-рок группа	https://commons.wikimedia.org/wiki/Special:FilePath/Anacondaz%202020%20%282%29.jpg?width=300	\N	5	published	Q19741771	2026-12-14 16:58:53.900628+00	f	\N	2009
-520	Ocean Jet	group	45	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ocean%20Jet%202017.jpg?width=300	\N	1	published	Q20871191	2026-12-14 16:58:53.900628+00	f	\N	2013
-490	Санкт-Петербургская Российская Камерная филармония	group	3	European Chamber Orchestra from Frankfurt	https://commons.wikimedia.org/wiki/Special:FilePath/Kammerphilharmonie%20St.%20Petersburg%20ZMF%202015%20jm44003.jpg?width=300	\N	2	published	Q19299521	2026-12-14 16:58:53.900628+00	f	\N	1990
-495	Московский государственный академический камерный хор	group	2	московский хор, созданный в 1972 году Владимиром Мининым.	\N	\N	3	published	Q20008682	2026-12-14 16:58:53.900628+00	f	\N	1972
-485	Oma pajo	group	24	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Oma%20pajo.jpg?width=300	\N	3	published	Q19612819	2026-12-14 16:58:53.900628+00	f	\N	1990
-486	Вепсский народный хор	group	75	музыкальный хоровой коллектив в Республике Карелия, исполняющий вепсские народные песни	\N	\N	2	published	Q19614182	2026-12-14 16:58:53.900628+00	f	\N	1936
-502	Begerith	group	11	российская музыкальная группа	\N	\N	2	published	Q20033501	2026-12-14 16:58:53.900628+00	f	\N	2003
-494	Ойме	group	2	арт-фолк группа «Ойме» (OYME). Поют на эрзянском, мокшанском языках.	\N	\N	10	published	Q19963667	2026-12-14 16:58:53.900628+00	f	\N	2011
-503	Государственный симфонический оркестр Чеченской Республики	group	5	музыкальный коллектив из Грозного	https://commons.wikimedia.org/wiki/Special:FilePath/Grozny%20Theater%20%26%20Concert%20Hall15.JPG?width=300	\N	2	published	Q18406017	2026-12-14 16:58:53.900628+00	f	\N	1939
-504	Нохчо	group	5	\N	\N	\N	1	published	Q18406413	2026-12-14 16:58:53.900628+00	f	\N	1992
-505	Государственный симфонический оркестр Санкт-Петербурга	group	3	музыкальный коллектив из России (1969-2013)	\N	\N	1	published	Q18406013	2026-12-14 16:58:53.900628+00	f	\N	1969
-522	Московский государственный академический театр танца "Гжель"	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%22%D0%9A%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%BC%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A1%D0%BA%D0%B0%D0%BD%D1%8C%22.jpg?width=300	\N	3	published	Q25380360	2026-12-14 16:58:53.900628+00	f	\N	1988
-524	Народное ополчение	group	3	советская и российская рок-группа	\N	\N	1	published	Q25395097	2026-12-14 16:58:53.900628+00	f	\N	1982
-515	PRAVADA	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Pravada.jpg?width=300	\N	1	published	Q28665977	2026-12-14 16:58:53.900628+00	f	\N	2014
-537	Дайте танк	group	37	российская рок-группа из Коломны	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF%20%D0%94%D0%B0%D0%B9%D1%82%D0%B5%20%D1%82%D0%B0%D0%BD%D0%BA%20%28%21%29%202025.png?width=300	\N	6	published	Q25397181	2026-12-14 16:58:53.900628+00	f	\N	1997
-529	VLNY	group	41	Russian indie-rock band	https://commons.wikimedia.org/wiki/Special:FilePath/VLNY%20BAND%202025.jpg?width=300	\N	1	published	Q25396332	2026-12-14 16:58:53.900628+00	f	\N	2013
-530	Slaughter to Prevail	group	6	Российская дэткор-группа	https://commons.wikimedia.org/wiki/Special:FilePath/HF2024SlaughterToPrevail%203.jpg?width=300	\N	18	published	Q25391098	2026-12-14 16:58:53.900628+00	f	\N	2014
-508	Dropgun	group	70	Russian electronic musician; former duo	\N	\N	3	published	Q21008343	2026-12-14 16:58:53.900628+00	f	\N	2015
-507	Сёстры Фёдоровы	group	3	советский женский вокальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%81%D1%82%D1%80%D1%8B%20%D0%A4%D0%B5%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8B.jpg?width=300	\N	1	published	Q24937393	2026-12-14 16:58:53.900628+00	f	\N	1940
-487	Заповедник	group	2	группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%20%D1%81%20%D0%B3%D0%B8%D1%82%D0%B0%D1%80%D0%BE%D0%B9%20%D0%9C.%20%D0%9D%D0%B0%D1%83%D0%BC%D0%B5%D0%BD%D0%BA%D0%BE.jpg?width=300	\N	1	published	Q21843195	2026-12-14 16:58:53.900628+00	f	\N	1993
-509	FRANKY	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20FRANKY.jpg?width=300	\N	1	published	Q24936326	2026-12-14 16:58:53.900628+00	f	\N	2011
-510	Те100стерон	group	2	российская музыкальная группа, основанная в 2014 году	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B5100%D1%81%D1%82%D0%B5%D1%80%D0%BE%D0%BD%20.jpg?width=300	\N	1	published	Q24938946	2026-12-14 16:58:53.900628+00	f	\N	2013
-536	Отава Ё	group	3	Russian folk rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Otava%20Yo%20folk%20group.jpg?width=300	\N	14	published	Q24934980	2026-12-14 16:58:53.900628+00	f	\N	2003
-521	Флирт	group	79	Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Flirt%202012%20Moscow.jpg?width=300	\N	2	published	Q27670069	2026-12-14 16:58:53.900628+00	f	\N	1987
-501	Нейромонах Феофан	group	3	российская драм-н-бейс группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BC%D0%BE%D0%BD%D0%B0%D1%85%20%D0%A4%D0%B5%D0%BE%D1%84%D0%B0%D0%BD.jpg?width=300	\N	7	published	Q20670873	2026-12-14 16:58:53.900628+00	f	\N	2009
-497	Красноярский государственный академический ансамбль танца Сибири имени М. С. Годенко	group	43	\N	\N	\N	1	published	Q21640684	2026-12-14 16:58:53.900628+00	f	\N	1960
-498	Cloud Maze	group	2	российская рок-группа из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/Cloudmaze.jpg?width=300	\N	2	published	Q21634923	2026-12-14 16:58:53.900628+00	f	\N	2013
-499	Московский Синодальный хор	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%A1%D0%B8%D0%BD%D0%BE%D0%B4%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%85%D0%BE%D1%80.jpg?width=300	\N	4	published	Q21641872	2026-12-14 16:58:53.900628+00	f	\N	\N
-500	Дунаевский Orchestra	group	3	\N	\N	\N	1	published	Q21658850	2026-12-14 16:58:53.900628+00	f	\N	2011
-525	La Villa Barocca	group	2	российский музыкальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/La%20Villa%20Barocca%20foto.jpg?width=300	\N	1	published	Q30892077	2026-12-14 16:58:53.900628+00	f	\N	2010
-526	ХимерА	group	2	музыкальный коллектив из Москвы	\N	\N	2	published	Q30897437	2026-12-14 16:58:53.900628+00	f	\N	2002
-538	Ульяновский государственный академический симфонический оркестр «Губернаторский»	group	80	музыкальный коллектив из России	\N	\N	1	published	Q28416665	2026-12-14 16:58:53.900628+00	f	\N	\N
-558	Distant Sun	group	2	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/Distant%20Sun%20band.jpg?width=300	\N	1	published	Q32361680	2026-12-14 16:58:53.900628+00	f	\N	2010
-559	Пасош	group	2	российская группа	https://commons.wikimedia.org/wiki/Special:FilePath/Pasosh.jpg?width=300	\N	2	published	Q32361711	2026-12-14 16:58:53.900628+00	f	\N	2014
-560	RockestraLive	group	2	Russian musical group	\N	\N	1	published	Q32361900	2026-12-14 16:58:53.900628+00	f	\N	2015
-561	Хлеб	group	2	российская группа в жанре комедийного рэпа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202016%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5.jpg?width=300	\N	5	published	Q32362784	2026-12-14 16:58:53.900628+00	f	\N	2013
-532	Blues Cousins	group	2	Music band from Russia	\N	\N	3	published	Q30594360	2026-12-14 16:58:53.900628+00	f	\N	1993
-533	Бермянчек	group	20	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Garay%20Rahim%20jubilee%20evening%20%282016-10-27%29%2016.jpg?width=300	\N	3	published	Q25555423	2026-12-14 16:58:53.900628+00	f	\N	\N
-534	Государственный камерный хор Республики Татарстан	group	20	\N	https://commons.wikimedia.org/wiki/Special:FilePath/State%20Chamber%20Choir%20of%20the%20Republic%20of%20Tatarstan.jpg?width=300	\N	3	published	Q25555433	2026-12-14 16:58:53.900628+00	f	\N	2007
-563	Порнофильмы	group	84	российская панк-рок-группа из Дубны	https://commons.wikimedia.org/wiki/Special:FilePath/Pornofilmy%20-%20Krakow%20%28May%202025%29%2011.jpg?width=300	\N	8	published	Q42307959	2026-12-14 16:58:53.900628+00	f	\N	2008
-511	Фестиваль	group	77	советский вокально-инструментальный ансамбль	\N	\N	1	published	Q28667639	2026-12-14 16:58:53.900628+00	f	\N	1977
-512	Kira Lao	group	78	\N	https://commons.wikimedia.org/wiki/Special:FilePath/RockUznik%202013-09-22%206709.jpg?width=300	\N	2	published	Q28666248	2026-12-14 16:58:53.900628+00	f	\N	2008
-513	Margenta	group	2	Russian band	\N	\N	0	published	Q28547024	2026-12-14 16:58:53.900628+00	f	\N	2003
-514	Filatov & Karas	group	2	российский музыкальный проект	https://commons.wikimedia.org/wiki/Special:FilePath/Filatov%20%26%20Karas%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29.jpg?width=300	\N	6	published	Q28664513	2026-12-14 16:58:53.900628+00	f	\N	2012
-516	Аффинаж	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%C2%AB%D0%90%D1%84%D1%84%D0%B8%D0%BD%D0%B0%D0%B6%C2%BB%20%D0%BD%D0%B0%20%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%C2%AB%D0%A0%D0%B0%D0%B7%D0%BD%D1%8B%D0%B5%20%D0%9B%D1%8E%D0%B4%D0%B8%20%E2%80%94%20%D0%A0%D0%BE%D0%BA-%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BD%D1%82%D1%8B%20%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B0%D1%8E%D1%82%20%D0%B4%D0%B5%D1%82%D1%8F%D0%BC%C2%BB.png?width=300	\N	4	published	Q28667552	2026-12-14 16:58:53.900628+00	f	\N	2012
-517	Харакири	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%A5%D0%B0%D1%80%D0%B0%D0%BA%D0%B8%D1%80%D0%B8%202021%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	1	published	Q28667592	2026-12-14 16:58:53.900628+00	f	\N	2007
-518	Дурное Влияние	group	3	Soviet-Russian post-punk band	\N	\N	1	published	Q28667814	2026-12-14 16:58:53.900628+00	f	\N	1987
-519	The Hatters	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/The%20Hatters%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%22%D0%94%D0%B8%D0%BA%D0%B0%D1%8F%20%D0%9C%D1%8F%D1%82%D0%B0%20-%202024%22.jpg?width=300	\N	6	published	Q28667897	2026-12-14 16:58:53.900628+00	f	\N	2016
-548	Hospital	group	82	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Hospital%202018.jpg?width=300	\N	2	published	Q51753528	2026-12-14 16:58:53.900628+00	f	\N	2011
-540	Eximinds	group	2	Russian trance music group	\N	\N	2	published	Q30933002	2026-12-14 16:58:53.900628+00	f	\N	\N
-552	Aveparthe	group	83	Russian ambient group	\N	\N	0	published	Q58117469	2026-12-14 16:58:53.900628+00	f	\N	\N
-535	LuminoStation	group	2	\N	\N	\N	0	published	Q48000802	2026-12-14 16:58:53.900628+00	f	\N	\N
-523	4 Позиции Бруно	group	6	Российская группа	https://commons.wikimedia.org/wiki/Special:FilePath/4%20%D0%9F%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D0%B8%20%D0%91%D1%80%D1%83%D0%BD%D0%BE%202015.jpg?width=300	\N	3	published	Q30889547	2026-12-14 16:58:53.900628+00	f	\N	2002
-539	Марсель	group	3	Музыкальная поп-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%82%D1%91%D0%BF%D0%B0%20%D0%9C%D0%B0%D1%80%D1%81%D0%B5%D0%BB%D1%8C%20%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B5%20%D0%B2%20EDM%20School.jpg?width=300	\N	4	published	Q43685929	2026-12-14 16:58:53.900628+00	f	\N	2005
-527	Optimystica Orchestra	group	3	Russian musical project	\N	\N	2	published	Q30888370	2026-12-14 16:58:53.900628+00	f	\N	2004
-528	Инкогнито	group	3	российская группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%BD%D0%BA%D0%BE%D0%B3%D0%BD%D0%B8%D1%82%D0%9E.jpg?width=300	\N	2	published	Q30890578	2026-12-14 16:58:53.900628+00	f	\N	2014
-531	Little Dead Bertha	group	4	российская музыкальная группа	\N	\N	1	published	Q30888277	2026-12-14 16:58:53.900628+00	f	\N	1994
-541	Ансамбль народной музыки "Колядки"	group	50	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C%20%D0%9A%D0%BE%D0%BB%D1%8F%D0%B4%D0%BA%D0%B8.jpg?width=300	\N	1	published	Q48954170	2026-12-14 16:58:53.900628+00	f	\N	1996
-542	Оберманекен	group	2	Soviet Russian musical group	\N	\N	2	published	Q48944941	2026-12-14 16:58:53.900628+00	f	\N	1980
-543	Astero	group	2	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Astero.jpg?width=300	\N	1	published	Q48948475	2026-12-14 16:58:53.900628+00	f	\N	\N
-544	IC3PEAK	group	2	российский музыкальный дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/Against%20the%20isolation%20of%20Runet%20%282019-03-10%29%20102.jpg?width=300	\N	22	published	Q48948662	2026-12-14 16:58:53.900628+00	f	\N	2013
-545	Рок-синдром	group	2	Музыкальная рок группа	\N	\N	1	published	Q48955915	2026-12-14 16:58:53.900628+00	f	\N	\N
-546	Бэд Бойз	group	81	\N	\N	\N	1	published	Q48955901	2026-12-14 16:58:53.900628+00	f	\N	\N
-547	КАИР	group	10	\N	\N	\N	1	published	Q48941122	2026-12-14 16:58:53.900628+00	f	\N	\N
-571	Убийцы	group	70	Russian band	\N	\N	0	published	Q59149260	2026-12-14 16:58:53.900628+00	f	\N	2013
-574	MiyaGi & Andy Panda	group	85	российский хип-хоп-дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/MiyaGi%20%26%20%D0%AD%D0%BD%D0%B4%D1%88%D0%BF%D0%B8%D0%BB%D1%8C%20performing%20live%20in%20a%20concert%20%282016%29.png?width=300	\N	15	published	Q52686724	2026-12-14 16:58:53.900628+00	f	\N	2015
-562	Dita Redrum	group	3	\N	\N	\N	0	published	Q58374410	2026-12-14 16:58:53.900628+00	f	\N	\N
-551	Flap	group	2	\N	\N	\N	1	published	Q56306721	2026-12-14 16:58:53.900628+00	f	\N	\N
-576	MD & C Павлов	group	2	советская и российская музыкальная группа из Москвы	\N	\N	2	published	Q60829673	2026-12-14 16:58:53.900628+00	f	\N	1991
-565	Immigrantes	group	25	\N	https://commons.wikimedia.org/wiki/Special:FilePath/IMMIGRANTES%20group.jpg?width=300	\N	1	published	Q57457782	2026-12-14 16:58:53.900628+00	f	\N	\N
-566	ЛЕСА ЛИСТВЫ	group	2	\N	\N	\N	0	published	Q57523901	2026-12-14 16:58:53.900628+00	f	\N	\N
-577	Лазоревый цвет	group	4	российский детский фольклорный ансамбль	\N	\N	1	published	Q60831935	2026-12-14 16:58:53.900628+00	f	\N	\N
-598	Errare humanum est	group	2	музыкальный дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/Errare%20humanum%20est%20in%20Dom%20Kultury%20%282019-03-31%29%2034.jpg?width=300	\N	2	published	Q63756716	2026-12-14 16:58:53.900628+00	f	\N	2016
-575	HammAli & Navai	group	2	российский рэп-дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/HammAli%20%26%20Navai%20%D0%BD%D0%B0%20%C2%AB%D0%96%D0%90%D0%A0%D0%90%20Music%20Awards%202022%C2%BB%20%28cropped%29.jpg?width=300	\N	11	published	Q55289532	2026-12-14 16:58:53.900628+00	f	\N	2016
-599	Кис-Кис	group	3	российская женская поп-панк группа, основанная в ноябре 2018 года в Санкт-Петербурге	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B8%D1%81-%D0%BA%D0%B8%D1%81.jpg?width=300	\N	6	published	Q63440609	2026-12-14 16:58:53.900628+00	f	\N	2018
-567	Размотчики катушек	group	3	индастриал музыкальная группа из России	https://commons.wikimedia.org/wiki/Special:FilePath/Razmotchiki%20Katushek%20in%20Dom%20Kultury%20%282018-12-16%29%2017.jpg?width=300	\N	1	published	Q60036580	2026-12-14 16:58:53.900628+00	f	\N	\N
-568	Lifeless Existence	group	3	\N	\N	\N	0	published	Q60242680	2026-12-14 16:58:53.900628+00	f	\N	\N
-587	Кукишъ	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D1%83%D0%BA%D0%B8%D1%88%D1%8A%20%D0%B2%20%D0%BA%D0%BB%D1%83%D0%B1%D0%B5%20%D0%9C%D1%8C%D1%8E%D0%B7.jpg?width=300	\N	1	published	Q60851623	2026-12-14 16:58:53.900628+00	f	\N	\N
-553	Концертный хор Санкт-Петербурга	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%BD%D1%8B%D0%B9%20%D1%85%D0%BE%D1%80%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%D0%B8%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%91%D0%B5%D0%B3%D0%BB%D0%B5%D1%86%D0%BE%D0%B2%202.jpg?width=300	\N	1	published	Q55658240	2026-12-14 16:58:53.900628+00	f	\N	\N
-554	Электрофорез	group	3	российская синти-поп-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/PBogfoLvhFQ.jpg?width=300	\N	3	published	Q55659968	2026-12-14 16:58:53.900628+00	f	\N	2012
-588	Shortparis	group	86	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/16.11.2019%20Shortparis.jpg?width=300	\N	8	published	Q60853654	2026-12-14 16:58:53.900628+00	f	\N	2012
-570	Кобыла и трупоглазые жабы искали цезию, нашли поздно утром свистящего хна	group	2	российская блюй-панк группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A3%D0%B0%D1%83%D0%B0%D0%BF%D1%86%D1%83%D0%B0.jpg?width=300	\N	3	published	Q61738451	2026-12-14 16:58:53.900628+00	f	\N	2007
-589	Забавы простолюдина	group	59	\N	\N	\N	1	published	Q60975183	2026-12-14 16:58:53.900628+00	f	\N	\N
-555	Cydia	group	41	Российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Cydia.jpg?width=300	\N	2	published	Q55662634	2026-12-14 16:58:53.900628+00	f	\N	\N
-556	Ансамбль Гренада	group	2	Ансамбль "Гренада"	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C%20%D0%93%D1%80%D0%B5%D0%BD%D0%B0%D0%B4%D0%B0.jpg?width=300	\N	4	published	Q55657561	2026-12-14 16:58:53.900628+00	f	\N	1973
-557	Фанни Каплан	group	2	Russian musical group	\N	\N	2	published	Q55664406	2026-12-14 16:58:53.900628+00	f	\N	\N
-564	CHVRN	group	3	\N	\N	\N	0	published	Q57822988	2026-12-14 16:58:53.900628+00	f	\N	\N
-572	Human Factor	group	2	band	\N	\N	0	published	Q61756569	2026-12-14 16:58:53.900628+00	f	\N	2011
-573	INFRONT	group	2	Band	\N	\N	0	published	Q61761457	2026-12-14 16:58:53.900628+00	f	\N	1999
-569	Gayazovs Brothers	group	20	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Gayazov%20Brothers%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B%20%D1%85%D0%B0%D0%B9%D0%BF%D0%B0%29.jpg?width=300	\N	8	published	Q62080146	2026-12-14 16:58:53.900628+00	f	\N	2014
-549	Sleep Dealer	group	2	band	\N	\N	0	published	Q61986930	2026-12-14 16:58:53.900628+00	f	\N	2009
-550	Rauf & Faik	group	54	российский музыкальный дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/Rauf%26Faik%20%D0%BD%D0%B0%20VK%20Fest%205.jpg?width=300	\N	15	published	Q62034003	2026-12-14 16:58:53.900628+00	f	\N	2015
-597	Svetlanas	group	2	Russian hardcore punk band	\N	\N	2	published	Q60775115	2026-12-14 16:58:53.900628+00	f	\N	2009
-603	Дети Rave	group	22	музыкальный проект, основанный музыкантом и саунд-продюcером Ильёй Бурковым	\N	\N	1	published	Q80309392	2026-12-14 16:58:53.900628+00	f	\N	2018
-578	Emigstation	group	10	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Emigstation.jpg?width=300	\N	2	published	Q85857905	2026-12-14 16:58:53.900628+00	f	\N	\N
-580	Колдстрим	group	2	\N	\N	\N	1	published	Q85861332	2026-12-14 16:58:53.900628+00	f	\N	\N
-581	орден Славы	group	2	российская рок-группа, созданная Вячеславом Бутусовым в 2019 году	\N	\N	1	published	Q85864106	2026-12-14 16:58:53.900628+00	f	\N	2019
-582	Жар-птица	group	84	советская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%96%D0%B0%D1%80-%D0%BF%D1%82%D0%B8%D1%86%D0%B0%201983..jpg?width=300	\N	1	published	Q85860193	2026-12-14 16:58:53.900628+00	f	\N	1975
-583	Ауткаст	group	3	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%83%D1%82%D0%BA%D0%B0%D1%81%D1%82%202020.jpg?width=300	\N	1	published	Q85858179	2026-12-14 16:58:53.900628+00	f	\N	2019
-601	Группа Рамэн	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A0%D0%B0%D0%BC%D1%8D%D0%BD%20%D0%B2%20%D0%BA%D0%BB%D1%83%D0%B1%D0%B5%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BB%D1%91%D1%82%D1%87%D0%B8%D0%BA%20%D0%94%D0%B6%D0%B0%D0%BE%20%D0%94%D0%B0%202019-09-11.jpg?width=300	\N	1	published	Q65742332	2026-12-14 16:58:53.900628+00	f	\N	2018
-616	Complex Numbers	group	11	музыкальная группа в стиле электронной музыки, поет про научную фантастику и трансгуманизм, из России, Владивосток	https://commons.wikimedia.org/wiki/Special:FilePath/Complex-numbers--first-group-photo.jpg?width=300	\N	1	published	Q100269171	2026-12-14 16:58:53.900628+00	f	\N	1996
-605	Куртки Кобейна	group	2	\N	\N	\N	1	published	Q68717972	2026-12-14 16:58:53.900628+00	f	\N	2018
-596	Уральский диксиленд	group	39	Soviet Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Uralskiy%20Dixieland%20at%20Chelyabinsk%20Philarmonic%20Hall%2C%202016.jpg?width=300	\N	3	published	Q64267925	2026-12-14 16:58:53.900628+00	f	\N	1969
-600	Ploho	group	19	новосибирская постпанк группа	https://commons.wikimedia.org/wiki/Special:FilePath/Ploho.jpg?width=300	\N	8	published	Q64691772	2026-12-14 16:58:53.900628+00	f	\N	2013
-618	nobody.one	group	41	музыкальный проект	https://commons.wikimedia.org/wiki/Special:FilePath/Nobody.one%20band%20on%20stage%20performing.jpg?width=300	\N	2	published	Q93186760	2026-12-14 16:58:53.900628+00	f	\N	2004
-590	BERETTA ROCK	group	29	\N	\N	\N	0	published	Q65166935	2026-12-14 16:58:53.900628+00	f	\N	\N
-591	Промышленная архитектура	group	19	советская панк-рок-группа	\N	\N	2	published	Q65172086	2026-12-14 16:58:53.900628+00	f	\N	1988
-592	Эпитафия	group	2	\N	\N	\N	2	published	Q65158126	2026-12-14 16:58:53.900628+00	f	\N	\N
-613	БАЗАР	group	2	\N	\N	\N	1	published	Q109414231	2026-12-14 16:58:53.900628+00	f	\N	\N
-614	Materic	group	24	нойз-рок группа	\N	\N	0	published	Q104874243	2026-12-14 16:58:53.900628+00	f	\N	2011
-593	Академический Большой хор «Мастера хорового пения»	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0%20%D1%85%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%B5%D0%BD%D0%B8%D1%8F.jpg?width=300	\N	1	published	Q65160682	2026-12-14 16:58:53.900628+00	f	\N	1928
-594	Race to Space	group	2	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Race%20to%20Space%2C%20%D0%92%D0%94%D0%9D%D0%A5%2C%20%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D1%81.jpg?width=300	\N	2	published	Q65167076	2026-12-14 16:58:53.900628+00	f	\N	2011
-615	Сироткин	group	2	российская инди-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Sirotkin%20Wiki%20Cover.jpg?width=300	\N	1	published	Q96473312	2026-12-14 16:58:53.900628+00	f	\N	2015
-585	Zventa Sventana	group	2	российская инди-фолк-группа	\N	\N	3	published	Q97314310	2026-12-14 16:58:53.900628+00	f	\N	2005
-663	Не твоё дело	group	2	московская синти-поп группа	\N	\N	1	published	Q107579740	2026-12-14 16:58:53.900628+00	f	\N	2015
-586	Челябинский симфонический оркестр	group	39	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%D0%B0.jpg?width=300	\N	3	published	Q97315753	2026-12-14 16:58:53.900628+00	f	\N	\N
-595	Хадн дадн	group	2	российская группа из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%B0%D0%B4%D0%BD%20%D0%B4%D0%B0%D0%B4%D0%BD%202020.jpg?width=300	\N	3	published	Q65172831	2026-12-14 16:58:53.900628+00	f	\N	2016
-602	ТОП	group	6	\N	\N	\N	1	published	Q97664007	2026-12-14 16:58:53.900628+00	f	\N	\N
-619	And End...	group	67	блэк-метал-группа	\N	\N	0	published	Q105702137	2026-12-14 16:58:53.900628+00	f	\N	2012
-604	Алиби	group	84	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B8%D0%B1%D0%B8%201987.jpg?width=300	\N	1	published	Q97658892	2026-12-14 16:58:53.900628+00	f	\N	\N
-584	Jazz Friends a cappella Band	group	2	московский a cappella коллектив под управлением Владимира Евгеньевича Сидорковича.	https://commons.wikimedia.org/wiki/Special:FilePath/Jazz%20Friends%20a%20cappella%20band.jpg?width=300	\N	2	published	Q68974205	2026-12-14 16:58:53.900628+00	f	\N	2012
-579	Pinkshinyultrablast	group	3	musical artist	\N	\N	3	published	Q79429522	2026-12-14 16:58:53.900628+00	f	\N	\N
-617	Джайа	group	88	регги-группа из России	\N	\N	1	published	Q96335484	2026-12-14 16:58:53.900628+00	f	\N	2007
-632	Папин Олимпос	group	16	музыкальная группа из Волгограда	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D0%BF%D0%B8%D0%BD%20%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%BE%D1%81%202020.jpg?width=300	\N	1	published	Q104543485	2026-12-14 16:58:53.900628+00	f	\N	\N
-622	Яуза	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Yauza%20Band%20Concert%20%282020-09-18%29%20015.jpg?width=300	\N	2	published	Q99516642	2026-12-14 16:58:53.900628+00	f	\N	2019
-633	Post-dukes	group	54	udmurt etnotronic trio	https://commons.wikimedia.org/wiki/Special:FilePath/Post-dukes.jpg?width=300	\N	2	published	Q104451366	2026-12-14 16:58:53.900628+00	f	\N	\N
-638	Gotanda	group	9	Russian progressive rock band	\N	\N	0	published	Q106289271	2026-12-14 16:58:53.900628+00	f	\N	2018
-606	A Light in the Dark	group	87	Russian musical group; black metal band	\N	\N	1	published	Q94998721	2026-12-14 16:58:53.900628+00	f	\N	2012
-631	Изумруд	group	6	\N	https://commons.wikimedia.org/wiki/Special:FilePath/2021.%20%D0%94%D0%B5%D0%BD%D1%8C%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B0%20DSC%206922.jpg?width=300	\N	2	published	Q108416371	2026-12-14 16:58:53.900628+00	f	\N	1995
-637	Oligarkh	group	3	Russian musical and art collective	https://commons.wikimedia.org/wiki/Special:FilePath/Oligarkh%20at%20womex16%20by%20Yannis%20Psathas%20%2830858969515%29.jpg?width=300	\N	0	published	Q107507795	2026-12-14 16:58:53.900628+00	f	\N	2013
-607	Питоны 3000	group	44	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B8%D1%82%D0%BE%D0%BD%D1%8B%203000%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2.jpg?width=300	\N	2	published	Q109417849	2026-12-14 16:58:53.900628+00	f	\N	\N
-608	Сявал	group	74	\N	\N	\N	1	published	Q109416898	2026-12-14 16:58:53.900628+00	f	\N	1976
-643	Ультраполярное вторжение	group	9	Российский музыкальный дуэт из Нижнего Новгорода, исполняющий музыку в стилях нойз, индастриал и power electronics	https://commons.wikimedia.org/wiki/Special:FilePath/YB%20Ultrapolar%20Intrusion%20band%2018122021.jpg?width=300	\N	1	published	Q110199326	2026-12-14 16:58:53.900628+00	f	\N	\N
-650	Россияне	group	3	Soviet rock group	\N	\N	0	published	Q110285496	2026-12-14 16:58:53.900628+00	f	\N	\N
-651	Стереозольдат	group	3	Soviet rock group	\N	\N	0	published	Q110285623	2026-12-14 16:58:53.900628+00	f	\N	\N
-644	Ilmu	group	24	фолк и трип-хоп группа из Карелии	\N	\N	2	published	Q110219997	2026-12-14 16:58:53.900628+00	f	\N	\N
-620	Проходной Двор	group	3	Soviet rock group	\N	\N	0	published	Q110452117	2026-12-14 16:58:53.900628+00	f	\N	\N
-609	Ха.Мы	group	57	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%C2%AB%D0%A5%D0%B0.%D0%9C%D1%8B%C2%BB%2C%20%D0%BC%D0%B0%D0%B9%202016.jpg?width=300	\N	1	published	Q109411765	2026-12-14 16:58:53.900628+00	f	\N	\N
-610	Государственный ансамбль танца «Урал»	group	39	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C%20%D1%82%D0%B0%D0%BD%D1%86%D0%B0%20%22%D0%A3%D1%80%D0%B0%D0%BB%22.png?width=300	\N	1	published	Q109410296	2026-12-14 16:58:53.900628+00	f	\N	\N
-629	Тальник	group	2	российская музыкальная группа	\N	\N	1	published	Q99929655	2026-12-14 16:58:53.900628+00	f	\N	2013
-611	ПЯТЕRО	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%22%D0%9F%D0%AF%D0%A2%D0%95R%D0%9E%22.jpg?width=300	\N	1	published	Q109411787	2026-12-14 16:58:53.900628+00	f	\N	\N
-612	Jam Style & Da Boogie Crew	group	2	Russian hip-hop group	\N	\N	3	published	Q109411802	2026-12-14 16:58:53.900628+00	f	\N	\N
-646	«Зверобой»	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/2025-03-03.%20%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%BE%D0%BC%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%BC%20%D1%82%D0%B5%D0%B0%D1%82%D1%80%D0%B5%20DSC%207108.jpg?width=300	\N	2	published	Q107137531	2026-12-14 16:58:53.900628+00	f	\N	\N
-636	Путти	group	19	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9F%D1%83%D1%82%D1%82%D0%B8.jpg?width=300	\N	1	published	Q108165359	2026-12-14 16:58:53.900628+00	f	\N	1983
-634	Югендштиль	group	3	санкт-петербургская рок-группа, представители «поколения TaMtAm’а»	\N	\N	1	published	Q108602222	2026-12-14 16:58:53.900628+00	f	\N	1990
-635	3H Company	group	3	петербургское хип-хоп-трио	\N	\N	1	published	Q108678976	2026-12-14 16:58:53.900628+00	f	\N	2021
-628	Second To Sun	group	3	российская пост-блэк-метал-группа	\N	\N	1	published	Q110941610	2026-12-14 16:58:53.900628+00	f	\N	2011
-665	Игра слов	group	2	\N	\N	\N	1	published	Q112977033	2026-12-14 16:58:53.900628+00	f	\N	\N
-666	Divided Island	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Divided%20Island.jpg?width=300	\N	2	published	Q112977045	2026-12-14 16:58:53.900628+00	f	\N	\N
-669	Гипнобаза	group	2	российский музыкальный дуэт из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%B8%D0%BF%D0%BD%D0%BE%D0%B1%D0%B0%D0%B7%D0%B0.jpg?width=300	\N	1	published	Q112977056	2026-12-14 16:58:53.900628+00	f	\N	\N
-667	Lurmish	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20Lurmish%2C%202024.jpg?width=300	\N	1	published	Q112977043	2026-12-14 16:58:53.900628+00	f	\N	\N
-668	Пневмослон	group	3	\N	\N	\N	2	published	Q112977052	2026-12-14 16:58:53.900628+00	f	\N	2017
-621	Азон	group	89	Российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Azon2023.jpg?width=300	\N	1	published	Q109469205	2026-12-14 16:58:53.900628+00	f	\N	2000
-640	Деревянные киты	group	90	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B8%D1%82%D1%8B%20%40%20Stereoleto%2C%20St%20Petersburg%2C%20Russia%2C%2006.07.2020%20%2850594028271%29.jpg?width=300	\N	1	published	Q105329870	2026-12-14 16:58:53.900628+00	f	\N	2015
-641	musicAeterna	group	19	музыкальный коллектив, созданный дирижёром Теодором Курентзисо	https://commons.wikimedia.org/wiki/Special:FilePath/Teodor%20Currentzis%20with%20musicAeterna%20orchestra.jpg?width=300	\N	5	published	Q105296699	2026-12-14 16:58:53.900628+00	f	\N	2004
-624	Аминь	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BC%D0%B8%D0%BD%D1%8C.%20%D0%B0%20%D0%BA%D0%BE%D1%80%D0%B6%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%BC%D0%BA%D0%BE%D0%B7%D0%BB%D0%BE%D0%B2%20%283%29.jpg?width=300	\N	1	published	Q109469216	2026-12-14 16:58:53.900628+00	f	\N	2017
-625	Имплоzия	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/IMPLOZIYA%202019.jpg?width=300	\N	1	published	Q109469426	2026-12-14 16:58:53.900628+00	f	\N	2012
-626	Kerosin	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sasharocknroll.jpg?width=300	\N	1	published	Q109469427	2026-12-14 16:58:53.900628+00	f	\N	2008
-627	Экспедиция восход	group	2	\N	\N	\N	1	published	Q109469434	2026-12-14 16:58:53.900628+00	f	\N	\N
-642	Созвездие Отрезок	group	2	Russian musical group	\N	\N	0	published	Q105341080	2026-12-14 16:58:53.900628+00	f	\N	\N
-658	VOLAC	group	92	российский музыкальный хаус-дуэт, основанный в 2013 году в Иркутске, диджеем Александром Гороховым и музыкантом Стасом Москалеевым	\N	\N	1	published	Q114164374	2026-12-14 16:58:53.900628+00	f	\N	2013
-645	Три дня дождя	group	91	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D1%80%D0%B8%20%D0%B4%D0%BD%D1%8F%20%D0%B4%D0%BE%D0%B6%D0%B4%D1%8F%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	5	published	Q109677469	2026-12-14 16:58:53.900628+00	f	\N	2019
-673	Большой детский хор ВГТРК	group	2	\N	\N	\N	1	published	Q113252625	2026-12-14 16:58:53.900628+00	f	\N	1970
-674	Ансалта	group	93	1970s Soviet Dagestan band	\N	\N	1	published	Q113136526	2026-12-14 16:58:53.900628+00	f	\N	1970
-647	Senkino	group	2	Электронная музыкальная группа	\N	\N	0	published	Q109645393	2026-12-14 16:58:53.900628+00	f	\N	2011
-648	Необарды	group	2	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Neobardy%20in%206you6.png?width=300	\N	3	published	Q109677168	2026-12-14 16:58:53.900628+00	f	\N	2020
-649	Сруб	group	19	российская пост-панк группа	\N	\N	2	published	Q110818192	2026-12-14 16:58:53.900628+00	f	\N	2013
-660	Тайпан	group	13	российская музыкальная группа	\N	\N	3	published	Q113452196	2026-12-14 16:58:53.900628+00	f	\N	2009
-680	Увула	group	3	российская инди-рок группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A3%D0%B2%D1%83%D0%BB%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D0%BB%D0%B5%D1%82%D0%BE.jpg?width=300	\N	3	published	Q115758193	2026-12-14 16:58:53.900628+00	f	\N	2015
-639	Росынька	group	24	Russian musical group	\N	\N	0	published	Q111788859	2026-12-14 16:58:53.900628+00	f	\N	\N
-623	Ultar	group	43	российская пост-блэк-метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Ultar%2024.10.2019%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0.jpg?width=300	\N	2	published	Q108915122	2026-12-14 16:58:53.900628+00	f	\N	2011
-630	Uratsakidogi	group	2	Российский музыкальный коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Ura%20session%202007.jpg?width=300	\N	2	published	Q109583526	2026-12-14 16:58:53.900628+00	f	\N	1997
-657	Бизюлька	group	2	российский музыкальный проект	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B8%D0%B7%D1%8E%D0%BB%D1%8C%D0%BA%D0%B0%20%E2%80%94%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%2C%202005%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	2	published	Q120474324	2026-12-14 16:58:53.900628+00	f	\N	\N
-656	Achtung!Babies	group	2	российский панк-рок коллектив	\N	\N	0	published	Q112124541	2026-12-14 16:58:53.900628+00	f	\N	2001
-653	FVCKN GUYS	group	2	Русская музыкальная группа	\N	\N	0	published	Q112319996	2026-12-14 16:58:53.900628+00	f	\N	2022
-654	Galibri & Mavik	group	2	российский музыкальный дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D1%80%D1%82%D0%B5%D1%82%20Galibri%26Mavik.jpg?width=300	\N	1	published	Q112675181	2026-12-14 16:58:53.900628+00	f	\N	\N
-655	EZOPOV & TRUN	group	3	Российский музыкальный дуэт, основанный в 2020 году в Санкт-Петербурге	\N	\N	2	published	Q112623747	2026-12-14 16:58:53.900628+00	f	\N	2020
-672	Анна Ворфоломеева	group	2	российская инди-поп группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BD%D0%B0%20%D0%92%D0%BE%D1%80%D1%84%D0%BE%D0%BB%D0%BE%D0%BC%D0%B5%D0%B5%D0%B2%D0%B0%2C%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%B2%20%D0%9C%D1%83%D0%BC%D0%B8%D0%B9%20%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D1%8C%20Music%20Bar%202022-04-19.jpg?width=300	\N	1	published	Q116954239	2026-12-14 16:58:53.900628+00	f	\N	\N
-671	Sonic Death	group	3	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/SonicDeath%20Yerevan.jpg?width=300	\N	1	published	Q114686403	2026-12-14 16:58:53.900628+00	f	\N	2011
-662	Melon Music	group	34	объединение тюменских рэперов, созданное в 2017 году	\N	\N	2	published	Q116695521	2026-12-14 16:58:53.900628+00	f	\N	\N
-652	Лотос	group	2	музыкальная группа	\N	\N	1	published	Q116263223	2026-12-14 16:58:53.900628+00	f	\N	\N
-681	нееет, ты что	group	93	группа из Махачкалы	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D0%B5%D0%B5%D1%82%2C%20%D1%82%D1%8B%20%D1%87%D1%82%D0%BE%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BC%D0%BE%D1%81%D1%82%D1%8B%20%282026%29%20%281%29.jpg?width=300	\N	1	published	Q121438611	2026-12-14 16:58:53.900628+00	f	\N	2020
-659	культодиночества	group	2	российская постпанк группа	\N	\N	0	published	Q116025388	2026-12-14 16:58:53.900628+00	f	\N	2019
-664	Fogh Depot	group	2	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/Fogh%20Depot%2014.jpg?width=300	\N	2	published	Q116872422	2026-12-14 16:58:53.900628+00	f	\N	\N
-689	Ломаный грош	group	50	\N	\N	\N	1	published	Q124896806	2026-12-14 16:58:53.900628+00	f	\N	\N
-690	Gauga	group	20	\N	\N	\N	1	published	Q124896782	2026-12-14 16:58:53.900628+00	f	\N	\N
-661	Пёс и группа	group	3	российская музыкальная группа	\N	\N	1	published	Q119265574	2026-12-14 16:58:53.900628+00	f	\N	2009
-691	Нуки	group	2	музыкальная группа	\N	\N	0	published	Q125570167	2026-12-14 16:58:53.900628+00	f	\N	2012
-692	Всероссийский молодежный оркестр национальных инструментов	group	3	orchestra based in Russia	https://commons.wikimedia.org/wiki/Special:FilePath/Bass-Balalayka%20artist%20solos%20on%20the%20stage%20with%20Orchestra.jpg?width=300	\N	2	published	Q124896793	2026-12-14 16:58:53.900628+00	f	\N	\N
-675	Завтраккусто	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%97%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%D0%BA%D1%83%D1%81%D1%82%D0%BE.jpg?width=300	\N	1	published	Q120277913	2026-12-14 16:58:53.900628+00	f	\N	\N
-676	Таймсквер	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%90%D0%B9%D0%9C%D0%A1%D0%9A%D0%92%D0%95%D0%A024.jpg?width=300	\N	1	published	Q120279257	2026-12-14 16:58:53.900628+00	f	\N	\N
-677	Сузунский русский народный хор	group	94	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%83%D0%B7%D1%83%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%A5%D0%BE%D1%80.jpg?width=300	\N	1	published	Q120263642	2026-12-14 16:58:53.900628+00	f	\N	\N
-678	Огнелёт	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B3%D0%BD%D0%B5%D0%BB%D1%91%D1%82.jpg?width=300	\N	1	published	Q120280260	2026-12-14 16:58:53.900628+00	f	\N	\N
-693	Обстоятельства	group	74	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%C2%AB%D0%9E%D0%B1%D1%81%D1%82%D0%BE%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0%C2%BB%2C%202023.jpg?width=300	\N	0	published	Q126378453	2026-12-14 16:58:53.900628+00	f	\N	\N
-684	Солдаты бетонной лирики	group	41	российская рэп-группа	\N	\N	1	published	Q134134242	2026-12-14 16:58:53.900628+00	f	\N	2000
-670	NANO Project	group	2	Российский музыкальный коллектив	\N	\N	2	published	Q119041176	2026-12-14 16:58:53.900628+00	f	\N	2004
-709	Тюменский филармонический оркестр	group	34	музыкальный коллектив из России	\N	\N	1	published	Q133818367	2026-12-14 16:58:53.900628+00	f	\N	2015
-712	Ay Yola	group	10	российская фолк-группа	\N	\N	12	published	Q133816094	2026-12-14 16:58:53.900628+00	f	\N	\N
-694	Возрождение	group	25	народный самодеятельный коллектив, камерный ансамбль старинной музыки. Руководитель Н.Д. Макаренко	https://commons.wikimedia.org/wiki/Special:FilePath/2023.%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20IMG%2020230205%20183451.jpg?width=300	\N	1	published	Q133796835	2026-12-14 16:58:53.900628+00	f	\N	1983
-695	Amalgama	group	3	российская хеви-метал группа	\N	\N	1	published	Q133687142	2026-12-14 16:58:53.900628+00	f	\N	2000
-696	Manapart	group	3	Armenian-Russian nu-metal band	https://commons.wikimedia.org/wiki/Special:FilePath/12photo%20general.jpg?width=300	\N	3	published	Q133721948	2026-12-14 16:58:53.900628+00	f	\N	2018
-687	Бонд с кнопкой	group	2	российская инди-фолк-группа	\N	\N	3	published	Q134562337	2026-12-14 16:58:53.900628+00	f	\N	2017
-710	Стоптайм	group	3	российская уличная музыкальная группа	\N	\N	3	published	Q136537561	2026-12-14 16:58:53.900628+00	f	\N	2025
-711	Западъ	group	32	\N	\N	\N	2	published	Q136546103	2026-12-14 16:58:53.900628+00	f	\N	\N
-682	Сувенир	group	50	ансамбль русских народных инструментов из Саратова	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C%20%C2%AB%D0%A1%D1%83%D0%B2%D0%B5%D0%BD%D0%B8%D1%80%C2%BB%20%282025%29.jpg?width=300	\N	1	published	Q135228473	2026-12-14 16:58:53.900628+00	f	\N	\N
-734	DemUnillusions	group	102	российская музыкальная группа	\N	\N	0	published	Q140000004	2026-12-14 16:58:53.900628+00	f	\N	2012
-679	Русская роговая капелла	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/2009%2C%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%BE%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D0%BB%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%86%D0%B5%D0%BD%D0%B5%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B3%D0%BE%20%D0%B7%D0%B0%D0%BB%D0%B0%20%D0%A1%D0%9F%D0%B1%20%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D0%B8.png?width=300	\N	2	published	Q131466939	2026-12-14 16:58:53.900628+00	f	\N	\N
-697	Оркестр русских народных инструментов имени Владимира Давидовича Глейхмана	group	95	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ornigleihmana.jpg?width=300	\N	1	published	Q135778086	2026-12-14 16:58:53.900628+00	f	\N	\N
-698	Внимание брусника!	group	6	российская инди-поп/поп-рок группа	\N	\N	0	published	Q135746506	2026-12-14 16:58:53.900628+00	f	\N	2020
-717	The Dawless	group	2	\N	\N	\N	1	published	Q135914036	2026-12-14 16:58:53.900628+00	f	\N	\N
-685	Lovanda	group	6	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20Lovanda.jpg?width=300	\N	1	published	Q124373315	2026-12-14 16:58:53.900628+00	f	\N	\N
-751	Лампасы	group	9	Russian musical group	\N	\N	0	published	Q138987704	2026-12-14 16:58:53.900628+00	f	\N	2002
-752	Lady-F	group	9	Russian musical group	\N	\N	0	published	Q138987805	2026-12-14 16:58:53.900628+00	f	\N	2001
-683	Жарок	group	43	российская инди-поп группа	\N	\N	2	published	Q135396208	2026-12-14 16:58:53.900628+00	f	\N	2017
-745	Necrobass	group	2	Russian musical group	\N	\N	0	published	Q141647165	2026-12-14 16:58:53.900628+00	f	\N	2000
-746	Scrambled Defuncts	group	2	Russian musical group	\N	\N	0	published	Q141647236	2026-12-14 16:58:53.900628+00	f	\N	1997
-744	Сплин	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Splean-2010-07-30.jpg?width=300	\N	21	published	Q48339	2026-12-14 16:58:53.900628+00	f	\N	1994
-760	Зелёные Рукава	group	3	российский музыкальный коллектив из Санкт-Петербурга	\N	\N	1	published	Q142440667	2026-12-14 16:58:53.900628+00	f	\N	1993
-762	астра	group	3	российская музыкальная группа	\N	\N	0	published	Q141163245	2026-12-14 16:58:53.900628+00	f	\N	2023
-763	Annodomini	group	104	российская музыкальная группа	\N	\N	0	published	Q141170796	2026-12-14 16:58:53.900628+00	f	\N	2005
-761	Мириады осколков стекла	group	60	российская рок-группа из Барнаула	\N	\N	0	published	Q141015969	2026-12-14 16:58:53.900628+00	f	\N	2024
-686	Аргымак	group	10	этно-рок-группа из Башкортостана	\N	\N	1	published	Q134711412	2026-12-14 16:58:53.900628+00	f	\N	2009
-753	Kick Chill	group	65	гараж-панк дуэт из Брянска, Россия	\N	\N	1	published	Q139120149	2026-12-14 16:58:53.900628+00	f	\N	2017
-713	Awesome	group	3	российская музыкальная группа	\N	\N	0	published	Q140471434	2026-12-14 16:58:53.900628+00	f	\N	\N
-714	Магистр	group	58	российская метал-группа	\N	\N	0	published	Q140479031	2026-12-14 16:58:53.900628+00	f	\N	1991
-749	Range of Truth	group	3	российская музыкальная группа	\N	\N	0	published	Q140665274	2026-12-14 16:58:53.900628+00	f	\N	\N
-715	Marble Carrion	group	97	российская музыкальная группа	\N	\N	0	published	Q140472468	2026-12-14 16:58:53.900628+00	f	\N	\N
-716	Bloodbeast	group	2	российская музыкальная группа	\N	\N	0	published	Q140471298	2026-12-14 16:58:53.900628+00	f	\N	\N
-755	Morokh	group	2	российская музыкальная группа	\N	\N	0	published	Q140650885	2026-12-14 16:58:53.900628+00	f	\N	2014
-699	Minuala	group	24	российская музыкальная группа	\N	\N	0	published	Q140218209	2026-12-14 16:58:53.900628+00	f	\N	2003
-743	Воля и разум	group	2	российская музыкальная группа	\N	\N	1	published	Q141451349	2026-12-14 16:58:53.900628+00	f	\N	2023
-700	C.H.R.O.M.E	group	29	российская музыкальная группа	\N	\N	0	published	Q140218203	2026-12-14 16:58:53.900628+00	f	\N	2014
-701	Arsafes	group	2	российская музыкальная группа из одного человека	\N	\N	0	published	Q140218201	2026-12-14 16:58:53.900628+00	f	\N	2009
-702	Grailight	group	2	российская музыкальная группа	\N	\N	0	published	Q140218207	2026-12-14 16:58:53.900628+00	f	\N	2013
-703	Autumnal Discord	group	2	российская музыкальная группа	\N	\N	0	published	Q140218210	2026-12-14 16:58:53.900628+00	f	\N	1995
-704	Irritert	group	2	российская музыкальная группа	\N	\N	0	published	Q140218208	2026-12-14 16:58:53.900628+00	f	\N	2023
-705	Hellrune	group	2	российская музыкальная группа из одного человека	\N	\N	0	published	Q140223775	2026-12-14 16:58:53.900628+00	f	\N	2017
-706	Dogstone	group	86	российская музыкальная группа	\N	\N	0	published	Q140218206	2026-12-14 16:58:53.900628+00	f	\N	2009
-707	Ad Nihil	group	96	российская музыкальная группа	\N	\N	0	published	Q140218200	2026-12-14 16:58:53.900628+00	f	\N	2017
-726	Voroth	group	101	российская музыкальная группа	\N	\N	0	published	Q140000022	2026-12-14 16:58:53.900628+00	f	\N	2017
-708	Midnight Passage	group	4	Российская пост-панк / колдвейв группа	\N	\N	0	published	Q139381151	2026-12-14 16:58:53.900628+00	f	\N	2020
-727	Gherzen	group	41	российская музыкальная группа	\N	\N	0	published	Q140000010	2026-12-14 16:58:53.900628+00	f	\N	2014
-728	End of Eternity	group	42	российская музыкальная группа	\N	\N	0	published	Q140000008	2026-12-14 16:58:53.900628+00	f	\N	2017
-729	Bestiality Business	group	10	российская музыкальная группа	\N	\N	0	published	Q139999999	2026-12-14 16:58:53.900628+00	f	\N	2011
-732	Elderwind	group	6	российская музыкальная группа	\N	\N	0	published	Q140042230	2026-12-14 16:58:53.900628+00	f	\N	2009
-733	Eisflammen	group	6	российская музыкальная группа	\N	\N	0	published	Q140042231	2026-12-14 16:58:53.900628+00	f	\N	2013
-735	HxDxYxF	group	2	российская музыкальная группа	\N	\N	0	published	Q140000014	2026-12-14 16:58:53.900628+00	f	\N	2024
-736	L’Homme Absurde	group	2	российская музыкальная группа	\N	\N	1	published	Q140000016	2026-12-14 16:58:53.900628+00	f	\N	2015
-737	Боянов Гимн	group	2	российская музыкальная группа	\N	\N	0	published	Q140000024	2026-12-14 16:58:53.900628+00	f	\N	2003
-739	Necrogenesis	group	45	российская музыкальная группа	\N	\N	0	published	Q140000018	2026-12-14 16:58:53.900628+00	f	\N	1994
-740	Corroded Realms	group	3	российская музыкальная группа	\N	\N	0	published	Q140000002	2026-12-14 16:58:53.900628+00	f	\N	2012
-741	Septory	group	3	российская музыкальная группа	\N	\N	0	published	Q140000006	2026-12-14 16:58:53.900628+00	f	\N	2003
-742	Gerzolth	group	103	российская музыкальная группа	\N	\N	0	published	Q140000012	2026-12-14 16:58:53.900628+00	f	\N	2021
-738	Grima	group	43	российская атмосферик-блэк-метал-группа из Красноярска	https://commons.wikimedia.org/wiki/Special:FilePath/Grima%20Dark%20Troll%202025%2001.jpg?width=300	\N	4	published	Q140422316	2026-12-14 16:58:53.900628+00	f	\N	2014
-750	GroTTesque	group	4	российская музыкальная группа	\N	\N	0	published	Q138840389	2026-12-14 16:58:53.900628+00	f	\N	2013
-722	МУТЬ	group	2	российская альтернативная рок-группа	\N	\N	0	published	Q142133128	2026-12-14 16:58:53.900628+00	f	\N	\N
-730	Moratory	group	3	Russian musical group	\N	\N	0	published	Q142211580	2026-12-14 16:58:53.900628+00	f	\N	2011
-731	Trna	group	3	Russian musical group	\N	\N	0	published	Q142248895	2026-12-14 16:58:53.900628+00	f	\N	2014
-754	Is	group	24	российская музыкальная группа из одного человека	\N	\N	0	published	Q138848581	2026-12-14 16:58:53.900628+00	f	\N	2014
-756	Gilead	group	34	российская музыкальная группа	\N	\N	0	published	Q142189699	2026-12-14 16:58:53.900628+00	f	\N	2011
-718	Ethir Anduin	group	98	российская музыкальная группа	\N	\N	0	published	Q140129937	2026-12-14 16:58:53.900628+00	f	\N	2006
-757	Автоспорт	group	2	российская музыкальная группа из Москвы	\N	\N	1	published	Q142394299	2026-12-14 16:58:53.900628+00	f	\N	2017
-758	Кузнецкий сквад	group	2	московский молодёжный хип-хоп-коллектив	\N	\N	1	published	Q142394335	2026-12-14 16:58:53.900628+00	f	\N	2016
-719	7 H.Target	group	9	российская музыкальная группа	\N	\N	0	published	Q140129936	2026-12-14 16:58:53.900628+00	f	\N	2005
-720	Strontium	group	3	российская музыкальная группа	\N	\N	0	published	Q140129939	2026-12-14 16:58:53.900628+00	f	\N	2011
-759	Хор Русской Армии	group	3	вокальный коллектив из Санкт-Петербурга, основан в 2013 году	\N	\N	0	published	Q142341783	2026-12-14 16:58:53.900628+00	f	\N	2013
-766	Jagga Ngulu	group	33	российская музыкальная группа из Архангельска	\N	\N	0	published	Q142263120	2026-12-14 16:58:53.900628+00	f	\N	\N
-767	Эстремадура	group	33	российская рок-группа из Архангельска	\N	\N	0	published	Q142263257	2026-12-14 16:58:53.900628+00	f	\N	1995
-768	Аутодафе	group	33	архангельская рок-группа (хард-н-хэви), основана в 1983 году	\N	\N	0	published	Q142263357	2026-12-14 16:58:53.900628+00	f	\N	1983
-769	Святая Луиза	group	33	архангельская хард-рок-группа 1980-х	\N	\N	0	published	Q142263630	2026-12-14 16:58:53.900628+00	f	\N	\N
-770	Сцена	group	33	архангельская рок-группа 1980-х (альбом «Сезон дождей»)	\N	\N	0	published	Q142263631	2026-12-14 16:58:53.900628+00	f	\N	\N
-771	Блюз-инспектор	group	33	архангельская джаз-рок-группа 1980-х	\N	\N	0	published	Q142263634	2026-12-14 16:58:53.900628+00	f	\N	\N
-772	Нокаут	group	33	архангельская хард-рок-группа 1980-х	\N	\N	0	published	Q142263632	2026-12-14 16:58:53.900628+00	f	\N	\N
-773	Равелин	group	33	архангельская рок-группа конца 1980-х, возникла из распада «Нокаута»	\N	\N	0	published	Q142263633	2026-12-14 16:58:53.900628+00	f	\N	\N
-774	Запасной выход	group	33	архангельская рок-группа 1980-х	\N	\N	0	published	Q142263638	2026-12-14 16:58:53.900628+00	f	\N	\N
-775	Лаборатория	group	33	архангельская рок-группа 1980-х	\N	\N	0	published	Q142263636	2026-12-14 16:58:53.900628+00	f	\N	\N
-776	Время Х	group	33	архангельская рок-группа конца 1980-х	\N	\N	0	published	Q142263637	2026-12-14 16:58:53.900628+00	f	\N	\N
-777	Менестрели	group	106	северодвинская нововолновая группа 1980-х	\N	\N	0	published	Q142263639	2026-12-14 16:58:53.900628+00	f	\N	\N
-721	Sula Fray	group	99	российская музыкальная группа	\N	\N	0	published	Q138745056	2026-12-14 16:58:53.900628+00	f	\N	2018
-723	Into the Fray	group	2	российская музыкальная группа	\N	\N	0	published	Q138745505	2026-12-14 16:58:53.900628+00	f	\N	2020
-724	Saphath	group	100	российская музыкальная группа	\N	\N	0	published	Q138634446	2026-12-14 16:58:53.900628+00	f	\N	2019
-688	PALC	group	2	Российская мультижанровая группа	\N	\N	1	published	Q134776185	2026-12-14 16:58:53.900628+00	f	\N	\N
-747	Reka	group	2	российская метал-группа	\N	\N	0	published	Q139915018	2026-12-14 16:58:53.900628+00	f	\N	2007
-725	Владимир	group	71	российская музыкальная группа	\N	\N	0	published	Q138637294	2026-12-14 16:58:53.900628+00	f	\N	2012
-748	Волшебная Гора	group	65	«Волше́бная Гора́» — российская панк-рок-группа из Брянска, существовавшая с 1997 по 2000 год.	https://commons.wikimedia.org/wiki/Special:FilePath/Volshebnaya%20Gora%20rock%20band%20in%201998.jpg?width=300	\N	1	published	Q139935677	2026-12-14 16:58:53.900628+00	f	\N	1997
-810	Тимати	person	2	российский рэп-исполнитель и предприниматель	https://commons.wikimedia.org/wiki/Special:FilePath/Concert%20%C2%ABCrimean%20spring.%20Five%20years%20in%20his%20native%20Harbor%C2%BB%2048%20%28cropped%29.jpg?width=300	\N	32	published	Q176846	2026-12-14 16:58:55.79084+00	f	\N	1998
-811	Николай Басков	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%91%D0%B0%D1%81%D0%BA%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9%20%D0%9B%D0%B5%D0%BF%D1%81%20%D1%81%D0%BE%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%29%20%28cropped%29.jpg?width=300	\N	36	published	Q194917	2026-12-14 16:58:55.79084+00	f	\N	2000
-824	Михаил Константинович Щербаков	person	1	русский поэт, автор и исполнитель песен	https://commons.wikimedia.org/wiki/Special:FilePath/MikhailScherbakov.jpg?width=300	\N	8	published	Q179540	2026-12-14 16:58:55.79084+00	f	\N	1978
-813	Пётр Андреевич Налич	person	2	российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%91%D1%82%D1%80%20%D0%9D%D0%B0%D0%BB%D0%B8%D1%87%209.jpg?width=300	\N	38	published	Q313217	2026-12-14 16:58:55.79084+00	f	\N	2007
-789	Ева Ривас	person	12	российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/Eva%20Rivas%20ESC%202010%20conference.jpg?width=300	\N	41	published	Q235880	2026-12-14 16:58:55.79084+00	f	\N	1994
-807	Анна Семенович	person	6	российская фигуристка, актриса, телеведущая и эстрадная певица; бывшая солистка группы «Блестящие»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BD%D0%B0%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202023%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	25	published	Q274362	2026-12-14 16:58:55.79084+00	f	\N	1995
-812	Кристина Орбакайте	person	2	советская и российская певица, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Kristina%20Orbakaite.jpg?width=300	\N	28	published	Q285330	2026-12-14 16:58:55.79084+00	f	\N	1983
-800	Андрей Косинский	person	3	советский и российский музыкант, композитор, певец	https://commons.wikimedia.org/wiki/Special:FilePath/Kosinskijj-afisha.jpg?width=300	\N	2	published	Q502155	2026-12-14 16:58:55.79084+00	f	\N	\N
-814	Леонид Агутин	person	2	советский и российский певец, поэт-песенник, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Putin%20at%20award%20ceremonies%20%282018-11-27%29%2046%20%28cropped%29.jpg?width=300	\N	19	published	Q337404	2026-12-14 16:58:55.79084+00	f	\N	1991
-794	Валерий Миладович Сюткин	person	2	советский и российский певец и музыкант, композитор. Заслуженный артист России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D0%B9%20%D0%A1%D1%8E%D1%82%D0%BA%D0%B8%D0%BD.%20%C2%AB%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C%20%D0%94%D0%B6%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%81%D0%B5%D0%B7%D0%BE%D0%BD%D1%8B%C2%BB.%2007.07.2019%20%28cropped%29.jpg?width=300	\N	10	published	Q504515	2026-12-14 16:58:55.79084+00	f	\N	1982
-795	Слава	person	2	российская певица, актриса и модель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BB%D0%B0%D0%B2%D0%B0%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202023%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	16	published	Q512027	2026-12-14 16:58:55.79084+00	f	\N	2001
-796	Елена Кипер	person	2	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/Lena%20Kiper.jpg?width=300	\N	5	published	Q512046	2026-12-14 16:58:55.79084+00	f	\N	\N
-797	Инна Желанная	person	2	российская фолк-рок певица	https://commons.wikimedia.org/wiki/Special:FilePath/Inna%20Zhelannaya%20at%20Bod%C3%B8%20Jazz%20Open%202014.jpg?width=300	\N	8	published	Q516306	2026-12-14 16:58:55.79084+00	f	\N	1989
-819	Алексей Воробьёв	person	67	российский музыкант, актёр, режиссёр	https://commons.wikimedia.org/wiki/Special:FilePath/Alex%20Sparrow%2004-11%20RN%20MOW.jpg?width=300	\N	39	published	Q315181	2026-12-14 16:58:55.79084+00	f	\N	2006
-821	Ирина Аллегрова	person	12	советская и российская эстрадная певица, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Allegrova.jpeg?width=300	\N	25	published	Q467737	2026-12-14 16:58:55.79084+00	f	\N	1970
-825	Анастасия Сергеевна Задорожная	person	125	российская актриса и певица	https://commons.wikimedia.org/wiki/Special:FilePath/Nastya%20Zadorozhnaya.jpg?width=300	\N	18	published	Q487157	2026-12-14 16:58:55.79084+00	f	\N	1996
-805	Макка Умаровна Сагаипова	person	5	российская певица	\N	\N	18	published	Q467048	2026-12-14 16:58:55.79084+00	f	\N	2003
-806	Митя Фомин	person	19	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%82%D1%8F%20%D0%A4%D0%BE%D0%BC%D0%B8%D0%BD%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%201%29%20%28cropped%29.jpg?width=300	\N	10	published	Q388292	2026-12-14 16:58:55.79084+00	f	\N	1998
-808	Julia Neigel	person	60	German singer	https://commons.wikimedia.org/wiki/Special:FilePath/Julia%20Neigel%20Mannheim.JPG?width=300	\N	8	published	Q443384	2026-12-14 16:58:55.79084+00	f	\N	1988
-815	Сергей Лазарев	person	2	российский певец, актёр и телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/ESC2016%20-%20Russia%20Meet%20%26%20Greet%2008%20%28crop%29.jpg?width=300	\N	51	published	Q381884	2026-12-14 16:58:55.79084+00	f	\N	2001
-816	Светлана Андреевна Светикова	person	2	российская актриса, артистка мюзиклов, певица	\N	\N	5	published	Q442792	2026-12-14 16:58:55.79084+00	f	\N	1987
-817	Анита Сергеевна Цой	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B8%D1%82%D0%B0%20%D0%A6%D0%BE%D0%B9.jpg?width=300	\N	19	published	Q461151	2026-12-14 16:58:55.79084+00	f	\N	1996
-818	Мария Кац	person	2	русская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%B8%D1%8F%20%D0%9B%D1%8C%D0%B2%D0%BE%D0%B2%D0%BD%D0%B0%20%D0%9A%D0%B0%D1%86.jpg?width=300	\N	26	published	Q464199	2026-12-14 16:58:55.79084+00	f	\N	1989
-820	Юлия Савичева	person	36	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Yulia%20Savicheva%20%28Jul%202024%29.png?width=300	\N	39	published	Q466411	2026-12-14 16:58:55.79084+00	f	\N	2003
-822	Иван Андреевич Ургант	person	3	российский актёр, теле- и радиоведущий, певец, музыкант, писатель, композитор, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%202019.%20%D0%92%D0%B5%D0%B4%D1%83%D1%89%D0%B8%D0%B5%20%D0%98%D0%B2%D0%B0%D0%BD%20%D0%A3%D1%80%D0%B3%D0%B0%D0%BD%D1%82%20%D0%B8%20%D0%94%D0%B0%D1%88%D0%B0%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B0%20%28cropped%29.jpg?width=300	\N	35	published	Q442830	2026-12-14 16:58:55.79084+00	f	\N	1999
-823	Татьяна Буланова	person	3	советская и российская эстрадная певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Tatiana%20Bulanova%20in%202013.jpg?width=300	\N	17	published	Q467118	2026-12-14 16:58:55.79084+00	f	\N	1990
-793	Юрий Лоза	person	6	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/LozaY.jpg?width=300	\N	8	published	Q656551	2026-12-14 16:58:55.79084+00	f	\N	1977
-893	Игорь Пресняков	person	2	советский и российский гитарист-виртуоз, аранжировщик	\N	\N	20	published	Q715626	2026-12-14 16:58:55.79084+00	f	\N	2007
-894	Саша	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Sasha%20Gradiva.jpg?width=300	\N	7	published	Q746172	2026-12-14 16:58:55.79084+00	f	\N	1999
-922	Ольга Орлова	person	2	российская эстрадная певица, актриса, автор песен, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Orlova%20Olga.jpg?width=300	\N	12	published	Q1048435	2026-12-14 16:58:55.79084+00	f	\N	1994
-802	Игорь Вячеславович Растеряев	person	3	российский актёр театра и кино, автор и исполнитель песен	https://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Rasteryaev%202015.jpg?width=300	\N	5	published	Q658320	2026-12-14 16:58:55.79084+00	f	\N	\N
-803	Александр Яковлевич Розенбаум	person	3	советский и российский автор-исполнитель и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Rosenbaum%20%282022-05-27%29%2001.jpg?width=300	\N	19	published	Q663116	2026-12-14 16:58:55.79084+00	f	\N	1968
-924	Сергей Владимирович Шнуров	person	3	российский рок-музыкант, киноактёр, телеведущий, художник и общественный деятель. Лидер групп «Ленинград» и «Рубль».	https://commons.wikimedia.org/wiki/Special:FilePath/Sergei%20Shnurov.jpg?width=300	\N	23	published	Q921496	2026-12-14 16:58:55.79084+00	f	\N	1990
-925	Зара	person	3	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Zara%20face%20bw%202016.jpg?width=300	\N	28	published	Q946406	2026-12-14 16:58:55.79084+00	f	\N	1997
-828	Нина Аркадьевна Шацкая	person	52	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Nina%20Shatskaya%20in%20concert%20%282008%29.jpg?width=300	\N	10	published	Q3742671	2026-12-14 16:58:55.79084+00	f	\N	1999
-873	Ольга Серябкина	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Olga%20Seryabkina%2005.jpg?width=300	\N	21	published	Q3320764	2026-12-14 16:58:55.79084+00	f	\N	2004
-874	Татьяна Борисовна Найник	person	3	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%9D%D0%B0%D0%B9%D0%BD%D0%B8%D0%BA.jpg?width=300	\N	10	published	Q3516051	2026-12-14 16:58:55.79084+00	f	\N	1996
-841	Тимур Тахирович Батрутдинов	person	136	российский комедийный актёр и телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Batrutdinov%20Timur.jpg?width=300	\N	11	published	Q4079472	2026-12-14 16:58:55.79084+00	f	\N	2003
-885	Анастасия Карпова	person	158	певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anastasia%20Karpova.jpg?width=300	\N	12	published	Q3399600	2026-12-14 16:58:55.79084+00	f	\N	2009
-889	Александр Георгиевич Васильев	person	3	советский и российский музыкант, поэт, композитор, автор и исполнитель песен, лидер группы Сплин	https://commons.wikimedia.org/wiki/Special:FilePath/Aleksander%20Vasil%27ev%20KSK%20Express.jpg?width=300	\N	10	published	Q1958810	2026-12-14 16:58:55.79084+00	f	\N	1986
-920	Екатерина Дмитриевна Рябова	person	173	певица, представительница России на «Детском конкурсе песни Евровидение в 2009» и «Детском конкурсе песни Евровидение в 2011»	https://commons.wikimedia.org/wiki/Special:FilePath/Katya%20Rybova%20at%20JESC%202011.jpg?width=300	\N	21	published	Q972840	2026-12-14 16:58:55.79084+00	f	\N	2007
-798	Псой Короленко	person	2	автор и исполнитель песен, перформансист, филолог (кандидат филологических наук), журналист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%81%D0%BE%D0%B9%20%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%BD%D0%BA%D0%BE.JPG?width=300	\N	11	published	Q540803	2026-12-14 16:58:55.79084+00	f	\N	\N
-878	Варвара	person	156	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D1%80%D0%B2%D0%B0%D1%80%D0%B0%20WIKI.png?width=300	\N	10	published	Q1130763	2026-12-14 16:58:55.79084+00	f	\N	2000
-892	Пелагея	person	19	российская певица, исполняющая русские и казачьи народные песни, романсы и авторские сочинения	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%9A%D1%80%D0%BE%D0%BA%D1%83%D1%81%20%D1%81%D0%B8%D1%82%D0%B8%20P0716v.jpg?width=300	\N	25	published	Q1593089	2026-12-14 16:58:55.79084+00	f	\N	1997
-895	Елена Владимировна Ваенга	person	102	российская эстрадная певица, автор и композитор песен, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Elena%20Vaenga%20at%20Laima%20Rendez%20Vous%20Jurmala%202017%20%28cropped%29.jpg?width=300	\N	24	published	Q1626575	2026-12-14 16:58:55.79084+00	f	\N	1996
-923	Елена Темникова	person	36	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Elena%20Temnikova%20%28cropped%29.jpg?width=300	\N	23	published	Q973066	2026-12-14 16:58:55.79084+00	f	\N	2002
-791	Илья Игоревич Лагутенко	person	2	российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Ilya%20Lagutenko%20%40%20Park%20Live%20%28cropped%29.JPG?width=300	\N	13	published	Q1658597	2026-12-14 16:58:55.79084+00	f	\N	1983
-896	Вячеслав Геннадьевич Бутусов	person	43	советский и российский рок-музыкант, певец, актёр, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Viacheslav%20Butusov%20Nautilius%20Pompilius%20butusov-15-50%20by%20Alexey%20Nikishin.jpg?width=300	\N	17	published	Q1862092	2026-12-14 16:58:55.79084+00	f	\N	1978
-897	Константин Евгеньевич Кинчев	person	2	советский и российский поэт, композитор, музыкант, лидер российской рок-группы группы «Алиса»	https://commons.wikimedia.org/wiki/Special:FilePath/Alisa%20autographs3%20%282%29.jpg?width=300	\N	12	published	Q1958166	2026-12-14 16:58:55.79084+00	f	\N	1974
-804	Стас Пьеха	person	3	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%82%D0%B0%D1%81%20%D0%9F%D1%8C%D0%B5%D1%85%D0%B0.jpg?width=300	\N	16	published	Q1340169	2026-12-14 16:58:55.79084+00	f	\N	2004
-870	Максим Фадеев	person	36	российский музыкальный продюсер, композитор, режиссёр, автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%20%D0%A4%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2%20%28cropped%29.jpg?width=300	\N	22	published	Q2393147	2026-12-14 16:58:55.79084+00	f	\N	1993
-871	Татьяна Котова	person	12	российская певица, актриса, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%9A%D0%BE%D1%82%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	27	published	Q2395728	2026-12-14 16:58:55.79084+00	f	\N	2008
-877	Натали	person	155	советская и российская певица, композитор, автор песен, актриса и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B8%D1%86%D0%B0%20%D0%9D%D0%B0%D1%82%D0%B0%D0%BB%D0%B8%20%28%D0%9D%D0%B0%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%20%D0%A0%D1%83%D0%B4%D0%B8%D0%BD%D0%B0%29.png?width=300	\N	16	published	Q2392017	2026-12-14 16:58:55.79084+00	f	\N	1990
-887	Владимир Кузьмин	person	2	советский и российский поп-рок-музыкант, народный артист Российской Федерации	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%83%D0%B7%D1%8C%D0%BC%D0%B8%D0%BD-%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%2021-10-12%20cr.jpg?width=300	\N	14	published	Q2380843	2026-12-14 16:58:55.79084+00	f	\N	1977
-926	Армен Григорян	person	2	советский и российский рок-музыкант, гитарист, автор песен, лидер рок-группы «Крематорий»	https://commons.wikimedia.org/wiki/Special:FilePath/Armen%20Grigoryan%20Krematoriy%20armen%203-2%21%20by%20Alexey%20Nikishin.jpg?width=300	\N	13	published	Q2472160	2026-12-14 16:58:55.79084+00	f	\N	1974
-927	Валерия Козлова	person	2	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Valeria%20Kozlova.jpg?width=300	\N	9	published	Q2502323	2026-12-14 16:58:55.79084+00	f	\N	2005
-890	Светлана Яковлевна Сурганова	person	3	российский музыкант, поэт и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Swetlana%20Surganowa.jpg?width=300	\N	11	published	Q1967070	2026-12-14 16:58:55.79084+00	f	\N	1983
-891	Николай Иванович Носков	person	159	советский и российский музыкант, певец, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%9D%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%20%D0%B2%202009%20%284%29.jpg?width=300	\N	78	published	Q1978163	2026-12-14 16:58:55.79084+00	f	\N	1981
-792	Ирина Салтыкова	person	114	советская и российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B0%D0%BB%D1%82%D1%8B%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%98%D1%80%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	9	published	Q1527800	2026-12-14 16:58:55.79084+00	f	\N	1988
-919	Альберт Кувезин	person	91	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Albert%20Kuvezin%2001.jpg?width=300	\N	11	published	Q2343970	2026-12-14 16:58:55.79084+00	f	\N	\N
-853	Катя Лель	person	142	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Katya%20Lel%20%28Sep%202024%29.png?width=300	\N	17	published	Q2028602	2026-12-14 16:58:55.79084+00	f	\N	1994
-860	Юлия Дмитриевна Чичерина	person	6	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/2015-04-24.%20%D0%94%D0%B5%D0%BD%D1%8C%20%D1%81%D0%BE%D0%BB%D0%B8%D0%B4%D0%B0%D1%80%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BC%D0%BE%D0%BB%D0%BE%D0%B4%D1%91%D0%B6%D0%B8%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%20406%20.jpg?width=300	\N	14	published	Q2024466	2026-12-14 16:58:55.79084+00	f	\N	1997
-898	Ирина Богушевская	person	2	российская певица, поэтесса, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D1%80%D0%B8%D0%BD%D0%B0%20%D0%91%D0%BE%D0%B3%D1%83%D1%88%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F.JPG?width=300	\N	6	published	Q1973856	2026-12-14 16:58:55.79084+00	f	\N	1997
-842	Марина Владимировна Девятова	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Marina%20Devyatova%20in%20Vitebsk.jpg?width=300	\N	15	published	Q2047105	2026-12-14 16:58:55.79084+00	f	\N	\N
-899	Маша Распутина	person	162	российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/Rasputina.jpg?width=300	\N	19	published	Q1972287	2026-12-14 16:58:55.79084+00	f	\N	1989
-827	Алевтина Геннадьевна Леонтьева	person	19	российская певица, диктор, психолог, филолог, актриса театра и кино	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%B2%D1%82%D0%B8%D0%BD%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D1%82%D1%8C%D0%B5%D0%B2%D0%B0.jpg?width=300	\N	5	published	Q4060768	2026-12-14 16:58:55.79084+00	f	\N	\N
-900	Дина Фагимовна Гарипова	person	163	российская певица татарского происхождения, заслуженная артистка Татарстана, участница Евровидения 2013	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B8%D0%BD%D0%B0%20%D0%93%D0%B0%D1%80%D0%B8%D0%BF%D0%BE%D0%B2%D0%B0%20%D0%BD%D0%B0%20%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%20Teens%202017.jpg?width=300	\N	47	published	Q2112976	2026-12-14 16:58:55.79084+00	f	\N	1999
-886	Наталья «Хелависа» О’Шей	person	2	автор песен, музыкант, вокалистка и лидер музыкальных групп «Мельница», «Clann Lir», «Romanesque»	https://commons.wikimedia.org/wiki/Special:FilePath/Helavisa5.jpg?width=300	\N	10	published	Q2378234	2026-12-14 16:58:55.79084+00	f	\N	1996
-901	Игорь Николаев	person	164	советский и российский музыкант и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Nikolaev%20.jpg?width=300	\N	17	published	Q1974797	2026-12-14 16:58:55.79084+00	f	\N	1980
-867	Луара Айрапетян	person	76	Молодой талант	https://commons.wikimedia.org/wiki/Special:FilePath/RIAN%20archive%20323354%20Russia%27s%20Lara%2C%2010%2C%20won%20the%20Grand%20Prix%20and%20the%20Lira%20special%20prize%20during%20the%20Sixth%20Children%27s%20International%20Music%20Contest%20Vitebsk-2008%2C%20part%20of%20the%20Slavyansky%20Bazar%20Music%20festival%20in%20Vitebsk.jpg?width=300	\N	14	published	Q2200262	2026-12-14 16:58:55.79084+00	f	\N	2004
-845	Павел Алексеевич Воля	person	44	российский эстрадный артист разговорного жанра, телеведущий, киноактёр, резидент Comedy Club, поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Pavel%20Volya.jpg?width=300	\N	21	published	Q2064926	2026-12-14 16:58:55.79084+00	f	\N	\N
-930	Елизавета Дрозд	person	43	российская певица	\N	\N	5	published	Q3041373	2026-12-14 16:58:55.79084+00	f	\N	\N
-933	Олег Михайлович Газманов	person	175	советский и российский эстрадный певец, композитор и поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Urban%20Morphogenesis%202019%20Fest%2009%20%28cropped%29.jpg?width=300	\N	28	published	Q2994183	2026-12-14 16:58:55.79084+00	f	\N	1991
-917	Оксана Александровна Почепа	person	12	российская певица, актриса, радиоведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Oxana%20Pochepa.jpg?width=300	\N	15	published	Q2595507	2026-12-14 16:58:55.79084+00	f	\N	\N
-875	Гузель Уразова	person	153	Russian singer and musician	\N	\N	5	published	Q1990458	2026-12-14 16:58:55.79084+00	f	\N	\N
-940	Михаэль Драу	person	26	российский вокалист, автор песен и писатель	https://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Drau.jpg?width=300	\N	3	published	Q3000313	2026-12-14 16:58:55.79084+00	f	\N	\N
-879	Меседа Абдулларисовна Багаудинова	person	5	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B5%D1%81%D0%B5%D0%B4%D0%B0%20%D0%91%D0%B0%D0%B3%D0%B0%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	12	published	Q2011324	2026-12-14 16:58:55.79084+00	f	\N	2007
-880	Алексей Гоман	person	90	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BE%D0%BC%D0%B0%D0%BD%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9.jpg?width=300	\N	11	published	Q1987176	2026-12-14 16:58:55.79084+00	f	\N	2003
-799	Сергей Николаевич Старостин	person	116	советский и российский этнограф, певец, автор песен, музыкальный продюсер и телеведущий; собиратель и исполнитель русского фольклора	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Starostin%2001.jpg?width=300	\N	6	published	Q1451229	2026-12-14 16:58:55.79084+00	f	\N	1977
-881	Альбина Борисовна Джанабаева	person	16	российская певица, актриса и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D1%8C%D0%B1%D0%B8%D0%BD%D0%B0%20%D0%94%D0%B6%D0%B0%D0%BD%D0%B0%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0.jpg?width=300	\N	14	published	Q1980070	2026-12-14 16:58:55.79084+00	f	\N	1998
-883	Гарик Сукачёв	person	2	советский и российский рок-музыкант, поэт, композитор и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%B0%D1%80%D0%B8%D0%BA%20%D0%A1%D1%83%D0%BA%D0%B0%D1%87%D1%91%D0%B2%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%206%20%D0%B8%D1%8E%D0%BD%D1%8F%202010%20%D0%B3%D0%BE%D0%B4%D0%B0%20009.JPG?width=300	\N	16	published	Q1981460	2026-12-14 16:58:55.79084+00	f	\N	1977
-884	Дмитрий Юрьевич Маликов	person	2	советский и российский композитор, пианист, певец, актёр, продюсер и телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitriy%20Malikov%20at%20Slavianski%20Bazaar%202015%20%28cropped%29.jpg?width=300	\N	18	published	Q1989101	2026-12-14 16:58:55.79084+00	f	\N	1986
-864	Ольга Арефьева	person	149	российская певица, музыкант, поэтесса, создательница и лидер группы «Ковчег»	https://commons.wikimedia.org/wiki/Special:FilePath/Olga%20Arefieva%202007.jpg?width=300	\N	8	published	Q2756671	2026-12-14 16:58:55.79084+00	f	\N	1985
-928	Валерий Александрович Кипелов	person	2	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D0%B9%20%D0%9A%D0%B8%D0%BF%D0%B5%D0%BB%D0%BE%D0%B2%20%D0%B2%20%D0%A1%D0%B8%D0%BC%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D0%B5%2C%202018%20%28cropped%29.jpg?width=300	\N	15	published	Q2620486	2026-12-14 16:58:55.79084+00	f	\N	1979
-888	Марина Лизоркина	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%B8%D0%BD%D0%B0%20%D0%9B%D0%B8%D0%B7%D0%BE%D1%80%D0%BA%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	16	published	Q2660446	2026-12-14 16:58:55.79084+00	f	\N	2004
-931	Александр Пушной	person	19	российский музыкант, телеведущий, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9F%D1%83%D1%88%D0%BD%D0%BE%D0%B9%20%26%20the%20band%2002.jpg?width=300	\N	7	published	Q3920968	2026-12-14 16:58:55.79084+00	f	\N	\N
-847	Вадим Байков	person	16	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%B4%D0%B8%D0%BC%20%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D0%B4%D0%B8%D0%B5%D0%B2%D0%B8%D1%87%20%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%20%28Vadim%20Gennadiyevich%20Baykov%29.jpg?width=300	\N	5	published	Q4075577	2026-12-14 16:58:55.79084+00	f	\N	\N
-848	Надежда Бабкина	person	141	советская и российская народная и эстрадная певица	https://commons.wikimedia.org/wiki/Special:FilePath/BabkinaNG2012.jpg?width=300	\N	16	published	Q4074462	2026-12-14 16:58:55.79084+00	f	\N	\N
-849	Mujuice	person	2	российский электронный музыкант, диджей, продюсер и исполнитель	\N	\N	4	published	Q4044629	2026-12-14 16:58:55.79084+00	f	\N	2004
-850	ST	person	2	Российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/ST%20%28%D1%80%D1%8D%D0%BF%D0%B5%D1%80%29%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	7	published	Q4048911	2026-12-14 16:58:55.79084+00	f	\N	2006
-851	Senmuth	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Senmuth-av.jpg?width=300	\N	2	published	Q4049289	2026-12-14 16:58:55.79084+00	f	\N	1996
-832	Юлия Беретта	person	2	российская певица и актриса, автор песен, бывшая участница группы «Стрелки»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B5%D1%80%D0%B5%D1%82%D1%82%D0%B0%20%D0%AE%D0%BB%D0%B8%D1%8F.jpg?width=300	\N	5	published	Q4084840	2026-12-14 16:58:55.79084+00	f	\N	1997
-964	Владимир Воленко	person	2	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%92%D0%BE%D0%BB%D0%B5%D0%BD%D0%BA%20%D0%95%D1%81%D1%82%D1%8C%20%D0%BE%20%D1%87%D1%91%D0%BC%20%D0%BF%D0%BE%D0%B4%D1%83%D0%BC%D0%B0%D1%82%D1%8C%202000.jpg?width=300	\N	2	published	Q4123081	2026-12-14 16:58:55.79084+00	f	\N	\N
-833	Владимир Асимов	person	129	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%90%D1%81%D0%B8%D0%BC%D0%BE%D0%B2%20%D0%9D%D0%B0%D0%9D%D0%B0.jpg?width=300	\N	2	published	Q4071242	2026-12-14 16:58:55.79084+00	f	\N	\N
-834	Григорий Безуглый	person	130	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B5%D0%B7%D1%83%D0%B3%D0%BB%D1%8B%D0%B9%20%D0%B8%20%D0%9C%D0%BE%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	2	published	Q4081045	2026-12-14 16:58:55.79084+00	f	\N	\N
-855	Баста	person	12	российский музыкант, телерадиоведущий, актёр, сценарист, режиссёр и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B0%D1%81%D1%82%D0%B0%20%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%28cropped%29.jpg?width=300	\N	22	published	Q3986754	2026-12-14 16:58:55.79084+00	f	\N	1997
-970	Сергей Иванович Войтенко	person	184	российский музыкант, основатель дуэта «Баян Микс»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%20%D0%92%D0%BE%D0%B9%D1%82%D0%B5%D0%BD%D0%BA%D0%BE%20%28cropped%29.jpg?width=300	\N	2	published	Q4122752	2026-12-14 16:58:55.79084+00	f	\N	1993
-836	Александра Алмазова	person	3	Russian singer	\N	\N	3	published	Q4062731	2026-12-14 16:58:55.79084+00	f	\N	\N
-974	Алексей Фёдорович Вишня	person	3	советский и российский рок-музыкант, поэт и звукорежиссёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%92%D0%B8%D1%88%D0%BD%D1%8F.jpg?width=300	\N	6	published	Q4112770	2026-12-14 16:58:55.79084+00	f	\N	\N
-976	Светлана Владимирская	person	15	российская певица	\N	\N	2	published	Q4113241	2026-12-14 16:58:55.79084+00	f	\N	\N
-978	Волкова Екатерина Юрьевна	person	70	российская актриса театра и кино, певица, автор песен, модель	https://commons.wikimedia.org/wiki/Special:FilePath/Ekaterina%20Yurievna%20Volkova%20Odessa%202013.jpg?width=300	\N	8	published	Q4123371	2026-12-14 16:58:55.79084+00	f	\N	1992
-862	Александр Сергеевич Асташёнок	person	57	российский поп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Alexandr%20Astashonok.jpg?width=300	\N	4	published	Q4071632	2026-12-14 16:58:55.79084+00	f	\N	\N
-839	Сергей Григорьевич Беликов	person	134	Russian musician, singer and composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%91%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2.JPG?width=300	\N	6	published	Q4081916	2026-12-14 16:58:55.79084+00	f	\N	\N
-984	Наталья Шоколадкина	person	193	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B0%D1%82%D0%B0%D1%88%D0%B0%20%D0%A8%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8%D0%BD%D0%B0%20%D0%9B%D0%B8%D1%86%D0%BE%20%D0%BA%20%D0%BB%D0%B8%D1%86%D1%83%202000.tif?width=300	\N	1	published	Q4123078	2026-12-14 16:58:55.79084+00	f	\N	\N
-869	Артур Ацаламов	person	5	Российский певец, рок-музыкант, автор песен.	https://commons.wikimedia.org/wiki/Special:FilePath/Artur%20Atsalamov.jpg?width=300	\N	2	published	Q4073281	2026-12-14 16:58:55.79084+00	f	\N	\N
-961	Вис Виталис	person	182	российский музыкант, композитор, поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Vis%20Vitalis%2015.jpg?width=300	\N	4	published	Q4112138	2026-12-14 16:58:55.79084+00	f	\N	1990
-904	Юлия Зиганшина	person	20	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/Yuliya%20Ziganshina%20%282023-09-07%29.JPG?width=300	\N	3	published	Q4191759	2026-12-14 16:58:55.79084+00	f	\N	\N
-830	Имран Айвазов	person	2	Georgian political and journalist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%20%D1%84%D0%BE%D1%82%D0%BE.jpg?width=300	\N	2	published	Q4058730	2026-12-14 16:58:55.79084+00	f	\N	1989
-962	Дмитрий Варшавский	person	2	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%9A%D0%BE%D1%84%D0%B5%202008.jpg?width=300	\N	4	published	Q4104086	2026-12-14 16:58:55.79084+00	f	\N	\N
-963	Наталья Ветлицкая	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/VetlitskayiaN.jpg?width=300	\N	5	published	Q4110001	2026-12-14 16:58:55.79084+00	f	\N	1984
-908	Алексей Сергеевич Глызин	person	129	советский и российский эстрадный певец и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Channel%20One%20Russia%20in%20Tula%20Kremlin%20%282016-09-15%29%2006.jpg?width=300	\N	7	published	Q4140477	2026-12-14 16:58:55.79084+00	f	\N	1977
-909	Антон Владимирович Зацепин	person	167	российский певец, танцор, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Anton%20Zatsepin%202020%20%28cropped%29.jpg?width=300	\N	5	published	Q4188970	2026-12-14 16:58:55.79084+00	f	\N	2004
-835	Агния	person	131	Russian singer	\N	\N	1	published	Q4056994	2026-12-14 16:58:55.79084+00	f	\N	2002
-969	В. П. Р.	person	183	Russian guitarist and poet	https://commons.wikimedia.org/wiki/Special:FilePath/VPR%20musician.jpg?width=300	\N	2	published	Q4101635	2026-12-14 16:58:55.79084+00	f	\N	\N
-973	Василий Владимирович Васин	person	3	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Kirpichi%20group.jpg?width=300	\N	2	published	Q4105016	2026-12-14 16:58:55.79084+00	f	\N	1987
-912	Лера Гехнер	person	3	российская джаз-исполнительца	https://commons.wikimedia.org/wiki/Special:FilePath/Lera%20Gehner%2001%20%28cropped%29.jpg?width=300	\N	2	published	Q4137818	2026-12-14 16:58:55.79084+00	f	\N	\N
-913	Андрей Заблудовский	person	3	советский и российский рок-музыкант, участник бит-квартета «Секрет»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%97%D0%B0%D0%B1%D0%BB%D1%83%D0%B4%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.JPG?width=300	\N	2	published	Q4182487	2026-12-14 16:58:55.79084+00	f	\N	\N
-977	Татьяна Сергеевна Зыкина	person	54	российская певица, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/01%20Tatiana%20Zykina.jpg?width=300	\N	2	published	Q4194823	2026-12-14 16:58:55.79084+00	f	\N	1999
-837	Олег Борисович Аккуратов	person	132	российский пианист, джазовый импровизатор и певец, слепой с рождения	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Akkuratov.jpg?width=300	\N	4	published	Q4059652	2026-12-14 16:58:55.79084+00	f	\N	1995
-915	Марина Журавлёва	person	26	American singer	\N	\N	2	published	Q4181794	2026-12-14 16:58:55.79084+00	f	\N	1978
-840	Игорь Азаров	person	135	советский и российский композитор и певец, автор многих популярных песен конца 80-х — начала 90-х.	\N	\N	1	published	Q4058146	2026-12-14 16:58:55.79084+00	f	\N	1982
-982	Варя Демидова	person	42	композитор, пианистка, автор и исполнительница собственных песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D1%80%D1%8F%20%D0%94%D0%B5%D0%BC%D0%B8%D0%B4%D0%BE%D0%B2%D0%B0%20-%20%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B0%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC%D0%B0%20%D0%9A%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D0%BE.jpg?width=300	\N	2	published	Q4104139	2026-12-14 16:58:55.79084+00	f	\N	\N
-844	Жанна Агузарова	person	138	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%96%D0%B0%D0%BD%D0%BD%D0%B0%20%D0%90%D0%B3%D1%83%D0%B7%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	8	published	Q4057166	2026-12-14 16:58:55.79084+00	f	\N	1983
-948	Елена Кукарская	person	34	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%9A%D1%83%D0%BA%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F.jpg?width=300	\N	1	published	Q4245709	2026-12-14 16:58:55.79084+00	f	\N	\N
-991	Теона Дольникова	person	2	российская актриса и певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B5%D0%BE%D0%BD%D0%B0%20%D0%94%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0.JPG?width=300	\N	5	published	Q4165136	2026-12-14 16:58:55.79084+00	f	\N	1999
-993	Александр Иванов	person	2	советский и российский рок-певец, автор песен, лидер группы «Рондо»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B9%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B2%D0%BE%D0%BB%D0%BD%D0%B5%202015.jpg?width=300	\N	4	published	Q4195941	2026-12-14 16:58:55.79084+00	f	\N	1981
-994	Игорь Иванов	person	2	советский и российский эстрадный певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B5%D1%86%20%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2.jpeg?width=300	\N	4	published	Q4196160	2026-12-14 16:58:55.79084+00	f	\N	\N
-1008	Алексей Кортнев	person	2	советский и российский музыкант, актёр театра и кино, автор-исполнитель, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9A%D0%BE%D1%80%D1%82%D0%BD%D0%B5%D0%B2%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%206%20%D0%B8%D1%8E%D0%BD%D1%8F%202010%20%D0%B3%D0%BE%D0%B4%D0%B0%20004.JPG?width=300	\N	8	published	Q4234388	2026-12-14 16:58:55.79084+00	f	\N	\N
-1020	Мария Кравченко	person	82	российская актриса театра и кино, участница проекта «Comedy Woman» (2008-2019), бывшая участница команд КВН «Сборная МИСиС», «Сборная малых народов» и «Свои секреты»	\N	\N	2	published	Q4237365	2026-12-14 16:58:55.79084+00	f	\N	2005
-1022	Сергей Евгеньевич Кристовский	person	9	российский рок-музыкант, бас-гитарист группы Uma2rmaH	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg?width=300	\N	3	published	Q4241300	2026-12-14 16:58:55.79084+00	f	\N	\N
-1023	Владимир Евгеньевич Кристовский	person	9	российский музыкант, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D1%8C%D0%B5%D0%B2%D0%B8%D1%87.webp?width=300	\N	5	published	Q4241301	2026-12-14 16:58:55.79084+00	f	\N	2003
-998	Илья Чёрт	person	3	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B8%D0%BB%D0%BE%D1%82%20%D0%BD%D0%B0%20%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%82%202010.jpg?width=300	\N	2	published	Q4200017	2026-12-14 16:58:55.79084+00	f	\N	1989
-1002	Роберт Кур	person	3	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Robert%20Kur%202009.jpg?width=300	\N	1	published	Q4247676	2026-12-14 16:58:55.79084+00	f	\N	\N
-985	Михаил Гребенщиков	person	4	российский певец и актёр, теле- и радиоведущий	\N	\N	2	published	Q4148277	2026-12-14 16:58:55.79084+00	f	\N	\N
-980	Анатолий Киреев	person	39	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Anatoly%20Nikolaevich%20Kireev%20at%20festival%20Platforma%202012.jpg?width=300	\N	2	published	Q4221208	2026-12-14 16:58:55.79084+00	f	\N	\N
-929	Найк Борзов	person	95	российский музыкант и певец	https://commons.wikimedia.org/wiki/Special:FilePath/IGP4830%20%D0%BD%D0%B0%D0%B9%D0%BA%20%D0%B1%D0%BE%D1%80%D0%B7%D0%BE%D0%B2%20%2814485245615%29.jpg?width=300	\N	7	published	Q4093664	2026-12-14 16:58:55.79084+00	f	\N	1986
-902	Владимир Григорьевич Дяденистов	person	165	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%94%D1%8F%D0%B4%D0%B5%D0%BD%D0%B8%D1%81%D1%82%D0%BE%D0%B2%20%28%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%20%D0%9C%D0%B0%D0%BD%D0%B4%D0%B5%D0%BB%D1%8C%D1%88%D1%82%D0%B0%D0%BC.%20%D0%92%D0%B5%D0%BA%20%D0%BC%D0%BE%D0%B9%2C%20%D0%B7%D0%B2%D0%B5%D1%80%D1%8C%20%D0%BC%D0%BE%D0%B9%2C%202019.10.26%29%20%282%29.jpg?width=300	\N	3	published	Q4172420	2026-12-14 16:58:55.79084+00	f	\N	\N
-932	Михаил Владимирович Борзыкин	person	152	российский певец и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail%20Borzykin.jpg?width=300	\N	5	published	Q4093677	2026-12-14 16:58:55.79084+00	f	\N	\N
-903	Павел Есенин	person	19	российский композитор аранжировщик и певец.	\N	\N	4	published	Q4177074	2026-12-14 16:58:55.79084+00	f	\N	1991
-905	Жасмин	person	166	российская поп-певица, актриса, телеведущая, модель и дизайнер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A6%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D0%B8%D1%8F%20%D0%B2%D1%80%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85%20%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%20%D0%A0%D0%A4%2021%20May%202015%204%20%28cropped%29.jpg?width=300	\N	18	published	Q4178347	2026-12-14 16:58:55.79084+00	f	\N	1999
-934	Екатерина Болдышева	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D0%BB%D0%B4%D1%8B%D1%88%D0%B5%D0%B2%D0%B0%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	4	published	Q4090761	2026-12-14 16:58:55.79084+00	f	\N	1989
-935	Евгения Борзых	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%91%D0%BE%D1%80%D0%B7%D1%8B%D1%85%202020.jpg?width=300	\N	2	published	Q4093680	2026-12-14 16:58:55.79084+00	f	\N	2006
-936	Пётр Борисенко	person	2	российский актёр оперетты и певец	https://commons.wikimedia.org/wiki/Special:FilePath/UE3A5066-1.jpg?width=300	\N	1	published	Q4093775	2026-12-14 16:58:55.79084+00	f	\N	\N
-937	Александр Николаевич Буйнов	person	2	российский певец, актёр, музыкант, композитор, шоумен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%91%D1%83%D0%B9%D0%BD%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9%20%D0%9B%D0%B5%D0%BF%D1%81%20%D1%81%D0%BE%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%29.jpg?width=300	\N	9	published	Q4098481	2026-12-14 16:58:55.79084+00	f	\N	1966
-906	Умка	person	2	российская певица, рок-музыкант, поэт, литературовед, литературный переводчик	https://commons.wikimedia.org/wiki/Special:FilePath/Umka-B2-2006.jpg?width=300	\N	7	published	Q4136048	2026-12-14 16:58:55.79084+00	f	\N	1986
-1110	Сергей Калугин	person	2	российский поэт, музыкант, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Kalugin.jpg?width=300	\N	7	published	Q4210394	2026-12-14 16:58:55.79084+00	f	\N	1986
-955	Сергей Крылов	person	67	российский певец, шоумен и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Lvovich%20Krylov%201.jpg?width=300	\N	6	published	Q4242794	2026-12-14 16:58:55.79084+00	f	\N	1987
-942	Ольга Бузова	person	3	российская теле- и радиоведущая, модель, певица и предпринимательница	https://commons.wikimedia.org/wiki/Special:FilePath/Olga%20Buzova%20%28Feb%202024%29.png?width=300	\N	27	published	Q4098374	2026-12-14 16:58:55.79084+00	f	\N	\N
-911	Олег Алексеевич Гаркуша	person	3	музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D0%B5%D0%B3%20%D0%93%D0%B0%D1%80%D0%BA%D1%83%D1%88%D0%B0%20%D0%B2%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D0%B8%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D1%8F%20%D0%92%D0%B8%D1%88%D0%BD%D0%B8.jpg?width=300	\N	5	published	Q4133778	2026-12-14 16:58:55.79084+00	f	\N	\N
-1119	Марина Капуро	person	3	российская певица	\N	\N	4	published	Q4213260	2026-12-14 16:58:55.79084+00	f	\N	1969
-914	Лада Дэнс	person	46	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B0%D0%B4%D0%B0%20%D0%94%D1%8D%D0%BD%D1%81.png?width=300	\N	9	published	Q4172110	2026-12-14 16:58:55.79084+00	f	\N	1988
-916	Евгений Головин	person	71	российский певец и актёр	\N	\N	1	published	Q4141813	2026-12-14 16:58:55.79084+00	f	\N	\N
-944	Наташа Борзилова	person	1	Russian guitarist	\N	\N	0	published	Q4093649	2026-12-14 16:58:55.79084+00	f	\N	\N
-1029	Ирина Круг	person	39	российская эстрадная певица, исполнительница русского шансона	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Krug.png?width=300	\N	8	published	Q4241864	2026-12-14 16:58:55.79084+00	f	\N	2004
-945	Рустем Баянович Булатов	person	10	российский певец, вокалист и автор песен рок-группы «Lumen»	https://commons.wikimedia.org/wiki/Special:FilePath/2013-12-13.%20Lumen%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%20134.jpg?width=300	\N	6	published	Q4098782	2026-12-14 16:58:55.79084+00	f	\N	\N
-846	Роман Витальевич Билык	person	21	Российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D0%B2%D0%B5%D1%80%D0%B8%20%D0%BD%D0%B0%20VK%20Fest%202022.jpg?width=300	\N	9	published	Q4086751	2026-12-14 16:58:55.79084+00	f	\N	2000
-826	Алёна Апина	person	50	советская и российская эстрадная певица	https://commons.wikimedia.org/wiki/Special:FilePath/Alyena%20Apina%2006%20%28cropped%29.jpg?width=300	\N	14	published	Q4067997	2026-12-14 16:58:55.79084+00	f	\N	1988
-829	Ирина Апексимова	person	16	советская и российская актриса театра, кино и дубляжа, режиссёр театра и кино, сценаристка, театральный деятель, певица, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Apeximova%20Irina.jpg?width=300	\N	9	published	Q4067975	2026-12-14 16:58:55.79084+00	f	\N	1984
-831	Анастасия	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Anastasia.jpg?width=300	\N	5	published	Q4064909	2026-12-14 16:58:55.79084+00	f	\N	\N
-852	Дмитрий Богданов	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitry%20Bogdanov%20%28cropped%29.jpg?width=300	\N	1	published	Q4089237	2026-12-14 16:58:55.79084+00	f	\N	\N
-989	Сергей Высокосов	person	2	Soviet guitarist and composer	\N	\N	1	published	Q4129484	2026-12-14 16:58:55.79084+00	f	\N	1981
-938	Полина Гагарина	person	2	российская эстрадная певица, композитор, актриса, модель	https://commons.wikimedia.org/wiki/Special:FilePath/20150517%20ESC%202015%20Polina%20Gagarina%201464%20%28cropped%29.jpg?width=300	\N	60	published	Q4131386	2026-12-14 16:58:55.79084+00	f	\N	2003
-939	Сергей Юрьевич Галанин	person	2	советский и российский музыкант, поэт, композитор и певец	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Galanin-12-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	3	published	Q4132225	2026-12-14 16:58:55.79084+00	f	\N	\N
-965	Наталия Гулькина	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%83%D0%BB%D1%8C%D0%BA%D0%B8%D0%BD%D0%B0%20%D0%9D.jpg?width=300	\N	7	published	Q4151894	2026-12-14 16:58:55.79084+00	f	\N	\N
-966	Дельфин	person	2	российский поэт и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BB%D1%8C%D1%84%D0%B8%D0%BD%20Dolphin%20crop.jpg?width=300	\N	10	published	Q4157304	2026-12-14 16:58:55.79084+00	f	\N	1989
-992	Алёна Высотская	person	195	российская певица	\N	\N	2	published	Q4129533	2026-12-14 16:58:55.79084+00	f	\N	\N
-967	Ирина Грибулина	person	157	советский и российский композитор, певица и поэтесса	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Gribulina.jpeg?width=300	\N	9	published	Q4148958	2026-12-14 16:58:55.79084+00	f	\N	\N
-968	Андрей Григорьев-Апполонов	person	157	российский певец, солист группы «Иванушки International»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2-%D0%90%D0%BF%D0%BE%D0%BB%D0%BB%D0%BE%D0%BD%D0%BE%D0%B22.jpg?width=300	\N	6	published	Q4149339	2026-12-14 16:58:55.79084+00	f	\N	\N
-854	Блондинка КсЮ	person	9	российская рок-певица, имеющая 5 студийных альбомов	https://commons.wikimedia.org/wiki/Special:FilePath/Y%2041ebfdf0.jpg?width=300	\N	6	published	Q4088309	2026-12-14 16:58:55.79084+00	f	\N	2004
-856	Галина Боб	person	44	российская актриса театра и кино, певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%B0%D0%BB%D0%B8%D0%BD%D0%B0%20%D0%91%D0%BE%D0%B1%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202016%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5%20%282%29.jpg?width=300	\N	8	published	Q4088515	2026-12-14 16:58:55.79084+00	f	\N	2006
-971	Евгений Григорьев	person	36	российский музыкант-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%96%D0%B5%D0%BA%D0%B0.jpg?width=300	\N	2	published	Q4149286	2026-12-14 16:58:55.79084+00	f	\N	\N
-972	Оксана Григорьева	person	185	Russian pianist and singer-songwriter	\N	\N	11	published	Q4149360	2026-12-14 16:58:55.79084+00	f	\N	\N
-941	Лариса Гаджиева	person	176	российская певица	\N	\N	1	published	Q4131532	2026-12-14 16:58:55.79084+00	f	\N	2002
-857	Боб Джек	person	3	Российский порнорежиссёр	https://commons.wikimedia.org/wiki/Special:FilePath/AdultDirector%20BobJack.jpg?width=300	\N	3	published	Q4088518	2026-12-14 16:58:55.79084+00	f	\N	\N
-975	Николай Евгениевич Гусев	person	3	российский и советский рок-музыкант, композитор, аранжировщик и журналист	\N	\N	1	published	Q4152698	2026-12-14 16:58:55.79084+00	f	\N	\N
-943	Родион Олегович Газманов	person	46	советский и российский эстрадный певец, актёр, сын Олега Газманова.	https://commons.wikimedia.org/wiki/Special:FilePath/Rodion%20Gazmanov%207.jpg?width=300	\N	4	published	Q4131704	2026-12-14 16:58:55.79084+00	f	\N	1987
-858	Эвелина Висвалдисовна Блёданс	person	144	российская актриса театра и кино, певица и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Evelina%20Visvaldovna%20Bledans.jpg?width=300	\N	8	published	Q4088503	2026-12-14 16:58:55.79084+00	f	\N	1988
-859	Сергей Бобунец	person	145	советский и российский рок-музыкант, певец, гитарист, поэт, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D0%B1%D1%83%D0%BD%D0%B5%D1%86%20%D1%81%D0%BE%D0%BB%D0%BE%202.jpg?width=300	\N	3	published	Q4088895	2026-12-14 16:58:55.79084+00	f	\N	\N
-838	Эдуард Анатольевич Изместьев	person	133	российский композитор, аранжировщик, звукорежиссёр, саунд-продюсер и исполнитель песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%91%D0%B0%D0%BD%D0%B4%D0%B5%D1%80%D0%B0.jpg?width=300	\N	2	published	Q4065813	2026-12-14 16:58:55.79084+00	f	\N	2000
-861	Бледный	person	146	российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%2025.17.jpg?width=300	\N	4	published	Q4088059	2026-12-14 16:58:55.79084+00	f	\N	1998
-979	Елена Гришина	person	39	российская певица	\N	\N	1	published	Q4149894	2026-12-14 16:58:55.79084+00	f	\N	\N
-981	Александра Гуркова	person	41	российская поп-певица, актриса и фотомодель	\N	\N	1	published	Q4152422	2026-12-14 16:58:55.79084+00	f	\N	1994
-843	Татьяна Анциферова	person	137	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%86%D0%B8%D1%84%D0%B5%D1%80%D0%BE%D0%B2%D0%B0%20%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%BD%D0%B0.png?width=300	\N	4	published	Q4067794	2026-12-14 16:58:55.79084+00	f	\N	1970
-1006	Елена Погребижская	person	198	российский журналист, режиссёр и сценарист документального кино	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D0%B3%D1%80%D0%B5%D0%B1%D0%B8%D0%B6%D1%81%D0%BA%D0%B0%D1%8F%20%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%BD%D0%B0%202014%20%28cropped%29.jpg?width=300	\N	8	published	Q4366865	2026-12-14 16:58:55.79084+00	f	\N	1993
-1059	Алексей Потехин	person	212	бывший участник группы "Руки Вверх"	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D1%82%D0%B5%D1%85%D0%B8%D0%BD%202%20.jpg?width=300	\N	5	published	Q4374819	2026-12-14 16:58:55.79084+00	f	\N	\N
-1061	Владимир Пресняков-младший	person	6	советский и российский эстрадный певец, музыкант-клавишник, композитор, аранжировщик, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%9F%D1%80%D0%B5%D1%81%D0%BD%D1%8F%D0%BA%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9%20%D0%9B%D0%B5%D0%BF%D1%81%20%D1%81%D0%BE%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%29.jpg?width=300	\N	7	published	Q4377453	2026-12-14 16:58:55.79084+00	f	\N	1982
-1016	Анна Юрьевна Плетнёва	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anna%20Pletneva.jpg?width=300	\N	12	published	Q4364916	2026-12-14 16:58:55.79084+00	f	\N	1996
-1027	Ирина Понаровская	person	3	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Ponarovskaya.jpg?width=300	\N	9	published	Q4371812	2026-12-14 16:58:55.79084+00	f	\N	1971
-1078	Олег Протасов	person	215	Российский актёр, поэт и исполнитель русского шансона. Заслуженный артист России.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D0%B5%D0%B3%20%D0%9F%D1%80%D0%BE%D1%82%D0%B0%D1%81%D0%BE%D0%B2.jpg?width=300	\N	0	published	Q4381656	2026-12-14 16:58:55.79084+00	f	\N	\N
-986	Анна Дубовицкая	person	50	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D1%83%D0%B1%D0%BE%D0%B2%D0%B8%D1%86%D0%BA%D0%B0%D1%8F300.jpg?width=300	\N	3	published	Q4169408	2026-12-14 16:58:55.79084+00	f	\N	\N
-988	Ирина Викторовна Дубцова	person	16	российская певица, поэт и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D1%80%D0%B8%D0%BD%D0%B0%20%D0%94%D1%83%D0%B1%D1%86%D0%BE%D0%B2%D0%B0%20%D0%B2%20%D0%B6%D1%8E%D1%80%D0%B8%20%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B9%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B2%D0%BE%D0%BB%D0%BD%D1%8B%202016%20%28cropped%29.jpg?width=300	\N	12	published	Q4169909	2026-12-14 16:58:55.79084+00	f	\N	1999
-907	Евгений Егоров	person	2	российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Epidemia-Israel2015-8.JPG?width=300	\N	2	published	Q4173749	2026-12-14 16:58:55.79084+00	f	\N	\N
-995	Андрей Ковалёв	person	2	российский предприниматель, государственный деятель, музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Kovalev.jpg?width=300	\N	3	published	Q4225570	2026-12-14 16:58:55.79084+00	f	\N	\N
-950	Александр Викторович Кутиков	person	2	певец, гитарист, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9A%D1%83%D1%82%D0%B8%D0%BA%D0%BE%D0%B2.jpg?width=300	\N	7	published	Q4249513	2026-12-14 16:58:55.79084+00	f	\N	\N
-951	Александр Лаэртский	person	2	советский и российский музыкант, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Alaertskiy.jpg?width=300	\N	3	published	Q4255526	2026-12-14 16:58:55.79084+00	f	\N	\N
-1062	Сергей Михайлович Лемох	person	2	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Car-Man%202010.jpg?width=300	\N	5	published	Q4257946	2026-12-14 16:58:55.79084+00	f	\N	\N
-1063	Лигалайз	person	2	российский рэпер, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%20Noon%20Against%20Putin%20asv2024-03-17%20img32%20%28cropped%29.jpg?width=300	\N	7	published	Q4261158	2026-12-14 16:58:55.79084+00	f	\N	1993
-1015	Ираклий Пирцхалава	person	2	российский певец и радиоведущий грузинского происхождения	https://commons.wikimedia.org/wiki/Special:FilePath/IraklyP.JPG?width=300	\N	10	published	Q4363501	2026-12-14 16:58:55.79084+00	f	\N	2003
-997	Елена Валентиновна Дриацкая	person	3	советская и российская певица, актриса театра и кино	\N	\N	1	published	Q4168166	2026-12-14 16:58:55.79084+00	f	\N	\N
-1000	Андрей Сергеевич Князев	person	3	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%9A%D0%BD%D1%8F%D0%B7%D0%B5%D0%B2%20%282%29%20%D0%BD%D0%B0%20BUBBLE%20Comics%20Con%202023.jpg?width=300	\N	8	published	Q4224933	2026-12-14 16:58:55.79084+00	f	\N	1989
-1001	Юлия Коган	person	3	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Yulia%20Kogan%20%28cropped%29.jpg?width=300	\N	3	published	Q4226013	2026-12-14 16:58:55.79084+00	f	\N	2000
-956	Алексей Игоревич Лебединский	person	3	российский певец, композитор, фотохудожник, артист, рекламный деятель	\N	\N	2	published	Q4255931	2026-12-14 16:58:55.79084+00	f	\N	1989
-957	Александр Леонидович Левшин	person	3	советский и российский режиссёр, певец, музыкант, композитор, радиоведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%B8%D0%B4%D0%BE%D0%B2%D0%B8%D1%87%20%D0%9B%D0%B5%D0%B2%D1%88%D0%B8%D0%BD.jpg?width=300	\N	2	published	Q4256825	2026-12-14 16:58:55.79084+00	f	\N	\N
-1075	Максим Леонидов	person	3	российский музыкант, певец, актер и поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Maxim%20Leonidov%20-%2030.11.2014%20-%2001.jpg?width=300	\N	7	published	Q4258792	2026-12-14 16:58:55.79084+00	f	\N	\N
-1003	Лена Князева	person	54	российская певица, актриса, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Lena%20Knyzeva%202.jpg?width=300	\N	2	published	Q4224947	2026-12-14 16:58:55.79084+00	f	\N	\N
-1004	Юлия Олеговна Ковальчук	person	196	российская певица, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%BB%D0%B8%D1%8F%20%D0%9A%D0%BE%D0%B2%D0%B0%D0%BB%D1%8C%D1%87%D1%83%D0%BA%20%28cropped%29.jpeg?width=300	\N	8	published	Q4225546	2026-12-14 16:58:55.79084+00	f	\N	2001
-959	Игорь Кущев	person	180	Soviet composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B3%D0%BE%D1%80%D1%8C%20%D0%9A%D1%83%D1%89%D0%B5%D0%B2.jpg?width=300	\N	2	published	Q4250332	2026-12-14 16:58:55.79084+00	f	\N	\N
-1005	Виталий Дубинин	person	197	советский и российский рок-музыкант, композитор, бас-гитарист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D1%82%D0%B0%D0%BB%D0%B8%D0%B9%20%D0%94%D1%83%D0%B1%D0%B8%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	6	published	Q4169151	2026-12-14 16:58:55.79084+00	f	\N	1976
-960	Светлана Лазарева	person	181	советская и российская эстрадная певица	https://commons.wikimedia.org/wiki/Special:FilePath/21-03-18%20%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D0%BD%D0%B0%20.jpg?width=300	\N	4	published	Q4252843	2026-12-14 16:58:55.79084+00	f	\N	\N
-946	Денис Васильевич Майданов	person	158	российский певец, композитор, поэт, актёр и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Denis%20Maydanov%20crop.jpg?width=300	\N	9	published	Q4274754	2026-12-14 16:58:55.79084+00	f	\N	2001
-947	Александр Лукьянов	person	177	Soviet composer	\N	\N	1	published	Q4269189	2026-12-14 16:58:55.79084+00	f	\N	1989
-1032	Ольга Рождественская	person	50	советская и российская певица	\N	\N	3	published	Q4396168	2026-12-14 16:58:55.79084+00	f	\N	1977
-949	Сергей Петрович Любавин	person	19	российский поп-певец, автор-исполнитель русского любовно-романтического шансона	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87%20%D0%9B%D1%8E%D0%B1%D0%B0%D0%B2%D0%B8%D0%BD%20%28%D0%94%D0%B5%D0%B4%D0%BE%D0%B2%29.jpg?width=300	\N	1	published	Q4271332	2026-12-14 16:58:55.79084+00	f	\N	1993
-1081	Николай Вячеславович Расторгуев	person	217	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Nikolay%20Rastorguyev%20%282017%29.jpg?width=300	\N	16	published	Q4390600	2026-12-14 16:58:55.79084+00	f	\N	1978
-1012	Игорь Лобанов	person	2	советский и российский спортсмен-саночник и музыкант, основатель группы «Слот»	https://commons.wikimedia.org/wiki/Special:FilePath/Cache%20by%20julia%20raskova.jpg?width=300	\N	7	published	Q4264597	2026-12-14 16:58:55.79084+00	f	\N	\N
-952	Денис Алексеевич Мажуков	person	2	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/2021.%20%D0%94%D0%B5%D0%BD%D1%8C%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B0%20DSC%208097.jpg?width=300	\N	4	published	Q4274428	2026-12-14 16:58:55.79084+00	f	\N	\N
-953	Сергей Владимирович Мазаев	person	2	советский и российский музыкант, певец, автор песен, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%9C%D0%B0%D0%B7%D0%B0%D0%B5%D0%B2%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%206%20%D0%B8%D1%8E%D0%BD%D1%8F%202010%20%D0%B3%D0%BE%D0%B4%D0%B0%20006.JPG?width=300	\N	6	published	Q4274443	2026-12-14 16:58:55.79084+00	f	\N	1977
-954	Настя Макаревич	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B0%D1%81%D1%82%D0%B0%D1%81%D0%B8%D1%8F%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	3	published	Q4275253	2026-12-14 16:58:55.79084+00	f	\N	\N
-1064	Алексей Константинович Маклаков	person	2	советский и российский актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Aleksei%20Maklakov%20at%20football.jpg?width=300	\N	9	published	Q4275805	2026-12-14 16:58:55.79084+00	f	\N	1980
-1065	Евгения Малахова	person	2	Russian actress	\N	\N	2	published	Q4276601	2026-12-14 16:58:55.79084+00	f	\N	2004
-1066	Инна Юрьевна Маликова	person	2	певица	https://commons.wikimedia.org/wiki/Special:FilePath/Malikova%20Inna%202017.jpg?width=300	\N	5	published	Q4277766	2026-12-14 16:58:55.79084+00	f	\N	\N
-1017	Пётр Иванович Подгородецкий	person	2	советский и российский музыкант, шоумен	https://commons.wikimedia.org/wiki/Special:FilePath/Pyotr%20Podgorodetsky%202012.jpg?width=300	\N	6	published	Q4367407	2026-12-14 16:58:55.79084+00	f	\N	\N
-1086	Светлана Разина	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Svetlana%20Razina.png?width=300	\N	4	published	Q4388572	2026-12-14 16:58:55.79084+00	f	\N	\N
-1037	Алексей Романов	person	2	советский и российский музыкант, гитарист, вокалист рок-групп «Воскресение», СВ, «Машина времени», «Кузнецкий мост».	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	4	published	Q4397120	2026-12-14 16:58:55.79084+00	f	\N	\N
-1087	Алексей Романоф	person	2	российский певец, композитор и продюсер. Экс-солист группы «Амега» (1998—2001, 2005), создатель и участник группы «Винтаж».	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D0%B0%D1%85%20%D0%BA%D0%BB%D0%B8%D0%BF%D0%B0%20%D0%95%D0%B2%D0%B0.jpg?width=300	\N	3	published	Q4397386	2026-12-14 16:58:55.79084+00	f	\N	1998
-999	Денис Клявер	person	3	российский певец, актёр и композитор, экс-участник группы «Чай вдвоём»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D0%B8%D1%81%20%D0%9A%D0%BB%D1%8F%D0%B2%D0%B5%D1%80%20%282%29%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%A5%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%B2%D1%81%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%29.jpg?width=300	\N	6	published	Q4224524	2026-12-14 16:58:55.79084+00	f	\N	1994
-1099	Александр Марцинкевич	person	226	российский певец и композитор	\N	\N	2	published	Q4283098	2026-12-14 16:58:55.79084+00	f	\N	\N
-1025	Олег Евгеньевич Погудин	person	3	советский и российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Pogudin.jpg?width=300	\N	8	published	Q4366928	2026-12-14 16:58:55.79084+00	f	\N	1979
-1026	Ева Леонидовна Польна	person	3	российская певица	\N	\N	6	published	Q4371210	2026-12-14 16:58:55.79084+00	f	\N	1994
-1094	Андрей Александрович Разин	person	58	российский политик, менеджер, певец и музыкальный продюсер, наиболее известный по работе с группой «Ласковый май».	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%A0%D0%B0%D0%B7%D0%B8%D0%BD%20%D0%BD%D0%B0%20%D1%81%D1%86%D0%B5%D0%BD%D0%B5.jpg?width=300	\N	8	published	Q4388561	2026-12-14 16:58:55.79084+00	f	\N	\N
-1043	Рома Кенга	person	132	\N	\N	\N	4	published	Q4396993	2026-12-14 16:58:55.79084+00	f	\N	2008
-1096	Рада Рай	person	31	российская эстрадная певица, исполнительница русского шансона	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%B0%D0%B4%D0%B0%20%D0%A0%D0%B0%D0%B9.jpg?width=300	\N	2	published	Q4387091	2026-12-14 16:58:55.79084+00	f	\N	2008
-1045	Жанна Рождественская	person	207	советская и российская певица	\N	\N	6	published	Q4396162	2026-12-14 16:58:55.79084+00	f	\N	1970
-958	Лариса Викторовна Луста	person	98	петербургская эстрадная фолк-певица и актриса	\N	\N	1	published	Q4269769	2026-12-14 16:58:55.79084+00	f	\N	1991
-1048	Светлана Витальевна Рерих	person	209	российская певица	\N	\N	1	published	Q4393567	2026-12-14 16:58:55.79084+00	f	\N	1989
-1030	Анастасия Викторовна Полева	person	203	советская и российская рок-исполнительница, автор песен, лидер рок-группы «На́стя»	https://commons.wikimedia.org/wiki/Special:FilePath/Nastya%20Poleva%202013.jpg?width=300	\N	5	published	Q4369593	2026-12-14 16:58:55.79084+00	f	\N	1980
-1056	Виталий Окороков	person	50	российский композитор	\N	\N	2	published	Q4332674	2026-12-14 16:58:55.79084+00	f	\N	\N
-1143	Олег Михайлович Судаков	person	19	Советский и российский музыкант, поэт, художник и публицист	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Sudakov.jpg?width=300	\N	8	published	Q4445338	2026-12-14 16:58:55.79084+00	f	\N	1987
-1144	Алёна Свиридова	person	51	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Alena%20Sviridova%2003%20%28cropped%29.jpg?width=300	\N	6	published	Q4410812	2026-12-14 16:58:55.79084+00	f	\N	\N
-1129	Вадим Рудольфович Самойлов	person	6	советский и российский рок-музыкант, гитарист, композитор, поэт, аранжировщик, звукорежиссёр и бывший вокалист рок-группы «Агата Кристи»	https://commons.wikimedia.org/wiki/Special:FilePath/Vadim%20Samoylov.jpeg?width=300	\N	4	published	Q4406690	2026-12-14 16:58:55.79084+00	f	\N	1985
-1013	Константин Николаевич Никольский	person	2	российский и советский рок-музыкант, певец, гитарист, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B92015%20%282%29.jpg?width=300	\N	6	published	Q4320889	2026-12-14 16:58:55.79084+00	f	\N	\N
-1014	Ксения Новикова	person	2	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%BE%D0%B2%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%9A%D1%81%D0%B5%D0%BD%D0%B8%D1%8F.jpg?width=300	\N	7	published	Q4322727	2026-12-14 16:58:55.79084+00	f	\N	1985
-1145	Елена Вячеславовна Перова	person	2	российская певица и музыкант, телеведущая, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Lena%20Perova%20%281%29.jpg?width=300	\N	8	published	Q4351645	2026-12-14 16:58:55.79084+00	f	\N	1991
-1019	Алексей Никонов	person	53	российский музыкант, поэт, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/PTVP%20Zal%20Ozhidaniya%20121108.jpg?width=300	\N	5	published	Q4321112	2026-12-14 16:58:55.79084+00	f	\N	1993
-1148	Сергей Михайлович Пенкин	person	44	российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Penkin.JPG?width=300	\N	6	published	Q4348544	2026-12-14 16:58:55.79084+00	f	\N	\N
-1149	Света	person	12	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D1%8C%20%D0%A0%D1%8B%D0%B1%D0%B0%D0%BA%D0%B0%202022%20%D0%B2%20%D0%9C%D1%83%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%B5%2003.jpg?width=300	\N	4	published	Q4410254	2026-12-14 16:58:55.79084+00	f	\N	1998
-1024	Билли Новик	person	3	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Billy%20Novik%20%28%E2%84%961%29.jpg?width=300	\N	5	published	Q4322596	2026-12-14 16:58:55.79084+00	f	\N	\N
-1150	Вячеслав Петкун	person	3	российский рок-музыкант, лидер рок-группы "Танцы Минус"	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%204352%20Tantsy%20Minus.jpg?width=300	\N	2	published	Q4360317	2026-12-14 16:58:55.79084+00	f	\N	1988
-1134	Пётр Самойлов	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%91%D1%82%D1%80%20%D0%A1%D0%B0%D0%BC%D0%BE%D0%B9%D0%BB%D0%BE%D0%B2.jpg?width=300	\N	0	published	Q4406716	2026-12-14 16:58:55.79084+00	f	\N	\N
-1122	Елена Никитаева	person	58	Russian singer, songwriter	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B0%D0%B5%D0%B2%D0%B0%20%D0%95%D0%BB%D0%B5%D0%BD%D0%B0.jpeg?width=300	\N	2	published	Q4319689	2026-12-14 16:58:55.79084+00	f	\N	1994
-1135	Татьяна Петрова	person	237	российская певица	\N	\N	1	published	Q4360927	2026-12-14 16:58:55.79084+00	f	\N	\N
-1093	Леонид Фёдоров	person	3	советский и российский рок-музыкант, основатель и лидер рок-группы "АукцЫон"	https://commons.wikimedia.org/wiki/Special:FilePath/Leonid%20Fedorov.jpg?width=300	\N	6	published	Q4493988	2026-12-14 16:58:55.79084+00	f	\N	\N
-1057	Николай Тимофеев	person	8	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%A2%D0%B8%D0%BC%D0%BE%D1%84%D0%B5%D0%B5%D0%B2.jpg?width=300	\N	3	published	Q4457579	2026-12-14 16:58:55.79084+00	f	\N	1990
-1139	Глеб Рудольфович Самойлов	person	240	советский и российский рок-музыкант, поэт, композитор, лидер группы The Matrixx, в прошлом — фронтмен «Агаты Кристи»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BB%D0%B5%D0%B1%20%D0%A1%D0%B0%D0%BC%D0%BE%D0%B9%D0%BB%D0%BEff%20%26%20The%20MatriXX%2010.10.2015.jpg?width=300	\N	8	published	Q4406697	2026-12-14 16:58:55.79084+00	f	\N	1988
-1101	Юлия Сергеевна Михальчик	person	227	российская певица, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%85%D0%B0%D0%BB%D1%8C%D1%87%D0%B8%D0%BA%20%D0%AE%D0%BB%D0%B8%D1%8F.jpg?width=300	\N	8	published	Q4298007	2026-12-14 16:58:55.79084+00	f	\N	1996
-987	Андрей Владимирович Державин	person	194	советский и российский музыкант, певец, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Andrei%20Derzhavin%20at%20Nu%2C%20pogodi%21%20press%20conference%20%28crop%29.jpg?width=300	\N	7	published	Q4158899	2026-12-14 16:58:55.79084+00	f	\N	1985
-1007	Наталья Корецкая	person	199	Russian actress	\N	\N	1	published	Q4232949	2026-12-14 16:58:55.79084+00	f	\N	\N
-1104	Татьяна Кабанова	person	229	Russian singer	\N	\N	1	published	Q4206572	2026-12-14 16:58:55.79084+00	f	\N	1987
-1105	Надежда Кадышева	person	230	российская певица, солистка ансамбля «Золотое кольцо»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B0%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%20%D0%9A%D0%B0%D0%B4%D1%8B%D1%88%D0%B5%D0%B2%D0%B0%20%D0%B8%D1%8E%D0%BB%D1%8C%202009%20%28upscaled%29.jpg?width=300	\N	26	published	Q4207433	2026-12-14 16:58:55.79084+00	f	\N	\N
-990	Дима Бельф	person	2	Russian singer	\N	\N	0	published	Q4161642	2026-12-14 16:58:55.79084+00	f	\N	1999
-1106	Полина Иодис	person	2	российская певица и спортсменка	\N	\N	2	published	Q4202684	2026-12-14 16:58:55.79084+00	f	\N	1995
-1107	Ирсон Кудикова	person	2	российская певица, саксофонистка, музыкальный продюсер, киноактриса	https://commons.wikimedia.org/wiki/Special:FilePath/Irson%20kudikova.jpg?width=300	\N	7	published	Q4203441	2026-12-14 16:58:55.79084+00	f	\N	\N
-1108	Алексей Кабанов	person	2	российский певец, музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Kabanov%20Aleksey.jpg?width=300	\N	2	published	Q4206552	2026-12-14 16:58:55.79084+00	f	\N	\N
-1109	Андрей Владимирович Кагадеев	person	2	советский и российский рок-музыкант, бас-гитарист, основатель и лидер группы «НОМ»	https://commons.wikimedia.org/wiki/Special:FilePath/Nom-photo.jpg?width=300	\N	2	published	Q4207075	2026-12-14 16:58:55.79084+00	f	\N	\N
-1084	Мара	person	2	российская певица, музыкант, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B0%D1%80%D0%B0.jpg?width=300	\N	5	published	Q4281018	2026-12-14 16:58:55.79084+00	f	\N	2003
-1130	Сергей Минаев	person	2	советский и российский певец и музыкант, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Yurievich%20Minaev%2004.jpg?width=300	\N	4	published	Q4293955	2026-12-14 16:58:55.79084+00	f	\N	\N
-1085	Владимир Николаевич Маркин	person	219	советский и российский поп-певец, предприниматель, композитор и автор детских песен, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80.jpg?width=300	\N	7	published	Q4281952	2026-12-14 16:58:55.79084+00	f	\N	1983
-1113	Стас Михайлов	person	157	российский эстрадный певец, автор песен, актёр и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Stas%20Mihaylov%20and%20Vladimir%20Putin%20%28cropped%29.jpg?width=300	\N	14	published	Q4297411	2026-12-14 16:58:55.79084+00	f	\N	1991
-1114	Сергей Юрьевич Казанин	person	231	актёр, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	4	published	Q4207633	2026-12-14 16:58:55.79084+00	f	\N	1993
-1115	Сати Сетгалиевна Казанова	person	232	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Kazanova%20Sati.jpg?width=300	\N	23	published	Q4207677	2026-12-14 16:58:55.79084+00	f	\N	2002
-1132	Сергей Матвеенко	person	236	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Matveenko%201.jpg?width=300	\N	2	published	Q4284651	2026-12-14 16:58:55.79084+00	f	\N	1987
-1090	Александр Маршал	person	220	советский и российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Marshal%20%282015-10-24%29-1.jpg?width=300	\N	15	published	Q4283235	2026-12-14 16:58:55.79084+00	f	\N	1983
-1021	Ольга Кормухина	person	9	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%20%D0%9A%D0%BE%D1%80%D0%BC%D1%83%D1%85%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	11	published	Q4233215	2026-12-14 16:58:55.79084+00	f	\N	1986
-1118	Михаил Иноземцев	person	3	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Wiki%20Inoz%202.jpg?width=300	\N	1	published	Q4201264	2026-12-14 16:58:55.79084+00	f	\N	\N
-1120	Алиса Мон	person	234	эстрадная певица и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Alisa%20Mon.jpg?width=300	\N	6	published	Q4301312	2026-12-14 16:58:55.79084+00	f	\N	1985
-1133	Мистер Малой	person	3	российский рэпер	\N	\N	1	published	Q4296489	2026-12-14 16:58:55.79084+00	f	\N	1992
-1136	Mot	person	238	российский хип-хоп исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D1%82%20%D0%BD%D0%B0%20VK%20Fest%202022%20%282%29%20%28cropped%29.jpg?width=300	\N	17	published	Q4289881	2026-12-14 16:58:55.79084+00	f	\N	2008
-1028	Светлана Вадимовна Копылова	person	92	российская певица и поэтесса	https://commons.wikimedia.org/wiki/Special:FilePath/Svetlana%20Kopylova%20portrait.jpg?width=300	\N	4	published	Q4232498	2026-12-14 16:58:55.79084+00	f	\N	\N
-1137	Олег Всеволодович Медведев	person	92	российский автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Olegmedvedev%2014july2009%20philarmonic.jpg?width=300	\N	4	published	Q4287305	2026-12-14 16:58:55.79084+00	f	\N	1991
-1138	Лера Массква	person	239	российская поп-певица	\N	\N	3	published	Q4284210	2026-12-14 16:58:55.79084+00	f	\N	\N
-1060	Елена Терлеева	person	62	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/TerleevaE.JPG?width=300	\N	5	published	Q4455841	2026-12-14 16:58:55.79084+00	f	\N	\N
-1070	Юлия Александровна Теуникова	person	2	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Julia%20Teunikova%202011-03-20%20Moscow.jpg?width=300	\N	3	published	Q4456757	2026-12-14 16:58:55.79084+00	f	\N	\N
-1140	Элтон Ибрагимов	person	60	Russian singer/dancer	\N	\N	1	published	Q5367851	2026-12-14 16:58:55.79084+00	f	\N	\N
-1074	Богдан Петрович Титомир	person	12	российский рэп-исполнитель, певец, диджей, композитор, телеведущий, танцор, музыкальный продюсер, актёр. Бывший участник дуэта «Кар-Мэн»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%20%D0%91%D0%BE%D0%B3%D0%B4%D0%B0%D0%BD.jpg?width=300	\N	7	published	Q4458336	2026-12-14 16:58:55.79084+00	f	\N	1989
-1168	Екатерина Станиславовна Самуцевич	person	2	участница феминистской панк-группы Pussy Riot, экс-участница арт-группы «Война»	https://commons.wikimedia.org/wiki/Special:FilePath/Yekaterina%20Samutsevich%20%28Pussy%20Riot%29%20at%20the%20Moscow%20Tagansky%20District%20Court%20-%20Denis%20Bochkarev.jpg?width=300	\N	17	published	Q5215874	2026-12-14 16:58:55.79084+00	f	\N	\N
-1042	Эдмунд Мечиславович Шклярский	person	3	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Edmund%20Shkliarskiy%20Piknik%20piknik%203-3%20by%20Alexey%20Nikishin.jpg?width=300	\N	4	published	Q4525013	2026-12-14 16:58:55.79084+00	f	\N	1972
-1077	Татьяна Тишинская	person	15	российская певица, выступающая в жанре шансона	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%A2%D0%B8%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%202.jpg?width=300	\N	2	published	Q4458840	2026-12-14 16:58:55.79084+00	f	\N	1989
-1141	Галина Хомчик	person	2	singer	https://commons.wikimedia.org/wiki/Special:FilePath/Galina%20Khomchek.jpg?width=300	\N	4	published	Q5518664	2026-12-14 16:58:55.79084+00	f	\N	\N
-1079	Павел Титов	person	216	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Pascal%202.JPG?width=300	\N	5	published	Q4458275	2026-12-14 16:58:55.79084+00	f	\N	\N
-1031	Салават Фатхетдинов	person	204	Татарский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Salavat%20Fathutdinov%20%282023-03-27%29.JPG?width=300	\N	6	published	Q4481482	2026-12-14 16:58:55.79084+00	f	\N	\N
-1058	Александр Суханов	person	50	советский и российский математик, композитор, бард	\N	\N	4	published	Q4446873	2026-12-14 16:58:55.79084+00	f	\N	\N
-1131	Зуфар Хайрутдинов	person	235	Народный артист Республики Татарстан, певец и композитор. Автор свыше 500 татарских песен.	\N	\N	2	published	Q4494841	2026-12-14 16:58:55.79084+00	f	\N	\N
-1067	Маргарита Суханкина	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Margarita%20Sukhankina.png?width=300	\N	5	published	Q4446869	2026-12-14 16:58:55.79084+00	f	\N	\N
-1068	Виктория Талышинская	person	2	российская певица, бывшая участница дуэта «Непара», участница дуэта «2 ОКеана»	https://commons.wikimedia.org/wiki/Special:FilePath/Pn-nepara-2006-1824.jpg?width=300	\N	3	published	Q4450634	2026-12-14 16:58:55.79084+00	f	\N	\N
-1069	Игорь Игоревич Тальков	person	2	российский певец, сын Игоря Талькова	https://commons.wikimedia.org/wiki/Special:FilePath/01%20Igor%27%20Talkov-mladshiy%20.jpg?width=300	\N	4	published	Q4450675	2026-12-14 16:58:55.79084+00	f	\N	2001
-1038	Владислав Михайлович Топалов	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Vlad%20Topalov%20%28cropped%29.jpg?width=300	\N	13	published	Q4460646	2026-12-14 16:58:55.79084+00	f	\N	1991
-1039	Александр Фадеев	person	2	российский артист, певец, танцовщик	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A4%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2%20%D0%B2%20%D1%80%D0%BE%D0%BB%D0%B8%20%D0%92%D0%B8%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%20%D0%B4%D0%B5%20%D0%92%D0%B0%D0%BB%D1%8C%D0%BC%D0%BE%D0%BD%D0%B0.jpg?width=300	\N	5	published	Q4480427	2026-12-14 16:58:55.79084+00	f	\N	\N
-1089	Евгений Хавтан	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Evgeniy%20Havtan%202008.jpg?width=300	\N	4	published	Q4494464	2026-12-14 16:58:55.79084+00	f	\N	\N
-1053	Марина Хлебникова	person	2	советская и российская певица, автор-исполнитель и теле-радиоведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%BB%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%9C%D0%B0%D1%80%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	5	published	Q4498055	2026-12-14 16:58:55.79084+00	f	\N	1987
-1167	Сергей Чумаков	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D1%83%D0%BC%D0%B0%D0%BA%D0%BE%D0%B2%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	4	published	Q4518001	2026-12-14 16:58:55.79084+00	f	\N	1988
-1073	Марк Иосифович Тишман	person	93	российский певец, композитор и телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%BA%20%D0%A2%D0%B8%D1%88%D0%BC%D0%B0%D0%BD%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%A5%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%B2%D1%81%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%29.jpg?width=300	\N	5	published	Q4458875	2026-12-14 16:58:55.79084+00	f	\N	2005
-1054	Андрей Храмов	person	9	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%A5%D1%80%D0%B0%D0%BC%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202023%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	2	published	Q4501185	2026-12-14 16:58:55.79084+00	f	\N	\N
-1076	Илья Сёмкин	person	3	российский рок-музыкант	\N	\N	2	published	Q4448740	2026-12-14 16:58:55.79084+00	f	\N	\N
-1095	Фёдор Валентинович Чистяков	person	3	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/FedorChistyakov2010.jpg?width=300	\N	4	published	Q4516623	2026-12-14 16:58:55.79084+00	f	\N	1986
-1044	Павел Маратович Фахртдинов	person	206	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Pavel%20Fahrtdinov3.jpg?width=300	\N	4	published	Q4481562	2026-12-14 16:58:55.79084+00	f	\N	\N
-1047	Ирина Ильинична Тонева	person	208	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%BE%D0%BD%D0%B5%D0%B2%D0%B0%20%D0%98%D1%80%D0%B8%D0%BD%D0%B0%20%D0%98%D0%BB%D1%8C%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D0%B0.jpg?width=300	\N	10	published	Q4460499	2026-12-14 16:58:55.79084+00	f	\N	2002
-1127	Станислав Ярушин	person	39	российский телеведущий, актёр, шоумен, певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AF%D1%80%D1%83%D1%88%D0%B8%D0%BD%20%D0%A1%D1%82%D0%B0%D0%BD%D0%B8%D1%81%D0%BB%D0%B0%D0%B2.jpg?width=300	\N	6	published	Q4539048	2026-12-14 16:58:55.79084+00	f	\N	1999
-1050	Марина Гавриловна Федункив	person	42	российская комедийная актриса	\N	\N	4	published	Q4482274	2026-12-14 16:58:55.79084+00	f	\N	2002
-1100	Сергей Чиграков	person	155	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Chigrakov%202013.jpg?width=300	\N	6	published	Q4515701	2026-12-14 16:58:55.79084+00	f	\N	\N
-1162	Роман Николаевич Рябцев	person	4	Композитор, поэт, певец, саунд-продюсер, видеоблогер, и экс- вокалист группы "Технология"	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%20%D0%A0%D1%8F%D0%B1%D1%86%D0%B5%D0%B2%20-%20%D0%BF%D0%BE%D1%8D%D1%82%2C%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%2C%20%D0%BF%D0%B5%D0%B2%D0%B5%D1%86%20-%202.jpg?width=300	\N	3	published	Q4402490	2026-12-14 16:58:55.79084+00	f	\N	1988
-1163	Виктор Викторович Рыбин	person	49	советский и российский певец	\N	\N	2	published	Q4401514	2026-12-14 16:58:55.79084+00	f	\N	\N
-1055	Сергей Манукян	person	5	Russian vocalist, composer and musician (born 1955)	https://commons.wikimedia.org/wiki/Special:FilePath/Sergei%20Manukyan.jpg?width=300	\N	3	published	Q4280732	2026-12-14 16:58:55.79084+00	f	\N	\N
-1102	Ирина Нельсон	person	228	русская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Nelson.webp?width=300	\N	8	published	Q4316800	2026-12-14 16:58:55.79084+00	f	\N	1992
-1103	Юрий Леонидович Наумов	person	6	Русский музыкант, участник группы «Проходной двор»	https://commons.wikimedia.org/wiki/Special:FilePath/Naumov%20yuriy.jpg?width=300	\N	5	published	Q4314388	2026-12-14 16:58:55.79084+00	f	\N	1983
-1111	Михаил Муромов	person	2	советский и российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Muromov.jpg?width=300	\N	6	published	Q4308167	2026-12-14 16:58:55.79084+00	f	\N	\N
-1112	Олег Анатольевич Нестеров	person	2	советский и российский музыкант, продюсер, писатель, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Nesterov%202008.jpg?width=300	\N	3	published	Q4317793	2026-12-14 16:58:55.79084+00	f	\N	1985
-1165	Руставели	person	2	российский музыкант, рэп-исполнитель, поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Rustaveli%201.jpg?width=300	\N	5	published	Q4401088	2026-12-14 16:58:55.79084+00	f	\N	\N
-1124	Александра Владимировна Савельева	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Alexandra%20Savelyeva%20.jpg?width=300	\N	6	published	Q4403835	2026-12-14 16:58:55.79084+00	f	\N	2002
-1166	Екатерина Семёнова	person	2	советская и российская певица, композитор и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Ekaterina%20Semenova%204.jpg?width=300	\N	5	published	Q4415875	2026-12-14 16:58:55.79084+00	f	\N	\N
-1146	Валерий Скородед	person	2	советский и российский рок-музыкант, лидер группы "Монгол Шуудан"	https://commons.wikimedia.org/wiki/Special:FilePath/Valery%20Skoroded%20Mongol%20Shoodan%20skoroded%207-12%20by%20Alexey%20Nikishin.jpg?width=300	\N	3	published	Q4422299	2026-12-14 16:58:55.79084+00	f	\N	\N
-1088	Влад Соколовский	person	2	российский певец, автор-исполнитель, продюсер, танцор, актёр, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Vlad%20Sokovski.jpg?width=300	\N	8	published	Q4427390	2026-12-14 16:58:55.79084+00	f	\N	2005
-1116	Никита	person	233	популярный российский эстрадный певец	https://commons.wikimedia.org/wiki/Special:FilePath/Nikita%20%28vocalist%29.png?width=300	\N	4	published	Q4319677	2026-12-14 16:58:55.79084+00	f	\N	\N
-1117	Игорь Наджиев	person	76	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%93%D0%9E%D0%A0%D0%AC%20%D0%9D%D0%90%D0%94%D0%96%D0%98%D0%95%D0%92.jpg?width=300	\N	3	published	Q4311956	2026-12-14 16:58:55.79084+00	f	\N	\N
-1091	Павел Соколов	person	221	Russian singer and ballet dancer (born 1974)	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D0%BE%D0%B2%20%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB.jpg?width=300	\N	1	published	Q4427233	2026-12-14 16:58:55.79084+00	f	\N	\N
-1092	Евгения Валерьевна Смольянинова	person	86	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Evgenia%20Smolyaninova%2002.jpg?width=300	\N	3	published	Q4425107	2026-12-14 16:58:55.79084+00	f	\N	1982
-1147	Игорь Слуцкий	person	243	советский и российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BB%D1%83%D1%86%D0%BA%D0%B8%D0%B9%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87%20%D0%A4%D0%BE%D1%82%D0%BE.jpg?width=300	\N	3	published	Q4424070	2026-12-14 16:58:55.79084+00	f	\N	1990
-1121	Алексей Мурашов	person	3	советский и российский рок-музыкант, участник бит-квартета «Секрет»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9C%D1%83%D1%80%D0%B0%D1%88%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4307910	2026-12-14 16:58:55.79084+00	f	\N	\N
-1169	Алексей Рыбин	person	3	российский музыкант и писатель	\N	\N	7	published	Q4401512	2026-12-14 16:58:55.79084+00	f	\N	\N
-1126	Виктор Салтыков	person	3	советский и российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%20%D0%A1%D0%B0%D0%BB%D1%82%D1%8B%D0%BA%D0%BE%D0%B2%20%28%D0%97%D0%B0%D0%BA%D0%B0%D0%BC%D1%81%D0%BA%2C%2023.10.2016%29%20%28cropped%29.jpg?width=300	\N	6	published	Q4406037	2026-12-14 16:58:55.79084+00	f	\N	1983
-1151	Сергей Скачков	person	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Skachkov%2016.06.2012%283%29.jpg?width=300	\N	5	published	Q4421667	2026-12-14 16:58:55.79084+00	f	\N	\N
-1097	Людмила Соколова	person	196	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Velvet%20738801%20%281%29.tif?width=300	\N	2	published	Q4427291	2026-12-14 16:58:55.79084+00	f	\N	1990
-1123	Ник Рок-н-ролл	person	57	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%20%D0%A0%D0%BE%D0%BA-%D0%BD-%D0%A0%D0%BE%D0%BB%D0%BB%20%D0%B8%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%20%D0%B2%20%D0%94%D0%9A%203.jpg?width=300	\N	5	published	Q4319576	2026-12-14 16:58:55.79084+00	f	\N	\N
-1171	Сергей Серков	person	57	участник первого состава группы «Ласковый май», участник групп «Мама», «Чернила для пятого класса», «Два капитана»	https://commons.wikimedia.org/wiki/Special:FilePath/202KMhX.jpg?width=300	\N	3	published	Q4417673	2026-12-14 16:58:55.79084+00	f	\N	1986
-1152	Андрей Александрович Смирнов	person	244	российский рок-музыкант, певец, гитарист и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Smirnov%20%28Everlost%29.jpg?width=300	\N	4	published	Q4424573	2026-12-14 16:58:55.79084+00	f	\N	2001
-1172	Светлана Рыбалченко	person	77	\N	\N	\N	0	published	Q4401453	2026-12-14 16:58:55.79084+00	f	\N	\N
-1080	Скарлетт	person	142	российско-американская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BA%D0%B0%D1%80%D0%BB%D0%B5%D1%82%D1%82-%D0%9E%D1%81%D0%BA%D0%B0%D1%80.%20%D0%9E%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0%20%D0%B0%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC%D0%B0%2C%202020%D0%B3.jpg?width=300	\N	6	published	Q4277998	2026-12-14 16:58:55.79084+00	f	\N	1999
-1173	Наталья Валентиновна Сенчукова	person	254	советская и российская танцовщица и певица	\N	\N	3	published	Q4416416	2026-12-14 16:58:55.79084+00	f	\N	\N
-1142	Ольга Стельмах	person	241	\N	\N	\N	0	published	Q4441601	2026-12-14 16:58:55.79084+00	f	\N	\N
-1033	Сергей Челобанов	person	158	советский и российский композитор, аранжировщик, певец	\N	\N	2	published	Q4508468	2026-12-14 16:58:55.79084+00	f	\N	\N
-1035	Роман Черницын	person	16	российский музыкант, певец, композитор. Солист групп «Plazma» и «Slow Motion».	\N	\N	0	published	Q4513703	2026-12-14 16:58:55.79084+00	f	\N	\N
-1082	Юрий Владимирович Охочинский	person	218	советский и российский певец	\N	\N	2	published	Q4340529	2026-12-14 16:58:55.79084+00	f	\N	\N
-1083	Владимир Шахрин	person	6	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Chaif%20in%20Yekaterinburg%20%28April%202023%29%20-%2011.jpg?width=300	\N	3	published	Q4521366	2026-12-14 16:58:55.79084+00	f	\N	1975
-1071	Сергей Евгеньевич Троицкий	person	2	советский и российский музыкант, автор музыки и песен, писатель, художник, продюсер контркультурных СМИ, шоумен, музыкальный продюсер, общественно-политический деятель	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Pauk%20in%20Dom%20Kultury%20%282020-10-03%29%20068.jpg?width=300	\N	5	published	Q4463490	2026-12-14 16:58:55.79084+00	f	\N	1982
-1072	Сергей Вячеславович Трофимов	person	2	российский певец, выступающий в жанре шансона, также известен как Трофим	https://commons.wikimedia.org/wiki/Special:FilePath/2012-03-05%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%A2%D1%80%D0%BE%D1%84%D0%B8%D0%BC%D0%BE%D0%B2.jpeg?width=300	\N	9	published	Q4463930	2026-12-14 16:58:55.79084+00	f	\N	1987
-1052	Михаил Борисович Турецкий	person	2	российский шоумен, дирижёр, певец. Народный артист России	https://commons.wikimedia.org/wiki/Special:FilePath/Tureckiy-cb.jpg?width=300	\N	4	published	Q4465873	2026-12-14 16:58:55.79084+00	f	\N	1989
-1041	Михаил Шелег	person	205	\N	\N	\N	2	published	Q4522581	2026-12-14 16:58:55.79084+00	f	\N	\N
-1046	Вика Цыганова	person	26	российская певица, актриса и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Vika%20Cyganova%202.jpg?width=300	\N	8	published	Q4506342	2026-12-14 16:58:55.79084+00	f	\N	1988
-1098	Женя Отрадная	person	225	российская певица	\N	\N	4	published	Q4339942	2026-12-14 16:58:55.79084+00	f	\N	2005
-1051	Лариса Черникова	person	13	российская певица	\N	\N	2	published	Q4513624	2026-12-14 16:58:55.79084+00	f	\N	1992
-1034	Шура	person	19	российский певец и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Shura.jpg?width=300	\N	7	published	Q4527921	2026-12-14 16:58:55.79084+00	f	\N	1996
-1036	Эдуард Шульжевский	person	25	Russian actor	\N	\N	1	published	Q4527577	2026-12-14 16:58:55.79084+00	f	\N	\N
-1040	Наталья Штурм	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Natalia%20Shturm3.jpg?width=300	\N	4	published	Q4527013	2026-12-14 16:58:55.79084+00	f	\N	1991
-1125	Юлия Олеговна Самойлова	person	194	певица, представитель России на конкурсе «Евровидение» в 2018 году	https://commons.wikimedia.org/wiki/Special:FilePath/Yuliya%20Samoylova%20%28singer%29%20-%202018%20-%2003.jpg?width=300	\N	40	published	Q6259288	2026-12-14 16:58:55.79084+00	f	\N	2013
-1049	Мурат Тхагалегов	person	142	Российский исполнитель в жанре кавказской эстрады	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%83%D1%80%D0%B0%D1%82%20%D0%A2%D1%85%D0%B0%D0%B3%D0%B0%D0%BB%D0%B5%D0%B3%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4466833	2026-12-14 16:58:55.79084+00	f	\N	\N
-1174	Арсланбек Султанбеков	person	255	Russian folk musician	\N	\N	8	published	Q6075874	2026-12-14 16:58:55.79084+00	f	\N	1989
-1128	Евгения Дмитриевна Любич	person	3	российская певица	\N	\N	5	published	Q6177465	2026-12-14 16:58:55.79084+00	f	\N	1998
-1159	Виктория Лоба	person	21	Macedonian-Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%98%D0%B0%20%D0%9B%D0%BE%D0%B1%D0%B0%20%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82.jpg?width=300	\N	14	published	Q12905559	2026-12-14 16:58:55.79084+00	f	\N	2003
-1176	Антон Беляев	person	31	российский музыкант, основатель и фронтмен Therr Maitz	https://commons.wikimedia.org/wiki/Special:FilePath/Anton%20Belyaev.jpg?width=300	\N	4	published	Q15064447	2026-12-14 16:58:55.79084+00	f	\N	\N
-1178	Анна Хохлова	person	256	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BD%D0%B0%20%D0%A5%D0%BE%D1%85%D0%BB%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	2	published	Q15061617	2026-12-14 16:58:55.79084+00	f	\N	2011
-1180	Вячеслав Быков	person	19	Russian singer and composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%20%D0%92%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2.jpg?width=300	\N	2	published	Q15064832	2026-12-14 16:58:55.79084+00	f	\N	\N
-1193	Jenya	person	19	сейю	https://commons.wikimedia.org/wiki/Special:FilePath/Jenya%202019.jpg?width=300	\N	7	published	Q11226901	2026-12-14 16:58:55.79084+00	f	\N	2005
-1195	Рома Жёлудь	person	2	российский видеоблогер, певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%20%D0%96%D1%91%D0%BB%D1%83%D0%B4%D1%8C.jpg?width=300	\N	6	published	Q15052049	2026-12-14 16:58:55.79084+00	f	\N	\N
-1183	Светлана Ветрова	person	3	Russian singer, songwriter, composer, poet	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D0%BD%D0%B0%20%D0%92%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B0.JPG?width=300	\N	1	published	Q15064970	2026-12-14 16:58:55.79084+00	f	\N	\N
-1160	Svoy	person	11	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Svoy%20at%20ShapeShifter%20Lab%202014.jpg?width=300	\N	4	published	Q7488041	2026-12-14 16:58:55.79084+00	f	\N	2005
-1161	Сергей Евгеньевич Жуков	person	250	российский поп-певец	https://commons.wikimedia.org/wiki/Special:FilePath/Premia%20Runeta%202012%20-%20Ruki%20Vverh%202.jpg?width=300	\N	11	published	Q7454137	2026-12-14 16:58:55.79084+00	f	\N	1993
-1184	Ян Осин	person	59	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/Jan%20Osin.jpg?width=300	\N	3	published	Q15077149	2026-12-14 16:58:55.79084+00	f	\N	\N
-1153	Андрей Картавцев	person	32	советский и российский эстрадный певец, композитор, поэт.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%9A%D0%B0%D1%80%D1%82%D0%B0%D0%B2%D1%86%D0%B5%D0%B2%20%282018%29.jpg?width=300	\N	3	published	Q15068407	2026-12-14 16:58:55.79084+00	f	\N	\N
-1186	Анна Пингина	person	258	\N	\N	\N	1	published	Q15080756	2026-12-14 16:58:55.79084+00	f	\N	1997
-1181	Юлия Павловна Проскурякова	person	6	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%BE%D1%81%D0%BA%D1%83%D1%80%D1%8F%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%AE%D0%BB%D0%B8%D1%8F.jpg?width=300	\N	2	published	Q15087097	2026-12-14 16:58:55.79084+00	f	\N	\N
-1158	Александр Валерьевич Коган	person	2	российский певец, композитор, киноактёр	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Kogan%27s%20rehearsal%20at%20Laima%20Rendez%20Vous%20Jurmala%202017%20%282%29.jpg?width=300	\N	5	published	Q15068965	2026-12-14 16:58:55.79084+00	f	\N	\N
-1209	Екатерина Ивановна Суржикова	person	2	советская и российская певица	\N	\N	2	published	Q15075182	2026-12-14 16:58:55.79084+00	f	\N	\N
-1187	Эля Чавес	person	2	Российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Elya%20Chavez%2C%20NY.jpg?width=300	\N	3	published	Q15076225	2026-12-14 16:58:55.79084+00	f	\N	2006
-1188	Олег Слепцов	person	2	Russian singer	\N	\N	1	published	Q15077330	2026-12-14 16:58:55.79084+00	f	\N	1981
-1189	Юлия Паршута	person	157	российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%BB%D1%8F%20%D0%9F%D0%B0%D1%80%D1%88%D1%83%D1%82%D0%B0%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	9	published	Q15078987	2026-12-14 16:58:55.79084+00	f	\N	2007
-1227	Софья Кара-оол-Дулуш	person	267	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D1%84%D1%8C%D1%8F%20%D0%9A%D0%B0%D1%80%D0%B0-%D0%BE%D0%BE%D0%BB-%D0%94%D1%83%D0%BB%D1%83%D1%88%20-%20%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%B0%D1%80%D1%82%D0%B8%D1%81%D1%82%D0%BA%D0%B0%20%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8%20%D0%A2%D1%8B%D0%B2%D0%B0.jpg?width=300	\N	4	published	Q18741272	2026-12-14 16:58:55.79084+00	f	\N	\N
-1199	Надежда Ангарская	person	260	российская актриса и певица, телеведущая	\N	\N	2	published	Q18015248	2026-12-14 16:58:55.79084+00	f	\N	\N
-1202	Александр Добронравов	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%BD%D1%80%D0%B0%D0%B2%D0%BE%D0%B2.jpg?width=300	\N	4	published	Q18043620	2026-12-14 16:58:55.79084+00	f	\N	1985
-1232	Александра Воробьёва	person	269	российская певица	\N	\N	5	published	Q18689550	2026-12-14 16:58:55.79084+00	f	\N	\N
-1211	Елена Борщёва	person	142	российская актриса и певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%91%D0%BE%D1%80%D1%89%D1%91%D0%B2%D0%B0%20-%20%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%A5%D1%83%D0%BB%D1%8C%D0%B5%D0%B2%D0%BD%D0%B0%20%D0%A1%D0%B0%D0%BD%D1%82%D0%B0-%D0%9C%D0%B0%D1%80%D0%B8%D1%8F%20%D0%93%D0%B5%D1%80%D1%80%D0%B0.jpg?width=300	\N	4	published	Q18084450	2026-12-14 16:58:55.79084+00	f	\N	1999
-1190	Михаил Житняков	person	259	российский рок-музыкант, певец, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%20%D0%96%D0%B8%D1%82%D0%BD%D1%8F%D0%BA%D0%BE%D0%B2%20%28%D0%92%D0%9E%D0%97%D0%94%D0%A3%D0%A5%20-%202013.%20%D0%94%D0%B5%D0%BD%D1%8C%202%29.jpg?width=300	\N	5	published	Q14466788	2026-12-14 16:58:55.79084+00	f	\N	2004
-1191	Нина Кравиц	person	92	российский диджей, музыкальный продюсер и певица	https://commons.wikimedia.org/wiki/Special:FilePath/Nina%20Kraviz%2C%202012.jpg?width=300	\N	21	published	Q14829032	2026-12-14 16:58:55.79084+00	f	\N	2008
-1154	Даяна Кириллова	person	20	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/JESC%202013%20%28Russia%29%20Dayana%20Kirillova%20at%20rehearsal%201.jpg?width=300	\N	19	published	Q13423493	2026-12-14 16:58:55.79084+00	f	\N	2006
-1164	Юта	person	6	российская певица, музыкант, автор и исполнитель своих песен, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Russian%20singer%20Yuta%20%28cropped%29.jpg?width=300	\N	8	published	Q4535437	2026-12-14 16:58:55.79084+00	f	\N	1999
-1192	Elvira T	person	50	российская певица и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Elvira%20T%20%28cropped%29.jpg?width=300	\N	9	published	Q14932435	2026-12-14 16:58:55.79084+00	f	\N	2010
-1179	Вячеслав Никаноров	person	4	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%90%D0%BD%D0%B3%D0%B5%D0%BB%20%D0%9D%D0%B5%D0%B1%D0%B5%D1%81%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9C%D0%B8%D1%80%20%D0%B1%D0%B5%D0%B7%20%D0%BD%D0%B0%D1%80%D0%BA%D0%BE%D1%82%D0%B8%D0%BA%D0%BE%D0%B2%202018.jpg?width=300	\N	1	published	Q15617423	2026-12-14 16:58:55.79084+00	f	\N	\N
-1182	Алексей Серов	person	8	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%A1%D0%B5%D1%80%D0%BE%D0%B2.jpg?width=300	\N	5	published	Q15640373	2026-12-14 16:58:55.79084+00	f	\N	1997
-1170	Юлиан	person	37	российский эстрадный певец	https://commons.wikimedia.org/wiki/Special:FilePath/Julian%20Vasin.jpg?width=300	\N	4	published	Q4534349	2026-12-14 16:58:55.79084+00	f	\N	1993
-1156	Рамис Аймет	person	247	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ramis%20Aymet%20%282022-04-26%29.JPG?width=300	\N	4	published	Q13206792	2026-12-14 16:58:55.79084+00	f	\N	2000
-1157	Инна Разумихина	person	248	российская певица и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%BD%D0%BD%D0%B0%20%D0%A0%D0%B0%D0%B7%D1%83%D0%BC%D0%B8%D1%85%D0%B8%D0%BD%D0%B0%20%28cropped%29.jpg?width=300	\N	2	published	Q15965911	2026-12-14 16:58:55.79084+00	f	\N	1991
-1198	Прохор Шаляпин	person	16	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD%20%D0%9F%D1%80%D0%BE%D1%85%D0%BE%D1%80%20%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	7	published	Q15726687	2026-12-14 16:58:55.79084+00	f	\N	1991
-1194	Евгений Маргулис	person	2	советский и российский певец, гитарист, бас-гитарист, автор песен, телеведущий.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%9C%D0%B0%D1%80%D0%B3%D1%83%D0%BB%D0%B8%D1%81%20cropped%20%28cropped%29.jpg?width=300	\N	5	published	Q14920637	2026-12-14 16:58:55.79084+00	f	\N	1975
-1196	Алёна Романова	person	67	Алёна Александровна Романова (род. 14 сентября 1983, Тула) — российская певица, автор песен, участник групп «Zventa Sventana», «АЛЁNА», «ДДТ».	https://commons.wikimedia.org/wiki/Special:FilePath/RockUznik%202013-09-22%207192%20%28cropped%29.jpg?width=300	\N	2	published	Q14943774	2026-12-14 16:58:55.79084+00	f	\N	2005
-1175	Леся Ярославская	person	102	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B5%D1%81%D1%8F%20%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%B0%D0%BB%D0%B5%20%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2.JPG?width=300	\N	5	published	Q16723440	2026-12-14 16:58:55.79084+00	f	\N	2003
-1206	Александр О’Шеннон	person	2	московский бард, поэт, художник и прозаик	https://commons.wikimedia.org/wiki/Special:FilePath/Osh%20foto%20wiki.jpg?width=300	\N	1	published	Q16684142	2026-12-14 16:58:55.79084+00	f	\N	1993
-1177	Владимир Вячеславович Шурочкин	person	2	советский и российский певец, композитор и продюсер, солист группы «Ласковый май»	\N	\N	4	published	Q16721243	2026-12-14 16:58:55.79084+00	f	\N	1989
-1185	Карина Зверева	person	3	российская актриса театра, кино и телевидения, танцовщица и артистка эстрады, модель, продюсер	\N	\N	4	published	Q16593985	2026-12-14 16:58:55.79084+00	f	\N	\N
-1208	Зайнаб Махаева	person	262	Эстрадная певица Дагестанского происхождения, поёт преимущественно на аварском языке	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D0%B0%D0%B9%D0%BD%D0%B0%D0%B1%20%D0%9C%D0%B0%D1%85%D0%B0%D0%B5%D0%B2%D0%B0.jpg?width=300	\N	1	published	Q16674971	2026-12-14 16:58:55.79084+00	f	\N	1999
-1210	Мафик	person	263	российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D0%B8%D1%81%20%D0%9C%D0%B0%D1%84%D0%B8%D0%BA.jpg?width=300	\N	3	published	Q16674963	2026-12-14 16:58:55.79084+00	f	\N	\N
-1212	Сергей Ли	person	264	\N	\N	\N	1	published	Q16671131	2026-12-14 16:58:55.79084+00	f	\N	\N
-1155	Рома Жуков	person	61	певец	https://commons.wikimedia.org/wiki/Special:FilePath/Roman%20Zhukov%2002.jpg?width=300	\N	4	published	Q15066661	2026-12-14 16:58:55.79084+00	f	\N	\N
-1234	Маргарита Корнеева	person	70	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Margarita%20Korneyeva.jpg?width=300	\N	1	published	Q19532936	2026-12-14 16:58:55.79084+00	f	\N	1999
-1197	Алина Артц	person	3	российская певица, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/AlinaArttsMilkLive.jpg?width=300	\N	5	published	Q16272661	2026-12-14 16:58:55.79084+00	f	\N	2007
-1201	Тина Кузнецова	person	20	российская певица, композитор и аранжировщик	https://commons.wikimedia.org/wiki/Special:FilePath/Tina%20at%20J%26M%20School%20concert%20%28150529%29%20%282%29.jpg?width=300	\N	4	published	Q18397706	2026-12-14 16:58:55.79084+00	f	\N	1999
-1207	Андрей Алексин	person	261	Russian musician and singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B8%D0%BD.%20%D0%97%D0%B0%20%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE%D0%BC.jpg?width=300	\N	3	published	Q16272040	2026-12-14 16:58:55.79084+00	f	\N	2001
-1230	Надежда Сысоева	person	43	российская актриса	\N	\N	1	published	Q18278449	2026-12-14 16:58:55.79084+00	f	\N	2002
-1256	Асланбекова Раяна Зайндиевна	person	5	Чеченская певица заслуженная артистка Чеченской республики, финалистка " Голос Дети 3 "	\N	\N	1	published	Q28371823	2026-12-14 16:58:55.79084+00	f	\N	2010
-1231	Александр Нефёдов	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D1%84%D1%91%D0%B4%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	1	published	Q18246905	2026-12-14 16:58:55.79084+00	f	\N	1978
-1203	Леван Емзарович Горозия	person	43	российский рэпер грузинского происхождения	https://commons.wikimedia.org/wiki/Special:FilePath/L%27One.jpg?width=300	\N	11	published	Q18395957	2026-12-14 16:58:55.79084+00	f	\N	2005
-1200	Kristina Si	person	67	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Kristina%20Si%20%D0%BD%D0%B0%20Europa%20Plus%20TV.%20Hit%20Non%20Stop%20%D0%B2%20%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA%D0%B5%202016%20%28cropped%29.jpg?width=300	\N	9	published	Q21079382	2026-12-14 16:58:55.79084+00	f	\N	2011
-1214	Пётр Владимирович Матрёничев	person	265	российский баянист, певец	https://commons.wikimedia.org/wiki/Special:FilePath/Matrenichev6.JPG?width=300	\N	4	published	Q18634590	2026-12-14 16:58:55.79084+00	f	\N	\N
-1205	Вадим Ананьев	person	41	Солистка ансамбля имени Александрова	https://commons.wikimedia.org/wiki/Special:FilePath/Solist%20Vadim%20Ananiev-1.jpg?width=300	\N	6	published	Q21088313	2026-12-14 16:58:55.79084+00	f	\N	1987
-1215	Денис Седов	person	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/DenisSedov.jpg?width=300	\N	1	published	Q19916389	2026-12-14 16:58:55.79084+00	f	\N	\N
-1204	Ринат Каримов	person	5	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%B8%D0%BD%D0%B0%D1%82%20%D0%9A%D0%B0%D1%80%D0%B8%D0%BC%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q19742918	2026-12-14 16:58:55.79084+00	f	\N	2004
-1238	Радик Мухарлямович Юльякшин	person	10	башкирский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Ufa-Song%20of%20the%20Year%202017-Radio%20Yuldash%20130.jpg?width=300	\N	12	published	Q20603889	2026-12-14 16:58:55.79084+00	f	\N	2006
-1219	Миляуша Таминдарова	person	20	певица, руководитель хора, доцент Казанской государственной консерватории, Заслуженный деятель искусств Республики Татарстан (2007)	https://commons.wikimedia.org/wiki/Special:FilePath/Milyausha%20Tamindarova%20%282024-04-11%29.JPG?width=300	\N	3	published	Q20591089	2026-12-14 16:58:55.79084+00	f	\N	1986
-1220	Алексей Неклюдов	person	2	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%D0%9D%D0%B5%D0%BA%D0%BB%D1%8E%D0%B4%D0%BE%D0%B22.png?width=300	\N	1	published	Q19911229	2026-12-14 16:58:55.79084+00	f	\N	\N
-1221	Рома Жиган	person	2	Российский рэпер и преступник	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%20%D0%96%D0%B8%D0%B3%D0%B0%D0%BD.jpg?width=300	\N	5	published	Q19916178	2026-12-14 16:58:55.79084+00	f	\N	\N
-1222	SHENA?	person	2	российская актриса театра и кино, автор-исполнитель, певица, продюсер и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/SHENA%3F%20NE%20LUBILI%20%28cropped%29.jpg?width=300	\N	7	published	Q19916595	2026-12-14 16:58:55.79084+00	f	\N	2013
-1216	Егор Крид	person	44	российский певец, рэпер, автор песен и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B3%D0%BE%D1%80%20%D0%9A%D1%80%D0%B8%D0%B4%20%D0%BD%D0%B0%20VK%20Fest%202022%20%28cropped%29.jpg?width=300	\N	31	published	Q20483301	2026-12-14 16:58:55.79084+00	f	\N	2011
-1213	Дмитрий Алексеевич Ланской	person	2	российский музыкант, певец, композитор, продюсер, режиссёр и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%2C%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.png?width=300	\N	2	published	Q21103967	2026-12-14 16:58:55.79084+00	f	\N	1997
-1228	Зуфар Билалов	person	268	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D1%83%D1%84%D0%B0%D1%80%20%D0%91%D0%B8%D0%BB%D0%B0%D0%BB%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D1%81%D1%86%D0%B5%D0%BD%D0%B5%20%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C.jpg?width=300	\N	2	published	Q22045575	2026-12-14 16:58:55.79084+00	f	\N	\N
-1236	Надежда Грицкевич	person	271	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%203903%20Naadya.jpg?width=300	\N	1	published	Q21094492	2026-12-14 16:58:55.79084+00	f	\N	2007
-1229	Кристиан Костов	person	2	Российский и болгарский певец, видеоблоггер	https://commons.wikimedia.org/wiki/Special:FilePath/Kristian%20Kostov%20Kyiv%202017%20interview.jpg?width=300	\N	44	published	Q21932286	2026-12-14 16:58:55.79084+00	f	\N	2006
-1239	Борис Вениаминович Бурдаев	person	41	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%80%D0%B0%D1%82%D1%8C%D1%8F%20%D0%93%D1%80%D0%B8%D0%BC%D0%BC%202.jpg?width=300	\N	2	published	Q21091826	2026-12-14 16:58:55.79084+00	f	\N	1998
-1218	Ганеева Венера Ахатовна	person	20	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Venera%20Ganeeva%20%282024-04-11%29.JPG?width=300	\N	6	published	Q20577470	2026-12-14 16:58:55.79084+00	f	\N	\N
-1241	Александр Бон	person	90	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%91%D0%BE%D0%BD.%20%D0%92%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%B0%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D1%85%20%D0%B4%D0%B5%D0%BB.jpg?width=300	\N	2	published	Q21089331	2026-12-14 16:58:55.79084+00	f	\N	\N
-1255	Софья Юрьевна Фисенко	person	180	Русская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D1%84%D1%8C%D1%8F%20%D0%A4%D0%B8%D1%81%D0%B5%D0%BD%D0%BA%D0%BE%2C%20%D0%BF%D0%BE%D0%B1%D0%B5%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0%20%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BE%D1%82%D0%B1%D0%BE%D1%80%D0%B0%20%D0%BD%D0%B0%20%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B5%20%D0%95%D0%B2%D1%80%D0%BE%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%202016.jpg?width=300	\N	4	published	Q28096422	2026-12-14 16:58:55.79084+00	f	\N	2011
-1244	Таслима Низами	person	274	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Taslima%20Nizami.jpg?width=300	\N	2	published	Q26255573	2026-12-14 16:58:55.79084+00	f	\N	1986
-1299	Андрей Карат	person	293	российский певец	\N	\N	0	published	Q65124268	2026-12-14 16:58:55.79084+00	f	\N	\N
-1233	Валерий Сёмин	person	177	российский баянист, аранжировщик, певец, композитор, теле- и радиоведущий	\N	\N	1	published	Q21534908	2026-12-14 16:58:55.79084+00	f	\N	1990
-1261	Яна Вева	person	3	singer, composer	https://commons.wikimedia.org/wiki/Special:FilePath/Yana%20Veva%20photo%20by%20Anna%20Rozhetskaya%20%28cropped%20version%29.jpg?width=300	\N	6	published	Q28465265	2026-12-14 16:58:55.79084+00	f	\N	2000
-1226	Ольга Глазова	person	59	musical artist	\N	\N	2	published	Q28008713	2026-12-14 16:58:55.79084+00	f	\N	1993
-1235	Дарья Русакова	person	17	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B0%D1%80%D1%8C%D1%8F%20%D0%A0%D1%83%D1%81%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	1	published	Q21153578	2026-12-14 16:58:55.79084+00	f	\N	2010
-1243	Бакич Видяй	person	273	эрзянский популярный поп исполнитель. Автор песен. Продюсер.	https://commons.wikimedia.org/wiki/Special:FilePath/Bakich%20Vidyai%20PICT0004.jpg?width=300	\N	6	published	Q25687383	2026-12-14 16:58:55.79084+00	f	\N	1999
-1217	Кравц	person	67	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%80%D0%B0%D0%B2%D1%86%20-%20Atlas%20Weekend%202016%20-%20181431.jpg?width=300	\N	5	published	Q21640612	2026-12-14 16:58:55.79084+00	f	\N	1995
-1237	Даша Ростова	person	272	Russian musician	\N	\N	3	published	Q20666484	2026-12-14 16:58:55.79084+00	f	\N	2013
-1258	Лидия Исак	person	3	Moldovan singer	https://commons.wikimedia.org/wiki/Special:FilePath/ESC2016%20-%20Moldova%20Meet%20%26%20Greet%2010.jpg?width=300	\N	24	published	Q22964723	2026-12-14 16:58:55.79084+00	f	\N	2013
-1252	Ханна	person	74	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%B0%D0%BD%D0%BD%D0%B0%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%201%29%20%28cropped%29.jpg?width=300	\N	12	published	Q24351043	2026-12-14 16:58:55.79084+00	f	\N	2006
-1253	Игорь Бурнышев	person	54	российский певец, актёр и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/Burito%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D1%81%D1%81%D0%B2%D0%BE%D0%BB%D0%B5%20%D0%BD%D0%B0%20Big%20Love%20Show%202018%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	4	published	Q24351106	2026-12-14 16:58:55.79084+00	f	\N	1996
-1257	Юлианна Юрьевна Караулова	person	2	российская певица и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%BB%D0%B8%D0%B0%D0%BD%D0%BD%D0%B0%20%D0%9A%D0%B0%D1%80%D0%B0%D1%83%D0%BB%D0%BE%D0%B2%D0%B0%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202023%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	15	published	Q23656051	2026-12-14 16:58:55.79084+00	f	\N	2003
-1260	Pharaoh	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Pharaoh%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9C%D0%B0%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%20%D0%A4%D1%83%D0%BA%D0%BE%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%2807.09.2019%29%20%283%29%20%28cropped%29.jpg?width=300	\N	10	published	Q24350516	2026-12-14 16:58:55.79084+00	f	\N	2012
-1277	Дарья Антонюк	person	285	Российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Darya%20Antonyuk%2001%20%28cropped%29.jpg?width=300	\N	5	published	Q28935787	2026-12-14 16:58:55.79084+00	f	\N	2011
-1259	Сергей Сергеевич Болдырев	person	2	российский рок-музыкант, вокалист и гитарист, основатель группы Cloud Maze, автор проекта СИАМ	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D0%BB%D0%B4%D1%8B%D1%80%D0%B5%D0%B2%20%D0%BD%D0%BE%D1%87%D1%8C.jpg?width=300	\N	4	published	Q28496553	2026-12-14 16:58:55.79084+00	f	\N	2004
-1290	Андрей Борисович Иванцов	person	66	российский певец и автор песен в жанре шансон	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%98%D0%B2%D0%B0%D0%BD%D1%86%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q29358949	2026-12-14 16:58:55.79084+00	f	\N	2013
-1248	Хаски	person	92	российский рэпер	\N	\N	9	published	Q39382321	2026-12-14 16:58:55.79084+00	f	\N	2011
-1274	Илья Геннадьевич Трофимов	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ilya%20Trofimov%2002.jpg?width=300	\N	1	published	Q28500692	2026-12-14 16:58:55.79084+00	f	\N	\N
-1223	Миная Гейзалиевна Пенжалиева	person	93	российская певица	\N	\N	1	published	Q29865371	2026-12-14 16:58:55.79084+00	f	\N	1994
-1289	Полина Сергеевна Богусевич	person	2	российская певица, победитель «Детского Евровидения» 2017 года с песней «Крылья»	https://commons.wikimedia.org/wiki/Special:FilePath/JESC%202017.%20Press%20conference%20of%20Polina%20Bohusevich.jpg?width=300	\N	20	published	Q43773905	2026-12-14 16:58:55.79084+00	f	\N	2012
-1267	Гречка	person	280	российская певица и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Grechka%2012.03.2020.jpg?width=300	\N	7	published	Q51598454	2026-12-14 16:58:55.79084+00	f	\N	2017
-1270	Герман Куулар	person	281	Культурный деятель республики Тыва	\N	\N	2	published	Q55653786	2026-12-14 16:58:55.79084+00	f	\N	1976
-1251	Анна Зак	person	157	израильская интернет-блогерша, модель и певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anna%20Zak.jpg?width=300	\N	16	published	Q29554348	2026-12-14 16:58:55.79084+00	f	\N	2014
-1288	Джемма Халид	person	2	Певица	\N	\N	3	published	Q34300061	2026-12-14 16:58:55.79084+00	f	\N	\N
-1254	Ангелина Данилова	person	3	Модель и Актриса	https://commons.wikimedia.org/wiki/Special:FilePath/190527%20Angelina%20Danilova%20%283%29.jpg?width=300	\N	13	published	Q29441544	2026-12-14 16:58:55.79084+00	f	\N	2016
-1249	Tatarka	person	18	российская рэп-исполнительница, видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/Tatarka%20%282019%29%20%28cropped%29.jpg?width=300	\N	10	published	Q32361736	2026-12-14 16:58:55.79084+00	f	\N	2016
-1224	Екатерина Сергеевна Кищук	person	67	российская певица и модель, экс-солистка группы Serebro	https://commons.wikimedia.org/wiki/Special:FilePath/Ekaterina-kischuk.jpg?width=300	\N	8	published	Q27832549	2026-12-14 16:58:55.79084+00	f	\N	2011
-1250	Анна Бутурлина	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BD%D0%B0%20%D0%91%D1%83%D1%82%D1%83%D1%80%D0%BB%D0%B8%D0%BD%D0%B0%20WIKI%20F.png?width=300	\N	6	published	Q28665511	2026-12-14 16:58:55.79084+00	f	\N	1996
-1263	Grivina	person	279	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Grivina%20in%202018.png?width=300	\N	2	published	Q51781948	2026-12-14 16:58:55.79084+00	f	\N	2017
-1264	Антоха MC	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%82%D0%BE%D1%85%D0%B0%20%D0%9C%D0%A1.jpg?width=300	\N	5	published	Q30879270	2026-12-14 16:58:55.79084+00	f	\N	2011
-1278	Данил Плужников	person	157	Певец из России, неоднократный лауреат российских и международных музыкальных конкурсов	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B0%D0%BD%D0%B8%D0%BB%20%D0%9F%D0%BB%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%BE%D0%B212.jpg?width=300	\N	2	published	Q53467305	2026-12-14 16:58:55.79084+00	f	\N	\N
-1298	Ярослав Бондаренко	person	4	Певец и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Yaroslav%20Bondarenko.png?width=300	\N	1	published	Q56572158	2026-12-14 16:58:55.79084+00	f	\N	\N
-1304	Лора Московская	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Lora%20Moscovsckaya.jpg?width=300	\N	1	published	Q60463160	2026-12-14 16:58:55.79084+00	f	\N	2002
-1262	Ульяна Яновна Синецкая	person	278	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Ulyana%20Sinetskaya%20%282019%29%20%28cropped%29.jpg?width=300	\N	10	published	Q47453279	2026-12-14 16:58:55.79084+00	f	\N	2006
-1272	Элджей	person	19	российский хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Sayonaraboy1.jpg?width=300	\N	11	published	Q47037314	2026-12-14 16:58:55.79084+00	f	\N	2010
-1273	CrazyMegaHell	person	283	видеоблогер и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD%20%D0%A2%D1%83%D1%88%D0%B5%D0%BD%D1%86%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202016%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5.jpg?width=300	\N	5	published	Q47011336	2026-12-14 16:58:55.79084+00	f	\N	2012
-1276	Федук	person	2	российский хип-хоп исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Feduk%202022.jpg?width=300	\N	10	published	Q47037259	2026-12-14 16:58:55.79084+00	f	\N	2010
-1225	Евгений Кемеровский	person	266	\N	https://commons.wikimedia.org/wiki/Special:FilePath/EK%209881%D0%BA%D0%B2.jpg?width=300	\N	2	published	Q29918729	2026-12-14 16:58:55.79084+00	f	\N	\N
-1280	Thomas Mraz	person	10	российский хип-хоп-исполнитель, певец, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Thomas%20Mraz%20%D0%BD%D0%B0%20T-%D0%94%D0%B2%D0%BE%D1%80%20%283%29.jpg?width=300	\N	4	published	Q60830712	2026-12-14 16:58:55.79084+00	f	\N	2012
-1281	Аян Ширижик	person	286	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%8F%D0%BD%20%D0%A8%D0%B8%D1%80%D0%B8%D0%B6%D0%B8%D0%BA.JPG?width=300	\N	2	published	Q60831101	2026-12-14 16:58:55.79084+00	f	\N	\N
-1282	Мерген Куулар	person	287	\N	\N	\N	1	published	Q60831153	2026-12-14 16:58:55.79084+00	f	\N	2008
-1292	Муся Тотибадзе	person	2	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%83%D1%81%D1%8F%20%D0%A2%D0%BE%D1%82%D0%B8%D0%B1%D0%B0%D0%B4%D0%B7%D0%B5.jpg?width=300	\N	2	published	Q60829765	2026-12-14 16:58:55.79084+00	f	\N	2014
-1301	Лёша Свик	person	6	российский певец и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D1%91%D1%88%D0%B0%20%D0%A1%D0%B2%D0%B8%D0%BA%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%201%29.jpg?width=300	\N	7	published	Q62078492	2026-12-14 16:58:55.79084+00	f	\N	\N
-1265	Алексей Зубрев	person	2	Российский музыкант, певец, солист Народного ансамбля России «Гренада», педагог	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%20%D0%97%D1%83%D0%B1%D1%80%D0%B5%D0%B2%20-%20%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BD%D1%82%2C%20%D0%BF%D0%B5%D0%B2%D0%B5%D1%86%2C%20%D1%81%D0%BE%D0%BB%D0%B8%D1%81%D1%82%20%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B0%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%20%C2%AB%D0%93%D1%80%D0%B5%D0%BD%D0%B0%D0%B4%D0%B0%C2%BB%2C%20%D0%BF%D0%B5%D0%B4%D0%B0%D0%B3%D0%BE%D0%B3.jpg?width=300	\N	1	published	Q58046365	2026-12-14 16:58:55.79084+00	f	\N	1999
-1302	Иван Валеев	person	294	российский певец и музыкант	\N	\N	1	published	Q62033951	2026-12-14 16:58:55.79084+00	f	\N	\N
-1291	Matrang	person	85	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/MatrangA.jpg?width=300	\N	8	published	Q54834396	2026-12-14 16:58:55.79084+00	f	\N	2012
-1271	Мэйти	person	282	Russian singer	\N	\N	1	published	Q61434686	2026-12-14 16:58:55.79084+00	f	\N	\N
-1305	Саша Беляева	person	295	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Sasha%20Belyaeva%20Portrait%20of%20Self.jpg?width=300	\N	3	published	Q72969033	2026-12-14 16:58:55.79084+00	f	\N	2015
-1279	Rickey F	person	6	российский рэпер и баттл-рэпер	\N	\N	2	published	Q55103753	2026-12-14 16:58:55.79084+00	f	\N	2009
-1303	Big Baby Tape	person	2	российский рэпер и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Big%20Baby%20Tape%20%D0%BD%D0%B0%20Teen%20City%20Day%20%282023.05.27%29%20%28cropped%29.jpg?width=300	\N	12	published	Q59312925	2026-12-14 16:58:55.79084+00	f	\N	2015
-1284	Айза-Лилуна Хамзатовна Ай	person	5	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/20%20years%20of%20Runet%20%28by%20Dmitry%20Rozhkov%29%2050.jpg?width=300	\N	6	published	Q65157435	2026-12-14 16:58:55.79084+00	f	\N	\N
-1269	Grey Wiese	person	50	немецкий певец, автор песен и инфлюэнсер русского происхождения	https://commons.wikimedia.org/wiki/Special:FilePath/Grey%20Wiese%20free.jpg?width=300	\N	4	published	Q60838871	2026-12-14 16:58:55.79084+00	f	\N	\N
-1293	Niletto	person	34	российский певец и танцор	https://commons.wikimedia.org/wiki/Special:FilePath/Niletto%20%282%29%20%D0%BD%D0%B0%20VK%20Fest%202022%20%28cropped%29.jpg?width=300	\N	15	published	Q80331200	2026-12-14 16:58:55.79084+00	f	\N	2010
-1294	Кедр Ливанский	person	2	российский электронный музыкант, продюсер и диджей	\N	\N	7	published	Q79269651	2026-12-14 16:58:55.79084+00	f	\N	2008
-1296	Люся Чеботина	person	229	российская и актриса кино певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D1%8E%D1%81%D1%8F%20%D0%A7%D0%B5%D0%B1%D0%BE%D1%82%D0%B8%D0%BD%D0%B0%20%282%29%20%D0%BD%D0%B0%20%D0%B3%D1%80%D0%B0%D0%BD%D0%B4-%D1%84%D0%B8%D0%BD%D0%B0%D0%BB%D0%B5%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D1%81%D1%86%D0%B5%D0%BD%D0%B0%20%282022%29%20%28cropped%29.jpg?width=300	\N	11	published	Q80336783	2026-12-14 16:58:55.79084+00	f	\N	\N
-1306	DAVA	person	19	российский хип-хоп и рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Dava%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B%20%D1%85%D0%B0%D0%B9%D0%BF%D0%B0%29%20%28cropped%29.jpg?width=300	\N	8	published	Q85857897	2026-12-14 16:58:55.79084+00	f	\N	2017
-1283	Софья Алексеевна Таюрская	person	92	российская певица, участница группы Little Big	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D1%84%D1%8C%D1%8F%20%D0%A2%D0%B0%D1%8E%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%28Little%20Big%29%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202016%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	8	published	Q88538782	2026-12-14 16:58:55.79084+00	f	\N	2014
-1307	Thrill Pill	person	2	российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Thrill%20Pill.jpg?width=300	\N	6	published	Q85857953	2026-12-14 16:58:55.79084+00	f	\N	\N
-1312	Ирина Шачнева	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D1%80%D0%B8%D0%BD%D0%B0%20%D0%A8%D0%B0%D1%87%D0%BD%D0%B5%D0%B2%D0%B0.jpg?width=300	\N	2	published	Q85868481	2026-12-14 16:58:55.79084+00	f	\N	1971
-1300	Ольга Меганская	person	17	Российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%20%D0%9C%D0%B5%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%28%D0%92%D0%98%D0%90%20%D0%93%D1%80%D0%B0%29.jpg?width=300	\N	7	published	Q79055808	2026-12-14 16:58:55.79084+00	f	\N	2017
-1310	Василий Чекашов	person	297	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Vnchekashov.png?width=300	\N	2	published	Q85430492	2026-12-14 16:58:55.79084+00	f	\N	\N
-1311	Андрей Геннадьевич Бурдуков	person	92	\N	\N	\N	2	published	Q85858553	2026-12-14 16:58:55.79084+00	f	\N	\N
-1295	Диана Дмитриевна Анкудинова	person	292	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Diana%20Ankudinova%20%2804-01-2021%29.jpg?width=300	\N	9	published	Q75387461	2026-12-14 16:58:55.79084+00	f	\N	2017
-1297	Татьяна Маркова	person	16	советская и российская певица, композитор и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Tatyana%20Markova.png?width=300	\N	3	published	Q76424249	2026-12-14 16:58:55.79084+00	f	\N	1986
-1285	RADIO TAPOK	person	288	российский музыкант-мультиинструменталист и одноимённая рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Radio%20Tapok%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D1%87%D0%B5%D1%81%D1%82%D1%8C%20%D0%94%D0%BD%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%20%282024%29.jpg?width=300	\N	3	published	Q87987554	2026-12-14 16:58:55.79084+00	f	\N	2014
-1309	Владимир Андреевич Котляров	person	84	Российский поэт и рокер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D1%80%D0%BD%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D1%8B%2018.02.2018.jpg?width=300	\N	3	published	Q85861650	2026-12-14 16:58:55.79084+00	f	\N	\N
-1313	Кристина Владимировна Рамазанова	person	298	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%B0%D0%BC%D0%B0%D0%B7%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0%20%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	1	published	Q98123027	2026-12-14 16:58:55.79084+00	f	\N	2004
-1308	Шарлот	person	41	российский музыкант	\N	\N	5	published	Q97343718	2026-12-14 16:58:55.79084+00	f	\N	2013
-1286	Kor-Lay	person	289	Российский кавер, хип-хоп исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Kor-Lay.jpg?width=300	\N	1	published	Q94659675	2026-12-14 16:58:55.79084+00	f	\N	2017
-1320	Slava Marlow	person	19	российский музыкальный продюсер, видеоблогер и рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Slava%20Marlow%20%D0%BD%D0%B0%20VK%20Fest%202022%20%282%29.jpg?width=300	\N	12	published	Q96755528	2026-12-14 16:58:55.79084+00	f	\N	2015
-1287	Игорь Владимирович Богомазов	person	3	российский певец, рэп-исполнитель, автор песен, бывший участник группы «Отпетые мошенники»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%B0%D1%80%D0%B8%D0%BA%20%D0%91%D0%BE%D0%B3%D0%BE%D0%BC%D0%B0%D0%B7%D0%BE%D0%B2%20%28cropped%29.jpg?width=300	\N	2	published	Q94957244	2026-12-14 16:58:55.79084+00	f	\N	1996
-1322	Инстасамка	person	300	российская поп-певица и рэп-исполнительница	https://commons.wikimedia.org/wiki/Special:FilePath/Instasamka%20%D0%BD%D0%B0%20VK%20Fest%202023%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28vertical%29%20%28cropped%29.jpg?width=300	\N	15	published	Q99578037	2026-12-14 16:58:55.79084+00	f	\N	2017
-1323	Soda Luv	person	194	российский хип-хоп исполнитель, автор песен и рэпер	\N	\N	4	published	Q107297211	2026-12-14 16:58:55.79084+00	f	\N	2016
-1324	Dead Blonde	person	301	российская рейв-исполнительница	https://commons.wikimedia.org/wiki/Special:FilePath/Dead%20Blonde%20%D0%BD%D0%B0%20VK%20Fest%202022%20%282%29.jpg?width=300	\N	8	published	Q107282203	2026-12-14 16:58:55.79084+00	f	\N	2020
-1356	Альбина Сексова	person	87	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Albina%20Sexova%2C%20Moscow%2C%209%20July%202022.jpg?width=300	\N	2	published	Q113076511	2026-12-14 16:58:55.79084+00	f	\N	2010
-1325	Хабиб	person	20	российский певец и видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%B0%D0%B1%D0%B8%D0%B1%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%A5%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%B2%D1%81%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%29.jpg?width=300	\N	8	published	Q107275172	2026-12-14 16:58:55.79084+00	f	\N	2017
-1321	Юлия Гаврилина	person	34	Российская видеоблогерша, певица и актриса	\N	\N	11	published	Q102326855	2026-12-14 16:58:55.79084+00	f	\N	2017
-1314	Mia Boyka	person	299	российская певица, телеведущая и киноактриса	https://commons.wikimedia.org/wiki/Special:FilePath/Mia%20Boyka%20%D0%B2%202025%20%D0%B3%D0%BE%D0%B4%D1%83%20%28cropped%29.jpg?width=300	\N	12	published	Q102234895	2026-12-14 16:58:55.79084+00	f	\N	2019
-1329	Милана Некрасова	person	280	Милана Некрасова	\N	\N	0	published	Q111906858	2026-12-14 16:58:55.79084+00	f	\N	\N
-1315	Егор Шип	person	2	российский музыкальный исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B3%D0%BE%D1%80%20%D0%A8%D0%B8%D0%BF%20%283%29%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	8	published	Q102261214	2026-12-14 16:58:55.79084+00	f	\N	2019
-1338	Зилия Бахтиева	person	302	\N	\N	\N	1	published	Q111585249	2026-12-14 16:58:55.79084+00	f	\N	\N
-1340	Кондратьев	person	303	российский певец, музыкант, автор-исполнитель, музыкальный продюсер, участник коллектива «Литвиненко»	\N	\N	2	published	Q111586768	2026-12-14 16:58:55.79084+00	f	\N	\N
-1316	Валя Карнавал	person	12	Российская видеоблогерша, тикток-блогерша, певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%BB%D1%8F%20%D0%9A%D0%B0%D1%80%D0%BD%D0%B0%D0%B2%D0%B0%D0%BB%20%282%29%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%201%29.jpg?width=300	\N	11	published	Q102265413	2026-12-14 16:58:55.79084+00	f	\N	2018
-1341	GROOVE	person	304	Российский певец, автор-исполнитель, Основатель музыкального коллектива «ЛИТВИНЕНКО».	\N	\N	4	published	Q111543928	2026-12-14 16:58:55.79084+00	f	\N	2009
-1327	Павел Пиковский	person	9	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Pavel%20Pikovsky%204915.jpg?width=300	\N	3	published	Q109681800	2026-12-14 16:58:55.79084+00	f	\N	\N
-1328	Тося Чайкина	person	3	российская певица, автор песен, композитор и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%BE%D1%81%D1%8F%20%D0%A7%D0%B0%D0%B9%D0%BA%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	1	published	Q109913015	2026-12-14 16:58:55.79084+00	f	\N	2013
-1337	Сергей Север	person	42	\N	\N	\N	1	published	Q112977000	2026-12-14 16:58:55.79084+00	f	\N	1986
-1326	Вячеслав Макаров	person	76	российский певец, актёр театра и шоумен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%202014%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	2	published	Q106689611	2026-12-14 16:58:55.79084+00	f	\N	2011
-1339	Mayot	person	34	российский хип-хоп-исполнинитель	\N	\N	4	published	Q112691652	2026-12-14 16:58:55.79084+00	f	\N	\N
-1330	Алина Симонова	person	41	российский автор-исполнитель	\N	\N	1	published	Q109860128	2026-12-14 16:58:55.79084+00	f	\N	\N
-1342	Юрий Салтыков	person	3	советский и российский актёр и шоумэн	\N	\N	1	published	Q112976948	2026-12-14 16:58:55.79084+00	f	\N	\N
-1331	Tatyana Mezhentseva	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Tatjana%20Me%C5%BCenciewa%20i%20Denbieriel%20Oor%C5%BCak%202019.jpg?width=300	\N	6	published	Q109651467	2026-12-14 16:58:55.79084+00	f	\N	2019
-1343	нексюша	person	32	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D0%BA%D1%81%D1%8E%D1%88%D0%B0.jpg?width=300	\N	3	published	Q112670662	2026-12-14 16:58:55.79084+00	f	\N	2020
-1387	NITron	person	319	российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%BD%D0%B4%D1%8B%D0%BA%D0%BE%D0%B2%202024.jpg?width=300	\N	2	published	Q113495064	2026-12-14 16:58:55.79084+00	f	\N	2020
-1388	DIAO	person	320	российский композитор, музыкант, автор-исполнитель, музыкальный продюсер	\N	\N	8	published	Q113520697	2026-12-14 16:58:55.79084+00	f	\N	2012
-1344	Евгений Окунев	person	70	российский певец, автор-исполнитель, педагог	\N	\N	2	published	Q113621485	2026-12-14 16:58:55.79084+00	f	\N	2008
-1352	Shaman	person	180	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A8%D0%B0%D0%BC%D0%B0%D0%BD%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D0%B8%20%22%D0%A8%D0%B0%D0%BD%D1%81%D0%BE%D0%BD%20%D0%B3%D0%BE%D0%B4%D0%B0%20%E2%80%93%202025%22%20%2812-04-2025%29%20%28cropped%29.jpg?width=300	\N	19	published	Q112996409	2026-12-14 16:58:55.79084+00	f	\N	2013
-1366	Екатерина Яшникова	person	2	российская певица и видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%20%D0%AF%D1%88%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	2	published	Q110868003	2026-12-14 16:58:55.79084+00	f	\N	2014
-1345	Yanix	person	134	российский музыкант	\N	\N	5	published	Q113579626	2026-12-14 16:58:55.79084+00	f	\N	\N
-1347	Дарья Волосевич	person	305	российская певица, автор-песен и актриса. Участница ток шоу «Голос. Дети» (2018)	\N	\N	1	published	Q113644012	2026-12-14 16:58:55.79084+00	f	\N	2017
-1369	Ooes	person	155	российская певица	\N	\N	2	published	Q110387666	2026-12-14 16:58:55.79084+00	f	\N	2018
-1370	Сати Акура	person	225	Российская певица и кавер-исполнительница	\N	\N	0	published	Q110803984	2026-12-14 16:58:55.79084+00	f	\N	\N
-1393	Ислам Итляшев	person	99	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Islam%20Itlyashev.png?width=300	\N	7	published	Q110690846	2026-12-14 16:58:55.79084+00	f	\N	2011
-1333	Сюзанна	person	4	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%8E%D0%B7%D0%B0%D0%BD%D0%BD%D0%B0.jpg?width=300	\N	3	published	Q104803448	2026-12-14 16:58:55.79084+00	f	\N	2010
-1317	Алёна Аурум	person	116	российский видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/Alenka%20Star%20Be%20%E2%80%9823.jpg?width=300	\N	6	published	Q104523223	2026-12-14 16:58:55.79084+00	f	\N	2018
-1318	Карина Кросс	person	2	российский видеоблогер, певица, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Kara%20Kross%20%D0%BD%D0%B0%20VK%20Fest%202022.jpg?width=300	\N	7	published	Q104470457	2026-12-14 16:58:55.79084+00	f	\N	2012
-1334	Вера Мусаелян	person	145	Russian singer, musician, and songwriter	https://commons.wikimedia.org/wiki/Special:FilePath/Vera%20Musaelyan%2001.jpg?width=300	\N	5	published	Q108843921	2026-12-14 16:58:55.79084+00	f	\N	2011
-1390	Юлия Юрина	person	321	Украинская певица, автор песен и музыкантка российского происхождения	\N	\N	2	published	Q115203447	2026-12-14 16:58:55.79084+00	f	\N	\N
-1391	1Get Lost	person	322	российский музыкант, автор-исполнитель, .	\N	\N	0	published	Q113355385	2026-12-14 16:58:55.79084+00	f	\N	2015
-1392	Ваня Дмитриенко	person	43	российский певец, актёр кино	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%BD%D1%8F%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%BD%D0%BA%D0%BE%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	8	published	Q113331799	2026-12-14 16:58:55.79084+00	f	\N	\N
-1394	Alexander Dei Russ	person	4	Российский певец, музыкант, киноактёр, актёр театра, модель, музыкальный продюсер	\N	\N	3	published	Q115604920	2026-12-14 16:58:55.79084+00	f	\N	2010
-1346	Стереополина	person	20	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D0%BF%D0%BE%D0%BB%D0%B8%D0%BD%D0%B0%20%D0%B2%202023%20%D0%B3%D0%BE%D0%B4%D1%83.jpg?width=300	\N	5	published	Q116870408	2026-12-14 16:58:55.79084+00	f	\N	2018
-1353	Meanna	person	9	российская певица, музыкант, композитор и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Meanna-near-water.png?width=300	\N	1	published	Q116772073	2026-12-14 16:58:55.79084+00	f	\N	2009
-1351	Мария Шейх	person	42	российская певица, автор песен. Бывшая участница музыкального дуэта «2Маши»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%B8%D1%8F%20%D0%A8%D0%B5%D0%B9%D1%85%20%D0%BD%D0%B0%20%C2%ABRuTv%C2%BB.jpg?width=300	\N	0	published	Q117288900	2026-12-14 16:58:55.79084+00	f	\N	2015
-1389	Молодой Платон	person	2	российский рэп-исполнитель	\N	\N	3	published	Q116213729	2026-12-14 16:58:55.79084+00	f	\N	2019
-1354	Анастасия Вишневская	person	306	\N	\N	\N	2	published	Q120280450	2026-12-14 16:58:55.79084+00	f	\N	\N
-1319	Антон Лиссов	person	3	российский музыкант, вокалист группы Jane Air, бэк-вокалист группы Little Big	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%20%D0%9B%D0%B8%D1%81%D1%81%D0%BE%D0%B2%20%D0%BD%D0%B0%20VK%20Fest%205.jpg?width=300	\N	4	published	Q103815164	2026-12-14 16:58:55.79084+00	f	\N	\N
-1355	84	person	307	Российский рэпер	\N	\N	3	published	Q117193239	2026-12-14 16:58:55.79084+00	f	\N	\N
-1350	Пророк Санбой	person	150	российский видеоблогер, андеграундный музыкант и певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%BE%D1%80%D0%BE%D0%BA%20%D0%A1%D0%B0%D0%BD%D0%B1%D0%BE%D0%B9.jpg?width=300	\N	3	published	Q109414482	2026-12-14 16:58:55.79084+00	f	\N	1987
-1335	Сергей Васильев	person	3	российский композитор, режиссёр, автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%B5%D0%B2%201.jpg?width=300	\N	1	published	Q109469248	2026-12-14 16:58:55.79084+00	f	\N	\N
-1371	Андрей Барон	person	20	российский певец, автор песен, музыкальный продюсер. Участник КВН	\N	\N	1	published	Q120122547	2026-12-14 16:58:55.79084+00	f	\N	1997
-1365	Лев Соловьёв	person	19	российский певец	\N	\N	0	published	Q120495735	2026-12-14 16:58:55.79084+00	f	\N	2018
-1372	Татьяна Куртукова	person	26	российская певица, актриса и педагог	https://commons.wikimedia.org/wiki/Special:FilePath/Tatiana%20Kurtukova%20LEO%20Nov2024%20%28cropped%29.jpg?width=300	\N	11	published	Q131322115	2026-12-14 16:58:55.79084+00	f	\N	2008
-1378	Арсланов Раиль Равилевич	person	315	российский блогер и музыкант	\N	\N	1	published	Q124038893	2026-12-14 16:58:55.79084+00	f	\N	2010
-1367	Наталья Ерасова	person	311	\N	\N	\N	1	published	Q120281256	2026-12-14 16:58:55.79084+00	f	\N	\N
-1379	Евгений Светославович Войнов	person	316	советский и российский музыкант	\N	\N	0	published	Q124207747	2026-12-14 16:58:55.79084+00	f	\N	1978
-1373	Руслан Богатырёв	person	312	российский певец, автор песен, бодибилдер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD%20%D0%91%D0%BE%D0%B3%D0%B0%D1%82%D1%8B%D1%80%D1%91%D0%B2.jpg?width=300	\N	1	published	Q118475255	2026-12-14 16:58:55.79084+00	f	\N	2019
-1336	Мария Данииловна Зайцева	person	2	российская певица, автор песен и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Mariazaitseva.%20jpg.jpg?width=300	\N	1	published	Q109469278	2026-12-14 16:58:55.79084+00	f	\N	2003
-1386	Vacío	person	6	российский рэпер	\N	\N	3	published	Q124052800	2026-12-14 16:58:55.79084+00	f	\N	\N
-1332	PAKIN	person	16	Российский певец, музыкант, актёр театра, автор-исполнитель	\N	\N	2	published	Q112408341	2026-12-14 16:58:55.79084+00	f	\N	2012
-1348	Альварес Мария Александровна	person	56	Российский композитор, музыкант, певица, продюсер	\N	\N	0	published	Q117805388	2026-12-14 16:58:55.79084+00	f	\N	2012
-1349	Инна Стил	person	4	Russian singer	\N	\N	1	published	Q109411194	2026-12-14 16:58:55.79084+00	f	\N	1997
-1374	Анна Романовская	person	17	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B8%D1%86%D0%B0%20ROMANOVSKAYA%2C%202024%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	2	published	Q124414072	2026-12-14 16:58:55.79084+00	f	\N	2002
-1368	Никита Брага	person	3	венгерский актёр музыкального театра	\N	\N	2	published	Q125537852	2026-12-14 16:58:55.79084+00	f	\N	\N
-1364	Назим Исмагилов	person	20	Tatar rapper	\N	\N	1	published	Q123243727	2026-12-14 16:58:55.79084+00	f	\N	\N
-1376	Роман Николаевич Ланкин	person	19	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%20%D0%9B%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%2016.08.2023%2001.jpg?width=300	\N	2	published	Q124771101	2026-12-14 16:58:55.79084+00	f	\N	\N
-1377	Estr0w0g3n	person	314	Музыкальный артист в жанре гиперпоп и фонк	\N	\N	0	published	Q124810499	2026-12-14 16:58:55.79084+00	f	\N	2023
-1360	Роман Каграманов	person	310	Российский певец, актёр, видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%20%D0%9A%D0%B0%D0%B3%D1%80%D0%B0%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BD%D0%B0%20VK%20Fest%202023%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20small.jpg?width=300	\N	1	published	Q131841428	2026-12-14 16:58:55.79084+00	f	\N	\N
-1381	Jakone	person	318	российский рэп-исполнитель	\N	\N	1	published	Q131545191	2026-12-14 16:58:55.79084+00	f	\N	\N
-1375	Тимран	person	313	Российский рэпер и певец.	\N	\N	0	published	Q130902037	2026-12-14 16:58:55.79084+00	f	\N	\N
-1382	Kiliana	person	21	российская певица	\N	\N	0	published	Q131551505	2026-12-14 16:58:55.79084+00	f	\N	\N
-1383	Afelia	person	134	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Afelia%20performing%20on%20VK%20Fest%202024.jpg?width=300	\N	2	published	Q124770437	2026-12-14 16:58:55.79084+00	f	\N	2019
-1384	Goro	person	25	Российский рэп-исполнитель	\N	\N	0	published	Q131551879	2026-12-14 16:58:55.79084+00	f	\N	\N
-1385	A.V.G	person	12	российский рэп-исполнитель	\N	\N	1	published	Q131551427	2026-12-14 16:58:55.79084+00	f	\N	\N
-1361	Ильгиз Шайхразиев	person	18	татарский певец, шоумен и автор песен	\N	\N	1	published	Q126373607	2026-12-14 16:58:55.79084+00	f	\N	2010
-1362	Дарья Равдина	person	3	российская певица	\N	\N	0	published	Q130265668	2026-12-14 16:58:55.79084+00	f	\N	2006
-1363	Лилая	person	46	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B8%D0%BB%D0%B0%D1%8F%2C%202022.jpg?width=300	\N	2	published	Q130286124	2026-12-14 16:58:55.79084+00	f	\N	\N
-1358	Капа	person	145	Российский рэп-исполнитель, певец, автор текстов, битмейкер, музыкант, режиссёр видеоклипов, музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%90%D0%9F%D0%90%20%D0%B2%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B5%2C%20%D1%83%20%D1%81%D1%82%D0%B5%D0%BB%D0%BB%D1%8B%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A1%D1%82%D0%B0%D1%80%D0%B0-%D0%97%D0%B0%D0%B3%D0%BE%D1%80%D0%B0%20%282024%29.jpg?width=300	\N	2	published	Q132753369	2026-12-14 16:58:55.79084+00	f	\N	1998
-1359	Васса Железнова	person	309	российская певица, независимый музыкант и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D1%81%D1%81%D0%B0.jpg?width=300	\N	1	published	Q132891499	2026-12-14 16:58:55.79084+00	f	\N	\N
-1357	Ангел Вокс	person	12	musician	\N	\N	0	published	Q132201731	2026-12-14 16:58:55.79084+00	f	\N	\N
-1380	Дарья Виардо	person	317	Russian pop-folk singer	\N	\N	1	published	Q123472625	2026-12-14 16:58:55.79084+00	f	\N	\N
-1398	Илья Рыбалкин	person	3	Russian hip-hop and pop artist and music producer	\N	\N	0	published	Q136432044	2026-12-14 16:58:55.79084+00	f	\N	\N
-1400	Юрий Андреевич Николаенко	person	317	российский певец, музыкант, автор песен и актёр театра и кино	\N	\N	1	published	Q135411378	2026-12-14 16:58:55.79084+00	f	\N	\N
-1397	Анвар Нургалиев	person	325	башкирский и татарский эстрадный певец	\N	\N	1	published	Q137682328	2026-12-14 16:58:55.79084+00	f	\N	1999
-1401	Саша Квашеная	person	326	российская певица, автор-исполнитель, исполнитель кавер-версий, музыкальный стример	https://commons.wikimedia.org/wiki/Special:FilePath/Kvashenaya%20Sasha%20music%20video.jpg?width=300	\N	3	published	Q135676797	2026-12-14 16:58:55.79084+00	f	\N	2012
-1399	Адель Шайхитдинова	person	10	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Adel%20Shaikhitdinova%2C%20photo%20%28cropped%29.jpg?width=300	\N	5	published	Q136515593	2026-12-14 16:58:55.79084+00	f	\N	2010
-1403	By Индия	person	157	российский певец и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/By%20%D0%98%D0%BD%D0%B4%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D1%85%20%D0%B0%D1%81%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D0%B5%D1%8F%D1%85%203.2.3%20%284%29%20%28cropped%29.jpg?width=300	\N	3	published	Q140090238	2026-12-14 16:58:55.79084+00	f	\N	\N
-1405	Юрий Юлианович Шевчук	person	327	советский и российский рок-музыкант и основатель группы ДДТ	https://commons.wikimedia.org/wiki/Special:FilePath/Jurij-sjevtjuk-2007-08-14%20%2818.09.2008%20edit%29.jpg?width=300	\N	35	published	Q51094	2026-12-14 16:58:55.79084+00	f	\N	1979
-1406	Дима Билан	person	328	российский певец, автор песен, актёр кино и дубляжа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%2040.%20%D0%94%D0%B8%D0%BC%D0%B0%20%D0%91%D0%B8%D0%BB%D0%B0%D0%BD.%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%2815%29.jpg?width=300	\N	83	published	Q42904	2026-12-14 16:58:55.79084+00	f	\N	2000
-1410	Глюк’oZa	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Natalia%20Ionova%20%28Glukoza%29.jpg?width=300	\N	27	published	Q35385	2026-12-14 16:58:55.79084+00	f	\N	1997
-1395	Глеб Остапович Викторов	person	91	солист рок-группы «Три дня дождя»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D1%80%D0%B8%20%D0%B4%D0%BD%D1%8F%20%D0%B4%D0%BE%D0%B6%D0%B4%D1%8F%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	2	published	Q138005500	2026-12-14 16:58:55.79084+00	f	\N	2016
-1396	Магамет Дзыбов	person	324	наиболее известный под своим же именем Магамет Дзыбов — российский певец, автор-исполнитель и музыкант, исполняющий песен в жанрах поп-музыка и шансон, представитель кавказской эстрады	\N	\N	0	published	Q138147002	2026-12-14 16:58:55.79084+00	f	\N	2010
-1402	Милана Михайловна Пономаренко	person	2	российская певица	\N	\N	1	published	Q141737812	2026-12-14 16:58:55.79084+00	f	\N	2019
-1404	Сарги	person	16	российский певец	\N	\N	0	published	Q140889082	2026-12-14 16:58:55.79084+00	f	\N	\N
-1409	T-killah	person	2	российский рэп/хип-хоп/R’n’B исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/T-killah%203.jpg?width=300	\N	7	published	Q4142	2026-12-14 16:58:55.79084+00	f	\N	2009
-1413	Евгений Кисин	person	2	Russian classical pianist	https://commons.wikimedia.org/wiki/Special:FilePath/Evgeny%20Kissin%20in%202021.jpg?width=300	\N	44	published	Q160154	2026-12-14 16:58:55.79084+00	f	\N	1981
-1414	Лев Александрович Журбин	person	2	русский композитор, аранжировщик и альтист	\N	\N	4	published	Q195817	2026-12-14 16:58:55.79084+00	f	\N	1990
-1415	Юрий Абрамович Башмет	person	12	Советский и российский альтист, дирижёр, педагог, общественный деятель. Лауреат премии "Грэмми"	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Putin%20at%20award%20ceremonies%20%282026-06-12%29%2004.jpg?width=300	\N	30	published	Q156546	2026-12-14 16:58:55.79084+00	f	\N	\N
-1417	Юлианна Андреевна Авдеева	person	2	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/Avdeevea.jpg?width=300	\N	18	published	Q263059	2026-12-14 16:58:55.79084+00	f	\N	\N
-1418	Виктория Муллова	person	2	русская скрипачка	\N	\N	20	published	Q268575	2026-12-14 16:58:55.79084+00	f	\N	\N
-1416	Аркадий Фимович Шилклопер	person	2	валторнист, композитор, аранжировщик, импровизатор	https://commons.wikimedia.org/wiki/Special:FilePath/Arkadiy%20Shilkloper.jpg?width=300	\N	8	published	Q672039	2026-12-14 16:58:55.79084+00	f	\N	1962
-1428	Вивиана Софроницкая	person	2	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/Viviana%20Sofronitsky%20wiki.JPG?width=300	\N	13	published	Q440486	2026-12-14 16:58:55.79084+00	f	\N	1982
-1427	Анна Винницкая	person	312	Russian pianist	\N	\N	9	published	Q450534	2026-12-14 16:58:55.79084+00	f	\N	1997
-1423	Александр Сипягин	person	17	Russian musician	\N	\N	7	published	Q354016	2026-12-14 16:58:55.79084+00	f	\N	1991
-1424	Александр Рудин	person	2	российский виолончелист, пианист, дирижёр и художественный руководитель академического камерного оркестра «Musica Viva», профессор Московской консерватории, кафедры камерного ансамбля и оркестра	https://commons.wikimedia.org/wiki/Special:FilePath/Bravo%20Maestro%21.JPG?width=300	\N	8	published	Q337938	2026-12-14 16:58:55.79084+00	f	\N	\N
-1438	Лидия Кавина	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Lydia%20kavina.jpg?width=300	\N	13	published	Q448758	2026-12-14 16:58:55.79084+00	f	\N	\N
-1425	Алексей Игудесман	person	3	Russian violinist, conductor, presenter, writer and actor.	https://commons.wikimedia.org/wiki/Special:FilePath/091102%20Igudesman.JPG?width=300	\N	14	published	Q329409	2026-12-14 16:58:55.79084+00	f	\N	\N
-1430	Павел Колесников	person	19	российский пианист	\N	\N	5	published	Q2064967	2026-12-14 16:58:55.79084+00	f	\N	\N
-1431	Екатерина Владимировна Чемберджи	person	2	советская и немецкая пианистка	\N	\N	6	published	Q1736565	2026-12-14 16:58:55.79084+00	f	\N	\N
-1411	Никита Кошкин	person	2	Russian musician	\N	\N	6	published	Q461509	2026-12-14 16:58:55.79084+00	f	\N	\N
-1421	Ольга Конкова	person	2	джазовый музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Olga%20Konkova%20Buckleys%20Oslo%20Jazzfestival%20%28214729%29.jpg?width=300	\N	6	published	Q533162	2026-12-14 16:58:55.79084+00	f	\N	\N
-1412	Алина Ибрагимова	person	329	Russian-born violinist residing in the UK	https://commons.wikimedia.org/wiki/Special:FilePath/Alina%20Ibragimova.jpg?width=300	\N	17	published	Q466549	2026-12-14 16:58:55.79084+00	f	\N	1998
-1419	Туган Таймуразович Сохиев	person	85	Russian conductor	https://commons.wikimedia.org/wiki/Special:FilePath/Tugan%20Sokhiev.jpg?width=300	\N	20	published	Q737849	2026-12-14 16:58:55.79084+00	f	\N	\N
-1420	Денис Леонидович Мацуев	person	92	российский пианист и музыкально-общественный деятель	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Putin%20at%20award%20ceremonies%20%282025-12-24%29%2028.jpg?width=300	\N	20	published	Q739505	2026-12-14 16:58:55.79084+00	f	\N	\N
-1450	Олег Митяев	person	39	советский и российский автор-исполнитель и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Mityaev1.jpg?width=300	\N	9	published	Q1961524	2026-12-14 16:58:55.79084+00	f	\N	1978
-1422	Александр Мельников	person	2	Russian pianist (1973-)	\N	\N	11	published	Q548431	2026-12-14 16:58:55.79084+00	f	\N	\N
-1439	Павел Коган	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Pavel%20Kogan.jpg?width=300	\N	15	published	Q1398124	2026-12-14 16:58:55.79084+00	f	\N	\N
-1451	Илья Калер	person	2	Russian musician	\N	\N	6	published	Q1973537	2026-12-14 16:58:55.79084+00	f	\N	1981
-1440	Владимир Александрович Волков	person	3	Russian musician (born 1960)	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Volkov%2C%20JFC%20Jazz%20Club%2C%20Saint-Petersburg%2C%20Russia%2C%202.2.2009.jpg?width=300	\N	4	published	Q1364208	2026-12-14 16:58:55.79084+00	f	\N	\N
-1452	Симон Набатов	person	2	Russian-American jazz pianist	https://commons.wikimedia.org/wiki/Special:FilePath/ZMF%20%282014%29%20Simon%20Nabatov%20jm16804.jpg?width=300	\N	5	published	Q2287729	2026-12-14 16:58:55.79084+00	f	\N	\N
-1432	Игорь Бутман	person	3	советский и российский саксофонист, народный артист РФ (2011)	https://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Butman%20IF%20Moscow%2004-2016.jpg?width=300	\N	9	published	Q1657675	2026-12-14 16:58:55.79084+00	f	\N	1976
-1448	Александр Князев	person	2	Russian cellist	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Kniazev%2C%202009%20%28cropped%29.jpg?width=300	\N	6	published	Q2833786	2026-12-14 16:58:55.79084+00	f	\N	\N
-1435	DJ Smash	person	42	российский ди-джей, композитор и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/The%20opening%20of%20the%20Confederations%20Cup%202017%20%284%29%20%28cropped%29.jpg?width=300	\N	12	published	Q2466741	2026-12-14 16:58:55.79084+00	f	\N	1994
-1436	Алексей Круглов	person	332	московский джазмен, саксофонист, композитор, поэт, режиссёр-постановщик, исполнитель на духовых инструментах	https://commons.wikimedia.org/wiki/Special:FilePath/Leo%20Records%20Festival%20in%20Russia%20%282013%29%20-%2007.jpg?width=300	\N	4	published	Q2643966	2026-12-14 16:58:55.79084+00	f	\N	\N
-1437	Алексей Леонидович Огринчук	person	2	российский гобоист	\N	\N	5	published	Q2643993	2026-12-14 16:58:55.79084+00	f	\N	\N
-1426	Владимир Овчинников	person	330	Русский пианист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B2%D0%B8%D1%87%D0%BD%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87.jpg?width=300	\N	8	published	Q1885948	2026-12-14 16:58:55.79084+00	f	\N	\N
-1433	Валентина Игошина	person	65	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/Valentina%20Igoshina.jpg?width=300	\N	9	published	Q2619428	2026-12-14 16:58:55.79084+00	f	\N	\N
-1434	Максим Удалов	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Maxim%20Udalov.jpg?width=300	\N	5	published	Q3624045	2026-12-14 16:58:55.79084+00	f	\N	1985
-1449	DJ Vadim	person	3	Russian DJ	https://commons.wikimedia.org/wiki/Special:FilePath/DJ%20Vadim.jpg?width=300	\N	7	published	Q3011358	2026-12-14 16:58:55.79084+00	f	\N	1995
-1444	Всеволод Гаккель	person	3	Гаккель Всеволод Яковлевич, музыкант, виолончелист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D0%B2%D0%B0%20%D0%93%D0%B0%D0%BA%D0%BA%D0%B5%D0%BB%D1%8C.jpg?width=300	\N	6	published	Q4132126	2026-12-14 16:58:55.79084+00	f	\N	\N
-1469	Николай Горбунов	person	2	Russian musician	\N	\N	1	published	Q4143716	2026-12-14 16:58:55.79084+00	f	\N	\N
-1443	Евгений Волощук	person	3	Russian musician	\N	\N	1	published	Q4124143	2026-12-14 16:58:55.79084+00	f	\N	1972
-1454	Александр Горбунов	person	46	Russian musician	\N	\N	1	published	Q4143683	2026-12-14 16:58:55.79084+00	f	\N	\N
-1445	Андрей Иков	person	2	Russian musician	\N	\N	1	published	Q4199013	2026-12-14 16:58:55.79084+00	f	\N	\N
-1453	Змей	person	12	российский рэпер, участник группы «Каста»	https://commons.wikimedia.org/wiki/Special:FilePath/Zmey%20%28Anton%20Mishenin%29%2C%20July%202019.jpg?width=300	\N	2	published	Q4192591	2026-12-14 16:58:55.79084+00	f	\N	1995
-1457	Jeeep	person	2	российский рэпер	\N	\N	2	published	Q4041819	2026-12-14 16:58:55.79084+00	f	\N	1992
-1458	Mutabor	person	2	российский рэп-исполнитель	\N	\N	1	published	Q4044674	2026-12-14 16:58:55.79084+00	f	\N	1989
-1459	RE-pac	person	2	Russian musician	\N	\N	1	published	Q4047827	2026-12-14 16:58:55.79084+00	f	\N	2001
-1460	Алексей Анатольевич Аграновский	person	2	советский и российский учёный и музыкант	\N	\N	1	published	Q4057030	2026-12-14 16:58:55.79084+00	f	\N	\N
-1461	Алексей Юрьевич Борисов	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Nochnoy%20Prospekt%20in%20Dom%20Kultury%20%282021-03-28%29%20079.jpg?width=300	\N	6	published	Q4093816	2026-12-14 16:58:55.79084+00	f	\N	1980
-1462	Владимир Алешков	person	3	Russian musician	\N	\N	1	published	Q4062183	2026-12-14 16:58:55.79084+00	f	\N	\N
-1463	Иван Васильев	person	3	Russian musician b. 1974	https://commons.wikimedia.org/wiki/Special:FilePath/Ivan%20VasilyevJPG.jpg?width=300	\N	2	published	Q4104619	2026-12-14 16:58:55.79084+00	f	\N	\N
-1464	Al Solo	person	74	Russian musician	\N	\N	1	published	Q4033655	2026-12-14 16:58:55.79084+00	f	\N	1993
-1466	Loc-Dog	person	80	российский рэпер, участник группы «Стороны Ра»	https://commons.wikimedia.org/wiki/Special:FilePath/Loc-Dog%202013.jpg?width=300	\N	6	published	Q4043113	2026-12-14 16:58:55.79084+00	f	\N	2006
-1467	Ильдар Амирович Абдразаков	person	10	российский оперный певец	https://commons.wikimedia.org/wiki/Special:FilePath/Ildar%20Abdrazakov.jpg?width=300	\N	21	published	Q4054479	2026-12-14 16:58:55.79084+00	f	\N	1996
-1465	Дмитрий Варшавчик	person	70	российский гитарист, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitry%20Varshavchik.jpg?width=300	\N	1	published	Q4104106	2026-12-14 16:58:55.79084+00	f	\N	\N
-1468	Вячеслав Бухаров	person	4	Russian musician	\N	\N	1	published	Q4100475	2026-12-14 16:58:55.79084+00	f	\N	\N
-1441	Игорь Жевтун	person	34	советский и российский рок-музыкант, известный гитарист среди сибирских андеграундных коллективов	https://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Zhevtun%2022122018.jpg?width=300	\N	2	published	Q4178600	2026-12-14 16:58:55.79084+00	f	\N	1985
-1442	Алексей Булгаков	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%91%D1%83%D0%BB%D0%B3%D0%B0%D0%BA%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4098835	2026-12-14 16:58:55.79084+00	f	\N	\N
-1471	Дусер	person	3	Russian musician	\N	\N	1	published	Q4171179	2026-12-14 16:58:55.79084+00	f	\N	\N
-1455	Александр Конвисер	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9A%D0%BE%D0%BD%D0%B2%D0%B8%D1%81%D0%B5%D1%80.jpg?width=300	\N	0	published	Q4230411	2026-12-14 16:58:55.79084+00	f	\N	\N
-1446	Алексей Коробков	person	2	Russian musician	\N	\N	0	published	Q4233522	2026-12-14 16:58:55.79084+00	f	\N	\N
-1447	Сергей Кудряков	person	2	российский пианист	\N	\N	2	published	Q4244634	2026-12-14 16:58:55.79084+00	f	\N	\N
-1456	Гога Копылов	person	3	Russian musician	\N	\N	1	published	Q4232490	2026-12-14 16:58:55.79084+00	f	\N	\N
-1557	Dvrst	person	238	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Dvrst%20%D0%B2%202022%20%D0%B3%D0%BE%D0%B4%D1%83.jpg?width=300	\N	1	published	Q115750132	2026-12-14 16:58:55.79084+00	f	\N	2018
-1480	Мирослав Култышев	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%20%D0%9A%D1%83%D0%BB%D1%82%D1%8B%D1%88%D0%B5%D0%B2.JPG?width=300	\N	7	published	Q4246448	2026-12-14 16:58:55.79084+00	f	\N	\N
-1481	Денис Купцов	person	3	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D0%B8%D1%81%20%D0%92%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D0%B5%D0%B2%D0%B8%D1%87%20%D0%9A%D1%83%D0%BF%D1%86%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4247632	2026-12-14 16:58:55.79084+00	f	\N	1988
-1478	Нигатив	person	335	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Nigativ%2C%20May%202021.jpg?width=300	\N	4	published	Q4318519	2026-12-14 16:58:55.79084+00	f	\N	1999
-1500	Дмитрий Ревякин	person	19	советский и российский рок-музыкант, лидер группы «Калинов Мост»	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitry%20Reviakin%20Kalinov%20Most%20by%20Alexey%20Nikishin.jpg?width=300	\N	2	published	Q4391876	2026-12-14 16:58:55.79084+00	f	\N	\N
-1489	Ирина Сурина	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Surina.jpg?width=300	\N	2	published	Q4446519	2026-12-14 16:58:55.79084+00	f	\N	\N
-1486	Сергей Малов	person	3	Russian violinist and violist	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Malov.jpg?width=300	\N	5	published	Q4278094	2026-12-14 16:58:55.79084+00	f	\N	2002
-1472	Тимур Мартынов	person	3	Russian musician	\N	\N	1	published	Q4282797	2026-12-14 16:58:55.79084+00	f	\N	\N
-1488	Марина Поплавская	person	2	Russian operatic soprano	https://commons.wikimedia.org/wiki/Special:FilePath/Marina%20Poplavskaya06.jpg?width=300	\N	7	published	Q4372312	2026-12-14 16:58:55.79084+00	f	\N	\N
-1494	Сергей Прокофьев	person	2	российский рок-музыкант, барабанщик московской панк-группы Тараканы! и панк-рок-супергруппы Приключения Электроников	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D1%80%D0%B0%D0%BA%D0%B0%D0%BD%D1%8B1812093.jpg?width=300	\N	1	published	Q4380402	2026-12-14 16:58:55.79084+00	f	\N	\N
-1510	Дмитрий Спирин	person	2	российский рок-музыкант и DJ, вокалист группы «Тараканы!»	https://commons.wikimedia.org/wiki/Special:FilePath/Tarakany%21%20Kubana%202012%203.jpg?width=300	\N	4	published	Q4431301	2026-12-14 16:58:55.79084+00	f	\N	1991
-1475	Стас Намин	person	2	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B0%D0%BC%D0%B8%D0%BD%20%D0%A1%D1%82%D0%B0%D1%81.jpg?width=300	\N	8	published	Q4441223	2026-12-14 16:58:55.79084+00	f	\N	1964
-1508	Олег Адольфович Сакмаров	person	20	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Sakmarov.jpg?width=300	\N	4	published	Q4405425	2026-12-14 16:58:55.79084+00	f	\N	\N
-1470	Юрий Мелисов	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE.%20%D0%9C%D0%B5%D0%BB%D0%B8%D1%81%D0%BE%D0%B2%20-%202025%20%28cropped%29.jpg?width=300	\N	1	published	Q4289504	2026-12-14 16:58:55.79084+00	f	\N	\N
-1473	Алексей Мещеряков	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9C%D0%B5%D1%89%D0%B5%D1%80%D1%8F%D0%BA%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q4292589	2026-12-14 16:58:55.79084+00	f	\N	\N
-1484	Дмитрий Ришко	person	3	российский музыкант-мультиинструменталист, бывший участник групп «Король и Шут» и «КняZz»	https://commons.wikimedia.org/wiki/Special:FilePath/Dominia%20Nosturi%2029032008%20Casper%2001.JPG?width=300	\N	2	published	Q4395023	2026-12-14 16:58:55.79084+00	f	\N	\N
-1474	Михаил Александрович Мень	person	334	российский политик	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%20%D0%9C%D0%B5%D0%BD%D1%8C%20%D0%98%D0%B7%D1%80%D0%B0%D0%B8%D0%BB%D1%8C%20%28cropped%29.jpg?width=300	\N	9	published	Q4290628	2026-12-14 16:58:55.79084+00	f	\N	2004
-1487	Владислав Викторович Макаров	person	338	советский и российский художник и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vladislav%20Makarov.jpg?width=300	\N	1	published	Q4275359	2026-12-14 16:58:55.79084+00	f	\N	\N
-1512	Павел Сажинов	person	345	\N	\N	\N	0	published	Q4404984	2026-12-14 16:58:55.79084+00	f	\N	\N
-1483	Максим Самосват	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Max%20Samosvat%202015.jpg?width=300	\N	5	published	Q4406879	2026-12-14 16:58:55.79084+00	f	\N	2000
-1485	Александр Подорожный	person	337	Russian musician	\N	\N	1	published	Q4368140	2026-12-14 16:58:55.79084+00	f	\N	\N
-1490	Николай Слепнёв	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/17.04.2019.%20%D0%97%D0%B0%D1%81%D0%BB%D1%83%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D1%80%D1%82%D0%B8%D1%81%D1%82%20%D0%A0%D0%A4%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%A1%D0%BB%D0%B5%D0%BF%D0%BD%D1%91%D0%B2%20%D0%B2%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%8F%D0%BC%D0%B5%20%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B5%D0%B0%D1%82%D1%80%D0%B0%20%28%D0%A1%D0%9F%D0%B1%2C%20%D0%BA%D0%B0%D0%B4%D1%80%20%D0%B8%D0%B7%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%29.png?width=300	\N	1	published	Q4423337	2026-12-14 16:58:55.79084+00	f	\N	\N
-1491	Андрей Смирнов	person	3	Russian trombonist	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Smirnov.jpg?width=300	\N	1	published	Q4424580	2026-12-14 16:58:55.79084+00	f	\N	\N
-1502	Михаил Иванович Шевяков	person	2	\N	\N	\N	1	published	Q4522327	2026-12-14 16:58:55.79084+00	f	\N	\N
-1492	Яков Цвиркунов	person	3	Russian musician	\N	\N	2	published	Q4503602	2026-12-14 16:58:55.79084+00	f	\N	1996
-1496	Александр Шило	person	77	Russian smuggler	https://commons.wikimedia.org/wiki/Special:FilePath/10.04.2019%2C%20%D0%97%D0%B0%D1%81%D0%BB%D1%83%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D1%80%D1%82%D0%B8%D1%81%D1%82%20%D0%A0%D0%A4%20%D0%B4%D0%BE%D1%86%D0%B5%D0%BD%D1%82%20%D0%A1%D0%9F%D0%B1%20%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B8%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A8%D0%B8%D0%BB%D0%BE%20%D0%B2%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%B1%D0%B0%D1%81%D0%BE%D0%B2%D0%BE%D0%BC%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B8%20%D1%84%D1%80%D0%B0%D0%B3%D0%BC%D0%B5%D0%BD%D1%82%20%D1%84%D0%BE%D1%82%D0%BE.png?width=300	\N	1	published	Q4523824	2026-12-14 16:58:55.79084+00	f	\N	\N
-1501	Андрей Шатуновский	person	2	советский и российский барабанщик.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A8%D0%B0%D1%82%D1%83%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9.jpg?width=300	\N	2	published	Q4520983	2026-12-14 16:58:55.79084+00	f	\N	\N
-1477	Хамиль	person	12	российский рэпер, участник группы Каста	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%B0%D0%BC%D0%B8%D0%BB%D1%8C%20%D0%BD%D0%B0%20%D0%BA%D1%80%D1%8B%D1%88%D0%B5%20Photo%20%40katya%20mozina%20011.jpg?width=300	\N	3	published	Q4495279	2026-12-14 16:58:55.79084+00	f	\N	1996
-1511	Александр Титов	person	3	Russian conductor	\N	\N	3	published	Q4458238	2026-12-14 16:58:55.79084+00	f	\N	\N
-1493	Александр Щиголев	person	339	\N	\N	\N	2	published	Q4529070	2026-12-14 16:58:55.79084+00	f	\N	\N
-1476	Владимир Фельцман	person	2	российско-американский пианист	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Feltsman%20in%20New%20York.jpg?width=300	\N	8	published	Q4482551	2026-12-14 16:58:55.79084+00	f	\N	1963
-1495	Вадим Эйленкриг	person	2	Russian musician and music educator	\N	\N	2	published	Q4530040	2026-12-14 16:58:55.79084+00	f	\N	\N
-1504	Nel	person	342	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/NELMOSCOW.jpg?width=300	\N	1	published	Q7486728	2026-12-14 16:58:55.79084+00	f	\N	2005
-1506	Сергей Геннадьевич Ершов	person	343	российский актёр и сценарист, участник команды «Уральские пельмени»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D0%B4%D1%8C%D0%B5%D0%B2%D0%B8%D1%87%20%D0%95%D1%80%D1%88%D0%BE%D0%B2-.jpg?width=300	\N	1	published	Q15066470	2026-12-14 16:58:55.79084+00	f	\N	1998
-1513	Аида Гарифуллина	person	20	российская оперная певица	https://commons.wikimedia.org/wiki/Special:FilePath/Aida%20Garifullina%20Dec%202026%20%28cropped%29.jpg?width=300	\N	35	published	Q13203005	2026-12-14 16:58:55.79084+00	f	\N	2009
-1503	Юрий Васильевич Шишкин	person	341	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A8%D0%B8%D1%88%D0%BA%D0%B8%D0%BD%2C%20%D0%AE%D1%80%D0%B8%D0%B9%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%B5%D0%B2%D0%B8%D1%87.JPG?width=300	\N	3	published	Q15061052	2026-12-14 16:58:55.79084+00	f	\N	\N
-1497	Никита Аркадьевич Борисоглебский	person	48	российский скрипач	https://commons.wikimedia.org/wiki/Special:FilePath/Nikita%20Borisoglebsky%2C%20July%202018.jpg?width=300	\N	6	published	Q6357318	2026-12-14 16:58:55.79084+00	f	\N	2006
-1499	Роман Белавкин	person	2	IDM-музыкант, композитор, учёный, мастер ушу	\N	\N	3	published	Q7555839	2026-12-14 16:58:55.79084+00	f	\N	1988
-1509	Арто Ринне	person	24	\N	https://commons.wikimedia.org/wiki/Special:FilePath/ArtoRinne.png?width=300	\N	3	published	Q11852840	2026-12-14 16:58:55.79084+00	f	\N	\N
-1515	Вячеслав Мясников	person	347	российский актёр кино и телевидения, юморист, участник шоу «Уральские пельмени», автор-исполнитель песен, сценарист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%8F%D1%81%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2C%20%D0%92%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87-.jpg?width=300	\N	3	published	Q15074614	2026-12-14 16:58:55.79084+00	f	\N	\N
-1516	Мария Логофет	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Leo%20Records%20Festival%20in%20Russia%20%282013%29%20-%2091.jpg?width=300	\N	2	published	Q15071301	2026-12-14 16:58:55.79084+00	f	\N	\N
-1507	Ирина Межуева	person	9	\N	\N	\N	1	published	Q11287191	2026-12-14 16:58:55.79084+00	f	\N	\N
-1518	Юрий Голубев	person	2	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Yuri%20Goloubev%20David%20Forman.JPG?width=300	\N	3	published	Q17859782	2026-12-14 16:58:55.79084+00	f	\N	1991
-1521	Роман Невелев	person	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Roman%20Nevelev%20DDT.jpg?width=300	\N	1	published	Q16680054	2026-12-14 16:58:55.79084+00	f	\N	\N
-1505	Артемий Артемьев	person	2	советский и российский композитор-эксперименталист и продюсер, работающий в жанре электроакустической музыки; автор музыки к документальным и игровым фильмам	\N	\N	4	published	Q16488720	2026-12-14 16:58:55.79084+00	f	\N	1988
-1517	Тати	person	2	российская певица, рэп-исполнительница	\N	\N	1	published	Q19915508	2026-12-14 16:58:55.79084+00	f	\N	2007
-1514	Viktoria Kuprina	person	346	российская певица	\N	\N	1	published	Q19826033	2026-12-14 16:58:55.79084+00	f	\N	2003
-1519	Борислав Струлёв	person	2	виолончелист	https://commons.wikimedia.org/wiki/Special:FilePath/Strulev.jpg?width=300	\N	2	published	Q19907754	2026-12-14 16:58:55.79084+00	f	\N	\N
-1520	Роман Луговых	person	6	российский рок-музыкант, бард	https://commons.wikimedia.org/wiki/Special:FilePath/Romario%206X6.jpg?width=300	\N	3	published	Q21857054	2026-12-14 16:58:55.79084+00	f	\N	\N
-1530	Jordan Agro	person	39	Российский диджей, продюсер и подкастер.	\N	\N	0	published	Q29913634	2026-12-14 16:58:55.79084+00	f	\N	2014
-1522	Александр Викторович Цой	person	3	российский рок-музыкант, бывший гитарист группы «Para bellvm», автор музыки и дизайнер-оформитель	\N	\N	4	published	Q28482308	2026-12-14 16:58:55.79084+00	f	\N	\N
-1524	PLC	person	25	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Plc%20%D1%84%D0%BE%D1%82%D0%BE.jpg?width=300	\N	3	published	Q30887688	2026-12-14 16:58:55.79084+00	f	\N	2003
-1528	Александр Викторович Поелуев	person	12	\N	\N	\N	1	published	Q44155843	2026-12-14 16:58:55.79084+00	f	\N	\N
-1531	DK	person	20	российский ютубер, стример, музыкант и битмейкер	https://commons.wikimedia.org/wiki/Special:FilePath/DK%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202018%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5.jpg?width=300	\N	3	published	Q47011405	2026-12-14 16:58:55.79084+00	f	\N	2013
-1526	Fellirium	person	2	Russian musician	\N	\N	0	published	Q47469180	2026-12-14 16:58:55.79084+00	f	\N	\N
-1555	Данир Сабиров	person	354	\N	\N	\N	2	published	Q112976932	2026-12-14 16:58:55.79084+00	f	\N	\N
-1523	Игорь Буторин	person	348	композитор, автор текстов, исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%B5%D0%BC%D1%8C%D0%B5%D1%80%D0%B0%20%D0%BF%D0%B5%D1%81%D0%BD%D0%B8.jpg?width=300	\N	0	published	Q27868005	2026-12-14 16:58:55.79084+00	f	\N	\N
-1534	Gone.Fludd	person	90	российский рэпер	\N	\N	4	published	Q57834452	2026-12-14 16:58:55.79084+00	f	\N	2014
-1536	Константин Легостаев	person	3	российский музыкант, певец, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%20%D0%9B%D0%B5%D0%B3%D0%BE%D1%81%D1%82%D0%B0%D0%B5%D0%B2%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%BC%D0%B0%D1%84%D0%B8%D1%8F%20%2808.04.2019%29.jpg?width=300	\N	2	published	Q56599004	2026-12-14 16:58:55.79084+00	f	\N	\N
-1525	Пика	person	12	российский рэпер	\N	\N	1	published	Q48954296	2026-12-14 16:58:55.79084+00	f	\N	2013
-1532	Александр Александрович Рамм	person	11	Russian cellist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A0%D0%B0%D0%BC%D0%BC%20%D0%B2%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%20%D0%B7%D0%B0%D0%BB%D0%B5%20%D0%9A%D1%80%D0%B5%D0%BC%D0%BB%D1%8F.%2026%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202024%20%D0%B3%D0%BE%D0%B4%D0%B0.%20Kremlin.ru%20%28cropped%29.jpg?width=300	\N	4	published	Q48705911	2026-12-14 16:58:55.79084+00	f	\N	\N
-1527	Александр Краснов	person	50	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%92%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	0	published	Q48956510	2026-12-14 16:58:55.79084+00	f	\N	\N
-1529	Дмитрий Редько	person	19	Russian musician	\N	\N	0	published	Q50288390	2026-12-14 16:58:55.79084+00	f	\N	\N
-1537	Диляра Идрисова	person	10	Russian opera singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%80%D1%82%D1%91%D0%BC%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%20%D0%B8%20%D0%94%D0%B8%D0%BB%D1%8F%D1%80%D0%B0%20%D0%98%D0%B4%D1%80%D0%B8%D1%81%D0%BE%D0%B2%D0%B0%202017.jpg?width=300	\N	7	published	Q51918133	2026-12-14 16:58:55.79084+00	f	\N	2007
-1539	Boris Garlitsky	person	2	Russian violinist	\N	\N	1	published	Q59905793	2026-12-14 16:58:55.79084+00	f	\N	\N
-1540	Зомб	person	60	российский рэпер	\N	\N	0	published	Q62961616	2026-12-14 16:58:55.79084+00	f	\N	\N
-1545	Андрей Кит	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%98%D0%A2%20%D0%BD%D0%B0%20%D0%92%D0%94%D0%9D%D0%A5%202012.jpg?width=300	\N	2	published	Q65134043	2026-12-14 16:58:55.79084+00	f	\N	1996
-1546	Евгений Пронин	person	21	Российский врач и рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%9F%D1%80%D0%BE%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	1	published	Q85865104	2026-12-14 16:58:55.79084+00	f	\N	1990
-1541	Юрий Киселёв	person	3	российский поп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B5%D0%B4%D1%83%D1%89%D0%B8%D0%B5%20%D0%9B%D1%8E%D1%81%D1%8F%20%D0%A7%D0%B5%D0%B1%D0%BE%D1%82%D0%B8%D0%BD%D0%B0%20%D0%B8%20%D0%AE%D1%80%D0%BA%D0%B8%D1%81%D1%81%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B%20%D1%85%D0%B0%D0%B9%D0%BF%D0%B0%29.jpg?width=300	\N	4	published	Q65158317	2026-12-14 16:58:55.79084+00	f	\N	2012
-1543	GSPD	person	145	российский рейв-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/GSPD%20%D0%BD%D0%B0%20VK%20Fest%202022.jpg?width=300	\N	3	published	Q80305030	2026-12-14 16:58:55.79084+00	f	\N	2016
-1542	Saluki	person	2	российский рэпер	\N	\N	2	published	Q65153498	2026-12-14 16:58:55.79084+00	f	\N	2013
-1533	Николай Аношкин	person	2	Советский, российский музыкант, трубач, артист, музыкальный педагог.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BE%D1%88%D0%BA%D0%B8%D0%BD%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D1%8C%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	2	published	Q60832068	2026-12-14 16:58:55.79084+00	f	\N	\N
-1535	Basic Boy	person	10	российский хип-хоп исполнитель	\N	\N	1	published	Q60831140	2026-12-14 16:58:55.79084+00	f	\N	\N
-1548	Рома Трест	person	352	Артист из России	https://commons.wikimedia.org/wiki/Special:FilePath/Romatrest.jpg?width=300	\N	0	published	Q78016055	2026-12-14 16:58:55.79084+00	f	\N	2008
-1547	Нурминский	person	351	российский хип-хоп-исполнитель из Татарстана	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D1%83%D1%80%D0%BC%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%28%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B0%20FM%29.jpg?width=300	\N	3	published	Q97821271	2026-12-14 16:58:55.79084+00	f	\N	\N
-1538	Саян Бапа	person	349	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Sayan%20Bapa%2001.jpg?width=300	\N	3	published	Q60829123	2026-12-14 16:58:55.79084+00	f	\N	\N
-1544	Tony Igy	person	350	российский музыкант	\N	\N	8	published	Q91529037	2026-12-14 16:58:55.79084+00	f	\N	2006
-1551	Deep-Ex-Sense	person	254	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Deep-ex-sense.jpg?width=300	\N	2	published	Q109410305	2026-12-14 16:58:55.79084+00	f	\N	2011
-1552	Антон Маскелиаде	person	2	российский электронный музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%20%D0%9C%D0%B0%D1%81%D0%BA%D0%B5%D0%BB%D0%B8%D0%B0%D0%B4%D0%B5%2C%202017%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	1	published	Q109410298	2026-12-14 16:58:55.79084+00	f	\N	2000
-1549	polnalyubvi	person	353	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Polnalyubvi%20%D0%B2%202025%20%D0%B3%D0%BE%D0%B4%D1%83.png?width=300	\N	10	published	Q99975999	2026-12-14 16:58:55.79084+00	f	\N	2017
-1550	Фомин Алексей Сергеевич	person	67	Музыкант, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BD%D1%82%D0%B0%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D1%8F%20%D0%A4%D0%BE%D0%BC%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	1	published	Q104836707	2026-12-14 16:58:55.79084+00	f	\N	\N
-1553	Iroh	person	2	российский рэпер и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/IrohFace.jpg?width=300	\N	1	published	Q109489737	2026-12-14 16:58:55.79084+00	f	\N	\N
-1558	Елена Газаева	person	85	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%93%D0%B0%D0%B7%D0%B0%D0%B5%D0%B2%D0%B0.%20%D0%A4%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%20%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D0%B4%D0%B8%D0%B9%20%D0%90%D0%B2%D1%80%D0%B0%D0%BC%D0%B5%D0%BD%D0%BA%D0%BE.jpg?width=300	\N	1	published	Q112976904	2026-12-14 16:58:55.79084+00	f	\N	\N
-1561	Павел Быков	person	87	российский оперный и эстрадный певец, писатель, режиссёр. Заслуженный артист Московской области , Заслуженный артист Удмуртской Республики[3	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB%20%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%20%D1%84%D0%BE%D1%82%D0%BE.jpg?width=300	\N	1	published	Q117355861	2026-12-14 16:58:55.79084+00	f	\N	\N
-1563	Максим Громов	person	357	российский актёр, музыкант, режиссёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%20%D0%93%D1%80%D0%BE%D0%BC%D0%BE%D0%B2%20photo.jpg?width=300	\N	3	published	Q122228446	2026-12-14 16:58:55.79084+00	f	\N	2016
-1554	Noa	person	2	российский рэпер, композитор, музыкальный продюсер, автор песен. Бывший участник объединения «Dead Dynasty»	\N	\N	2	published	Q116272467	2026-12-14 16:58:55.79084+00	f	\N	2015
-1559	Польмихан	person	356	российский видеоблогер, музыкант, рэпер и автор-исполнитель	\N	\N	0	published	Q116035958	2026-12-14 16:58:55.79084+00	f	\N	2009
-1562	Алексей Кравченко	person	32	российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20LEXX%20%D0%9A%D1%80%D0%B0%D0%B2%D1%87%D0%B5%D0%BD%D0%BA%D0%BE.jpg?width=300	\N	2	published	Q124753978	2026-12-14 16:58:55.79084+00	f	\N	\N
-1565	Зикси	person	2	Российский треп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Zixxxxxy.jpg?width=300	\N	0	published	Q123284434	2026-12-14 16:58:55.79084+00	f	\N	\N
-1569	Николай Николаевич Гринько	person	342	российский музыкант, сценарист, радиоведущий	\N	\N	1	published	Q120617573	2026-12-14 16:58:55.79084+00	f	\N	\N
-1564	Dmitriy Rs	person	20	российский музыкальный продюсер, музыкант. Основатель лейбла «Cartoon People Media»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%D0%91%D0%B8%D1%82%D1%83%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q118793338	2026-12-14 16:58:55.79084+00	f	\N	2005
-1566	Женя Грут	person	358	Музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%96%D0%B5%D0%BD%D1%8F%20%D0%93%D1%80%D1%83%D1%82.jpg?width=300	\N	0	published	Q119854735	2026-12-14 16:58:55.79084+00	f	\N	\N
-1556	Melis Treat	person	27	российский DJ, музыкальный продюсер, музыкант, композитор, аранжировщик, автор-исполнитель, саунд дизайнер.	\N	\N	2	published	Q113233845	2026-12-14 16:58:55.79084+00	f	\N	2017
-1568	Азамат Биштов	person	313	Russian musician	\N	\N	0	published	Q131674647	2026-12-14 16:58:55.79084+00	f	\N	\N
-1570	mzlff	person	2	российский стример, рэпер, участник рэп-баттлов	\N	\N	2	published	Q131621079	2026-12-14 16:58:55.79084+00	f	\N	2014
-1567	W1tch 1337	person	2	музыкант, блогер и саунд-продюсер	\N	\N	1	published	Q125604283	2026-12-14 16:58:55.79084+00	f	\N	\N
-1572	Рогачев Александр Васильевич	person	71	Исполнитель в жанрах рэп и хип-хоп	\N	\N	0	published	Q135179668	2026-12-14 16:58:55.79084+00	f	\N	\N
-1571	EVASHA	person	8	российский поп- и хип-хоп-исполнитель, блогер	\N	\N	0	published	Q133956850	2026-12-14 16:58:55.79084+00	f	\N	2020
-1575	Михаил Казаков	person	6	российский саксофонист, победитель самого престижного в мире ежегодного конкурса «Andorra SaxFest», лауреат Международного конкурса им	https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail%20Kazakov.png?width=300	\N	1	published	Q136379733	2026-12-14 16:58:55.79084+00	f	\N	\N
-1573	pavlodarcev	person	6	Российский электронный музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Pavlodarcev%20portrait%202026.png?width=300	\N	0	published	Q141185354	2026-12-14 16:58:55.79084+00	f	\N	2020
-1577	Pepel Nahudi	person	359	российский рэпер и музыкант	\N	\N	1	published	Q141969146	2026-12-14 16:58:55.79084+00	f	\N	2018
-1580	YrMydriay	person	361	российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Artist%20YrMydriay%20Portrait.jpg?width=300	\N	0	published	Q141796333	2026-12-14 16:58:55.79084+00	f	\N	\N
-1581	Олег Седанцов	person	362	российский музыкант и модель, вокалист и автор песен группы «Пикчи!»	\N	\N	1	published	Q141812557	2026-12-14 16:58:55.79084+00	f	\N	2018
-1578	Травма	person	360	российский музыкант	\N	\N	1	published	Q140369172	2026-12-14 16:58:55.79084+00	f	\N	\N
-1576	Zedd	person	50	немецкий диджей и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Zedd%202014%20Divergent%20Premiere%20%28cropped%29.jpg?width=300	\N	47	published	Q21088	2026-12-14 16:58:55.79084+00	f	\N	2002
-1574	VOOLAND	person	90	Российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/VOOLAND%202026.png?width=300	\N	2	published	Q141544742	2026-12-14 16:58:55.79084+00	f	\N	\N
-1582	Рем Дигга	person	363	российский рэпер и битмейкер	\N	\N	6	published	Q4393080	2026-12-14 16:58:55.79084+00	f	\N	\N
-1583	ST1M	person	7	российский рэп-исполнитель и певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B0%20%D0%9B%D0%B5%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B2%20%28cropped%29.jpg?width=300	\N	7	published	Q3920015	2026-12-14 16:58:55.79084+00	f	\N	1999
-1584	5Плюх	person	2	российский рэп-исполнитель, участник рэп-группы F.Y.P.M	\N	\N	2	published	Q4031898	2026-12-14 16:58:55.79084+00	f	\N	2001
-1585	Slim	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Rapper%20slim.jpg?width=300	\N	6	published	Q4049618	2026-12-14 16:58:55.79084+00	f	\N	1996
-1651	Дора	person	50	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Dora%20%282020-12-22%29.jpg?width=300	\N	10	published	Q99640642	2026-12-14 16:58:55.79084+00	f	\N	2015
-1586	Влади	person	12	российский рэпер, участник группы «Каста»	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%204515%20Vladi.jpg?width=300	\N	5	published	Q4112948	2026-12-14 16:58:55.79084+00	f	\N	1994
-1589	Рэпер Сява	person	42	российский музыкант, диджей, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%8F%D0%B2%D0%B0%20%28%D1%80%D1%8D%D0%BF%D0%B5%D1%80%29.jpg?width=300	\N	2	published	Q4402226	2026-12-14 16:58:55.79084+00	f	\N	\N
-1590	СД	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%94%20conscert%20seven%20Pab.jpg?width=300	\N	5	published	Q16635920	2026-12-14 16:58:55.79084+00	f	\N	2003
-1604	Obladaet	person	92	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/OBLADAET%20%D0%BD%D0%B0%20VK%20Fest%205%20%28cropped%29.jpg?width=300	\N	5	published	Q56311265	2026-12-14 16:58:55.79084+00	f	\N	2015
-1591	Слава КПСС	person	26	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BB%D0%B0%D0%B2%D0%B0%20%D0%9A%D0%9F%D0%A1%D0%A1%20%D0%BD%D0%B0%20VK%20Fest%202018%20%28cropped%29.jpg?width=300	\N	6	published	Q36817579	2026-12-14 16:58:55.79084+00	f	\N	2009
-1603	Boulevard Depo	person	10	российский хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Boulevard%20Depo%20performing%20live%20in%202018.png?width=300	\N	6	published	Q59359667	2026-12-14 16:58:55.79084+00	f	\N	2009
-1611	Владимир Галат	person	3	Russian rapper	\N	\N	1	published	Q109469272	2026-12-14 16:58:55.79084+00	f	\N	2011
-1608	Ramil’	person	9	российский певец и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Ramil%27%20%282021%29.png?width=300	\N	10	published	Q99912187	2026-12-14 16:58:55.79084+00	f	\N	2018
-1593	Mnogoznaal	person	366	российский рэп и хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Mnogoznaal.png?width=300	\N	1	published	Q39394698	2026-12-14 16:58:55.79084+00	f	\N	2013
-1617	Kai Angel	person	65	российский рэпер, музыкальный продюсер и клипмейкер	\N	\N	2	published	Q137427442	2026-12-14 16:58:55.79084+00	f	\N	2018
-1607	Seemee	person	34	российский хип-хоп-исполнинитель	\N	\N	1	published	Q112733015	2026-12-14 16:58:55.79084+00	f	\N	\N
-1596	Blago White	person	2	российский рэпер	\N	\N	3	published	Q111971341	2026-12-14 16:58:55.79084+00	f	\N	\N
-1599	Scally Milano	person	367	российский рэпер	\N	\N	2	published	Q112334138	2026-12-14 16:58:55.79084+00	f	\N	2019
-1610	kazd1	person	54	Русский музыкальный исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Kazd1.jpg?width=300	\N	0	published	Q113278936	2026-12-14 16:58:55.79084+00	f	\N	2021
-1612	Toxis	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Toxis%20%D0%BD%D0%B0%20%D0%A2-%D0%94%D0%B2%D0%BE%D1%80%202025%20%285%29%20%28cropped%29.jpg?width=300	\N	5	published	Q128331028	2026-12-14 16:58:55.79084+00	f	\N	\N
-1605	Icegergert	person	193	российский рэпер	\N	\N	5	published	Q131916953	2026-12-14 16:58:55.79084+00	f	\N	\N
-1595	Тихий	person	2	Российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%8D%D0%BF%D0%B5%D1%80%20%D0%A2%D0%B8%D1%85%D0%B8%D0%B9%20%D0%B2%20%D0%B3%D0%BE%D1%80%D0%B0%D1%85.jpg?width=300	\N	1	published	Q116276767	2026-12-14 16:58:55.79084+00	f	\N	2007
-1622	VibeTGK	person	39	российский рэпер, MC и музыкальный продюсер	\N	\N	1	published	Q124769702	2026-12-14 16:58:55.79084+00	f	\N	2004
-1606	Moneyken	person	2	российский продюсер	\N	\N	2	published	Q118116950	2026-12-14 16:58:55.79084+00	f	\N	2018
-1594	163onmyneck	person	34	российский рэпер	\N	\N	2	published	Q116981531	2026-12-14 16:58:55.79084+00	f	\N	2020
-1592	лил сиф	person	45	Российский исполнитель и автор песен из Костромы, более известный под псевдонимом лил сиф. Сольную карьеру начал в 2019 году выпуская кавер версии популярных треков, после стал выпускать собственные работы.	https://commons.wikimedia.org/wiki/Special:FilePath/Lil%20sif.jpg?width=300	\N	0	published	Q88645566	2026-12-14 16:58:55.79084+00	f	\N	2019
-1597	Macan	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Macan%20in%20June%202021.png?width=300	\N	9	published	Q117321504	2026-12-14 16:58:55.79084+00	f	\N	2019
-1609	Александр Сергеевич Тимарцев	person	3	ведущий и создатель онлайн-шоу Versus Battle	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A2%D0%B8%D0%BC%D0%B0%D1%80%D1%86%D0%B5%D0%B2.jpg?width=300	\N	4	published	Q81740094	2026-12-14 16:58:55.79084+00	f	\N	\N
-1615	Lildrughill	person	2	российский рэп-исполнитель и автор песен	\N	\N	1	published	Q141748020	2026-12-14 16:58:55.79084+00	f	\N	2014
-1616	Heronwater	person	45	российский рэпер, битмейкер и музыкальный продюсер	\N	\N	2	published	Q141736766	2026-12-14 16:58:55.79084+00	f	\N	2020
-1618	Куок	person	3	российский музыкант, автор песен и музыкальный продюсер	\N	\N	1	published	Q141737709	2026-12-14 16:58:55.79084+00	f	\N	2013
-1614	Obe 1 Kanobe	person	2	российский рэпер и баттл-рэпер	\N	\N	1	published	Q139579523	2026-12-14 16:58:55.79084+00	f	\N	2006
-1619	Егор Натс	person	368	российский певец, рэп-исполнитель и автор песен	\N	\N	1	published	Q141736817	2026-12-14 16:58:55.79084+00	f	\N	2014
-1620	Jakone	person	318	российский рэп-исполнитель, автор песен, аранжировщик и звукорежиссёр	\N	\N	1	published	Q141737692	2026-12-14 16:58:55.79084+00	f	\N	2017
-1621	9mice	person	11	российский рэпер и модель	\N	\N	2	published	Q141747109	2026-12-14 16:58:55.79084+00	f	\N	2021
-1598	Bushido Zho	person	2	российский хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Bushido%20Zho%202024.jpg?width=300	\N	4	published	Q113535695	2026-12-14 16:58:55.79084+00	f	\N	\N
-1623	Flesh	person	6	российский рэпер	\N	\N	1	published	Q141740576	2026-12-14 16:58:55.79084+00	f	\N	2009
-1600	White Punk	person	44	российский музыкальный продюсер и автор-исполнитель	\N	\N	1	published	Q113645949	2026-12-14 16:58:55.79084+00	f	\N	\N
-1601	Lovv66	person	65	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/LOVV66.jpg?width=300	\N	3	published	Q113676439	2026-12-14 16:58:55.79084+00	f	\N	\N
-1629	Анна Руднева	person	2	российская певица и актриса	\N	\N	2	published	Q4399500	2026-12-14 16:58:55.79084+00	f	\N	2005
-1627	Канцлер Ги	person	6	российская певица, автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%B9%D1%8F%20%D0%9A%D0%BE%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F.jpg?width=300	\N	1	published	Q4212752	2026-12-14 16:58:55.79084+00	f	\N	2003
-1628	Мария Владимировна Макарова	person	25	российская певица, автор песен, поэт, композитор, гитаристка, клавишница, флейтистка и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/MashaMakarova2013.JPG?width=300	\N	4	published	Q4275415	2026-12-14 16:58:55.79084+00	f	\N	1992
-1631	Елена Неклюдова	person	59	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%9D%D0%B5%D0%BA%D0%BB%D1%8E%D0%B4%D0%BE%D0%B2%D0%B0%20-%20%22%D0%A2%D1%8B%20%D1%83%D1%81%D0%BB%D1%8B%D1%88%D0%B8%D1%88%D1%8C%21%22.jpg?width=300	\N	3	published	Q4316534	2026-12-14 16:58:55.79084+00	f	\N	\N
-1626	Boris Golovin	person	6	Russian singer-songwriter	\N	\N	4	published	Q2910955	2026-12-14 16:58:55.79084+00	f	\N	1976
-1632	Иван Кучин	person	370	Russian poet	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B2%D0%B0%D0%BD%20%D0%9A%D1%83%D1%87%D0%B8%D0%BD.jpg?width=300	\N	4	published	Q4250011	2026-12-14 16:58:55.79084+00	f	\N	\N
-1633	Юрий Лорес	person	371	Russian writer	https://commons.wikimedia.org/wiki/Special:FilePath/Yuriy%20Lores.jpg?width=300	\N	2	published	Q4267037	2026-12-14 16:58:55.79084+00	f	\N	\N
-1624	Тимур Муцураев	person	5	чеченский поэт, автор и исполнитель песен, участник войны в Чечне, оказавший на конфликт большое культурное влияние	\N	\N	18	published	Q737833	2026-12-14 16:58:55.79084+00	f	\N	1991
-1634	Александр Демидов	person	6	Российский актёр	https://commons.wikimedia.org/wiki/Special:FilePath/A%20demidov.jpg?width=300	\N	6	published	Q4157470	2026-12-14 16:58:55.79084+00	f	\N	1993
-1635	Константин Арсенев	person	372	российский поэт-песенник, композитор, автор-исполнитель, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%80%D1%81%D0%B5%D0%BD%D0%B5%D0%B2%20%D0%9A.%D0%91..jpg?width=300	\N	2	published	Q4069948	2026-12-14 16:58:55.79084+00	f	\N	\N
-1630	Дария Ставрович	person	369	российская певица, бывшая вокалистка группы «Слот»	https://commons.wikimedia.org/wiki/Special:FilePath/Daria%20Stavrovich%20at%20Dobrofest%202022.jpg?width=300	\N	10	published	Q4438987	2026-12-14 16:58:55.79084+00	f	\N	2006
-1636	Константин Арбенин	person	3	российский музыкант, писатель и поэт	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%20%D0%90%D1%80%D0%B1%D0%B5%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	2	published	Q4068659	2026-12-14 16:58:55.79084+00	f	\N	1994
-1637	Николай Бандурин	person	3	российский киноактёр артист эстрады, театра и кино, телеведущий	\N	\N	2	published	Q4077284	2026-12-14 16:58:55.79084+00	f	\N	\N
-1638	Михаил Анатольевич Башаков	person	3	российский автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Bashakov%202.jpg?width=300	\N	2	published	Q4080071	2026-12-14 16:58:55.79084+00	f	\N	\N
-1639	Григорий Васильевич Гладков	person	26	советский и российский бард, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Grigory%20Gladkov%20RuNet-2009.jpg?width=300	\N	3	published	Q4139299	2026-12-14 16:58:55.79084+00	f	\N	\N
-1654	Bahh Tee	person	2	российский певец азербайджанского происхождения	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20Bahh%20Tee%20%D0%BD%D0%B0%20%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%2027%D0%BC%D0%B0%D1%8F%202014.jpg?width=300	\N	7	published	Q12860316	2026-12-14 16:58:55.79084+00	f	\N	2005
-1663	Loqiemean	person	70	российский хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Loqiemean.png?width=300	\N	3	published	Q56310893	2026-12-14 16:58:55.79084+00	f	\N	2006
-1625	Елена Есенина	person	71	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%20%D0%90%D0%BA%D1%82%D1%80%D0%B8%D1%81%D0%BE%D0%B9%20%D0%95%D0%BB%D0%B5%D0%BD%D0%BE%D0%B9%20%D0%95%D1%81%D0%B5%D0%BD%D0%B8%D0%BD%D0%BE%D0%B9%20.jpg?width=300	\N	2	published	Q7274969	2026-12-14 16:58:55.79084+00	f	\N	2005
-1664	Филипп Август	person	39	российский музыкант, гитарист, композитор и автор песен, сын Олега Митяева.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A4%D0%B8%D0%BB%D0%B8%D0%BF%D0%BF%20%D0%90%D0%B2%D0%B3%D1%83%D1%81%D1%82%20%28%D0%9C%D0%B8%D1%82%D1%8F%D0%B5%D0%B2%29.jpg?width=300	\N	2	published	Q56308625	2026-12-14 16:58:55.79084+00	f	\N	2008
-1655	Мария Булат	person	3	российская исполнительница авторской песни	https://commons.wikimedia.org/wiki/Special:FilePath/Maria%20Bulat.jpg?width=300	\N	1	published	Q28664593	2026-12-14 16:58:55.79084+00	f	\N	1996
-1657	Владимир Верушкин	person	3	Композитор, музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Verushkin%202.png?width=300	\N	0	published	Q136463216	2026-12-14 16:58:55.79084+00	f	\N	2014
-1660	Sabi	person	19	российская певица и автор-исполнитель собственных песен азербайджанского происхождения	\N	\N	3	published	Q137427819	2026-12-14 16:58:55.79084+00	f	\N	\N
-1786	UZRAIN	person	396	певец, рэпер и автор песен из Узбекистана	\N	\N	0	published	Q140184915	2026-12-14 16:58:58.429816+00	f	\N	2013
-1647	Анет Сай	person	48	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anet%20Say%20for%20Strana%20FM%20in%20February%202021.png?width=300	\N	6	published	Q104485132	2026-12-14 16:58:55.79084+00	f	\N	\N
-1645	Диана Буркот	person	15	musical artist	https://commons.wikimedia.org/wiki/Special:FilePath/Diana-burkot-rote-sonne-munich%202025.jpg?width=300	\N	8	published	Q100391281	2026-12-14 16:58:55.79084+00	f	\N	2012
-1649	Алёна Швец	person	377	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BD%D0%B0%20%D1%88%D0%B2%D0%B5%D1%86%20%D0%B2%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F.jpg?width=300	\N	10	published	Q97211859	2026-12-14 16:58:55.79084+00	f	\N	2017
-1646	Mary Gu	person	375	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Mary%20Gu%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	9	published	Q102233671	2026-12-14 16:58:55.79084+00	f	\N	2018
-1642	Александр Геннадиевич Паршиков	person	373	российский музыкант и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Branimir%20singer%20russia.jpg?width=300	\N	3	published	Q57699955	2026-12-14 16:58:55.79084+00	f	\N	2005
-1656	Дмитрий Прянов	person	2	российский певец, композитор, автор песен и музыкальный продюсер	\N	\N	1	published	Q141765026	2026-12-14 16:58:55.79084+00	f	\N	\N
-1658	Biicla	person	84	российский музыкальный продюсер, диджей и автор песен	\N	\N	1	published	Q141738077	2026-12-14 16:58:55.79084+00	f	\N	\N
-1659	Pyrokinesis	person	378	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Pyrokinesis%20at%20CSKA%20Arena%2C%20Moscow%204.jpg?width=300	\N	4	published	Q110254196	2026-12-14 16:58:55.79084+00	f	\N	2013
-1653	Айгель Гайсина	person	18	российская певица и автор песен, поэтесса, переводчик и актриса озвучивания	\N	\N	3	published	Q108429246	2026-12-14 16:58:55.79084+00	f	\N	\N
-1644	Вася Братчук	person	2	Russian singer-songwriter	https://commons.wikimedia.org/wiki/Special:FilePath/Vasiabratchuk.jpg?width=300	\N	1	published	Q109356754	2026-12-14 16:58:55.79084+00	f	\N	\N
-1640	Клава Кока	person	6	российская певица, автор песен, видеоблогер, телеведущая и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BB%D0%B0%D0%B2%D0%B0%20%D0%9A%D0%BE%D0%BA%D0%B0%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	18	published	Q61685163	2026-12-14 16:58:55.79084+00	f	\N	2015
-1648	Вячеслав Антонов	person	376	\N	\N	\N	3	published	Q112632557	2026-12-14 16:58:55.79084+00	f	\N	\N
-1661	Booker	person	3	российский музыкант, баттл-рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Booker%20%28rap%29.jpg?width=300	\N	4	published	Q114614211	2026-12-14 16:58:55.79084+00	f	\N	2011
-1641	Zivert	person	2	российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/Zivert%20%D0%BD%D0%B0%20VK%20Fest%202022%20%28cropped%29.jpg?width=300	\N	23	published	Q62079006	2026-12-14 16:58:55.79084+00	f	\N	2017
-1650	Демид	person	156	Русский музыкальный исполнитель	\N	\N	0	published	Q112322760	2026-12-14 16:58:55.79084+00	f	\N	2022
-1652	Джеймси	person	2	российский музыкальнт	\N	\N	0	published	Q112322641	2026-12-14 16:58:55.79084+00	f	\N	2022
-1643	Элина Чага	person	374	российская певица, автор слов,  композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Elina%20Chaga.tif?width=300	\N	2	published	Q63037734	2026-12-14 16:58:55.79084+00	f	\N	\N
-1662	Ева Власова	person	379	российская певица, автор песен и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B0%20%D0%92%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D0%B0%20%D0%BD%D0%B0%20VK%20Fest%202026%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	2	published	Q123750572	2026-12-14 16:58:55.79084+00	f	\N	\N
-1666	Bobina	person	2	российский диджей и музыкант	\N	\N	7	published	Q521683	2026-12-14 16:58:55.79084+00	f	\N	2003
-1667	Леонид Руденко	person	2	Russian music producer and DJ	https://commons.wikimedia.org/wiki/Special:FilePath/Leonid%20Rudenko%20%28Apr%202018%29.png?width=300	\N	10	published	Q676777	2026-12-14 16:58:55.79084+00	f	\N	1997
-1672	Владимир Комаров	person	19	российский инди-рок-музыкант, композитор, вокалист, продюсер и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/DJ%20Vladimir%20Komarov.jpg?width=300	\N	4	published	Q4229271	2026-12-14 16:58:55.79084+00	f	\N	1991
-1668	DJ MEG	person	85	producer	https://commons.wikimedia.org/wiki/Special:FilePath/Iu6dG1-dpL8.jpg?width=300	\N	3	published	Q4036903	2026-12-14 16:58:55.79084+00	f	\N	2008
-1670	DJ Грув	person	380	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%B2%20%D1%81%D1%83%D0%BF%D1%80%D1%83%D0%B3%D0%B0.jpg?width=300	\N	6	published	Q4036909	2026-12-14 16:58:55.79084+00	f	\N	1990
-1673	Игорь Вдовин	person	3	российский певец и композитор	\N	\N	2	published	Q4105668	2026-12-14 16:58:55.79084+00	f	\N	\N
-1674	Сергей Пименов	person	12	медиа продюсер, радиоведущий, DJ	\N	\N	1	published	Q4362914	2026-12-14 16:58:55.79084+00	f	\N	\N
-1675	Александр Поляков	person	12	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9F%D0%BE%D0%BB%D1%8F%D0%BA%D0%BE%D0%B2%202010.jpg?width=300	\N	0	published	Q4371339	2026-12-14 16:58:55.79084+00	f	\N	\N
-1676	Юрий Алексеевич Усачёв	person	3	российский композитор, диджей и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Usavev-Yuri.jpg?width=300	\N	3	published	Q4477644	2026-12-14 16:58:55.79084+00	f	\N	\N
-1671	DZA	person	381	российский дизайнер, композитор и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A5%D0%BE%D0%BB%D0%B5%D0%BD%D0%BA%D0%BE%20%282021%29.jpg?width=300	\N	1	published	Q4036952	2026-12-14 16:58:55.79084+00	f	\N	\N
-1679	DVJ Bazuka	person	2	Russian DJ	\N	\N	1	published	Q2892453	2026-12-14 16:58:55.79084+00	f	\N	\N
-1680	Сергей Сасуникович Галоян	person	2	DJ, Music Producer, Composer (born 1981)	https://commons.wikimedia.org/wiki/Special:FilePath/Sergio%20Galoyan%203.jpg?width=300	\N	12	published	Q974544	2026-12-14 16:58:55.79084+00	f	\N	\N
-1665	Arty	person	269	российский музыкант и диджей, автор музыки в стиле транс и хаус	https://commons.wikimedia.org/wiki/Special:FilePath/Arty%20%28musician%29.jpg?width=300	\N	13	published	Q715890	2026-12-14 16:58:55.79084+00	f	\N	2009
-1681	Ivan Spell	person	3	\N	\N	\N	0	published	Q19906749	2026-12-14 16:58:55.79084+00	f	\N	\N
-1690	Yuri Kane	person	43	Russian trance DJ and producer	\N	\N	1	published	Q8061513	2026-12-14 16:58:55.79084+00	f	\N	2009
-1683	Pragmatica	person	2	Russian DJ, glamour model and adult entertainer	\N	\N	0	published	Q110876319	2026-12-14 16:58:55.79084+00	f	\N	\N
-1692	DJ Топор	person	2	советский и российский танцор брейк-данса, диджей, радиоведущий, граффити-художник, дизайнер, фотограф, театральный актёр	https://commons.wikimedia.org/wiki/Special:FilePath/DJ%20%D0%A2%D0%BE%D0%BF%D0%BE%D1%80%20%28Da%20Boogie%20Crew%29%20%D0%B2%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B5.png?width=300	\N	2	published	Q130286136	2026-12-14 16:58:55.79084+00	f	\N	1989
-1694	DJ LA	person	3	советский и российский танцор брейк-данса, хип-хоп-диджей, битмейкер	\N	\N	1	published	Q109410306	2026-12-14 16:58:55.79084+00	f	\N	1986
-1687	Roma Pafos	person	59	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/RomaPafos.jpg?width=300	\N	2	published	Q15264125	2026-12-14 16:58:55.79084+00	f	\N	2007
-1688	Paul Vinitsky	person	84	Russian musician	\N	\N	1	published	Q16222524	2026-12-14 16:58:55.79084+00	f	\N	2004
-1689	Антон Андреевич Богданов	person	383	российский актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%20%D0%91%D0%BE%D0%B3%D0%B4%D0%B0%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	3	published	Q15064549	2026-12-14 16:58:55.79084+00	f	\N	\N
-1677	Александр Попов	person	50	российский музыкальный продюсер и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Popov%20at%20work.jpg?width=300	\N	5	published	Q5666223	2026-12-14 16:58:55.79084+00	f	\N	\N
-1678	Ivan Roudyk	person	19	Russian DJ	\N	\N	1	published	Q6097374	2026-12-14 16:58:55.79084+00	f	\N	1992
-1686	Rompasso	person	158	российский ди-джей и продюсер электронной музыки	\N	\N	2	published	Q105435091	2026-12-14 16:58:55.79084+00	f	\N	2015
-1693	Антон Хитров	person	4	Российский музыкальный продюсер и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/The%20Khitrov%20official%20artist%20portrait%202026.jpg?width=300	\N	0	published	Q142408339	2026-12-14 16:58:55.79084+00	f	\N	2009
-1684	Дмитрий Гуменный	person	382	российский диджей, музыкальный продюсер, радиоведущий и видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/DJ%20DIMIXER.jpg?width=300	\N	1	published	Q96249952	2026-12-14 16:58:55.79084+00	f	\N	2010
-1682	Shapov	person	28	Russian record producer and DJ	https://commons.wikimedia.org/wiki/Special:FilePath/Shapov.jpg?width=300	\N	4	published	Q60048479	2026-12-14 16:58:55.79084+00	f	\N	2005
-1685	DJ Репа	person	3	советский и российский диджей, композитор, аранжировщик, музыкальный продюсер, звукорежиссёр, поэт-песенник, певец, рэп-исполнитель и танцор брейк-данса	\N	\N	1	published	Q138608437	2026-12-14 16:58:55.79084+00	f	\N	1991
-1715	Доктор Александров	person	56	российский музыкант и врач	https://commons.wikimedia.org/wiki/Special:FilePath/Dr.Alexandrov-Nashestvie%2C%20Ramenskoe%2C%202001.08.04.JPG?width=300	\N	1	published	Q4164281	2026-12-14 16:58:55.79084+00	f	\N	\N
-1716	Рубен Казарьян	person	2	Russian guitarist	\N	\N	2	published	Q4208018	2026-12-14 16:58:55.79084+00	f	\N	1993
-1717	Игорь Кожин	person	2	Russian guitarist	\N	\N	0	published	Q4226353	2026-12-14 16:58:55.79084+00	f	\N	\N
-1718	Александр Крылов	person	2	музыкант	\N	\N	1	published	Q4242750	2026-12-14 16:58:55.79084+00	f	\N	1986
-1719	Владимир Густов	person	3	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Gustov%20%28December%2010%2C%202009%29%2001.jpg?width=300	\N	4	published	Q4152889	2026-12-14 16:58:55.79084+00	f	\N	1975
-1720	Андрей Крылов	person	3	Russian musician	\N	\N	2	published	Q4242754	2026-12-14 16:58:55.79084+00	f	\N	1972
-1721	Вадим Курылёв	person	3	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Kurilev%202009.jpg?width=300	\N	2	published	Q4249098	2026-12-14 16:58:55.79084+00	f	\N	\N
-1722	Александр Ляпин	person	3	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Liapin-Emmaus2007.jpg?width=300	\N	2	published	Q4272694	2026-12-14 16:58:55.79084+00	f	\N	\N
-1723	Игорь Жирнов	person	70	советский и российский музыкант	\N	\N	1	published	Q4180533	2026-12-14 16:58:55.79084+00	f	\N	1981
-1724	Максим Иванов	person	29	музыкант, лидер и автор текстов песен группы «Торба-на-Круче»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q4196205	2026-12-14 16:58:55.79084+00	f	\N	1978
-1695	Виктор Зинчук	person	2	российский гитарист, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Victor%20Zinchuk.jpg?width=300	\N	10	published	Q1093093	2026-12-14 16:58:55.79084+00	f	\N	1976
-1696	Сергей Константинович Маврин	person	20	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Mavrin.jpg?width=300	\N	9	published	Q3624313	2026-12-14 16:58:55.79084+00	f	\N	1985
-1701	Василий К.	person	90	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vasily%20k.jpg?width=300	\N	1	published	Q4104431	2026-12-14 16:58:55.79084+00	f	\N	1991
-1702	Юрий Алексеев	person	2	музыкант	\N	\N	0	published	Q4061734	2026-12-14 16:58:55.79084+00	f	\N	1982
-1703	Валерий Аркадин	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Valery%20Arkadin%202013%201.jpg?width=300	\N	2	published	Q4069403	2026-12-14 16:58:55.79084+00	f	\N	1989
-1704	Анастасия Бардина	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Anastassia%20Bardina.jpg?width=300	\N	3	published	Q4078136	2026-12-14 16:58:55.79084+00	f	\N	\N
-1705	Алексей Белов	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B5%D0%BB%D0%BE%D0%B22.jpg?width=300	\N	1	published	Q4082151	2026-12-14 16:58:55.79084+00	f	\N	\N
-1706	Алексей Белов	person	2	советский и российский гитарист, рок-музыкант и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87%20%D0%91%D0%B5%D0%BB%D0%BE%D0%B2%20%282006%29.jpg?width=300	\N	2	published	Q4082155	2026-12-14 16:58:55.79084+00	f	\N	\N
-1707	Алексей Страйк	person	385	российский рок-музыкант, гитарист, композитор и продюсер	\N	\N	1	published	Q4061967	2026-12-14 16:58:55.79084+00	f	\N	\N
-1708	Андрей Большаков	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D0%BA%D0%BE%D0%B2%20%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%B8%D0%B7%20%D0%92%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%A0%D0%B0%D0%B7%D1%83%D0%BC%D0%B0.jpg?width=300	\N	2	published	Q4091122	2026-12-14 16:58:55.79084+00	f	\N	1976
-1709	Алексей Николаевич Бортничук	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/Alexey%20Bortnichuk.jpg?width=300	\N	3	published	Q4094777	2026-12-14 16:58:55.79084+00	f	\N	1981
-1710	Алексей Бурков	person	2	Russian guitarist	\N	\N	0	published	Q4099635	2026-12-14 16:58:55.79084+00	f	\N	1996
-1711	Сергей Воронов	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%20%281986%29.jpg?width=300	\N	2	published	Q4125654	2026-12-14 16:58:55.79084+00	f	\N	\N
-1697	Владимир Петрович Холстинин	person	15	советский и российский гитарист и композитор; один из основателей хеви-метал-группы «Ария»	https://commons.wikimedia.org/wiki/Special:FilePath/Aria%20-%20Kavarna%20-%205.jpg?width=300	\N	6	published	Q3624272	2026-12-14 16:58:55.79084+00	f	\N	1976
-1712	Евгений Быков	person	36	Soviet guitarist and composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%2C%20%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	2	published	Q4100929	2026-12-14 16:58:55.79084+00	f	\N	\N
-1713	Андрей Юрьевич Васильев	person	3	Russian guitarist	\N	\N	2	published	Q4104527	2026-12-14 16:58:55.79084+00	f	\N	\N
-1714	Владимир Бегунов	person	386	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Begunov.jpg?width=300	\N	5	published	Q4080557	2026-12-14 16:58:55.79084+00	f	\N	1985
-1698	Дмитрий Иванович Малолетов	person	173	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BB%D0%BE%D0%BB%D0%B5%D1%82%D0%BE%D0%B2%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%202014-06-18%2010-30.jpg?width=300	\N	2	published	Q4278350	2026-12-14 16:58:55.79084+00	f	\N	\N
-1699	Илья Мамонтов	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/Epidemia-Israel2015-4.JPG?width=300	\N	0	published	Q4280009	2026-12-14 16:58:55.79084+00	f	\N	\N
-1700	Юрий Николаевич Матвеев	person	384	российский гитарист, композитор и актёр	\N	\N	1	published	Q4284563	2026-12-14 16:58:55.79084+00	f	\N	1986
-1735	Сергей Владимирович Терентьев	person	388	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B5%D1%80%D1%8F-%D0%90%D1%80%D1%82%D0%B5%D1%80%D0%B8%D1%8F.jpg?width=300	\N	2	published	Q4455641	2026-12-14 16:58:55.79084+00	f	\N	1979
-1736	Александр Владимирович Костарев	person	19	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Kostarev.jpg?width=300	\N	5	published	Q4719333	2026-12-14 16:58:55.79084+00	f	\N	1976
-1737	Павел Анатольевич Яцына	person	25	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB%20%D0%AF%D1%86%D1%8B%D0%BD%D0%B0.jpg?width=300	\N	2	published	Q4539841	2026-12-14 16:58:55.79084+00	f	\N	1987
-1738	Виктор Троегубов	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Viktor%20Troegubov.jpg?width=300	\N	2	published	Q4463361	2026-12-14 16:58:55.79084+00	f	\N	1981
-1739	Дмитрий Борисович Четвергов	person	2	советский и российский музыкант, гитарист, композитор, аранжировщик	https://commons.wikimedia.org/wiki/Special:FilePath/Dmytry%20Chetvergov%20dc-6-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	4	published	Q4514954	2026-12-14 16:58:55.79084+00	f	\N	\N
-1740	Александр Щербина	person	2	Russian guitarist and poet	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A9%D0%B5%D1%80%D0%B1%D0%B8%D0%BD%D0%B0%2C%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AD%D0%B4%D1%83%D0%B0%D1%80%D0%B4%D0%BE%D0%B2%D0%B8%D1%87.jpg?width=300	\N	2	published	Q4528919	2026-12-14 16:58:55.79084+00	f	\N	1993
-1741	Алексей Смирнов	person	3	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D1%84%D0%B503.jpg?width=300	\N	1	published	Q4424565	2026-12-14 16:58:55.79084+00	f	\N	\N
-1742	Виктор Сологуб	person	3	Russian guitarist and composer	https://commons.wikimedia.org/wiki/Special:FilePath/Viktor%20Sologub.jpg?width=300	\N	2	published	Q4428135	2026-12-14 16:58:55.79084+00	f	\N	\N
-1743	Ян Яненков	person	389	American guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AF%D0%BD%D0%B5%D0%BD%D0%BA%D0%BE%D0%B2%2C%20%D0%AF%D0%BD%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	1	published	Q4538041	2026-12-14 16:58:55.79084+00	f	\N	\N
-1744	Юрий Цалер	person	203	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Tsaler.jpg?width=300	\N	7	published	Q4503052	2026-12-14 16:58:55.79084+00	f	\N	1983
-1725	Альберт Потапкин	person	387	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D1%80%D0%B8%D1%81%20%D0%93%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D1%89%D0%B8%D0%BA%D0%BE%D0%B2%2C%20%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82%20%D0%9F%D0%BE%D1%82%D0%B0%D0%BF%D0%BA%D0%B8%D0%BD%2C%20%D0%91%D0%BE%D1%80%D0%B8%D1%81%20%D0%A0%D1%83%D0%B1%D0%B5%D0%BA%D0%B8%D0%BD.jpg?width=300	\N	1	published	Q4374606	2026-12-14 16:58:55.79084+00	f	\N	1986
-1726	Владислав Медяник	person	43	российский исполнитель шансона	\N	\N	3	published	Q4288018	2026-12-14 16:58:55.79084+00	f	\N	1972
-1727	Владимир Леонардович Матецкий	person	2	советский и российский композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%82%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80.jpg?width=300	\N	7	published	Q4284783	2026-12-14 16:58:55.79084+00	f	\N	1968
-1728	Алик Микоян	person	2	советский и российский рок-музыкант, двоюродный брат Стаса Намина	\N	\N	3	published	Q4293093	2026-12-14 16:58:55.79084+00	f	\N	1967
-1729	Сергей Сергеевич Попов	person	2	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Popov%20Aria.jpg?width=300	\N	5	published	Q4372612	2026-12-14 16:58:55.79084+00	f	\N	1983
-1730	Дмитрий Процко	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%BE%D1%86%D0%BA%D0%BE.jpg?width=300	\N	0	published	Q4382291	2026-12-14 16:58:55.79084+00	f	\N	\N
-1731	Олег Мишин	person	129	Russian guitarist	\N	\N	0	published	Q4298420	2026-12-14 16:58:55.79084+00	f	\N	\N
-1732	Александр Феликсович Скляр	person	2	советский и российский музыкант, автор песен, радиоведущий, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A4.%20%D0%A1%D0%BA%D0%BB%D1%8F%D1%80%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9D%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5-2008.jpg?width=300	\N	7	published	Q4421947	2026-12-14 16:58:55.79084+00	f	\N	1979
-1733	Андрей Сергеевич Резников	person	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Ryzhik%20%28Billy%27s%20Band%292.JPG?width=300	\N	2	published	Q4392446	2026-12-14 16:58:55.79084+00	f	\N	\N
-1734	Игорь Романов	person	3	Soviet guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B3%D0%BE%D1%80%D1%8C%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4397155	2026-12-14 16:58:55.79084+00	f	\N	1975
-1755	Алексей Павлович Зубарев	person	3	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Alexey%20Zubarev.jpg?width=300	\N	1	published	Q21099019	2026-12-14 16:58:55.79084+00	f	\N	\N
-1749	Владимир Захаров	person	390	российский певец, музыкант, композитор, лидер группы «Рок-Острова»	\N	\N	1	published	Q15066904	2026-12-14 16:58:55.79084+00	f	\N	\N
-1750	Денис Герасимов	person	2	Russian musician; nazi punk	https://commons.wikimedia.org/wiki/Special:FilePath/Denis%20Gerasimov.png?width=300	\N	2	published	Q15065310	2026-12-14 16:58:55.79084+00	f	\N	\N
-1751	Рустем Шагитов	person	391	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Rustem%20Shagitov.jpg?width=300	\N	1	published	Q12292732	2026-12-14 16:58:55.79084+00	f	\N	\N
-1752	Андрей Горохов	person	37	Russian musician and songwriter	\N	\N	1	published	Q15065517	2026-12-14 16:58:55.79084+00	f	\N	\N
-1745	Василий Лопатин	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/Tarakany%21%20Kubana%202012%204.jpg?width=300	\N	2	published	Q16672094	2026-12-14 16:58:55.79084+00	f	\N	\N
-1746	Леонид Фомин	person	2	\N	\N	\N	0	published	Q16712310	2026-12-14 16:58:55.79084+00	f	\N	1990
-1754	Станислав Шклярский	person	3	Russian rock musician	\N	\N	1	published	Q24936667	2026-12-14 16:58:55.79084+00	f	\N	1997
-1758	Дмитрий Александрович Емельянов	person	392	российский музыкант и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitriy%20emelianov.jpg?width=300	\N	1	published	Q79996308	2026-12-14 16:58:55.79084+00	f	\N	2007
-1756	Андрей Рябов	person	3	musical artist	https://commons.wikimedia.org/wiki/Special:FilePath/Andrei%20Ryabov%20%28guitarist%29%2005.jpg?width=300	\N	6	published	Q26710566	2026-12-14 16:58:55.79084+00	f	\N	\N
-1747	Николай Стравинский	person	80	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Nikolay%20Stravinsky1.jpg?width=300	\N	3	published	Q16702358	2026-12-14 16:58:55.79084+00	f	\N	2005
-1748	Денис Хромых	person	13	российский рок-музыкант, гитарист и вокалист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D1%80%D0%BE%D0%BC%D1%8B%D1%85%20%D0%94%D0%B5%D0%BD%D0%B8%D1%81%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	1	published	Q16714811	2026-12-14 16:58:55.79084+00	f	\N	2000
-1757	Валерий Долгин	person	359	Russian guitar player, songwriter	https://commons.wikimedia.org/wiki/Special:FilePath/2D6-LAD200.jpg?width=300	\N	3	published	Q28497855	2026-12-14 16:58:55.79084+00	f	\N	1981
-1753	Александр Мисько	person	25	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/Alexandr%20Misko.jpg?width=300	\N	2	published	Q56311034	2026-12-14 16:58:55.79084+00	f	\N	2012
-1791	Шахноз	person	393	Uzbek songwriter and singer	https://commons.wikimedia.org/wiki/Special:FilePath/Shahnoz.jpg?width=300	\N	0	published	Q113106260	2026-12-14 16:58:58.429816+00	f	\N	1995
-1793	Shaxri	person	393	Узбекский молодой эстрадный певец	\N	\N	0	published	Q114067599	2026-12-14 16:58:58.429816+00	f	\N	2018
-1788	Дилдора Ниёзова	person	393	Uzbek singer	\N	\N	1	published	Q124669437	2026-12-14 16:58:58.429816+00	f	\N	2000
-1778	Наргиз Пулатовна Закирова	person	393	узбекистанская, российская и американская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Nargiz%20Zakirova-1.jpg?width=300	\N	12	published	Q15041259	2026-12-14 16:58:58.429816+00	f	\N	1984
-1779	Нилюфар Усманова	person	393	Uzbekistani singer and actress	\N	\N	10	published	Q15055700	2026-12-14 16:58:58.429816+00	f	\N	1995
-1780	Насиба Абдуллаева	person	401	певица	https://commons.wikimedia.org/wiki/Special:FilePath/N%C9%99sib%C9%99%20Abullayeva%20%28cropped%29.jpg?width=300	\N	12	published	Q12828307	2026-12-14 16:58:58.429816+00	f	\N	1980
-1776	Алексей Георгиевич Чумаков	person	401	российский актёр, певец, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D1%83%D0%BC%D0%B0%D0%BA%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9.jpg?width=300	\N	10	published	Q4517998	2026-12-14 16:58:58.429816+00	f	\N	\N
-1781	Улугбек Рахматуллаев	person	393	узбекский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Ozodbek%20Nazarbekov%2C%20Otabek%20Mahkamov%2C%20and%20Ulug%CA%BBbek%20Rahmatullayev%20%289.30.2012%29.JPG?width=300	\N	7	published	Q15971362	2026-12-14 16:58:58.429816+00	f	\N	2000
-1789	Sad Person	person	403	Российский певец, автор песен, музыкант, музыкальный продюсер. Основатель музыкального лейбла A.S.MusicX Group, резидент и участник музыкального лейбла Cartoon People Records	\N	\N	3	published	Q123368045	2026-12-14 16:58:58.429816+00	f	\N	\N
-1792	Сабина Мустаева	person	393	российская и узбекская певица	\N	\N	1	published	Q122766398	2026-12-14 16:58:58.429816+00	f	\N	2012
-1794	Бехзо́д Абдураи́мов	person	393	Uzbekistani musician	\N	\N	10	published	Q559457	2026-12-14 16:58:58.429816+00	f	\N	\N
-1795	Anna Malikova	person	393	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/An%205195.jpg?width=300	\N	8	published	Q561861	2026-12-14 16:58:58.429816+00	f	\N	1993
-1797	Самандар Хамрокулов	person	404	узбекский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Samandar%20Xamraqulov11.jpg?width=300	\N	7	published	Q106391270	2026-12-14 16:58:58.429816+00	f	\N	1999
-1796	Джавахир Закиров	person	393	узбекский актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Javohir%20Zokirov%20%282018%29.jpg?width=300	\N	2	published	Q12823918	2026-12-14 16:58:58.429816+00	f	\N	\N
-765	Pussy Riot	group	2	российская панк-рок группа	https://commons.wikimedia.org/wiki/Special:FilePath/Pussy%20Riot%20by%20Igor%20Mukhin.jpg?width=300	\N	79	hidden	Q7551	2026-12-14 16:58:53.900628+00	f	\N	2011
-788	Земфира	person	10	российская певица, поэт и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D0%B5%D0%BC%D1%84%D0%B8%D1%80%D0%B0%20%D0%BD%D0%B0%20%D0%B2%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8%201%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202016%20%D0%B3%D0%BE%D0%B4%D0%B0%20%D0%B2%20%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%BC.jpg?width=300	\N	63	published	Q242454	2026-12-14 16:58:55.79084+00	t	\N	1998
-1602	Моргенштерн	person	10	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B8%D1%88%D0%B5%D1%80%20%D0%9C%D0%BE%D1%80%D0%B3%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD%20%28cropped%29.jpg?width=300	\N	28	published	Q59194713	2026-12-14 16:58:55.79084+00	t	\N	2010
-1587	Oxxxymiron	person	3	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Oxxxymiron%20RAW%20Berlin%20asv2022-04%20img14%20%28cropped%29.jpg?width=300	\N	20	published	Q4046107	2026-12-14 16:58:55.79084+00	t	\N	2001
-1247	Монеточка	person	6	российская певица, музыкант, композитор и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D0%BD%D0%B5%D1%82%D0%BE%D1%87%D0%BA%D0%B0%20%D0%BD%D0%B0%20VK%20Fest%202018%20%28cropped%29.jpg?width=300	\N	18	published	Q32361743	2026-12-14 16:58:55.79084+00	t	\N	2015
-1246	Face	person	10	российский рэп-исполнитель, певец и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Face%20tele-club%20%28cropped%29.jpg?width=300	\N	16	published	Q42296351	2026-12-14 16:58:55.79084+00	t	\N	2015
-801	Борис Гребенщиков	person	3	советский и российский поэт, рок-музыкант, лидер группы «Аквариум»	https://commons.wikimedia.org/wiki/Special:FilePath/Aquarium-band-1.jpg?width=300	\N	33	published	Q542101	2026-12-14 16:58:55.79084+00	t	\N	1972
-865	Андрей Макаревич	person	2	советский и российский музыкант, певец, поэт, композитор, художник, продюсер, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Makarevich%20Hockenheim%20-%201.jpg?width=300	\N	32	published	Q2227698	2026-12-14 16:58:55.79084+00	t	\N	1968
-1429	Надежда Толоконникова	person	317	российская активистка, участница группы Pussy Riot	https://commons.wikimedia.org/wiki/Special:FilePath/Nadezhda%20Tolokonnikova%202014%20%28cropped%29.jpg?width=300	\N	39	published	Q288956	2026-12-14 16:58:55.79084+00	t	\N	2008
-1498	Мария Владимировна Алёхина	person	2	российская активистка, участница группы Pussy Riot	https://commons.wikimedia.org/wiki/Special:FilePath/Maria%20Alyokhina%20-%20Kyril%20Masheka%202%20-%20Riot%20Days.jpg?width=300	\N	20	published	Q6760992	2026-12-14 16:58:55.79084+00	t	\N	\N
-1275	Илья Прусикин	person	284	российский музыкант, продюсер и блогер, участник группы Little Big	https://commons.wikimedia.org/wiki/Special:FilePath/Little%20Big%20%2810%29%20%D0%BD%D0%B0%20VK%20Fest%205.jpg?width=300	\N	14	published	Q45550458	2026-12-14 16:58:55.79084+00	t	\N	\N
-868	Семён Слепаков	person	152	российский комик	https://commons.wikimedia.org/wiki/Special:FilePath/Semen%20Slepakov%20%282017-07-22%29%2011%20.jpg?width=300	\N	15	published	Q3718842	2026-12-14 16:58:55.79084+00	t	\N	2000
-910	Вася Обломов	person	12	российский музыкант, поэт, композитор, основатель и лидер группы «Чебоза»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D1%81%D1%8F%20%D0%9E%D0%B1%D0%BB%D0%BE%D0%BC%D0%BE%D0%B2.jpg?width=300	\N	8	published	Q4143219	2026-12-14 16:58:55.79084+00	t	\N	1999
-1018	Максим Покровский	person	2	советский и российский музыкант, певец и композитор, актёр, автор песен и лидер группы «Ногу свело!»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B3%D1%80.%20%22%D0%9D%D0%BE%D0%B3%D1%83%20%D1%81%D0%B2%D0%B5%D0%BB%D0%BE%22.jpg?width=300	\N	7	published	Q4369318	2026-12-14 16:58:55.79084+00	t	\N	1988
-6	Аквариум	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Aquarium%20TA%202008.JPG?width=300	\N	28	published	Q119590	2026-12-14 16:58:53.900628+00	t	Участник группы Борис Гребенщиков внесён Минюстом России в реестр иностранных агентов.	1972
-59	Машина времени	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Time%20machine%20moscow%202018%20nazipov.jpg?width=300	\N	24	published	Q1492998	2026-12-14 16:58:53.900628+00	t	Участник группы Андрей Макаревич внесён Минюстом России в реестр иностранных агентов.	1969
-506	Little Big	group	3	российская рэйв-/поп-панк-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Little%20Big%20Kaliningrad%202019%20%28cropped%29.jpg?width=300	\N	54	published	Q24261863	2026-12-14 16:58:53.900628+00	t	Участник группы Илья Прусикин внесён Минюстом России в реестр иностранных агентов.	2013
+COPY public.artists (id, name, kind, city_id, description, image_url, contact, popularity, status, wikidata_id, created_at, foreign_agent, legal_note, year, open_to_support) FROM stdin;
+7	Сектор Газа	group	4	советская и российская рок-группа	\N	\N	22	published	Q74645	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+8	Ловзар	group	5	\N	\N	\N	4	published	Q379419	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+72	Бит Квартет Секрет	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Leonidov.jpg?width=300	\N	6	published	Q1961645	2026-12-14 16:58:53.900628+00	f	\N	1982	f
+863	Dzham	person	28	Hip Hop musician	\N	\N	2	published	Q4037737	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+489	Iamthemorning	group	3	Russian progressive rock/chamber pop duo	https://commons.wikimedia.org/wiki/Special:FilePath/Iamthemorning%20Promo%20Photo.jpg?width=300	\N	9	published	Q18960265	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+983	Илья Васильев	person	29	Russian singer	\N	\N	0	published	Q4104626	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+778	The Peace Is There	group	9	neocrust band	\N	\N	0	published	Q141630020	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+764	Тайна	group	105	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Aleksei%20Zharov%20group%20TAYNA%20acoustic%20live.jpg?width=300	\N	0	published	Q142556440	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+779	группа Стаса Намина «Цветы»	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A6%D0%B2%D0%B5%D1%82%D1%8B%20%D0%B3%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%BB%D0%B8%20%D0%BF%D0%BE%20%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD%D0%B0%D0%BC.jpg?width=300	\N	5	published	Q32273	2026-12-14 16:58:53.900628+00	f	\N	1970	f
+790	Алсу	person	113	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D1%81%D1%83%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29.jpg?width=300	\N	57	published	Q270951	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+780	Андрей Губин	person	10	российский исполнитель и музыкант	\N	\N	14	published	Q83643	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+781	Анна Юрьевна Нетребко	person	25	российская, австрийская оперная певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anna%20Netrebko%20-%20Romy%202013%20a.jpg?width=300	\N	169	published	Q78516	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+782	Владислав Витальевич Крутских	person	4	российский певец, теле- и радиоведущий, участник бой-бэнда «Герои»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%20%D0%9A%D1%80%D1%83%D1%82%D1%81%D0%BA%D0%B8%D1%85%20%D0%BD%D0%B0%20%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%20Teens.jpg?width=300	\N	4	published	Q218069	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+783	Михаил Пунтов	person	4	российский певец, солист группы «Герои»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%88%D0%B0%20%D0%9F%D1%83%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%20Teens.jpg?width=300	\N	10	published	Q218504	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+784	Елена Сергеевна Катина	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Lena%20Katina%202011.jpg?width=300	\N	45	published	Q228826	2026-12-14 16:58:55.79084+00	f	\N	1992	f
+785	Юлия Олеговна Волкова	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Julia%20Volkova%20at%20TEC%20Continent%20140920.jpg?width=300	\N	46	published	Q228832	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+786	МакSим	person	20	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/MakSim%20%282024%29.png?width=300	\N	31	published	Q127252	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+787	Нюша	person	2	российская певица, автор песен, композитор, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D1%8E%D1%88%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D1%81%D1%81%D0%B2%D0%BE%D0%BB%D0%B5%20%D0%BD%D0%B0%20Big%20Love%20Show%202018%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	36	published	Q125666	2026-12-14 16:58:55.79084+00	f	\N	1995	f
+809	Валерия	person	121	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Valeriya%206016.jpg?width=300	\N	26	published	Q302484	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+876	Елена Беркова	person	90	телеведущая, актриса, певица и бывшая порноактриса	https://commons.wikimedia.org/wiki/Special:FilePath/Berkova1.jpg?width=300	\N	21	published	Q1275963	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+882	Григорий Лепс	person	157	советский и российский эстрадный певец, композитор и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Grigory%20Leps%20LIVE%202025.jpg?width=300	\N	33	published	Q1187527	2026-12-14 16:58:55.79084+00	f	\N	1982	f
+872	Мария Архипова	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Arkona%20%40%20Black%20Troll%202010%20III-2.jpg?width=300	\N	11	published	Q3297252	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+918	Кайгал-оол Ким-оолович Ховалыг	person	171	тувинский российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Kaigal-ool%20Khovalyg.jpg?width=300	\N	8	published	Q1011620	2026-12-14 16:58:55.79084+00	f	\N	1979	f
+921	Александр Николаевич Малинин	person	6	советский и российский эстрадный певец	\N	\N	12	published	Q620723	2026-12-14 16:58:55.79084+00	f	\N	1976	f
+996	Игорь Куприянов	person	2	Russian singer	\N	\N	2	published	Q4247587	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1009	Михаил Кочетков	person	2	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Kochetkov%20Mihail.jpg?width=300	\N	2	published	Q4236742	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1010	Кошка Сашка	person	2	Russian poet	\N	\N	1	published	Q4237054	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1011	Кристиан Рэй	person	2	российский певец	\N	\N	3	published	Q4241278	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1242	мартин	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Martin%20studio%202025.jpg?width=300	\N	11	published	Q20950063	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1245	Владислав Рамм	person	56	Певец	\N	\N	5	published	Q20069449	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1240	Константин Вениаминович Бурдаев	person	41	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Konstantin%20Burdaev.jpg?width=300	\N	2	published	Q21091827	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+1266	Оксана Олешко	person	60	российская танцовщица и фотомодель	\N	\N	2	published	Q28664920	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1268	Людмила Ларина	person	67	\N	\N	\N	1	published	Q28528526	2026-12-14 16:58:55.79084+00	f	\N	1973	f
+1408	Soft Blade	person	2	\N	\N	\N	2	published	Q140129508	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1407	Тамара Сидорова	person	6	\N	\N	\N	1	published	Q140368816	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1482	Дмитрий Леонтьев	person	206	Russian musician	\N	\N	0	published	Q4259011	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1479	Андрей Кураев	person	336	Russian musician	\N	\N	2	published	Q4247706	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+1560	Эрик Мирзоян	person	2	Музыкант, кларнетист	https://commons.wikimedia.org/wiki/Special:FilePath/Erik%20Mirzoyan%201.jpg?width=300	\N	2	published	Q111086175	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1579	OcularNebula	person	3	\N	\N	\N	1	published	Q141810566	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1588	Смоки Мо	person	3	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/SmokiMo.jpg?width=300	\N	7	published	Q4424911	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1613	Kizaru	person	3	российский рэпер	\N	\N	7	published	Q60969745	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1669	DJ Цветкоff	person	3	Russian composer	\N	\N	1	published	Q4036908	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1691	DJ Кефир	person	3	\N	\N	\N	1	published	Q124770330	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+12	Тату	group	2	российская женская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/TatuGroupPhoto.jpg?width=300	\N	66	published	Q161723	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+1759	Fromuz	group	393	band	\N	\N	4	published	Q529970	2026-12-14 16:58:58.416783+00	f	\N	2004	f
+1760	Ялла	group	393	узбекская группа с 1970	https://commons.wikimedia.org/wiki/Special:FilePath/Yalla%202021%20stamp%20of%20Uzbekistan.jpg?width=300	\N	13	published	Q1339087	2026-12-14 16:58:58.416783+00	f	\N	1970	f
+1761	Болалар	group	393	узбекская поп-рок-группа из Ташкента	https://commons.wikimedia.org/wiki/Special:FilePath/Bolalar%20Show%202019.jpg?width=300	\N	5	published	Q4090634	2026-12-14 16:58:58.416783+00	f	\N	1989	f
+1762	Iced Warm	group	393	Uzbek musical group	\N	\N	1	published	Q6446169	2026-12-14 16:58:58.416783+00	f	\N	2005	f
+1763	Ummon	group	393	узбекская гёрл-группа, созданная Захидом Рихсиевым. Группа получила известность в 2007—2008 годах с песней «Silent Night»	\N	\N	3	published	Q25530282	2026-12-14 16:58:58.416783+00	f	\N	2007	f
+1764	Жама Music	group	393	Узбекская поп-рок-группа из Ташкента	\N	\N	2	published	Q115794124	2026-12-14 16:58:58.416783+00	f	\N	2003	f
+1771	Ziyoda	person	393	Uzbek singer	\N	\N	12	published	Q2320913	2026-12-14 16:58:58.429816+00	f	\N	2005	f
+1772	Райхон Ганиева	person	393	Uzbekistani singer	https://commons.wikimedia.org/wiki/Special:FilePath/Rayhon%20G%CA%BBaniyeva%20in%202012.jpg?width=300	\N	16	published	Q2614900	2026-12-14 16:58:58.429816+00	f	\N	1980	f
+1773	Тохир Садыков	person	393	советский и узбекский музыкант и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Tohir%20Soqidov.jpg?width=300	\N	6	published	Q7813273	2026-12-14 16:58:58.429816+00	f	\N	1989	f
+1775	Ситора Фармонова	person	400	Uzbek film actress and singer	https://commons.wikimedia.org/wiki/Special:FilePath/Sitora%20Farmonova%20%281%29.jpg?width=300	\N	20	published	Q7531995	2026-12-14 16:58:58.429816+00	f	\N	2000	f
+1769	Жасур Гаипов	person	393	Uzbekistani singer	\N	\N	1	published	Q17279520	2026-12-14 16:58:58.429816+00	f	\N	2004	f
+1770	Махсет Отемуратов	person	398	Каракалпакский Музыкальный исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Maxset%20Otemuratov.jpg?width=300	\N	5	published	Q18907452	2026-12-14 16:58:58.429816+00	f	\N	1996	f
+1774	Озодбек Назарбеков	person	399	Узбекский певец и министр культуры (1974–)	https://commons.wikimedia.org/wiki/Special:FilePath/Ozodbek%20Nazarbekov.jpg?width=300	\N	11	published	Q4312092	2026-12-14 16:58:58.429816+00	f	\N	1994	f
+1765	Севара Назархан	person	394	узбекская певица, автор песен и дотарист (1976 г.р.)	https://commons.wikimedia.org/wiki/Special:FilePath/Sevara%20Nazarkhan%20Realworld%20Party%202006.jpg?width=300	\N	17	published	Q922238	2026-12-14 16:58:58.429816+00	f	\N	2000	f
+1766	Юлдуз Усманова	person	395	Народная артистка Узбекистана	https://commons.wikimedia.org/wiki/Special:FilePath/Yulduz%20Usmonova%20performing%20live%20in%20Dushanbe%2C%202017.jpg?width=300	\N	22	published	Q1395642	2026-12-14 16:58:58.429816+00	f	\N	1991	f
+1767	Севинч Муминова	person	396	Uzbekistani singer	https://commons.wikimedia.org/wiki/Special:FilePath/Sevinch%20Mo%27minova%20%28Aug%202021%29.png?width=300	\N	6	published	Q717006	2026-12-14 16:58:58.429816+00	f	\N	2000	f
+1768	Шахзода	person	396	узбекская актриса и певица	https://commons.wikimedia.org/wiki/Special:FilePath/Shahzoda%20in%202012.jpg?width=300	\N	30	published	Q1092624	2026-12-14 16:58:58.429816+00	f	\N	1998	f
+1777	Мансур Ганиевич Ташматов	person	393	советский и узбекистанский певец эстрады и джаза	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BD%D1%81%D1%83%D1%80%20%D1%82%D0%B0%D1%88%D0%BC%D0%B0%D1%82%D0%BE%D0%B2.jpg?width=300	\N	4	published	Q20534715	2026-12-14 16:58:58.429816+00	f	\N	1970	f
+1782	Согдиана	person	393	узбекская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D0%B3%D0%B4%D0%B8%D0%B0%D0%BD%D0%B0.jpg?width=300	\N	20	published	Q171821	2026-12-14 16:58:58.429816+00	f	\N	1998	f
+1783	Азиза	person	393	узбекская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Aziza1997.jpg?width=300	\N	12	published	Q259698	2026-12-14 16:58:58.429816+00	f	\N	1980	f
+1784	Лола Юлдашева	person	393	Uzbekistani singer	https://commons.wikimedia.org/wiki/Special:FilePath/Lola%20Yuldasheva%20%2823.03.2012%29.jpg?width=300	\N	17	published	Q609143	2026-12-14 16:58:58.429816+00	f	\N	1999	f
+1787	Тимур Алиханов	person	402	Узбекский блогер, музыкант, певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B8%D0%BC%D1%83%D1%80%20%D0%90%D0%BB%D0%B8%D1%85%D0%B0%D0%BD%D0%BE%D0%B2%2042.jpg?width=300	\N	2	published	Q113554309	2026-12-14 16:58:58.429816+00	f	\N	\N	f
+1785	Мухаммад Али Наврузов	person	393	певец	https://commons.wikimedia.org/wiki/Special:FilePath/Muhammad%20Ali%20Navruzov.jpg?width=300	\N	5	published	Q106471353	2026-12-14 16:58:58.429816+00	f	\N	2006	f
+1790	Хусан Садыков	person	393	советский и узбекский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Husan%20Sodiqov.jpg?width=300	\N	2	published	Q116920892	2026-12-14 16:58:58.429816+00	f	\N	1989	f
+866	Noize MC	person	150	российский рэп-рок-музыкант, композитор и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/2025-09-10%20DSC00577.jpg?width=300	\N	18	published	Q2026639	2026-12-14 16:58:55.79084+00	t	\N	1997	f
+1	Темнозорь	group	1	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Temnozor.jpg?width=300	\N	9	published	Q164725	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+2	Слот	group	2	российская альтернативная рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A1%D0%BB%D0%BE%D1%82%202018.jpg?width=300	\N	20	published	Q127472	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+3	Мельница	group	2	российская фолк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Helavisa4.jpg?width=300	\N	10	published	Q127939	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+4	Ят-ха	group	2	тывинская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/2005-10-13%20Yat-Kha%20Live%20in%20Frankfurt.jpg?width=300	\N	14	published	Q137804	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+5	Пикник	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Piknik%20in%20Tomsk%2020061119%2001.jpg?width=300	\N	19	published	Q127866	2026-12-14 16:58:53.900628+00	f	\N	1978	f
+14	7Б	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/7B%20in%20France.jpg?width=300	\N	8	published	Q269954	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+9	Агата Кристи	group	6	советская и российская рок-группа	\N	\N	25	published	Q391042	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+10	Кипелов	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D0%B8%D0%BF%D0%B5%D0%BB%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20Moscow%20Metal%20Meeting%202014.jpg?width=300	\N	10	published	Q386990	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+19	On-The-Go	group	7	российская поп группа	https://commons.wikimedia.org/wiki/Special:FilePath/On-The-Go%20Yura-Maxim.jpg?width=300	\N	3	published	Q308089	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+20	Serebro	group	2	российская женская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Serebro%20%28April%202016%29.jpg?width=300	\N	51	published	Q318882	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+15	Бригадный подряд	group	3	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Brigadnyj%20Podryad%20%28band%29%20in%20Aurora%20concert%20hall%202025-11-16p%20%28cropped%29.jpg?width=300	\N	5	published	Q277267	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+17	Markscheider Kunst	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Markscheider%20Kunst%20at%20Faces%20X%20%28965584556%29.jpg?width=300	\N	5	published	Q205913	2026-12-14 16:58:53.900628+00	f	\N	1992	f
+18	Kopelman Quartet	group	2	Russian string quartet founded in 2002 by Mikhail Kopelman	\N	\N	2	published	Q368669	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+13	Тараканы!	group	2	российская панк-группа из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/Tarakany%21%20Kubana%202012%205.jpg?width=300	\N	6	published	Q499757	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+28	Фабрика	group	2	российская женская поп фолк группа	https://commons.wikimedia.org/wiki/Special:FilePath/Fabrika%20band.jpg?width=300	\N	11	published	Q430826	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+16	Butterfly Temple	group	2	российская метал-группа	\N	\N	4	published	Q356197	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+25	АукцЫон	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Auctyon%20Concert%202009%20July%20SPb%2001.JPG?width=300	\N	11	published	Q771296	2026-12-14 16:58:53.900628+00	f	\N	1978	f
+22	Дискотека Авария	group	8	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%20%D0%90%D0%B2%D0%B0%D1%80%D0%B8%D1%8F%202013.jpg?width=300	\N	12	published	Q556269	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+21	Ария	group	2	советская и российская хэви-метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Aria%20Vladivostok%202008.jpg?width=300	\N	37	published	Q785828	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+27	Отпетые мошенники	group	3	российская музыкальная поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D1%82%D0%BF%D0%B5%D1%82%D1%8B%D0%B5%20%D0%BC%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8.jpg?width=300	\N	5	published	Q938834	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+32	Кукрыниксы	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Kukryniksy%20in%20Kaliningrad%20%282016-12-17%29%2019.jpg?width=300	\N	4	published	Q1008422	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+11	Аркона	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Arkona%20Party.San%20Metal%20Open%20Air%202019%2008.jpg?width=300	\N	36	published	Q673758	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+24	Бони НЕМ	group	2	band	https://commons.wikimedia.org/wiki/Special:FilePath/Boney%20NEM.jpg?width=300	\N	4	published	Q744610	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+29	ДДТ	group	10	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/DDT%20Caesarea%202012.JPG?width=300	\N	35	published	Q949424	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+30	Мумий Тролль	group	11	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Mumiy%20Troll%202013.jpg?width=300	\N	26	published	Q948934	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+31	Звуки Му	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Zvuki%20Mu%201988.jpg?width=300	\N	8	published	Q951225	2026-12-14 16:58:53.900628+00	f	\N	1981	f
+37	Spitfire	group	3	Russian ska band	https://commons.wikimedia.org/wiki/Special:FilePath/Spitfire%20%28Russian%20band%29%20%281050109919%29.jpg?width=300	\N	10	published	Q1311070	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+91	Кубанский казачий хор	group	25	Russian choir	https://commons.wikimedia.org/wiki/Special:FilePath/GA%20Kuban%20Cossack%20Choir.jpg?width=300	\N	12	published	Q2473266	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+40	Круиз	group	14	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D1%80%D1%83%D0%B8%D0%B7.jpg?width=300	\N	6	published	Q1550697	2026-12-14 16:58:53.900628+00	f	\N	1978	f
+46	Академический симфонический оркестр Московской филармонии	group	2	один из ведущих симфонических оркестров СССР, а затем и России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9%20%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D0%B8.jpg?width=300	\N	17	published	Q1329573	2026-12-14 16:58:53.900628+00	f	\N	1951	f
+47	Российский национальный оркестр	group	2	музыкальный коллектив из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/RNO-2018-2%20credit%20Sergei-Demidov.jpg?width=300	\N	14	published	Q1330105	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+38	сёстры Толмачёвы	group	13	российский вокальный дуэт сестёр-близнецов	https://commons.wikimedia.org/wiki/Special:FilePath/The%20Tolmachevy%20Sisters%2C%20ESC2014%20Meet%20%26%20Greet%2028%20%28crop%29.jpg?width=300	\N	38	published	Q1140101	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+23	Ленинград	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Leningrad%20in%20Prague%2C%2007.jpg?width=300	\N	28	published	Q909810	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+36	ППК	group	12	российский музыкальный коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%9F%D0%9A%202011.png?width=300	\N	10	published	Q1313938	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+53	Симфонический оркестр Санкт-Петербургской филармонии	group	3	старейший симфонический оркестр России	https://commons.wikimedia.org/wiki/Special:FilePath/San%20Petesburgo%2BPerianes%2024.jpg?width=300	\N	19	published	Q1373970	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+54	Оле Лукойе	group	3	band	\N	\N	2	published	Q1376487	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+35	Нож для фрау Мюллер	group	3	band	\N	\N	3	published	Q1295319	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+52	Plazma	group	16	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Plazma%202018.jpg?width=300	\N	9	published	Q1631218	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+55	Fail Emotions	group	17	Russian music band	https://commons.wikimedia.org/wiki/Special:FilePath/FAIL%20EMOTION.jpg?width=300	\N	2	published	Q1392941	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+43	Hieronymus Bosch	group	2	российская музыкальная группа	\N	\N	3	published	Q1617530	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+44	Пилот	group	3	российская рок-группа, образованная в 1997 году Ильёй Кнабенгофом (Илья Чёрт)	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%C2%AB%D0%9F%D0%B8%D0%BB%D0%BE%D1%82%C2%BB%20%D0%BD%D0%B0%20%D1%80%D0%BE%D0%BA-%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%C2%AB%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2%C2%BB%20%D0%B2%202013%20%D0%B3%D0%BE%D0%B4%D1%83.jpg?width=300	\N	7	published	Q1607878	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+73	Кирпичи	group	3	российская рэп-рок-группа из Санкт-Петербурга	\N	\N	7	published	Q1963103	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+74	Тролль гнёт ель	group	3	российская фолк-рок-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D1%8C%20%D0%B3%D0%BD%D1%91%D1%82%20%D0%B5%D0%BB%D1%8C.jpg?width=300	\N	8	published	Q1963339	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+75	Психея	group	3	российская пост-индастриал группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%81%D0%B8%D1%85%D0%B5%D1%8F.jpg?width=300	\N	4	published	Q1967587	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+86	Myllärit	group	24	карельская фолк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Myllarit%201997.jpg?width=300	\N	7	published	Q1975326	2026-12-14 16:58:53.900628+00	f	\N	1992	f
+76	Калинов Мост	group	19	советская и российская рок-группа из Новосибирска	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2%20%D0%BC%D0%BE%D1%81%D1%82%201987.jpg?width=300	\N	5	published	Q1961587	2026-12-14 16:58:53.900628+00	f	\N	1984	f
+88	Смысловые галлюцинации	group	6	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BC%D1%8B%D1%81%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%93%D0%B0%D0%BB%D0%BB%D1%8E%D1%86%D0%B8%D0%BD%D0%B0%D1%86%D0%B8%D0%B8%20%D0%BD%D0%B0%20%D0%A0%D0%BE%D0%BA%D0%B5%20%D0%BD%D0%B0%D0%B4%20%D0%92%D0%BE%D0%BB%D0%B3%D0%BE%D0%B9-2013.jpg?width=300	\N	7	published	Q1972100	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+89	Reflex	group	2	музыкальная поп-группа	\N	\N	7	published	Q1972284	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+90	Чёрный обелиск	group	2	Советская и российская метал-группа	\N	\N	10	published	Q1973522	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+42	Гости из будущего	group	3	российская поп-группа	\N	\N	5	published	Q1538633	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+33	Парк Горького	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Gorky-Park-1988.jpg?width=300	\N	24	published	Q983830	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+56	Крематорий	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Armen%20Grigoryan%2C%20Crematorium%20DSC%203779%20%28487017525%29.jpg?width=300	\N	12	published	Q1787891	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+57	Messer Chups	group	3	российская группа	https://commons.wikimedia.org/wiki/Special:FilePath/Messer%20Chups%20-%20Le%20Confort%20Moderne%2C%20Poitiers%20%282011-11-19%2000.02.00%20by%20Xi%20WEG%29.jpg?width=300	\N	7	published	Q1678514	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+39	Монгол Шуудан	group	2	Soviet/Russian Punk rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Mongol%20Shuudan%20In%20Saint%20Petersburg%2C%20May%2C%202015-2.jpg?width=300	\N	9	published	Q1757240	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+87	Поющие гитары	group	3	советский и российский вокально-инструментальный ансамбль, организованный в 1966 году	\N	\N	7	published	Q2471678	2026-12-14 16:58:53.900628+00	f	\N	1966	f
+65	Терем-Квартет	group	3	музыкальный коллектив из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Terem-Quartet.jpg?width=300	\N	6	published	Q2077796	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+45	Dark Princess	group	2	российская музыкальная группа	\N	\N	6	published	Q1166209	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+41	Коррозия металла	group	2	Российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Korroziya%20Metalla.jpg?width=300	\N	9	published	Q1550776	2026-12-14 16:58:53.900628+00	f	\N	1982	f
+66	Буготак	group	19	сибирская группа, играющая фолк-рок и этническую музыку	\N	\N	3	published	Q1822041	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+81	Звери	group	21	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Roman%20Bilyk%20in%20Baku%20%28Azerbaijan%29.jpg?width=300	\N	17	published	Q2493491	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+63	Винтаж	group	2	российская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BB%D0%B5%D1%82%D0%BD%D1%91%D0%B2%D0%B0%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%B2%20%D0%9A%D1%80%D0%BE%D0%BA%D1%83%D1%81%D0%B5.jpg?width=300	\N	13	published	Q2255963	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+79	Уральский государственный академический филармонический оркестр	group	6	музыкальный коллектив из Екатеринбурга	https://commons.wikimedia.org/wiki/Special:FilePath/Ural%20Philharmonic%20Orchestra%2C%20Dmitry%20Liss%2C%20Yekaterinburg%2C%202016%2C%20credit%20Sverdlovsk%20Philharmonic.jpg?width=300	\N	4	published	Q2115907	2026-12-14 16:58:53.900628+00	f	\N	1936	f
+77	Государственный симфонический оркестр Республики Татарстан	group	20	музыкальный коллектив из Казани	https://commons.wikimedia.org/wiki/Special:FilePath/State%20Symphonic%20Orchestra%20Tatarstan%20%282013-02-10%29%2003.jpg?width=300	\N	5	published	Q2324641	2026-12-14 16:58:53.900628+00	f	\N	1966	f
+80	Хор Турецкого	group	2	советский и российский музыкальный коллектив под руководством народного артиста России Михаила Турецкого	https://commons.wikimedia.org/wiki/Special:FilePath/Turetsky%20Choir%202011.jpg?width=300	\N	6	published	Q2110194	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+92	Ранетки	group	2	российская музыкальная группа	\N	\N	14	published	Q2476634	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+60	motorama	group	12	российская группа, исполняющая тви-поп и пост-панк	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%203983%20Motorama.jpg?width=300	\N	11	published	Q1948622	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+100	Fferyllt	group	25	\N	\N	\N	2	published	Q3036911	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+58	Иван Купала	group	3	российская фолк-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Ivan%20Kupala%20%28music%20band%29.jpg?width=300	\N	8	published	Q2310499	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+78	Amatory	group	3	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Atlas%20Weekend-2017-07-02%20amatory%2002.jpg?width=300	\N	14	published	Q2414918	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+48	Оригами	group	3	post-hardcore group	\N	\N	3	published	Q2030722	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+49	Академический симфонический оркестр Санкт-Петербургской филармонии	group	3	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/Dar%C3%ADo%20Volont%C3%A9%20y%20Marina%20Silva%20en%20San%20Petersburgo%20%2818429196009%29.jpg?width=300	\N	11	published	Q2031245	2026-12-14 16:58:53.900628+00	f	\N	1931	f
+94	Калевала	group	2	российская фолк-группа	\N	\N	3	published	Q2450107	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+101	Theodor Bastard	group	3	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/Theodor%20Bastard%20photo%20by%20Alexander%20Corvus.jpg?width=300	\N	11	published	Q2995998	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+102	Lumen	group	10	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/2013-12-13.%20Lumen%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%20155.jpg?width=300	\N	13	published	Q2997032	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+85	Illidiance	group	21	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Illidiance.png?width=300	\N	4	published	Q3148721	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+82	Волколак	group	22	музыкальная группа	\N	\N	4	published	Q3113249	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+61	Alkonost	group	18	российская фолк-метал группа из города Набережные Челны	https://commons.wikimedia.org/wiki/Special:FilePath/Alkonost%202016.jpg?width=300	\N	10	published	Q2633094	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+62	Каста	group	12	российская рэп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/1%20%D0%9A%D0%B0%D1%81%D1%82%D0%B0%20photo%20%40katya%20mozina%20001.jpg?width=300	\N	9	published	Q2637627	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+93	Шах	group	2	band that plays thrash metal	\N	\N	3	published	Q2276357	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+64	Государственная академическая симфоническая капелла России	group	2	музыкальный коллектив из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/GASK-logo%20%281%29.png?width=300	\N	8	published	Q2634052	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+70	Dominia	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Dominia%20Nosturi%2029032008%2001.JPG?width=300	\N	7	published	Q2621516	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+95	Алиса	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Alisa%20autographs1.jpg?width=300	\N	20	published	Q2837199	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+96	Otto Dix	group	26	Russian darkwave band	https://commons.wikimedia.org/wiki/Special:FilePath/Otto%20Dix%20Nocturnal%20Culture%20Night%2012%202017%2010.jpg?width=300	\N	12	published	Q2839744	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+71	Коловрат	group	2	Русская рок-группа	\N	\N	11	published	Q2618888	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+173	Банда четырёх	group	2	российская панк-рок-группа из Москвы	\N	\N	2	published	Q4077239	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+69	Эпидемия	group	2	российская пауэр-метал-группа, основанная в 1993 году	https://commons.wikimedia.org/wiki/Special:FilePath/Epidemia-Israel2015-7.JPG?width=300	\N	8	published	Q2705590	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+50	Большой симфонический оркестр имени П. И. Чайковского	group	2	один из крупнейших симфонических коллективов России и мира	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9%20%D1%81%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%9F.%D0%98.%20%D0%A7%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.%20%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D0%B0%D1%82%D1%80%2001.jpg?width=300	\N	12	published	Q1192963	2026-12-14 16:58:53.900628+00	f	\N	1930	f
+51	Любэ	group	15	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9B%D1%8E%D0%B1%D1%8D.jpg?width=300	\N	27	published	Q1192392	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+67	Иванушки International	group	3	российский музыкальный поп-коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B2%D0%B0%D0%BD%D1%83%D1%88%D0%BA%D0%B8%20International%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D0%B8%20%D0%9B%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D1%8B%D0%A2%D0%B0%D0%B2%D1%80%D0%B8%D0%B4%D1%8B.jpg?width=300	\N	10	published	Q2383500	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+103	Pagan Reign	group	27	folk-metal group	https://commons.wikimedia.org/wiki/Special:FilePath/Pagan%20Reign%20Japan%20tour.jpg?width=300	\N	2	published	Q3360410	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+68	Браво	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Evgeniy%20Havtan%202008.jpg?width=300	\N	8	published	Q2382161	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+83	Blackthorn	group	2	российская музыкальная группа	\N	\N	6	published	Q2919363	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+97	Несчастный случай	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D1%81%D1%87%D0%B0%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%206%20%D0%B8%D1%8E%D0%BD%D1%8F%202010%20%D0%B3%D0%BE%D0%B4%D0%B0%20018%20%28%D0%B2%D1%8B%D0%BA%D0%B0%D0%B4%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%29.jpg?width=300	\N	6	published	Q3204092	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+34	Icon in Me	group	2	российская метал-группа	\N	\N	11	published	Q1277763	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+26	Uma2rman	group	9	российская поп-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Gruppa%20Uma2rmaH%20IMG%207127-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	14	published	Q1288444	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+99	Автоматические удовлетворители	group	3	советская и российская панк-рок-группа	\N	\N	3	published	Q3335180	2026-12-14 16:58:53.900628+00	f	\N	1979	f
+84	Зарни Ань	group	23	\N	\N	\N	3	published	Q3484540	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+161	Triangle Sun	group	2	Russian pop/downtempo band	https://commons.wikimedia.org/wiki/Special:FilePath/Triangle%20Sun%20%D0%BD%D0%B0%20%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%20Teens%202017.jpg?width=300	\N	3	published	Q4051732	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+162	VIP77	group	2	Russian musical group	\N	\N	1	published	Q4052520	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+163	VR13	group	2	\N	\N	\N	1	published	Q4052554	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+132	Волга	group	2	этно-электронная группа из Москвы, Россия	\N	\N	2	published	Q4122877	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+133	Воскресение	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%22%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5%22.jpg?width=300	\N	4	published	Q4126134	2026-12-14 16:58:53.900628+00	f	\N	1979	f
+134	ГДР	group	2	\N	\N	\N	1	published	Q4130674	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+135	Государственный академический русский хор имени А. В. Свешникова	group	2	Russian choir founded in 1936	\N	\N	2	published	Q4146752	2026-12-14 16:58:53.900628+00	f	\N	1936	f
+136	Градусы	group	2	российская поп-группа из Ставрополя	\N	\N	7	published	Q4147471	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+137	ДК	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D0%BD%D0%BA%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C%20%D0%94%D0%9A%2083.jpg?width=300	\N	6	published	Q4153390	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+138	Дайте Два	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B0%D0%B9%D1%82%D0%B5%20%D0%94%D0%B2%D0%B0%20%D0%BD%D0%B0%20%D0%9D%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B8-2019.jpg?width=300	\N	3	published	Q4154092	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+139	Девять	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%94%D0%B5%D0%B2%D1%8F%D1%82%D1%8C.jpg?width=300	\N	1	published	Q4156542	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+140	Демо	group	2	российская музыкальная группа	\N	\N	1	published	Q4157621	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+141	Дети Picasso	group	2	русско-армянская музыкальная группа из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/Wattican%20Punk%20Ballet%202013-09-20%206309.jpg?width=300	\N	3	published	Q4159329	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+176	Total	group	36	российская рок группа	\N	\N	2	published	Q4051611	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+142	Гран-КуражЪ	group	30	Российская хеви-пауер-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D0%B0%D0%BD-%D0%9A%D1%83%D1%80%D0%B0%D0%B6%D0%AA%20-%20%D0%9B%D1%91%D0%B4%20%D0%B8%20%D0%BF%D0%BB%D0%B0%D0%BC%D1%8F%20%28%D0%95%D0%A0%2C%202013%29.jpg?width=300	\N	3	published	Q4147683	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+177	Top-Display!	group	3	Russian rock band	\N	\N	0	published	Q4051582	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+145	Выход	group	3	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Vyhod.jpg?width=300	\N	3	published	Q4129886	2026-12-14 16:58:53.900628+00	f	\N	1981	f
+146	Дети	group	3	советская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/DETI%201989.jpg?width=300	\N	2	published	Q4159324	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+147	Детский хор телевидения и радио Санкт-Петербурга	group	3	\N	\N	\N	1	published	Q4159489	2026-12-14 16:58:53.900628+00	f	\N	1955	f
+148	Джан ку	group	3	российская рок-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Jan%20Coo.jpg?width=300	\N	1	published	Q4159839	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+149	Восточный синдром	group	31	Магаданская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%201988.jpg?width=300	\N	3	published	Q4126642	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+151	Грот	group	32	Российская хип-хоп группа	\N	\N	3	published	Q4150352	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+152	Северный русский народный хор	group	33	ансамбль народной музыки из Архангельска	https://commons.wikimedia.org/wiki/Special:FilePath/Sevhor%20hleb.jpg?width=300	\N	2	published	Q4146739	2026-12-14 16:58:53.900628+00	f	\N	1926	f
+153	Глас Пророка	group	28	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%93%D0%9B%D0%90%D0%A1%20%D0%9F%D0%A0%D0%9E%D0%A0%D0%9E%D0%9A%D0%90.jpg?width=300	\N	1	published	Q4139535	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+183	VIA ЧАППА	group	10	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Via%20Chappa%20logo.png?width=300	\N	2	published	Q4052506	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+154	Государственный академический ансамбль народного танца имени Файзи Гаскарова	group	10	Bashkir folk dance ensemble	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B0%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8F%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%A4%D0%B0%D0%B9%D0%B7%D0%B8%20%D0%93%D0%B0%D1%81%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	13	published	Q4146744	2026-12-14 16:58:53.900628+00	f	\N	1939	f
+258	Комбинация	group	50	советская и российская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Kombinaciya%20%28Apina%20and%20Ivanova%29-2.jpg?width=300	\N	8	published	Q3575621	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+155	Вульгарный тоНН	group	11	Russian rap band	\N	\N	1	published	Q4128382	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+237	Дом Кукол	group	20	российская рок-группа из Казани	https://commons.wikimedia.org/wiki/Special:FilePath/Dom%20kukol%202020.jpg?width=300	\N	2	published	Q4165316	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+160	Абордаж	group	35	российская пауэр-метал-группа	\N	\N	2	published	Q4054841	2026-12-14 16:58:53.900628+00	f	\N	1992	f
+164	Znaki	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Znaki%20%28band%29.jpg?width=300	\N	3	published	Q4053597	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+165	Автограф	group	2	советская рок-группа	\N	\N	6	published	Q4056204	2026-12-14 16:58:53.900628+00	f	\N	1979	f
+166	Амега	group	2	musical ensemble	\N	\N	1	published	Q4064113	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+238	Динамик	group	2	Soviet rock group	\N	\N	1	published	Q4161772	2026-12-14 16:58:53.900628+00	f	\N	1982	f
+239	Доктор Ватсон	group	2	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%22%D0%94%D0%BE%D0%BA%D1%82%D0%BE%D1%80%20%D0%92%D0%B0%D1%82%D1%81%D0%BE%D0%BD%22%20-%D0%BC%D1%83%D0%B7%D0%B5%D0%B9%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D1%8B.jpg?width=300	\N	2	published	Q4164283	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+175	Адаптация Пчёл	group	9	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Wik%20beesadaptic.jpg?width=300	\N	2	published	Q4057388	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+178	АВИА	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/AVIA%20group.jpeg?width=300	\N	3	published	Q4053915	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+180	Адо	group	37	Soviet Russian musical group	\N	\N	1	published	Q4057922	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+247	Добраночь	group	3	folk music ensemble	https://commons.wikimedia.org/wiki/Special:FilePath/Dobranotch%20PG.jpg?width=300	\N	5	published	Q4163385	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+181	АК-47	group	38	российская рэп-группа	\N	\N	4	published	Q4053982	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+131	Чайф	group	6	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D0%B0%D0%B9%D1%84%202017.jpg?width=300	\N	6	published	Q3919607	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+98	Весёлые ребята	group	2	советский и российский вокально-инструментальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B5%D1%81%D1%91%D0%BB%D1%8B%D0%B5%20%D1%80%D0%B5%D0%B1%D1%8F%D1%82%D0%B0%20.JPG?width=300	\N	9	published	Q3701523	2026-12-14 16:58:53.900628+00	f	\N	1966	f
+367	Корни	group	2	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%9A%D0%9E%D0%A0%D0%9D%D0%98%20%D0%BD%D0%B0%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B8%20%D0%B3%D0%B8%D0%BF%D0%B5%D1%80%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%B0%20%D0%AE%D0%96%D0%9D%D0%AB%D0%99%20%D0%B2%20%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BE%D0%B4%D0%B2%D0%B8%D0%BD%D1%81%D0%BA%D0%B5.jpg?width=300	\N	6	published	Q3816495	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+201	Кооператив Ништяк	group	34	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Zlo.jpg?width=300	\N	1	published	Q4232134	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+202	Культурная Революция	group	34	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%BD%D0%B0%D1%8F%20%D0%A0%D0%B5%D0%B2%D0%BE%D0%BB%D1%8E%D1%86%D0%B8%D1%8F.jpg?width=300	\N	1	published	Q4246710	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+203	Курара	group	6	Российская инди-группа	https://commons.wikimedia.org/wiki/Special:FilePath/EJIK8301.jpg?width=300	\N	2	published	Q4247800	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+206	Криница	group	25	\N	\N	\N	1	published	Q4241059	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+313	Kim and Buran	group	3	Russian band	\N	\N	2	published	Q4042202	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+207	Красноярский академический симфонический оркестр	group	43	музыкальный коллектив из России	\N	\N	2	published	Q4239245	2026-12-14 16:58:53.900628+00	f	\N	1976	f
+208	Камерный хор Московской консерватории	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%BC%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D1%85%D0%BE%D1%80%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B8.jpg?width=300	\N	2	published	Q4211521	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+209	Кар-мэн	group	2	российская группа	https://commons.wikimedia.org/wiki/Special:FilePath/Car-Man%202010.jpg?width=300	\N	7	published	Q4213384	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+210	Карнавал	group	2	Soviet rock music group	\N	\N	1	published	Q4215497	2026-12-14 16:58:53.900628+00	f	\N	1979	f
+211	Квартал	group	2	Soviet Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Gruppa%20Kvartal%200%20IMG%203708-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	2	published	Q4218519	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+212	Кеды	group	2	российская рок-группа	\N	\N	1	published	Q4218903	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+213	Комиссар	group	2	российская музыкальная группа	\N	\N	3	published	Q4229585	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+214	Конец фильма	group	2	российская рок-группа	\N	\N	1	published	Q4230758	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+215	Концертный эстрадный ансамбль Всесоюзного радио и Центрального телевидения	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ensemble%20Ludvikovsky.jpg?width=300	\N	1	published	Q4231904	2026-12-14 16:58:53.900628+00	f	\N	1966	f
+216	Кохинор и Рейсшинка	group	2	\N	\N	\N	1	published	Q4236550	2026-12-14 16:58:53.900628+00	f	\N	1953	f
+217	Красная плесень	group	2	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%B5%D1%81%D0%B5%D0%BD%D1%8C%20%D0%B2%20%D0%9E%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D0%B8%D0%BD%D0%B5.jpg?width=300	\N	6	published	Q4238140	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+218	Кровосток	group	2	российская рэп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Krovostok%20in%20Saint%20Petersburg%2C%20November%2C%202014-1.jpg?width=300	\N	8	published	Q4241512	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+219	Кенгуру	group	44	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Yuri%20Kozlov%20%28Kenguru%29%2001.jpg?width=300	\N	2	published	Q4219339	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+220	Комба БАКХ	group	45	Komba BAKH is a group of musicians from Russia founded in the early 2000s	https://commons.wikimedia.org/wiki/Special:FilePath/Komba%20Bakh%20v%202012.jpg?width=300	\N	3	published	Q4229431	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+221	КняZz	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D0%BD%D1%8FZz.jpg?width=300	\N	3	published	Q4224790	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+222	Колибри	group	3	оригинальный музыкальный коллектив из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Colibri%20%28band%29.jpg?width=300	\N	4	published	Q4227888	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+223	Кофе	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D0%BE%D1%84%D0%B5.jpg?width=300	\N	2	published	Q4236455	2026-12-14 16:58:53.900628+00	f	\N	1984	f
+224	Курылёв-бэнд	group	3	\N	\N	\N	1	published	Q4249099	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+225	Комитет охраны тепла	group	46	Russian reggae group	\N	\N	1	published	Q4229720	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+226	Кантеле	group	24	\N	\N	\N	5	published	Q4212623	2026-12-14 16:58:53.900628+00	f	\N	1936	f
+227	Карелия-Брасс	group	24	musical ensemble	https://commons.wikimedia.org/wiki/Special:FilePath/TcY-dGFJiHA.jpg?width=300	\N	2	published	Q4214895	2026-12-14 16:58:53.900628+00	f	\N	1973	f
+228	Коммунизм	group	32	советская и российская рок-группа	\N	\N	4	published	Q4229872	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+229	Кувалда	group	47	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Kuvalda2003.jpg?width=300	\N	1	published	Q4244188	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+297	Мёртвые Дельфины	group	55	российская рок-группа из Назрани	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BB%D1%8C%D1%84%D0%B8%D0%BD%D1%8B%202014%D0%B3.jpg?width=300	\N	2	published	Q4310506	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+261	Мосаико	group	51	musical artist	\N	\N	2	published	Q4303546	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+298	Мураками	group	20	российский музыкальный коллектив из Казани	https://commons.wikimedia.org/wiki/Special:FilePath/Murakami%20%28music%20group%29.tif?width=300	\N	3	published	Q4307821	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+299	Народный татарский хор Казанского университета	group	20	\N	https://commons.wikimedia.org/wiki/Special:FilePath/TatChoirKFU.jpg?width=300	\N	2	published	Q4313399	2026-12-14 16:58:53.900628+00	f	\N	1967	f
+273	Coockoo	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Coockoo%20band.jpg?width=300	\N	2	published	Q4036519	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+274	D.O.B. Community	group	2	Russian musical group	\N	\N	1	published	Q4036837	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+275	DMJ	group	2	российская рэп-группа	\N	\N	3	published	Q4036916	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+264	Пурген	group	2	советская и российская музыкальная панк-группа	\N	\N	6	published	Q4300625	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+265	Московская хоровая капелла мальчиков	group	2	choral group	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%BF%D0%B5%D0%BB%D0%BB%D0%B0%20%D0%BC%D0%B0%D0%BB%D1%8C%D1%87%D0%B8%D0%BA%D0%BE%D0%B21.820x350.jpg?width=300	\N	2	published	Q4303974	2026-12-14 16:58:53.900628+00	f	\N	1957	f
+266	Московский ансамбль современной музыки	group	2	российский музыкальный коллектив, исполняющий музыку XX и XXI веков	https://commons.wikimedia.org/wiki/Special:FilePath/State%20Museum%20of%20Gulag%20History%20%282017-12-12%29%20-%2048.jpg?width=300	\N	2	published	Q4304036	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+267	Московский государственный академический симфонический оркестр	group	2	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/Adrienne%20Arsht%20Center%20for%20the%20Performing%20Arts%20-%20Flickr%20-%20Knight%20Foundation%20%282%29.jpg?width=300	\N	11	published	Q4304072	2026-12-14 16:58:53.900628+00	f	\N	1943	f
+303	Мухоморы	group	2	Soviet art and musical collective	\N	\N	1	published	Q4308985	2026-12-14 16:58:53.900628+00	f	\N	1978	f
+304	На-На	group	2	российский музыкальный поп-коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Nana15.jpg?width=300	\N	6	published	Q4310876	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+305	Небо Здесь	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D0%B1%D0%BE%20%D0%97%D0%B4%D0%B5%D1%81%D1%8C.jpg?width=300	\N	1	published	Q4315530	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+306	Небо и земля	group	2	\N	\N	\N	1	published	Q4315535	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+307	Небослов	group	2	\N	\N	\N	1	published	Q4315569	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+308	Невидь	group	2	\N	\N	\N	1	published	Q4315774	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+309	Николай Коперник	group	2	музыкальная группа из Москвы	\N	\N	1	published	Q4320671	2026-12-14 16:58:53.900628+00	f	\N	1981	f
+310	Новая коллекция	group	2	\N	\N	\N	1	published	Q4322423	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+311	Ночной проспект	group	2	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Geometry%2010%20%2848%29.jpg?width=300	\N	3	published	Q4327792	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+312	Обе две	group	2	российская инди-поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B1%D0%B5%20%D0%B4%D0%B2%D0%B5.%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	4	published	Q4329093	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+276	F.P.G.	group	9	панк-рок группа из Нижнего Новгорода, созданная в 1998 году	https://commons.wikimedia.org/wiki/Special:FilePath/FPG.png?width=300	\N	3	published	Q4038488	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+277	ESSE	group	12	рок-группа	\N	\N	2	published	Q4037827	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+278	Deadушки	group	3	Russian band	\N	\N	1	published	Q4037103	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+270	Морэ & Рэльсы	group	3	\N	\N	\N	1	published	Q4303525	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+271	МультFильмы	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%83%D0%BB%D1%8C%D1%82F%D0%B8%D0%BB%D1%8C%D0%BC%D1%8B%2021.12.2019%20lave.jpg?width=300	\N	2	published	Q4306948	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+316	НОМ	group	3	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Nom-photo.jpg?width=300	\N	5	published	Q4310714	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+317	НЭП	group	3	Советская и российская рок-группа	\N	\N	2	published	Q4310872	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+318	Нате!	group	3	Russian rock group	\N	\N	2	published	Q4314169	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+319	Новые композиторы	group	3	российская музыкальная группа	\N	\N	1	published	Q4326498	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+320	Облачный Край	group	3	советская и российская хард-рок-группа из Архангельска (1978–2011)	\N	\N	1	published	Q4329313	2026-12-14 16:58:53.900628+00	f	\N	1978	f
+272	Мужской хор Челябинского областного центра народного творчества	group	39	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sheremetyev%20male%20choir%208788.jpg?width=300	\N	1	published	Q4305900	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+322	Национальный симфонический оркестр Республики Башкортостан	group	10	музыкальный коллектив из Уфы	\N	\N	3	published	Q4315079	2026-12-14 16:58:53.900628+00	f	\N	1992	f
+323	Нечто	group	10	\N	\N	\N	2	published	Q4318336	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+324	Обе-Рек	group	4	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B1%D0%B5-%D0%A0%D0%B5%D0%BA.jpg?width=300	\N	2	published	Q4329092	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+156	Башлам	group	5	\N	\N	\N	2	published	Q4080199	2026-12-14 16:58:53.900628+00	f	\N	1969	f
+184	Бекхан	group	5	\N	\N	\N	1	published	Q4081458	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+185	Вайнах	group	5	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Building%20of%20Vainakh%20ensemble%2056.jpg?width=300	\N	7	published	Q4102476	2026-12-14 16:58:53.900628+00	f	\N	1939	f
+157	Ансамбль скрипачей Сибири	group	34	\N	\N	\N	1	published	Q4066915	2026-12-14 16:58:53.900628+00	f	\N	1978	f
+158	Апрельский марш	group	6	\N	\N	\N	1	published	Q4068228	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+159	Ассоциация содействия возвращению заблудшей молодёжи на стезю добродетели	group	6	\N	\N	\N	1	published	Q4071509	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+114	Narkotiki	group	2	\N	\N	\N	2	published	Q4045061	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+115	Neoclubber	group	2	российская поп-группа	\N	\N	1	published	Q4045185	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+204	Nonamerz	group	2	\N	\N	\N	1	published	Q4045456	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+205	Princessa Avenue	group	2	\N	\N	\N	2	published	Q4047364	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+167	Ансамбль песни и пляски имени В. С. Локтева	group	2	\N	\N	\N	2	published	Q4066913	2026-12-14 16:58:53.900628+00	f	\N	1937	f
+168	Ансамбль электромузыкальных инструментов под управлением Вячеслава Мещерина	group	2	Russian musical group	\N	\N	1	published	Q4066917	2026-12-14 16:58:53.900628+00	f	\N	1957	f
+169	Аракс	group	2	московская рок-группа 1970-х годов	\N	\N	1	published	Q4068464	2026-12-14 16:58:53.900628+00	f	\N	1968	f
+170	Арда	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%80%D0%B4%D0%B0%20%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BE.jpg?width=300	\N	2	published	Q4068885	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+171	Арктида	group	2	Russian musical group; heavy metal band	\N	\N	2	published	Q4069472	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+172	Артерия	group	2	российская метал-группа	\N	\N	2	published	Q4070255	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+174	Бахыт-Компот	group	2	советская и российская рок-группа из Москвы	\N	\N	2	published	Q4079995	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+186	Беzумные Усилия	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Bezumnie%20usiliya.jpg?width=300	\N	1	published	Q4080388	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+187	Беловодье	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%20%D0%9B%D0%B8%D0%BF%D0%B0%D1%82%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%8C%D0%B5%29.jpg?width=300	\N	0	published	Q4082274	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+188	Биоконструктор	group	2	Soviet/Russian techno-pop group	\N	\N	2	published	Q4086884	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+189	Бригада С	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/BrigadeS.jpg?width=300	\N	3	published	Q4096418	2026-12-14 16:58:53.900628+00	f	\N	1984	f
+190	Вежливый отказ	group	2	Russian rock group	https://commons.wikimedia.org/wiki/Special:FilePath/Vejliviy%20otkaz-live-Gogol-by-Gudkov%20Trio.jpg?width=300	\N	2	published	Q4105897	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+191	Ветер Воды	group	2	российская фолк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Water%20wind%202010.jpg?width=300	\N	1	published	Q4109957	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+192	Високосное Лето	group	2	советская рок-группа	\N	\N	4	published	Q4112229	2026-12-14 16:58:53.900628+00	f	\N	1972	f
+179	Балтийский симфонический оркестр	group	3	музыкальный коллектив из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Baltic%20Symphony%20Orchestra%20with%20Mikhail%20Leontyev.jpg?width=300	\N	2	published	Q4076930	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+193	Бис-Квит	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Bis-Quit.jpg?width=300	\N	1	published	Q4087207	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+194	Братья Жемчужные	group	3	\N	\N	\N	1	published	Q4096032	2026-12-14 16:58:53.900628+00	f	\N	1974	f
+195	Високосный год	group	40	российская поп-рок-группа	\N	\N	2	published	Q4112230	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+182	Ариэль	group	39	советский и российский вокально-инструментальный ансамбль (ВИА), организованный в 1968 году в Челябинске	\N	\N	3	published	Q4069349	2026-12-14 16:58:53.900628+00	f	\N	1967	f
+196	Весёлый дилижанс	group	1	\N	\N	\N	1	published	Q4109931	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+230	Purple Fog Side	group	41	\N	\N	\N	1	published	Q4047661	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+197	Братья Грим	group	41	российская поп-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%80%D0%B0%D1%82%D1%8C%D1%8F%20%D0%93%D1%80%D0%B8%D0%BC%D0%BC.jpg?width=300	\N	6	published	Q4096028	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+198	Виконт	group	42	Русская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%BA%D0%BE%D0%BD%D1%82%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B02.jpg?width=300	\N	1	published	Q4110978	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+199	Бигматур	group	10	\N	\N	\N	2	published	Q4086430	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+231	Nord’n’Commander	group	4	Рок-группа из Воронежа	\N	\N	1	published	Q4045463	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+200	Бутырка	group	4	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%83%D1%82%D1%8B%D1%80%D0%BA%D0%B0%201.jpg?width=300	\N	8	published	Q4100391	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+232	Ивановская народная хоровая капелла текстильщиков	group	8	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%85%D0%BE%D1%80%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B8%D0%BB%D1%8C%D1%89%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D1%81%D1%86%D0%B5%D0%BD%D0%B5%20%D0%B2%201965%D0%B3.jpg?width=300	\N	1	published	Q4196596	2026-12-14 16:58:53.900628+00	f	\N	1959	f
+233	Зодчие	group	34	музыкальная рок-группа	\N	\N	1	published	Q4193030	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+234	Инструкция по выживанию	group	34	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Instruktsiya%20po%20Vizhivaniyu%203.jpg?width=300	\N	6	published	Q4201903	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+235	Иван-Кайф	group	19	\N	\N	\N	1	published	Q4195519	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+236	Инфинити	group	48	российская музыкальная группа	\N	\N	3	published	Q4202210	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+300	Kremlin	group	2	\N	\N	\N	3	published	Q4042351	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+301	Louna	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Louna%20band.jpg?width=300	\N	8	published	Q4043205	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+302	Manic Depression	group	2	российская трэш-метал-группа	\N	\N	2	published	Q4043685	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+405	Mechanical Poet	group	2	российская прогрессив-метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Lex%20plotnikoff.jpg?width=300	\N	3	published	Q4043878	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+406	Mooncake	group	2	\N	\N	\N	4	published	Q4044509	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+240	Дым	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D1%8B%D0%BC.%203-%D0%B9%20%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2.jpg?width=300	\N	2	published	Q4171570	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+241	Жёлтая ветка	group	2	российская андеграундная рэп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/LuckyProduction%20Fest%2010.jpg?width=300	\N	4	published	Q4182055	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+242	Золотое кольцо	group	2	советский и российский эстрадный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/Nadieshda-p1040164.jpg?width=300	\N	3	published	Q4193419	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+243	Каземат	group	2	\N	\N	\N	1	published	Q4208269	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+244	Зазеркалье	group	12	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/1989%20%D0%9D%D0%9A%D0%92%D0%94%20-%20%D0%97%D0%B0%D0%BA%D1%80%D1%8B%D1%82%D0%B0%D1%8F%20%D0%97%D0%BE%D0%BD%D0%B0%2002.jpg?width=300	\N	2	published	Q4184131	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+314	Krec	group	3	российский рэп-проект (2001—2026)	https://commons.wikimedia.org/wiki/Special:FilePath/Krec2.jpg?width=300	\N	5	published	Q4042346	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+315	MONOЛИЗА	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/MONO%D0%9B%D0%98%D0%97%D0%90%20%D0%B2%202019.jpg?width=300	\N	1	published	Q4043457	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+409	Misanthrope Count Mercyful	group	3	российская музыкальная группа	\N	\N	1	published	Q4044354	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+248	Дубы-Колдуны	group	3	\N	\N	\N	1	published	Q4169921	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+249	Есть Есть Есть	group	3	российская музыкальная группа	\N	\N	1	published	Q4177243	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+250	Земляне	group	3	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/Zemlyane%20-%20Soviet%20Life%2C%20October%201984.jpg?width=300	\N	8	published	Q4191139	2026-12-14 16:58:53.900628+00	f	\N	1978	f
+251	Зимавсегда	group	3	российский музыкальный проект Евгения Кубынина	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%9A%D1%83%D0%B1%D1%8B%D0%BD%D0%B8%D0%BD%20%28%D0%97%D0%B8%D0%BC%D0%B0%D0%B2%D1%81%D0%B5%D0%B3%D0%B4%D0%B0%29%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%97%D0%B0%D1%82%D0%BE%D1%87%D0%BA%D0%B0%20%282024-08-22%29.jpg?width=300	\N	3	published	Q4191900	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+252	Зимовье Зверей	group	3	российская рок-группа	\N	\N	2	published	Q4192092	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+253	Зоопарк	group	3	советская рок-группа	\N	\N	7	published	Q4193910	2026-12-14 16:58:53.900628+00	f	\N	1981	f
+254	Ива Нова	group	3	Russian folk rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Horizonte%202013%201127.JPG?width=300	\N	4	published	Q4195457	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+255	Игры	group	3	Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%98%D0%B3%D1%80%D1%8B%20-%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%2C%201980%D1%8B%D0%B5.png?width=300	\N	1	published	Q4197760	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+256	Егор и Опизденевшие	group	32	психоделический сайд-проект Егора Летова	\N	\N	7	published	Q4173662	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+321	Kauan	group	39	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/KAUAN%20playing%20live%20in%20Kyiv%2C%20Ukraine%20in%202017.jpg?width=300	\N	11	published	Q4042108	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+410	Moon Far Away	group	33	российская нео-фолк группа из Архангельска	\N	\N	4	published	Q4044510	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+257	Дюна	group	49	советская и российская музыкальная группа из Долгопрудного	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D1%8C%20%D0%A0%D1%8B%D0%B1%D0%B0%D0%BA%D0%B0%202023%20%D0%B2%20%D0%9C%D1%83%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%B5%2001.jpg?width=300	\N	5	published	Q4172257	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+368	Торба-на-Круче	group	29	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%BE%D1%80%D0%B1%D0%B0-%D0%BD%D0%B0-%D0%9A%D1%80%D1%83%D1%87%D0%B5%202017.jpg?width=300	\N	2	published	Q4460950	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+373	Собаки Качалова	group	6	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D0%B1%D0%B0%D0%BA%D0%B8%20%D0%9A%D0%B0%D1%87%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	2	published	Q4425725	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+374	Трек	group	6	советская и российская рок-группа из Свердловска	https://commons.wikimedia.org/wiki/Special:FilePath/Trek%20Group%2031.jpg?width=300	\N	3	published	Q4462356	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+378	Сёстры Шмелёвы	group	2	\N	\N	\N	1	published	Q4448762	2026-12-14 16:58:53.900628+00	f	\N	1950	f
+379	Танцы Минус	group	2	российская рок-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%204303%20Tantsy%20Minus.jpg?width=300	\N	3	published	Q4451340	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+380	Театр Яда	group	2	Russian experimental rock band	\N	\N	1	published	Q4453449	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+381	Технология	group	2	советско-российская синти-поп группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F.jpg?width=300	\N	6	published	Q4456889	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+390	Там! Нет Ничего	group	12	\N	https://commons.wikimedia.org/wiki/Special:FilePath/1988%20Harkov%20Rock-club%20Fest%20TNN.jpg?width=300	\N	1	published	Q4450736	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+391	Сонце-Хмари	group	3	rock band from Saint Petersburg	\N	\N	2	published	Q4428848	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+392	Странные игры	group	3	советская и российская рок-группа	\N	\N	6	published	Q4443373	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+393	Тамбурин	group	3	Russian rock group	\N	\N	1	published	Q4450902	2026-12-14 16:58:53.900628+00	f	\N	1982	f
+394	Телевизор	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%20Noon%20Against%20Putin%20asv2024-03-17%20img30.jpg?width=300	\N	5	published	Q4453964	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+401	Стук Бамбука в XI часов	group	54	\N	\N	\N	1	published	Q4444613	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+403	Триагрутрика	group	39	российская рэп-группа	\N	\N	2	published	Q4462919	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+259	Сокол	group	2	первая советская рок-группа	\N	\N	5	published	Q3624943	2026-12-14 16:58:53.900628+00	f	\N	1964	f
+407	Mordor	group	2	Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Mordor%20Rock2009.jpg?width=300	\N	1	published	Q4044520	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+105	Sandal	group	19	\N	\N	\N	1	published	Q4049036	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+106	Silenzium	group	19	Russian musical group	\N	\N	1	published	Q4049485	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+372	Тёплая Трасса	group	60	российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B0%D1%8F%20%D0%A2%D1%80%D0%B0%D1%81%D1%81%D0%B0%2028.03.2015.jpg?width=300	\N	1	published	Q4468123	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+375	Уральский государственный академический русский народный хор	group	6	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A3%D0%93%D0%90%D0%A0%D0%9D%D0%A5.jpg?width=300	\N	2	published	Q4476749	2026-12-14 16:58:53.900628+00	f	\N	1943	f
+376	Урфин Джюс	group	6	советская рок-группа	\N	\N	1	published	Q4477438	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+116	Rusquartet	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/RUSQ.jpg?width=300	\N	2	published	Q4048607	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+117	Ruthless Order	group	2	\N	\N	\N	0	published	Q4048632	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+118	Sakura	group	2	российская рок-группа	\N	\N	1	published	Q4048965	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+119	Satarial	group	2	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Satarial.jpg?width=300	\N	4	published	Q4049072	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+120	Silence Kit	group	2	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Silence%20Kit%20%40%20The%20Place%2C%20St%20Petersburg%2C%20Russia%2C%202009.01.23%20-%2016102252255.jpg?width=300	\N	2	published	Q4049473	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+382	Ульи	group	2	Russian musical group	\N	\N	1	published	Q4474926	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+383	Умка и Броневик	group	2	русская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Chicago-derevo.jpg?width=300	\N	3	published	Q4475506	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+384	Унесённые ветром	group	2	российская музыкальная группа	\N	\N	2	published	Q4475690	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+121	Stillife	group	12	\N	\N	\N	1	published	Q4050183	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+125	S.P.O.R.T.	group	3	Russian musical group	\N	\N	1	published	Q4048667	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+126	Sherwood	group	3	Russian musical group	\N	\N	1	published	Q4049394	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+127	Santtu Karhu & Talvisovat	group	24	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Santtu%20Karhu%20Kirjakahvila%202011.jpg?width=300	\N	3	published	Q4049058	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+395	Трэш-шапито КАЧ	group	3	российская рэп-группа	\N	\N	1	published	Q4464669	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+128	Swanky Tunes	group	28	Russian EDM group	\N	\N	5	published	Q4050448	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+104	AmneZia	group	27	Russian musical group	\N	\N	2	published	Q4033929	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+107	Alai Oli	group	6	российская регги-ска группа	https://commons.wikimedia.org/wiki/Special:FilePath/Alaiolimoscow%20wiki.jpg?width=300	\N	4	published	Q4033661	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+108	Atakama	group	2	российская ню-метал группа	https://commons.wikimedia.org/wiki/Special:FilePath/EGF%20-3.jpg?width=300	\N	2	published	Q4034511	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+109	Bad Balance	group	2	российская рэп-группа	\N	\N	6	published	Q4034796	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+110	Biting Elbows	group	2	Russian rock group	\N	\N	7	published	Q4035135	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+111	Centr	group	2	российская рэп-группа	\N	\N	5	published	Q4035605	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+112	Cabernet Deneuve	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Cabernet%20Deneuve%202021.jpg?width=300	\N	2	published	Q4035709	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+113	Caprice	group	2	Moscow-based musical group	\N	\N	2	published	Q4035854	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+129	Русский размер	group	3	Поп-группа из России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9%20%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80.jpg?width=300	\N	6	published	Q3453536	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+122	Animal ДжаZ	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Animal%20%D0%94%D0%B6%D0%B0Z.jpg?width=300	\N	5	published	Q4034040	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+123	Azeroth	group	3	Russian band	\N	\N	1	published	Q4034659	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+124	Beerocephals	group	3	Бироцефалы	https://commons.wikimedia.org/wiki/Special:FilePath/BEEROCEPHALS.jpg?width=300	\N	2	published	Q4034959	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+130	Xe-NONE	group	29	российская музыкальная группа	\N	\N	3	published	Q3475528	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+408	Abominable Putridity	group	2	российская музыкальная группа	\N	\N	6	published	Q4668280	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+419	Ольви	group	2	российская музыкальная группа	\N	\N	1	published	Q4334069	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+420	Оркестр волынщиков Москвы	group	2	\N	\N	\N	1	published	Q4336494	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+421	Оркестр интуитивной музыки	group	2	\N	\N	\N	1	published	Q4336495	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+143	1.5 кг	group	3	российская поп-панк группа	\N	\N	1	published	Q4028111	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+144	2H Company	group	3	российская рэп-группа	\N	\N	2	published	Q4030592	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+245	4ехов	group	3	Russian band	\N	\N	0	published	Q4031578	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+246	Abyssphere	group	3	российская музыкальная группа	\N	\N	3	published	Q4033181	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+422	Пекин Роу-Роу	group	12	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Pekin.jpg?width=300	\N	2	published	Q4348112	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+423	Опа!	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BF%D0%B0%21.jpg?width=300	\N	0	published	Q4335069	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+424	Палата № 6	group	3	рок-группа, существовавшая в 1978—1981 годах в СССР	\N	\N	1	published	Q4342460	2026-12-14 16:58:53.900628+00	f	\N	1978	f
+425	Операция Пластилин	group	14	российская панк-рок-группа из Тамбова	https://commons.wikimedia.org/wiki/Special:FilePath/Op%20spb%20a2%202021.jpg?width=300	\N	3	published	Q4335327	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+150	25/17	group	32	российская мультижанровая группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%2025.17.jpg?width=300	\N	5	published	Q4030352	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+426	Оргазм Нострадамуса	group	63	российская панк-рок-группа	\N	\N	2	published	Q4335737	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+369	Центр тяжести	group	29	\N	\N	\N	1	published	Q4504058	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+370	Шахерезада	group	50	\N	\N	\N	1	published	Q4521181	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+371	Чернозём	group	34	сибирская панк-рок-группа	\N	\N	1	published	Q4513974	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+377	Хуго-Уго	group	7	musical artist	https://commons.wikimedia.org/wiki/Special:FilePath/Hugo-ugo%202006.jpg?width=300	\N	4	published	Q4502066	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+385	Фортепианный дуэт Ирина Силиванова и Максим Пурыжинский	group	2	музыкальный коллектив исполнителей классической музыки для двух фортепиано и фортепиано в 4 руки	\N	\N	1	published	Q4492035	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+386	Центр	group	2	советская, российская и американская рок-группа из Москвы и Лос-Анджелеса	https://commons.wikimedia.org/wiki/Special:FilePath/Vasily%20Shumov%20live%202006-11-17%20Moscow.jpg?width=300	\N	4	published	Q4503948	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+387	Э. С. Т.	group	2	советская и российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%83%D1%85%D0%B8%D0%BD%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C36.jpg?width=300	\N	4	published	Q4529414	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+388	Экс-ББ	group	2	ансамбль музыкальной эксцентрики и пародии	\N	\N	1	published	Q4530510	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+389	Хроноп	group	9	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Geometry%2015%20%2809%29.jpg?width=300	\N	3	published	Q4501839	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+411	Элизиум	group	9	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AD%D0%BB%D0%B8%D0%B7%D0%B8%D1%83%D0%BC%2007.03.2020%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0.jpg?width=300	\N	2	published	Q4531205	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+396	Форум	group	3	советская и российская поп-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Members%20of%20Synthpop%20band%20%22Forum%22%20%281986%29.png?width=300	\N	2	published	Q4492071	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+397	Химера	group	3	российский музыкальный коллектив из Санкт-Петербурга	\N	\N	6	published	Q4497671	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+398	Хоронько-оркестр	group	3	джаз-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/Horonko-orchestra.JPG?width=300	\N	2	published	Q4500065	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+399	Хрустальный Шар	group	3	Soviet rock group led by Svyatoslav Zadery	\N	\N	1	published	Q4501865	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+400	Электрические партизаны	group	3	российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Kurilev%202009.jpg?width=300	\N	2	published	Q4530811	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+402	Чили	group	46	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D0%B8-%D0%9B%D0%B8%203.jpg?width=300	\N	6	published	Q4515545	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+413	ЯйцЫ Фаберже	group	61	российская ска-панк-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%AF%D0%B9%D1%86%D1%8B%20%D0%A4%D0%B0%D0%B1%D0%B5%D1%80%D0%B6%D0%B5.jpg?width=300	\N	1	published	Q4536583	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+404	Шесть мёртвых болгар	group	33	\N	\N	\N	1	published	Q4523448	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+414	Tears of Mankind	group	62	\N	\N	\N	1	published	Q4050777	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+415	Tesla Boy	group	2	Российская электропоп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Tesla%20Boy.jpg?width=300	\N	6	published	Q4050866	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+416	Tequilajazzz	group	3	Russian alternative rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Tequilajazzz%20Berlin%20PANDA%20asv2024-04%20img03.jpg?width=300	\N	3	published	Q4050843	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+417	The Dartz	group	3	Российский музыкальный рок-коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Dartz5.jpg?width=300	\N	2	published	Q4051040	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+325	Лейся, песня	group	56	Советский вокально-инструментальный ансамбль	\N	\N	5	published	Q4257530	2026-12-14 16:58:53.900628+00	f	\N	1974	f
+326	Меридиан	group	8	\N	\N	\N	2	published	Q4290908	2026-12-14 16:58:53.900628+00	f	\N	1975	f
+344	Скипетр	group	50	Russian heavy metal band	\N	\N	5	published	Q4421870	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+327	Мамульки бенд	group	17	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Mamulkibend.jpg?width=300	\N	2	published	Q4280071	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+328	Маша и Медведи	group	25	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Masha%20i%20medvedi%202012.jpg?width=300	\N	4	published	Q4286066	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+329	Л.О.М.О.	group	2	\N	\N	\N	1	published	Q4251542	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+330	Ландыши	group	2	Российская рок-группа, играющая в стилях панк-рок, ска, индастриал,	https://commons.wikimedia.org/wiki/Special:FilePath/Landyshi%20performing%20in%20Saint%20Petersburg-2013-12-07-1.jpg?width=300	\N	1	published	Q4253919	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+331	Легенды Про…	group	2	Russian musical group	\N	\N	1	published	Q4256943	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+332	Лицей	group	2	российская женская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9B%D0%B8%D1%86%D0%B5%D0%B9%20%D0%B2%202018%20%D0%B3%D0%BE%D0%B4%D1%83%20%28cropped%29.jpeg?width=300	\N	4	published	Q4264306	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+333	Манго-Манго	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Gruppa%20Mango-Mango%200%20IMG%206189-3%20by%20Alexey%20Nikishin.jpg?width=300	\N	3	published	Q4280229	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+334	Мелодия	group	2	\N	\N	\N	1	published	Q4289674	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+335	Мечтать	group	2	российская рок-группа	\N	\N	2	published	Q4292431	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+336	Мираж	group	2	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Mirazh%20gruppa%201.jpg?width=300	\N	12	published	Q4295505	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+337	Многоточие	group	2	российская рэп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/The%20concert%20of%20Mnogotochie%20Band%20in%20Minsk%202019%20%281%29.jpg?width=300	\N	6	published	Q4298915	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+338	Мозаика	group	2	Russian rock band (1969-)	\N	\N	2	published	Q4299571	2026-12-14 16:58:53.900628+00	f	\N	1969	f
+345	Российский государственный симфонический оркестр кинематографии	group	2	музыкальный коллектив из Москвы	\N	\N	3	published	Q4398070	2026-12-14 16:58:53.900628+00	f	\N	1924	f
+346	Рыжов — Китаев	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sergei%20Ryzhov%20in%201982.jpg?width=300	\N	2	published	Q4401840	2026-12-14 16:58:53.900628+00	f	\N	1976	f
+347	Сабака	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sabaka.jpg?width=300	\N	1	published	Q4403406	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+348	Самоцветы	group	2	советская и российская музыкальная группа (вокально-инструментальный ансамбль)	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%98%D0%90%20%C2%AB%D0%9F%D0%BB%D0%B0%D0%BC%D1%8F%C2%BB%201976.jpg?width=300	\N	6	published	Q4406987	2026-12-14 16:58:53.900628+00	f	\N	1971	f
+349	Свинцовый туман	group	2	российская рок-группа	\N	\N	1	published	Q4410770	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+350	Седьмая раса	group	2	Russian band	\N	\N	2	published	Q4412987	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+351	СерьГа	group	2	Российская рок-группа, лидер Сергей Галанин	https://commons.wikimedia.org/wiki/Special:FilePath/Gruppa%20Serga%20IMG%206736-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	5	published	Q4417879	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+352	Симфонический оркестр Большого театра	group	2	музыкальный коллектив из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/2016-12-31%20-%20Nutcracker%20in%20Bolshoi%20Theatre%20-%20Photo%202.jpg?width=300	\N	2	published	Q4419927	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+353	Ростовский академический симфонический оркестр	group	12	музыкальный коллектив из Ростова-на-Дону	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%90%D0%A1%D0%9E%20%28%D0%A8%D0%B0%D0%B1%D1%83%D1%80%D0%BE%D0%B2%2C%20%D0%9A%D0%97%20%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%29.jpg?width=300	\N	5	published	Q4398490	2026-12-14 16:58:53.900628+00	f	\N	1935	f
+339	Ленинградский диксиленд	group	3	один из старейших диксилендов в СССР	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B4%D0%B8%D0%BA%D1%81%D0%B8%D0%BB%D0%B5%D0%BD%D0%B4%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%A1%D0%B2%D0%B8%D0%BD%D0%B3%20%D0%B1%D0%B5%D0%BB%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%202024.jpg?width=300	\N	2	published	Q4258136	2026-12-14 16:58:53.900628+00	f	\N	1958	f
+340	Митьки	group	3	Russian art group	\N	\N	3	published	Q4296937	2026-12-14 16:58:53.900628+00	f	\N	1984	f
+354	Рок-группа	group	3	Russian supergroup	\N	\N	1	published	Q4396798	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+355	Российский роговой оркестр	group	3	horn orchestra from Saint Petersburg	\N	\N	2	published	Q4398117	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+356	Самое большое простое число	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%91%D0%9F%D0%A7.jpg?width=300	\N	5	published	Q4406661	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+357	Санкт-Петербург	group	3	musical artist	https://commons.wikimedia.org/wiki/Special:FilePath/Saint%20Petersburg%20%28band%29.JPG?width=300	\N	3	published	Q4407647	2026-12-14 16:58:53.900628+00	f	\N	1969	f
+358	Санкт-Петербургский государственный академический симфонический оркестр	group	3	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/Mehdi%20Hosseini%20with%20Saint%20Petersburg%20State%20Academic%20Symphony%20Orchestra.jpg?width=300	\N	3	published	Q4407690	2026-12-14 16:58:53.900628+00	f	\N	1967	f
+359	Симфонический оркестр Капеллы Санкт-Петербурга	group	3	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/Glinka%20Capella%202004.jpg?width=300	\N	1	published	Q4419928	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+360	Симфонический оркестр Мариинского театра	group	3	оркестр из Санкт-Петербурга, Россия	https://commons.wikimedia.org/wiki/Special:FilePath/Spb%2006-2012%20MariinskyTheatre.jpg?width=300	\N	9	published	Q4419936	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+361	Скорая помощь	group	3	советская и российская рок-группа	\N	\N	1	published	Q4422198	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+362	Саранча	group	58	\N	\N	\N	1	published	Q4408354	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+363	Симфонический оркестр Карельской государственной филармонии	group	24	музыкальный коллектив из Петрозаводска	https://commons.wikimedia.org/wiki/Special:FilePath/Ruskeala%20Symphony%202023%2C%20%D0%A1%D0%9E%D0%9A%D0%A4%2C%20%D0%90.%20%D0%A0%D1%8B%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%2C%20%D0%95.%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%20%284%29.jpg?width=300	\N	2	published	Q4419933	2026-12-14 16:58:53.900628+00	f	\N	1933	f
+364	Симфонический оркестр Псковской областной филармонии	group	59	музыкальный коллектив из России	\N	\N	2	published	Q4419938	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+341	Мама	group	57	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9C%D0%B0%D0%BC%D0%B0.jpg?width=300	\N	2	published	Q4279713	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+365	Синяя птица	group	41	советский вокально-инструментальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%B0%20%D0%A1%D0%B8%D0%BD%D1%8F%D1%8F%20%D0%BF%D1%82%D0%B8%D1%86%D0%B0.jpg?width=300	\N	4	published	Q4420646	2026-12-14 16:58:53.900628+00	f	\N	1972	f
+342	МанифестЪ	group	10	российская рэп-группа	\N	\N	1	published	Q4280483	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+366	Светотень	group	10	Светотень - это название рок-группы	\N	\N	1	published	Q4410546	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+343	WelicoRuss	group	19	Russian symphonic black metal band	https://commons.wikimedia.org/wiki/Special:FilePath/Welicoruss%20lineup%202015.jpg?width=300	\N	11	published	Q3567165	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+412	Sattuma	group	24	Karelian folk group	\N	\N	2	published	Q5393875	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+260	Jukebox Trio	group	20	Russian musical group; a cappella trio	\N	\N	3	published	Q4041918	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+262	Jah Division	group	2	российский музыкальный коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Jah%20Division%20at%20%22Jao%20Da%22%2C%20Moscow%2C%20April%2C%202014-1.jpg?width=300	\N	5	published	Q4041770	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+263	KIT-I	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%20OEVMA%202010.jpg?width=300	\N	5	published	Q4041990	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+268	Feedback	group	3	Бывшая российская группа(2006-2012)	\N	\N	1	published	Q4038676	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+269	Ifwe	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ifwe%20cropped.jpg?width=300	\N	2	published	Q4041275	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+279	Река	group	27	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A0%D0%B5%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9D%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5%202012.jpg?width=300	\N	1	published	Q4392769	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+280	Рабфак	group	6	российская рок-группа	\N	\N	3	published	Q4386870	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+281	Разнотравие	group	52	\N	\N	\N	1	published	Q4388687	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+282	Песни нашего века	group	2	Творческий проект, созданный в 1998 году, собравший известных исполнителей, выступающих в жанре авторской (бардовской) песни.	https://commons.wikimedia.org/wiki/Special:FilePath/Songs%20of%20our%20age.jpg?width=300	\N	1	published	Q4359761	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+283	Пилигрим	group	2	Russian musical group	\N	\N	2	published	Q4362700	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+284	Пламя	group	2	советский и российский вокально-инструментальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%98%D0%90%20%C2%AB%D0%9F%D0%BB%D0%B0%D0%BC%D1%8F%C2%BB%201977.jpg?width=300	\N	3	published	Q4364372	2026-12-14 16:58:53.900628+00	f	\N	1975	f
+285	Поющие сердца	group	2	советский и российский вокально-инструментальный ансамбль (ВИА), организованный Виктором Векштейном	\N	\N	4	published	Q4375696	2026-12-14 16:58:53.900628+00	f	\N	1971	f
+286	Приключения Электроников	group	2	российская кавер-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Priklyucheniya%20Elektronikov%20at%20GlavClub%20141022.jpg?width=300	\N	3	published	Q4378447	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+287	Путь Солнца	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%83%D1%82%D1%8C%20%D0%A1%D0%BE%D0%BB%D0%BD%D1%86%D0%B0.jpg?width=300	\N	1	published	Q4384422	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+288	Рада и Терновник	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Rada%20i%20Ternovnik%20%282018-10-07%29%20in%20Alibi%2010.jpg?width=300	\N	2	published	Q4387094	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+289	Регулярные части авантюристов	group	2	\N	\N	\N	2	published	Q4392050	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+290	Последние танки в Париже	group	53	российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/PTVP%20Zal%20Ozhidaniya%20121108.jpg?width=300	\N	4	published	Q4373766	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+291	Поп-механика	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D0%BF-%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%BA%D0%B0%206%20%D0%B4%D0%B5%D0%BA%201986.jpg?width=300	\N	3	published	Q4372149	2026-12-14 16:58:53.900628+00	f	\N	1984	f
+292	Разные люди	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/A.%20Ch.jpg?width=300	\N	5	published	Q4388697	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+293	Птица Тылобурдо	group	54	женский музыкальный коллектив из Ижевска	\N	\N	1	published	Q4383092	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+294	Револьвер	group	24	российская рок-группа	\N	\N	1	published	Q4391742	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+295	Пик Клаксон	group	32	советская и российская рок-группа	\N	\N	3	published	Q4362535	2026-12-14 16:58:53.900628+00	f	\N	1979	f
+296	Посев	group	32	советская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%22%D0%9F%D0%BE%D1%81%D0%B5%D0%B2%22%2C%201984.jpg?width=300	\N	3	published	Q4373582	2026-12-14 16:58:53.900628+00	f	\N	1982	f
+427	Tinavie	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/2011.05.12%20Tinavie.JPG?width=300	\N	2	published	Q4051509	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+428	Tintal	group	2	Российская фолк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/2011.03.18%20-%20%D0%912%20-%20%D0%A2%D0%B8%D0%BD%D1%82%D0%B0%D0%BB.JPG?width=300	\N	2	published	Q4051514	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+418	The Glue	group	3	\N	\N	\N	0	published	Q4051100	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+430	DeadXheaD	group	64	Russian thrash metal band	\N	\N	0	published	Q5245070	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+431	Игудесман и Джу	group	3	musical comedy duo	https://commons.wikimedia.org/wiki/Special:FilePath/Hyung-ki%20Joo%20and%20Aleksey%20Igudesman%202012%20-%2001.jpg?width=300	\N	5	published	Q5968649	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+429	Выборгские певчие братья	group	53	финский мужской хор	https://commons.wikimedia.org/wiki/Special:FilePath/Vlvkuoro.jpg?width=300	\N	3	published	Q5474604	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+433	Мистер Твистер	group	2	советская и российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Mr%20Twister%20Main%20JPEG%2072.jpg?width=300	\N	3	published	Q6880321	2026-12-14 16:58:53.900628+00	f	\N	1985	f
+435	Национальный академический оркестр народных инструментов России имени Н. П. Осипова	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D1%85%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%9E%D1%81%D0%B8%D0%BF%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	3	published	Q7106856	2026-12-14 16:58:53.900628+00	f	\N	1919	f
+434	Русская филармония	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%BC%20%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%BC%20%D0%94%D0%BE%D0%BC%D0%B5%20%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B8.jpg?width=300	\N	6	published	Q6915477	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+432	Katalepsy	group	2	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Katalepsy%20Party.San%20Metal%20Open%20Air%202016%2018.jpg?width=300	\N	6	published	Q6375048	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+437	Jack Action	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Jack%20Action%202019%20New%20Album.jpg?width=300	\N	2	published	Q7486421	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+438	The Trombone Show	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/The%20Trombone%20Show.jpg?width=300	\N	2	published	Q7488710	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+436	Scald	group	17	российская музыкальная группа	\N	\N	2	published	Q7429697	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+439	Stemvelta	group	2	Russian Trip hop group	\N	\N	0	published	Q7607428	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+440	Hvarna	group	3	\N	\N	\N	3	published	Q9295292	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+441	Vnuki Sviatoslava	group	17	\N	\N	\N	1	published	Q12678102	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+446	Straight Jackin	group	3	Serbian musical group; rap-core band formed in Saint Petersburg in 1994	\N	\N	1	published	Q12759762	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+444	Зия	group	2	\N	\N	\N	2	published	Q15650725	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+445	Северный Флот	group	3	российская рок-группа	\N	\N	4	published	Q14751786	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+483	Чувашский ансамбль песни и танца	group	74	musical artist	\N	\N	5	published	Q14042504	2026-12-14 16:58:53.900628+00	f	\N	1924	f
+448	Телефон	group	2	\N	\N	\N	2	published	Q16705279	2026-12-14 16:58:53.900628+00	f	\N	1979	f
+450	Родничок	group	66	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D0%BD%D1%86%D1%8B%200011.jpg?width=300	\N	1	published	Q16692319	2026-12-14 16:58:53.900628+00	f	\N	1969	f
+451	Христосы на паперти	group	32	советская рок-группа	\N	\N	1	published	Q16714784	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+452	Цыганята и Я с Ильича	group	32	советская экспериментальная рок-группа	\N	\N	2	published	Q16716077	2026-12-14 16:58:53.900628+00	f	\N	1989	f
+453	Сказки Чёрного Города	group	4	\N	\N	\N	1	published	Q16698163	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+484	Reiz	group	2	\N	\N	\N	1	published	Q16164121	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+465	Интеграл	group	2	советский музыкальный коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Integral-tv.jpg?width=300	\N	2	published	Q16655778	2026-12-14 16:58:53.900628+00	f	\N	1962	f
+466	Дружба	group	3	Russian musical group	\N	\N	1	published	Q16646513	2026-12-14 16:58:53.900628+00	f	\N	1955	f
+467	Казаки России	group	66	\N	\N	\N	2	published	Q16656872	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+459	Вороны клюют твои посевы, Джуzеппе	group	68	\N	\N	\N	1	published	Q16631823	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+460	Год Змеи	group	10	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Gz%20photo6%20LowRes.jpg?width=300	\N	1	published	Q16637327	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+468	Ингушетия	group	55	ансамбль народного танца Ингушетии	https://commons.wikimedia.org/wiki/Special:FilePath/Dance%20Ensemble%20Ingushetia%20at%20Olympic%20Park.jpg?width=300	\N	2	published	Q16655518	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+461	Государственный ансамбль песни и танца "Тюльпан"	group	69	\N	\N	\N	2	published	Q16639023	2026-12-14 16:58:53.900628+00	f	\N	1937	f
+469	Ева	group	6	группа	\N	\N	1	published	Q16647519	2026-12-14 16:58:53.900628+00	f	\N	1986	f
+442	Даймохк	group	5	\N	\N	\N	2	published	Q15635240	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+443	Пропаганда	group	2	российская женская поп-группа	\N	\N	5	published	Q15641564	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+455	Echoes and Signals	group	67	\N	\N	\N	2	published	Q16834532	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+447	Ярославский академический симфонический оркестр	group	17	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AF%D0%93%D0%A1%D0%9E%202014-02-04%2008-54.jpg?width=300	\N	2	published	Q16723450	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+454	Therr Maitz	group	2	российская инди-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Therr%20Maitz%202019.jpg?width=300	\N	5	published	Q16495796	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+449	Шестеро молодых	group	65	\N	\N	\N	1	published	Q16720120	2026-12-14 16:58:53.900628+00	f	\N	1974	f
+456	Absenth	group	4	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20Absenth%20-%20%D0%BF%D0%BE%D1%81%D1%82%D0%B5%D1%80.jpg?width=300	\N	2	published	Q16495738	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+462	Glintshake	group	2	Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Glintshake.jpg?width=300	\N	6	published	Q16486828	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+470	Непара	group	2	российская поп-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Nepara%202022.jpg?width=300	\N	7	published	Q16930438	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+471	АнимациЯ	group	72	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/AnimatsiYa%20band%20at%20the%20Ostrov%20rock%20festival%20%28Arkhangelsk%29.jpg?width=300	\N	4	published	Q16488450	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+472	Арт-Проект «Артель»	group	73	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%80%D1%8214.jpg?width=300	\N	2	published	Q16488708	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+463	Jack Wood	group	70	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Jack%20Wood.jpg?width=300	\N	1	published	Q16486888	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+464	I Am Waiting for You Last Summer	group	71	\N	\N	\N	1	published	Q16486845	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+473	Ансамбль песни и танца Республики Татарстан	group	20	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%BE%D0%BC%20%D1%82%D0%B5%D0%B0%D1%82%D1%80%20%D0%9A%D0%B0%D1%80%D0%B8%D0%BC%D0%B0%20%D0%A2%D0%B8%D0%BD%D1%87%D1%83%D1%80%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	3	published	Q16488475	2026-12-14 16:58:53.900628+00	f	\N	1937	f
+474	АлоэВера	group	6	музыкальная  поп-рок группа из Екатеринбурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%BE%D1%8D%D0%92%D0%B5%D1%80%D0%B0.jpg?width=300	\N	4	published	Q16488156	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+475	Каникулы Гегеля	group	2	\N	\N	\N	1	published	Q16661351	2026-12-14 16:58:53.900628+00	f	\N	1998	f
+476	Новолуние	group	2	\N	\N	\N	1	published	Q16681412	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+477	Общежитие	group	2	московская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%C2%AB%D0%9E%D0%B1%D1%89%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%D0%95%C2%BB.jpg?width=300	\N	2	published	Q16682243	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+478	План Ломоносова	group	2	российская панк-группа	\N	\N	1	published	Q16686470	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+479	Рарогъ	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Rarog%20live.jpg?width=300	\N	1	published	Q16691172	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+457	Хор Новоспасского монастыря	group	2	\N	\N	\N	2	published	Q17420619	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+480	3000 миль до рая	group	3	\N	\N	\N	1	published	Q16687216	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+481	Контора Кука	group	41	Russian rock music group	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%82%D0%BE%D1%80%D0%B0%20%D0%9A%D1%83%D0%BA%D0%B0.JPG?width=300	\N	5	published	Q16665569	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+482	Р-Клуб	group	6	Soviet Russian musical group	\N	\N	1	published	Q16690134	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+488	Государственный симфонический оркестр Удмуртской Республики	group	54	музыкальный коллектив из Ижевска	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%20%D0%A3%D0%A0.jpg?width=300	\N	3	published	Q18816865	2026-12-14 16:58:53.900628+00	f	\N	1992	f
+458	Pompeya	group	2	Russian indie pop/rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Pompeya%20%2812319684573%29.jpg?width=300	\N	6	published	Q17485207	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+491	Бром	group	2	московский ансамбль, исполняющий инструментальную музыку	https://commons.wikimedia.org/wiki/Special:FilePath/Collaboration%20concert%20in%20%22Jao%20Da%22%2019.jpg?width=300	\N	2	published	Q19907841	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+492	Голубые гитары	group	2	вокально-инструментальный ансамбль	\N	\N	2	published	Q19908698	2026-12-14 16:58:53.900628+00	f	\N	1969	f
+493	Магелланово Облако	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%22%D0%9C%D0%B0%D0%B3%D0%B5%D0%BB%D0%BB%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%20%D0%9E%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE%22%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0.jpg?width=300	\N	2	published	Q19910015	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+496	Anacondaz	group	76	российская рэп-рок группа	https://commons.wikimedia.org/wiki/Special:FilePath/Anacondaz%202020%20%282%29.jpg?width=300	\N	5	published	Q19741771	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+520	Ocean Jet	group	45	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ocean%20Jet%202017.jpg?width=300	\N	1	published	Q20871191	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+490	Санкт-Петербургская Российская Камерная филармония	group	3	European Chamber Orchestra from Frankfurt	https://commons.wikimedia.org/wiki/Special:FilePath/Kammerphilharmonie%20St.%20Petersburg%20ZMF%202015%20jm44003.jpg?width=300	\N	2	published	Q19299521	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+495	Московский государственный академический камерный хор	group	2	московский хор, созданный в 1972 году Владимиром Мининым.	\N	\N	3	published	Q20008682	2026-12-14 16:58:53.900628+00	f	\N	1972	f
+485	Oma pajo	group	24	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Oma%20pajo.jpg?width=300	\N	3	published	Q19612819	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+486	Вепсский народный хор	group	75	музыкальный хоровой коллектив в Республике Карелия, исполняющий вепсские народные песни	\N	\N	2	published	Q19614182	2026-12-14 16:58:53.900628+00	f	\N	1936	f
+502	Begerith	group	11	российская музыкальная группа	\N	\N	2	published	Q20033501	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+494	Ойме	group	2	арт-фолк группа «Ойме» (OYME). Поют на эрзянском, мокшанском языках.	\N	\N	10	published	Q19963667	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+503	Государственный симфонический оркестр Чеченской Республики	group	5	музыкальный коллектив из Грозного	https://commons.wikimedia.org/wiki/Special:FilePath/Grozny%20Theater%20%26%20Concert%20Hall15.JPG?width=300	\N	2	published	Q18406017	2026-12-14 16:58:53.900628+00	f	\N	1939	f
+504	Нохчо	group	5	\N	\N	\N	1	published	Q18406413	2026-12-14 16:58:53.900628+00	f	\N	1992	f
+505	Государственный симфонический оркестр Санкт-Петербурга	group	3	музыкальный коллектив из России (1969-2013)	\N	\N	1	published	Q18406013	2026-12-14 16:58:53.900628+00	f	\N	1969	f
+522	Московский государственный академический театр танца "Гжель"	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%22%D0%9A%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%BC%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A1%D0%BA%D0%B0%D0%BD%D1%8C%22.jpg?width=300	\N	3	published	Q25380360	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+524	Народное ополчение	group	3	советская и российская рок-группа	\N	\N	1	published	Q25395097	2026-12-14 16:58:53.900628+00	f	\N	1982	f
+515	PRAVADA	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Pravada.jpg?width=300	\N	1	published	Q28665977	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+537	Дайте танк	group	37	российская рок-группа из Коломны	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF%20%D0%94%D0%B0%D0%B9%D1%82%D0%B5%20%D1%82%D0%B0%D0%BD%D0%BA%20%28%21%29%202025.png?width=300	\N	6	published	Q25397181	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+529	VLNY	group	41	Russian indie-rock band	https://commons.wikimedia.org/wiki/Special:FilePath/VLNY%20BAND%202025.jpg?width=300	\N	1	published	Q25396332	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+530	Slaughter to Prevail	group	6	Российская дэткор-группа	https://commons.wikimedia.org/wiki/Special:FilePath/HF2024SlaughterToPrevail%203.jpg?width=300	\N	18	published	Q25391098	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+508	Dropgun	group	70	Russian electronic musician; former duo	\N	\N	3	published	Q21008343	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+507	Сёстры Фёдоровы	group	3	советский женский вокальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%81%D1%82%D1%80%D1%8B%20%D0%A4%D0%B5%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8B.jpg?width=300	\N	1	published	Q24937393	2026-12-14 16:58:53.900628+00	f	\N	1940	f
+487	Заповедник	group	2	группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%20%D1%81%20%D0%B3%D0%B8%D1%82%D0%B0%D1%80%D0%BE%D0%B9%20%D0%9C.%20%D0%9D%D0%B0%D1%83%D0%BC%D0%B5%D0%BD%D0%BA%D0%BE.jpg?width=300	\N	1	published	Q21843195	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+509	FRANKY	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20FRANKY.jpg?width=300	\N	1	published	Q24936326	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+510	Те100стерон	group	2	российская музыкальная группа, основанная в 2014 году	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B5100%D1%81%D1%82%D0%B5%D1%80%D0%BE%D0%BD%20.jpg?width=300	\N	1	published	Q24938946	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+536	Отава Ё	group	3	Russian folk rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Otava%20Yo%20folk%20group.jpg?width=300	\N	14	published	Q24934980	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+521	Флирт	group	79	Russian rock band	https://commons.wikimedia.org/wiki/Special:FilePath/Flirt%202012%20Moscow.jpg?width=300	\N	2	published	Q27670069	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+501	Нейромонах Феофан	group	3	российская драм-н-бейс группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BC%D0%BE%D0%BD%D0%B0%D1%85%20%D0%A4%D0%B5%D0%BE%D1%84%D0%B0%D0%BD.jpg?width=300	\N	7	published	Q20670873	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+497	Красноярский государственный академический ансамбль танца Сибири имени М. С. Годенко	group	43	\N	\N	\N	1	published	Q21640684	2026-12-14 16:58:53.900628+00	f	\N	1960	f
+498	Cloud Maze	group	2	российская рок-группа из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/Cloudmaze.jpg?width=300	\N	2	published	Q21634923	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+499	Московский Синодальный хор	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%A1%D0%B8%D0%BD%D0%BE%D0%B4%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%85%D0%BE%D1%80.jpg?width=300	\N	4	published	Q21641872	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+500	Дунаевский Orchestra	group	3	\N	\N	\N	1	published	Q21658850	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+525	La Villa Barocca	group	2	российский музыкальный ансамбль	https://commons.wikimedia.org/wiki/Special:FilePath/La%20Villa%20Barocca%20foto.jpg?width=300	\N	1	published	Q30892077	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+526	ХимерА	group	2	музыкальный коллектив из Москвы	\N	\N	2	published	Q30897437	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+538	Ульяновский государственный академический симфонический оркестр «Губернаторский»	group	80	музыкальный коллектив из России	\N	\N	1	published	Q28416665	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+558	Distant Sun	group	2	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/Distant%20Sun%20band.jpg?width=300	\N	1	published	Q32361680	2026-12-14 16:58:53.900628+00	f	\N	2010	f
+559	Пасош	group	2	российская группа	https://commons.wikimedia.org/wiki/Special:FilePath/Pasosh.jpg?width=300	\N	2	published	Q32361711	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+560	RockestraLive	group	2	Russian musical group	\N	\N	1	published	Q32361900	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+561	Хлеб	group	2	российская группа в жанре комедийного рэпа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A5%D0%BB%D0%B5%D0%B1%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202016%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5.jpg?width=300	\N	5	published	Q32362784	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+532	Blues Cousins	group	2	Music band from Russia	\N	\N	3	published	Q30594360	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+533	Бермянчек	group	20	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Garay%20Rahim%20jubilee%20evening%20%282016-10-27%29%2016.jpg?width=300	\N	3	published	Q25555423	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+534	Государственный камерный хор Республики Татарстан	group	20	\N	https://commons.wikimedia.org/wiki/Special:FilePath/State%20Chamber%20Choir%20of%20the%20Republic%20of%20Tatarstan.jpg?width=300	\N	3	published	Q25555433	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+563	Порнофильмы	group	84	российская панк-рок-группа из Дубны	https://commons.wikimedia.org/wiki/Special:FilePath/Pornofilmy%20-%20Krakow%20%28May%202025%29%2011.jpg?width=300	\N	8	published	Q42307959	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+511	Фестиваль	group	77	советский вокально-инструментальный ансамбль	\N	\N	1	published	Q28667639	2026-12-14 16:58:53.900628+00	f	\N	1977	f
+512	Kira Lao	group	78	\N	https://commons.wikimedia.org/wiki/Special:FilePath/RockUznik%202013-09-22%206709.jpg?width=300	\N	2	published	Q28666248	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+513	Margenta	group	2	Russian band	\N	\N	0	published	Q28547024	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+514	Filatov & Karas	group	2	российский музыкальный проект	https://commons.wikimedia.org/wiki/Special:FilePath/Filatov%20%26%20Karas%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29.jpg?width=300	\N	6	published	Q28664513	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+516	Аффинаж	group	3	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%C2%AB%D0%90%D1%84%D1%84%D0%B8%D0%BD%D0%B0%D0%B6%C2%BB%20%D0%BD%D0%B0%20%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%C2%AB%D0%A0%D0%B0%D0%B7%D0%BD%D1%8B%D0%B5%20%D0%9B%D1%8E%D0%B4%D0%B8%20%E2%80%94%20%D0%A0%D0%BE%D0%BA-%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BD%D1%82%D1%8B%20%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B0%D1%8E%D1%82%20%D0%B4%D0%B5%D1%82%D1%8F%D0%BC%C2%BB.png?width=300	\N	4	published	Q28667552	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+517	Харакири	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%A5%D0%B0%D1%80%D0%B0%D0%BA%D0%B8%D1%80%D0%B8%202021%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	1	published	Q28667592	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+518	Дурное Влияние	group	3	Soviet-Russian post-punk band	\N	\N	1	published	Q28667814	2026-12-14 16:58:53.900628+00	f	\N	1987	f
+519	The Hatters	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/The%20Hatters%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%22%D0%94%D0%B8%D0%BA%D0%B0%D1%8F%20%D0%9C%D1%8F%D1%82%D0%B0%20-%202024%22.jpg?width=300	\N	6	published	Q28667897	2026-12-14 16:58:53.900628+00	f	\N	2016	f
+548	Hospital	group	82	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Hospital%202018.jpg?width=300	\N	2	published	Q51753528	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+540	Eximinds	group	2	Russian trance music group	\N	\N	2	published	Q30933002	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+552	Aveparthe	group	83	Russian ambient group	\N	\N	0	published	Q58117469	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+535	LuminoStation	group	2	\N	\N	\N	0	published	Q48000802	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+523	4 Позиции Бруно	group	6	Российская группа	https://commons.wikimedia.org/wiki/Special:FilePath/4%20%D0%9F%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D0%B8%20%D0%91%D1%80%D1%83%D0%BD%D0%BE%202015.jpg?width=300	\N	3	published	Q30889547	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+539	Марсель	group	3	Музыкальная поп-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%82%D1%91%D0%BF%D0%B0%20%D0%9C%D0%B0%D1%80%D1%81%D0%B5%D0%BB%D1%8C%20%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B5%20%D0%B2%20EDM%20School.jpg?width=300	\N	4	published	Q43685929	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+527	Optimystica Orchestra	group	3	Russian musical project	\N	\N	2	published	Q30888370	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+528	Инкогнито	group	3	российская группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%BD%D0%BA%D0%BE%D0%B3%D0%BD%D0%B8%D1%82%D0%9E.jpg?width=300	\N	2	published	Q30890578	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+531	Little Dead Bertha	group	4	российская музыкальная группа	\N	\N	1	published	Q30888277	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+541	Ансамбль народной музыки "Колядки"	group	50	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C%20%D0%9A%D0%BE%D0%BB%D1%8F%D0%B4%D0%BA%D0%B8.jpg?width=300	\N	1	published	Q48954170	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+542	Оберманекен	group	2	Soviet Russian musical group	\N	\N	2	published	Q48944941	2026-12-14 16:58:53.900628+00	f	\N	1980	f
+543	Astero	group	2	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Astero.jpg?width=300	\N	1	published	Q48948475	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+544	IC3PEAK	group	2	российский музыкальный дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/Against%20the%20isolation%20of%20Runet%20%282019-03-10%29%20102.jpg?width=300	\N	22	published	Q48948662	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+545	Рок-синдром	group	2	Музыкальная рок группа	\N	\N	1	published	Q48955915	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+546	Бэд Бойз	group	81	\N	\N	\N	1	published	Q48955901	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+547	КАИР	group	10	\N	\N	\N	1	published	Q48941122	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+571	Убийцы	group	70	Russian band	\N	\N	0	published	Q59149260	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+574	MiyaGi & Andy Panda	group	85	российский хип-хоп-дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/MiyaGi%20%26%20%D0%AD%D0%BD%D0%B4%D1%88%D0%BF%D0%B8%D0%BB%D1%8C%20performing%20live%20in%20a%20concert%20%282016%29.png?width=300	\N	15	published	Q52686724	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+562	Dita Redrum	group	3	\N	\N	\N	0	published	Q58374410	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+551	Flap	group	2	\N	\N	\N	1	published	Q56306721	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+576	MD & C Павлов	group	2	советская и российская музыкальная группа из Москвы	\N	\N	2	published	Q60829673	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+565	Immigrantes	group	25	\N	https://commons.wikimedia.org/wiki/Special:FilePath/IMMIGRANTES%20group.jpg?width=300	\N	1	published	Q57457782	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+566	ЛЕСА ЛИСТВЫ	group	2	\N	\N	\N	0	published	Q57523901	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+577	Лазоревый цвет	group	4	российский детский фольклорный ансамбль	\N	\N	1	published	Q60831935	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+598	Errare humanum est	group	2	музыкальный дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/Errare%20humanum%20est%20in%20Dom%20Kultury%20%282019-03-31%29%2034.jpg?width=300	\N	2	published	Q63756716	2026-12-14 16:58:53.900628+00	f	\N	2016	f
+575	HammAli & Navai	group	2	российский рэп-дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/HammAli%20%26%20Navai%20%D0%BD%D0%B0%20%C2%AB%D0%96%D0%90%D0%A0%D0%90%20Music%20Awards%202022%C2%BB%20%28cropped%29.jpg?width=300	\N	11	published	Q55289532	2026-12-14 16:58:53.900628+00	f	\N	2016	f
+599	Кис-Кис	group	3	российская женская поп-панк группа, основанная в ноябре 2018 года в Санкт-Петербурге	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B8%D1%81-%D0%BA%D0%B8%D1%81.jpg?width=300	\N	6	published	Q63440609	2026-12-14 16:58:53.900628+00	f	\N	2018	f
+567	Размотчики катушек	group	3	индастриал музыкальная группа из России	https://commons.wikimedia.org/wiki/Special:FilePath/Razmotchiki%20Katushek%20in%20Dom%20Kultury%20%282018-12-16%29%2017.jpg?width=300	\N	1	published	Q60036580	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+568	Lifeless Existence	group	3	\N	\N	\N	0	published	Q60242680	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+587	Кукишъ	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9A%D1%83%D0%BA%D0%B8%D1%88%D1%8A%20%D0%B2%20%D0%BA%D0%BB%D1%83%D0%B1%D0%B5%20%D0%9C%D1%8C%D1%8E%D0%B7.jpg?width=300	\N	1	published	Q60851623	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+553	Концертный хор Санкт-Петербурга	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%BD%D1%8B%D0%B9%20%D1%85%D0%BE%D1%80%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%D0%B8%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%91%D0%B5%D0%B3%D0%BB%D0%B5%D1%86%D0%BE%D0%B2%202.jpg?width=300	\N	1	published	Q55658240	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+554	Электрофорез	group	3	российская синти-поп-группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/PBogfoLvhFQ.jpg?width=300	\N	3	published	Q55659968	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+588	Shortparis	group	86	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/16.11.2019%20Shortparis.jpg?width=300	\N	8	published	Q60853654	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+570	Кобыла и трупоглазые жабы искали цезию, нашли поздно утром свистящего хна	group	2	российская блюй-панк группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A3%D0%B0%D1%83%D0%B0%D0%BF%D1%86%D1%83%D0%B0.jpg?width=300	\N	3	published	Q61738451	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+589	Забавы простолюдина	group	59	\N	\N	\N	1	published	Q60975183	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+555	Cydia	group	41	Российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Cydia.jpg?width=300	\N	2	published	Q55662634	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+556	Ансамбль Гренада	group	2	Ансамбль "Гренада"	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C%20%D0%93%D1%80%D0%B5%D0%BD%D0%B0%D0%B4%D0%B0.jpg?width=300	\N	4	published	Q55657561	2026-12-14 16:58:53.900628+00	f	\N	1973	f
+557	Фанни Каплан	group	2	Russian musical group	\N	\N	2	published	Q55664406	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+564	CHVRN	group	3	\N	\N	\N	0	published	Q57822988	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+572	Human Factor	group	2	band	\N	\N	0	published	Q61756569	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+573	INFRONT	group	2	Band	\N	\N	0	published	Q61761457	2026-12-14 16:58:53.900628+00	f	\N	1999	f
+569	Gayazovs Brothers	group	20	российская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Gayazov%20Brothers%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B%20%D1%85%D0%B0%D0%B9%D0%BF%D0%B0%29.jpg?width=300	\N	8	published	Q62080146	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+549	Sleep Dealer	group	2	band	\N	\N	0	published	Q61986930	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+550	Rauf & Faik	group	54	российский музыкальный дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/Rauf%26Faik%20%D0%BD%D0%B0%20VK%20Fest%205.jpg?width=300	\N	15	published	Q62034003	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+597	Svetlanas	group	2	Russian hardcore punk band	\N	\N	2	published	Q60775115	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+603	Дети Rave	group	22	музыкальный проект, основанный музыкантом и саунд-продюcером Ильёй Бурковым	\N	\N	1	published	Q80309392	2026-12-14 16:58:53.900628+00	f	\N	2018	f
+578	Emigstation	group	10	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Emigstation.jpg?width=300	\N	2	published	Q85857905	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+580	Колдстрим	group	2	\N	\N	\N	1	published	Q85861332	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+581	орден Славы	group	2	российская рок-группа, созданная Вячеславом Бутусовым в 2019 году	\N	\N	1	published	Q85864106	2026-12-14 16:58:53.900628+00	f	\N	2019	f
+582	Жар-птица	group	84	советская музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%96%D0%B0%D1%80-%D0%BF%D1%82%D0%B8%D1%86%D0%B0%201983..jpg?width=300	\N	1	published	Q85860193	2026-12-14 16:58:53.900628+00	f	\N	1975	f
+583	Ауткаст	group	3	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%83%D1%82%D0%BA%D0%B0%D1%81%D1%82%202020.jpg?width=300	\N	1	published	Q85858179	2026-12-14 16:58:53.900628+00	f	\N	2019	f
+601	Группа Рамэн	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A0%D0%B0%D0%BC%D1%8D%D0%BD%20%D0%B2%20%D0%BA%D0%BB%D1%83%D0%B1%D0%B5%20%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BB%D1%91%D1%82%D1%87%D0%B8%D0%BA%20%D0%94%D0%B6%D0%B0%D0%BE%20%D0%94%D0%B0%202019-09-11.jpg?width=300	\N	1	published	Q65742332	2026-12-14 16:58:53.900628+00	f	\N	2018	f
+616	Complex Numbers	group	11	музыкальная группа в стиле электронной музыки, поет про научную фантастику и трансгуманизм, из России, Владивосток	https://commons.wikimedia.org/wiki/Special:FilePath/Complex-numbers--first-group-photo.jpg?width=300	\N	1	published	Q100269171	2026-12-14 16:58:53.900628+00	f	\N	1996	f
+605	Куртки Кобейна	group	2	\N	\N	\N	1	published	Q68717972	2026-12-14 16:58:53.900628+00	f	\N	2018	f
+596	Уральский диксиленд	group	39	Soviet Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Uralskiy%20Dixieland%20at%20Chelyabinsk%20Philarmonic%20Hall%2C%202016.jpg?width=300	\N	3	published	Q64267925	2026-12-14 16:58:53.900628+00	f	\N	1969	f
+600	Ploho	group	19	новосибирская постпанк группа	https://commons.wikimedia.org/wiki/Special:FilePath/Ploho.jpg?width=300	\N	8	published	Q64691772	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+618	nobody.one	group	41	музыкальный проект	https://commons.wikimedia.org/wiki/Special:FilePath/Nobody.one%20band%20on%20stage%20performing.jpg?width=300	\N	2	published	Q93186760	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+590	BERETTA ROCK	group	29	\N	\N	\N	0	published	Q65166935	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+591	Промышленная архитектура	group	19	советская панк-рок-группа	\N	\N	2	published	Q65172086	2026-12-14 16:58:53.900628+00	f	\N	1988	f
+592	Эпитафия	group	2	\N	\N	\N	2	published	Q65158126	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+613	БАЗАР	group	2	\N	\N	\N	1	published	Q109414231	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+614	Materic	group	24	нойз-рок группа	\N	\N	0	published	Q104874243	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+593	Академический Большой хор «Мастера хорового пения»	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0%20%D1%85%D0%BE%D1%80%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%B5%D0%BD%D0%B8%D1%8F.jpg?width=300	\N	1	published	Q65160682	2026-12-14 16:58:53.900628+00	f	\N	1928	f
+594	Race to Space	group	2	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/Race%20to%20Space%2C%20%D0%92%D0%94%D0%9D%D0%A5%2C%20%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D1%81.jpg?width=300	\N	2	published	Q65167076	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+615	Сироткин	group	2	российская инди-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Sirotkin%20Wiki%20Cover.jpg?width=300	\N	1	published	Q96473312	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+585	Zventa Sventana	group	2	российская инди-фолк-группа	\N	\N	3	published	Q97314310	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+663	Не твоё дело	group	2	московская синти-поп группа	\N	\N	1	published	Q107579740	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+586	Челябинский симфонический оркестр	group	39	музыкальный коллектив из России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B8%D0%BC%D1%84%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%D0%B0.jpg?width=300	\N	3	published	Q97315753	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+595	Хадн дадн	group	2	российская группа из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%B0%D0%B4%D0%BD%20%D0%B4%D0%B0%D0%B4%D0%BD%202020.jpg?width=300	\N	3	published	Q65172831	2026-12-14 16:58:53.900628+00	f	\N	2016	f
+602	ТОП	group	6	\N	\N	\N	1	published	Q97664007	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+619	And End...	group	67	блэк-метал-группа	\N	\N	0	published	Q105702137	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+604	Алиби	group	84	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B8%D0%B1%D0%B8%201987.jpg?width=300	\N	1	published	Q97658892	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+584	Jazz Friends a cappella Band	group	2	московский a cappella коллектив под управлением Владимира Евгеньевича Сидорковича.	https://commons.wikimedia.org/wiki/Special:FilePath/Jazz%20Friends%20a%20cappella%20band.jpg?width=300	\N	2	published	Q68974205	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+579	Pinkshinyultrablast	group	3	musical artist	\N	\N	3	published	Q79429522	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+617	Джайа	group	88	регги-группа из России	\N	\N	1	published	Q96335484	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+632	Папин Олимпос	group	16	музыкальная группа из Волгограда	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D0%BF%D0%B8%D0%BD%20%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%BE%D1%81%202020.jpg?width=300	\N	1	published	Q104543485	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+622	Яуза	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Yauza%20Band%20Concert%20%282020-09-18%29%20015.jpg?width=300	\N	2	published	Q99516642	2026-12-14 16:58:53.900628+00	f	\N	2019	f
+633	Post-dukes	group	54	udmurt etnotronic trio	https://commons.wikimedia.org/wiki/Special:FilePath/Post-dukes.jpg?width=300	\N	2	published	Q104451366	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+638	Gotanda	group	9	Russian progressive rock band	\N	\N	0	published	Q106289271	2026-12-14 16:58:53.900628+00	f	\N	2018	f
+606	A Light in the Dark	group	87	Russian musical group; black metal band	\N	\N	1	published	Q94998721	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+631	Изумруд	group	6	\N	https://commons.wikimedia.org/wiki/Special:FilePath/2021.%20%D0%94%D0%B5%D0%BD%D1%8C%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B0%20DSC%206922.jpg?width=300	\N	2	published	Q108416371	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+637	Oligarkh	group	3	Russian musical and art collective	https://commons.wikimedia.org/wiki/Special:FilePath/Oligarkh%20at%20womex16%20by%20Yannis%20Psathas%20%2830858969515%29.jpg?width=300	\N	0	published	Q107507795	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+607	Питоны 3000	group	44	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B8%D1%82%D0%BE%D0%BD%D1%8B%203000%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2.jpg?width=300	\N	2	published	Q109417849	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+608	Сявал	group	74	\N	\N	\N	1	published	Q109416898	2026-12-14 16:58:53.900628+00	f	\N	1976	f
+643	Ультраполярное вторжение	group	9	Российский музыкальный дуэт из Нижнего Новгорода, исполняющий музыку в стилях нойз, индастриал и power electronics	https://commons.wikimedia.org/wiki/Special:FilePath/YB%20Ultrapolar%20Intrusion%20band%2018122021.jpg?width=300	\N	1	published	Q110199326	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+650	Россияне	group	3	Soviet rock group	\N	\N	0	published	Q110285496	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+651	Стереозольдат	group	3	Soviet rock group	\N	\N	0	published	Q110285623	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+644	Ilmu	group	24	фолк и трип-хоп группа из Карелии	\N	\N	2	published	Q110219997	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+620	Проходной Двор	group	3	Soviet rock group	\N	\N	0	published	Q110452117	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+609	Ха.Мы	group	57	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%C2%AB%D0%A5%D0%B0.%D0%9C%D1%8B%C2%BB%2C%20%D0%BC%D0%B0%D0%B9%202016.jpg?width=300	\N	1	published	Q109411765	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+610	Государственный ансамбль танца «Урал»	group	39	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C%20%D1%82%D0%B0%D0%BD%D1%86%D0%B0%20%22%D0%A3%D1%80%D0%B0%D0%BB%22.png?width=300	\N	1	published	Q109410296	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+629	Тальник	group	2	российская музыкальная группа	\N	\N	1	published	Q99929655	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+611	ПЯТЕRО	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%22%D0%9F%D0%AF%D0%A2%D0%95R%D0%9E%22.jpg?width=300	\N	1	published	Q109411787	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+612	Jam Style & Da Boogie Crew	group	2	Russian hip-hop group	\N	\N	3	published	Q109411802	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+646	«Зверобой»	group	2	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/2025-03-03.%20%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%BE%D0%BC%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%BC%20%D1%82%D0%B5%D0%B0%D1%82%D1%80%D0%B5%20DSC%207108.jpg?width=300	\N	2	published	Q107137531	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+636	Путти	group	19	советская и российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%9F%D1%83%D1%82%D1%82%D0%B8.jpg?width=300	\N	1	published	Q108165359	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+634	Югендштиль	group	3	санкт-петербургская рок-группа, представители «поколения TaMtAm’а»	\N	\N	1	published	Q108602222	2026-12-14 16:58:53.900628+00	f	\N	1990	f
+635	3H Company	group	3	петербургское хип-хоп-трио	\N	\N	1	published	Q108678976	2026-12-14 16:58:53.900628+00	f	\N	2021	f
+628	Second To Sun	group	3	российская пост-блэк-метал-группа	\N	\N	1	published	Q110941610	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+665	Игра слов	group	2	\N	\N	\N	1	published	Q112977033	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+666	Divided Island	group	2	российская метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Divided%20Island.jpg?width=300	\N	2	published	Q112977045	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+669	Гипнобаза	group	2	российский музыкальный дуэт из Москвы	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%B8%D0%BF%D0%BD%D0%BE%D0%B1%D0%B0%D0%B7%D0%B0.jpg?width=300	\N	1	published	Q112977056	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+667	Lurmish	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20Lurmish%2C%202024.jpg?width=300	\N	1	published	Q112977043	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+668	Пневмослон	group	3	\N	\N	\N	2	published	Q112977052	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+621	Азон	group	89	Российская панк-рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Azon2023.jpg?width=300	\N	1	published	Q109469205	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+640	Деревянные киты	group	90	Russian musical group	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B8%D1%82%D1%8B%20%40%20Stereoleto%2C%20St%20Petersburg%2C%20Russia%2C%2006.07.2020%20%2850594028271%29.jpg?width=300	\N	1	published	Q105329870	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+641	musicAeterna	group	19	музыкальный коллектив, созданный дирижёром Теодором Курентзисо	https://commons.wikimedia.org/wiki/Special:FilePath/Teodor%20Currentzis%20with%20musicAeterna%20orchestra.jpg?width=300	\N	5	published	Q105296699	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+624	Аминь	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BC%D0%B8%D0%BD%D1%8C.%20%D0%B0%20%D0%BA%D0%BE%D1%80%D0%B6%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%BC%D0%BA%D0%BE%D0%B7%D0%BB%D0%BE%D0%B2%20%283%29.jpg?width=300	\N	1	published	Q109469216	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+625	Имплоzия	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/IMPLOZIYA%202019.jpg?width=300	\N	1	published	Q109469426	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+626	Kerosin	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sasharocknroll.jpg?width=300	\N	1	published	Q109469427	2026-12-14 16:58:53.900628+00	f	\N	2008	f
+627	Экспедиция восход	group	2	\N	\N	\N	1	published	Q109469434	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+642	Созвездие Отрезок	group	2	Russian musical group	\N	\N	0	published	Q105341080	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+658	VOLAC	group	92	российский музыкальный хаус-дуэт, основанный в 2013 году в Иркутске, диджеем Александром Гороховым и музыкантом Стасом Москалеевым	\N	\N	1	published	Q114164374	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+645	Три дня дождя	group	91	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D1%80%D0%B8%20%D0%B4%D0%BD%D1%8F%20%D0%B4%D0%BE%D0%B6%D0%B4%D1%8F%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	5	published	Q109677469	2026-12-14 16:58:53.900628+00	f	\N	2019	f
+673	Большой детский хор ВГТРК	group	2	\N	\N	\N	1	published	Q113252625	2026-12-14 16:58:53.900628+00	f	\N	1970	f
+674	Ансалта	group	93	1970s Soviet Dagestan band	\N	\N	1	published	Q113136526	2026-12-14 16:58:53.900628+00	f	\N	1970	f
+647	Senkino	group	2	Электронная музыкальная группа	\N	\N	0	published	Q109645393	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+648	Необарды	group	2	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/Neobardy%20in%206you6.png?width=300	\N	3	published	Q109677168	2026-12-14 16:58:53.900628+00	f	\N	2020	f
+649	Сруб	group	19	российская пост-панк группа	\N	\N	2	published	Q110818192	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+660	Тайпан	group	13	российская музыкальная группа	\N	\N	3	published	Q113452196	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+680	Увула	group	3	российская инди-рок группа из Санкт-Петербурга	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%A3%D0%B2%D1%83%D0%BB%D0%B0%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D1%81%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D0%BB%D0%B5%D1%82%D0%BE.jpg?width=300	\N	3	published	Q115758193	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+639	Росынька	group	24	Russian musical group	\N	\N	0	published	Q111788859	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+623	Ultar	group	43	российская пост-блэк-метал-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Ultar%2024.10.2019%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0.jpg?width=300	\N	2	published	Q108915122	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+630	Uratsakidogi	group	2	Российский музыкальный коллектив	https://commons.wikimedia.org/wiki/Special:FilePath/Ura%20session%202007.jpg?width=300	\N	2	published	Q109583526	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+657	Бизюлька	group	2	российский музыкальный проект	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B8%D0%B7%D1%8E%D0%BB%D1%8C%D0%BA%D0%B0%20%E2%80%94%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%2C%202005%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	2	published	Q120474324	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+656	Achtung!Babies	group	2	российский панк-рок коллектив	\N	\N	0	published	Q112124541	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+653	FVCKN GUYS	group	2	Русская музыкальная группа	\N	\N	0	published	Q112319996	2026-12-14 16:58:53.900628+00	f	\N	2022	f
+654	Galibri & Mavik	group	2	российский музыкальный дуэт	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D1%80%D1%82%D0%B5%D1%82%20Galibri%26Mavik.jpg?width=300	\N	1	published	Q112675181	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+655	EZOPOV & TRUN	group	3	Российский музыкальный дуэт, основанный в 2020 году в Санкт-Петербурге	\N	\N	2	published	Q112623747	2026-12-14 16:58:53.900628+00	f	\N	2020	f
+672	Анна Ворфоломеева	group	2	российская инди-поп группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BD%D0%B0%20%D0%92%D0%BE%D1%80%D1%84%D0%BE%D0%BB%D0%BE%D0%BC%D0%B5%D0%B5%D0%B2%D0%B0%2C%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%B2%20%D0%9C%D1%83%D0%BC%D0%B8%D0%B9%20%D0%A2%D1%80%D0%BE%D0%BB%D0%BB%D1%8C%20Music%20Bar%202022-04-19.jpg?width=300	\N	1	published	Q116954239	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+671	Sonic Death	group	3	музыкальная группа	https://commons.wikimedia.org/wiki/Special:FilePath/SonicDeath%20Yerevan.jpg?width=300	\N	1	published	Q114686403	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+662	Melon Music	group	34	объединение тюменских рэперов, созданное в 2017 году	\N	\N	2	published	Q116695521	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+652	Лотос	group	2	музыкальная группа	\N	\N	1	published	Q116263223	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+681	нееет, ты что	group	93	группа из Махачкалы	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D0%B5%D0%B5%D1%82%2C%20%D1%82%D1%8B%20%D1%87%D1%82%D0%BE%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BC%D0%BE%D1%81%D1%82%D1%8B%20%282026%29%20%281%29.jpg?width=300	\N	1	published	Q121438611	2026-12-14 16:58:53.900628+00	f	\N	2020	f
+659	культодиночества	group	2	российская постпанк группа	\N	\N	0	published	Q116025388	2026-12-14 16:58:53.900628+00	f	\N	2019	f
+664	Fogh Depot	group	2	Russian band	https://commons.wikimedia.org/wiki/Special:FilePath/Fogh%20Depot%2014.jpg?width=300	\N	2	published	Q116872422	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+689	Ломаный грош	group	50	\N	\N	\N	1	published	Q124896806	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+690	Gauga	group	20	\N	\N	\N	1	published	Q124896782	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+661	Пёс и группа	group	3	российская музыкальная группа	\N	\N	1	published	Q119265574	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+691	Нуки	group	2	музыкальная группа	\N	\N	0	published	Q125570167	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+692	Всероссийский молодежный оркестр национальных инструментов	group	3	orchestra based in Russia	https://commons.wikimedia.org/wiki/Special:FilePath/Bass-Balalayka%20artist%20solos%20on%20the%20stage%20with%20Orchestra.jpg?width=300	\N	2	published	Q124896793	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+675	Завтраккусто	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%97%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%D0%BA%D1%83%D1%81%D1%82%D0%BE.jpg?width=300	\N	1	published	Q120277913	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+676	Таймсквер	group	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%90%D0%B9%D0%9C%D0%A1%D0%9A%D0%92%D0%95%D0%A024.jpg?width=300	\N	1	published	Q120279257	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+677	Сузунский русский народный хор	group	94	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%83%D0%B7%D1%83%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%A5%D0%BE%D1%80.jpg?width=300	\N	1	published	Q120263642	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+678	Огнелёт	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B3%D0%BD%D0%B5%D0%BB%D1%91%D1%82.jpg?width=300	\N	1	published	Q120280260	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+693	Обстоятельства	group	74	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%C2%AB%D0%9E%D0%B1%D1%81%D1%82%D0%BE%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0%C2%BB%2C%202023.jpg?width=300	\N	0	published	Q126378453	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+684	Солдаты бетонной лирики	group	41	российская рэп-группа	\N	\N	1	published	Q134134242	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+670	NANO Project	group	2	Российский музыкальный коллектив	\N	\N	2	published	Q119041176	2026-12-14 16:58:53.900628+00	f	\N	2004	f
+709	Тюменский филармонический оркестр	group	34	музыкальный коллектив из России	\N	\N	1	published	Q133818367	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+712	Ay Yola	group	10	российская фолк-группа	\N	\N	12	published	Q133816094	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+694	Возрождение	group	25	народный самодеятельный коллектив, камерный ансамбль старинной музыки. Руководитель Н.Д. Макаренко	https://commons.wikimedia.org/wiki/Special:FilePath/2023.%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%20IMG%2020230205%20183451.jpg?width=300	\N	1	published	Q133796835	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+695	Amalgama	group	3	российская хеви-метал группа	\N	\N	1	published	Q133687142	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+696	Manapart	group	3	Armenian-Russian nu-metal band	https://commons.wikimedia.org/wiki/Special:FilePath/12photo%20general.jpg?width=300	\N	3	published	Q133721948	2026-12-14 16:58:53.900628+00	f	\N	2018	f
+687	Бонд с кнопкой	group	2	российская инди-фолк-группа	\N	\N	3	published	Q134562337	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+710	Стоптайм	group	3	российская уличная музыкальная группа	\N	\N	3	published	Q136537561	2026-12-14 16:58:53.900628+00	f	\N	2025	f
+711	Западъ	group	32	\N	\N	\N	2	published	Q136546103	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+682	Сувенир	group	50	ансамбль русских народных инструментов из Саратова	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C%20%C2%AB%D0%A1%D1%83%D0%B2%D0%B5%D0%BD%D0%B8%D1%80%C2%BB%20%282025%29.jpg?width=300	\N	1	published	Q135228473	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+734	DemUnillusions	group	102	российская музыкальная группа	\N	\N	0	published	Q140000004	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+679	Русская роговая капелла	group	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/2009%2C%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%BE%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D0%BB%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%86%D0%B5%D0%BD%D0%B5%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B3%D0%BE%20%D0%B7%D0%B0%D0%BB%D0%B0%20%D0%A1%D0%9F%D0%B1%20%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D0%B8.png?width=300	\N	2	published	Q131466939	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+697	Оркестр русских народных инструментов имени Владимира Давидовича Глейхмана	group	95	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ornigleihmana.jpg?width=300	\N	1	published	Q135778086	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+698	Внимание брусника!	group	6	российская инди-поп/поп-рок группа	\N	\N	0	published	Q135746506	2026-12-14 16:58:53.900628+00	f	\N	2020	f
+717	The Dawless	group	2	\N	\N	\N	1	published	Q135914036	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+685	Lovanda	group	6	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20Lovanda.jpg?width=300	\N	1	published	Q124373315	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+751	Лампасы	group	9	Russian musical group	\N	\N	0	published	Q138987704	2026-12-14 16:58:53.900628+00	f	\N	2002	f
+752	Lady-F	group	9	Russian musical group	\N	\N	0	published	Q138987805	2026-12-14 16:58:53.900628+00	f	\N	2001	f
+683	Жарок	group	43	российская инди-поп группа	\N	\N	2	published	Q135396208	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+745	Necrobass	group	2	Russian musical group	\N	\N	0	published	Q141647165	2026-12-14 16:58:53.900628+00	f	\N	2000	f
+746	Scrambled Defuncts	group	2	Russian musical group	\N	\N	0	published	Q141647236	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+744	Сплин	group	3	российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Splean-2010-07-30.jpg?width=300	\N	21	published	Q48339	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+760	Зелёные Рукава	group	3	российский музыкальный коллектив из Санкт-Петербурга	\N	\N	1	published	Q142440667	2026-12-14 16:58:53.900628+00	f	\N	1993	f
+762	астра	group	3	российская музыкальная группа	\N	\N	0	published	Q141163245	2026-12-14 16:58:53.900628+00	f	\N	2023	f
+763	Annodomini	group	104	российская музыкальная группа	\N	\N	0	published	Q141170796	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+761	Мириады осколков стекла	group	60	российская рок-группа из Барнаула	\N	\N	0	published	Q141015969	2026-12-14 16:58:53.900628+00	f	\N	2024	f
+686	Аргымак	group	10	этно-рок-группа из Башкортостана	\N	\N	1	published	Q134711412	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+753	Kick Chill	group	65	гараж-панк дуэт из Брянска, Россия	\N	\N	1	published	Q139120149	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+713	Awesome	group	3	российская музыкальная группа	\N	\N	0	published	Q140471434	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+714	Магистр	group	58	российская метал-группа	\N	\N	0	published	Q140479031	2026-12-14 16:58:53.900628+00	f	\N	1991	f
+749	Range of Truth	group	3	российская музыкальная группа	\N	\N	0	published	Q140665274	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+715	Marble Carrion	group	97	российская музыкальная группа	\N	\N	0	published	Q140472468	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+716	Bloodbeast	group	2	российская музыкальная группа	\N	\N	0	published	Q140471298	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+755	Morokh	group	2	российская музыкальная группа	\N	\N	0	published	Q140650885	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+699	Minuala	group	24	российская музыкальная группа	\N	\N	0	published	Q140218209	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+743	Воля и разум	group	2	российская музыкальная группа	\N	\N	1	published	Q141451349	2026-12-14 16:58:53.900628+00	f	\N	2023	f
+700	C.H.R.O.M.E	group	29	российская музыкальная группа	\N	\N	0	published	Q140218203	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+701	Arsafes	group	2	российская музыкальная группа из одного человека	\N	\N	0	published	Q140218201	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+702	Grailight	group	2	российская музыкальная группа	\N	\N	0	published	Q140218207	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+703	Autumnal Discord	group	2	российская музыкальная группа	\N	\N	0	published	Q140218210	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+704	Irritert	group	2	российская музыкальная группа	\N	\N	0	published	Q140218208	2026-12-14 16:58:53.900628+00	f	\N	2023	f
+705	Hellrune	group	2	российская музыкальная группа из одного человека	\N	\N	0	published	Q140223775	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+706	Dogstone	group	86	российская музыкальная группа	\N	\N	0	published	Q140218206	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+707	Ad Nihil	group	96	российская музыкальная группа	\N	\N	0	published	Q140218200	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+726	Voroth	group	101	российская музыкальная группа	\N	\N	0	published	Q140000022	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+708	Midnight Passage	group	4	Российская пост-панк / колдвейв группа	\N	\N	0	published	Q139381151	2026-12-14 16:58:53.900628+00	f	\N	2020	f
+727	Gherzen	group	41	российская музыкальная группа	\N	\N	0	published	Q140000010	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+728	End of Eternity	group	42	российская музыкальная группа	\N	\N	0	published	Q140000008	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+729	Bestiality Business	group	10	российская музыкальная группа	\N	\N	0	published	Q139999999	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+732	Elderwind	group	6	российская музыкальная группа	\N	\N	0	published	Q140042230	2026-12-14 16:58:53.900628+00	f	\N	2009	f
+733	Eisflammen	group	6	российская музыкальная группа	\N	\N	0	published	Q140042231	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+735	HxDxYxF	group	2	российская музыкальная группа	\N	\N	0	published	Q140000014	2026-12-14 16:58:53.900628+00	f	\N	2024	f
+736	L’Homme Absurde	group	2	российская музыкальная группа	\N	\N	1	published	Q140000016	2026-12-14 16:58:53.900628+00	f	\N	2015	f
+737	Боянов Гимн	group	2	российская музыкальная группа	\N	\N	0	published	Q140000024	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+739	Necrogenesis	group	45	российская музыкальная группа	\N	\N	0	published	Q140000018	2026-12-14 16:58:53.900628+00	f	\N	1994	f
+740	Corroded Realms	group	3	российская музыкальная группа	\N	\N	0	published	Q140000002	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+741	Septory	group	3	российская музыкальная группа	\N	\N	0	published	Q140000006	2026-12-14 16:58:53.900628+00	f	\N	2003	f
+742	Gerzolth	group	103	российская музыкальная группа	\N	\N	0	published	Q140000012	2026-12-14 16:58:53.900628+00	f	\N	2021	f
+738	Grima	group	43	российская атмосферик-блэк-метал-группа из Красноярска	https://commons.wikimedia.org/wiki/Special:FilePath/Grima%20Dark%20Troll%202025%2001.jpg?width=300	\N	4	published	Q140422316	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+750	GroTTesque	group	4	российская музыкальная группа	\N	\N	0	published	Q138840389	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+722	МУТЬ	group	2	российская альтернативная рок-группа	\N	\N	0	published	Q142133128	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+730	Moratory	group	3	Russian musical group	\N	\N	0	published	Q142211580	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+731	Trna	group	3	Russian musical group	\N	\N	0	published	Q142248895	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+754	Is	group	24	российская музыкальная группа из одного человека	\N	\N	0	published	Q138848581	2026-12-14 16:58:53.900628+00	f	\N	2014	f
+756	Gilead	group	34	российская музыкальная группа	\N	\N	0	published	Q142189699	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+718	Ethir Anduin	group	98	российская музыкальная группа	\N	\N	0	published	Q140129937	2026-12-14 16:58:53.900628+00	f	\N	2006	f
+757	Автоспорт	group	2	российская музыкальная группа из Москвы	\N	\N	1	published	Q142394299	2026-12-14 16:58:53.900628+00	f	\N	2017	f
+758	Кузнецкий сквад	group	2	московский молодёжный хип-хоп-коллектив	\N	\N	1	published	Q142394335	2026-12-14 16:58:53.900628+00	f	\N	2016	f
+719	7 H.Target	group	9	российская музыкальная группа	\N	\N	0	published	Q140129936	2026-12-14 16:58:53.900628+00	f	\N	2005	f
+720	Strontium	group	3	российская музыкальная группа	\N	\N	0	published	Q140129939	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+759	Хор Русской Армии	group	3	вокальный коллектив из Санкт-Петербурга, основан в 2013 году	\N	\N	0	published	Q142341783	2026-12-14 16:58:53.900628+00	f	\N	2013	f
+766	Jagga Ngulu	group	33	российская музыкальная группа из Архангельска	\N	\N	0	published	Q142263120	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+767	Эстремадура	group	33	российская рок-группа из Архангельска	\N	\N	0	published	Q142263257	2026-12-14 16:58:53.900628+00	f	\N	1995	f
+768	Аутодафе	group	33	архангельская рок-группа (хард-н-хэви), основана в 1983 году	\N	\N	0	published	Q142263357	2026-12-14 16:58:53.900628+00	f	\N	1983	f
+769	Святая Луиза	group	33	архангельская хард-рок-группа 1980-х	\N	\N	0	published	Q142263630	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+770	Сцена	group	33	архангельская рок-группа 1980-х (альбом «Сезон дождей»)	\N	\N	0	published	Q142263631	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+771	Блюз-инспектор	group	33	архангельская джаз-рок-группа 1980-х	\N	\N	0	published	Q142263634	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+772	Нокаут	group	33	архангельская хард-рок-группа 1980-х	\N	\N	0	published	Q142263632	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+773	Равелин	group	33	архангельская рок-группа конца 1980-х, возникла из распада «Нокаута»	\N	\N	0	published	Q142263633	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+774	Запасной выход	group	33	архангельская рок-группа 1980-х	\N	\N	0	published	Q142263638	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+775	Лаборатория	group	33	архангельская рок-группа 1980-х	\N	\N	0	published	Q142263636	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+776	Время Х	group	33	архангельская рок-группа конца 1980-х	\N	\N	0	published	Q142263637	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+777	Менестрели	group	106	северодвинская нововолновая группа 1980-х	\N	\N	0	published	Q142263639	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+721	Sula Fray	group	99	российская музыкальная группа	\N	\N	0	published	Q138745056	2026-12-14 16:58:53.900628+00	f	\N	2018	f
+723	Into the Fray	group	2	российская музыкальная группа	\N	\N	0	published	Q138745505	2026-12-14 16:58:53.900628+00	f	\N	2020	f
+724	Saphath	group	100	российская музыкальная группа	\N	\N	0	published	Q138634446	2026-12-14 16:58:53.900628+00	f	\N	2019	f
+688	PALC	group	2	Российская мультижанровая группа	\N	\N	1	published	Q134776185	2026-12-14 16:58:53.900628+00	f	\N	\N	f
+747	Reka	group	2	российская метал-группа	\N	\N	0	published	Q139915018	2026-12-14 16:58:53.900628+00	f	\N	2007	f
+725	Владимир	group	71	российская музыкальная группа	\N	\N	0	published	Q138637294	2026-12-14 16:58:53.900628+00	f	\N	2012	f
+748	Волшебная Гора	group	65	«Волше́бная Гора́» — российская панк-рок-группа из Брянска, существовавшая с 1997 по 2000 год.	https://commons.wikimedia.org/wiki/Special:FilePath/Volshebnaya%20Gora%20rock%20band%20in%201998.jpg?width=300	\N	1	published	Q139935677	2026-12-14 16:58:53.900628+00	f	\N	1997	f
+810	Тимати	person	2	российский рэп-исполнитель и предприниматель	https://commons.wikimedia.org/wiki/Special:FilePath/Concert%20%C2%ABCrimean%20spring.%20Five%20years%20in%20his%20native%20Harbor%C2%BB%2048%20%28cropped%29.jpg?width=300	\N	32	published	Q176846	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+811	Николай Басков	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%91%D0%B0%D1%81%D0%BA%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9%20%D0%9B%D0%B5%D0%BF%D1%81%20%D1%81%D0%BE%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%29%20%28cropped%29.jpg?width=300	\N	36	published	Q194917	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+824	Михаил Константинович Щербаков	person	1	русский поэт, автор и исполнитель песен	https://commons.wikimedia.org/wiki/Special:FilePath/MikhailScherbakov.jpg?width=300	\N	8	published	Q179540	2026-12-14 16:58:55.79084+00	f	\N	1978	f
+813	Пётр Андреевич Налич	person	2	российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%91%D1%82%D1%80%20%D0%9D%D0%B0%D0%BB%D0%B8%D1%87%209.jpg?width=300	\N	38	published	Q313217	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+789	Ева Ривас	person	12	российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/Eva%20Rivas%20ESC%202010%20conference.jpg?width=300	\N	41	published	Q235880	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+807	Анна Семенович	person	6	российская фигуристка, актриса, телеведущая и эстрадная певица; бывшая солистка группы «Блестящие»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BD%D0%B0%20%D0%A1%D0%B5%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202023%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	25	published	Q274362	2026-12-14 16:58:55.79084+00	f	\N	1995	f
+812	Кристина Орбакайте	person	2	советская и российская певица, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Kristina%20Orbakaite.jpg?width=300	\N	28	published	Q285330	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+800	Андрей Косинский	person	3	советский и российский музыкант, композитор, певец	https://commons.wikimedia.org/wiki/Special:FilePath/Kosinskijj-afisha.jpg?width=300	\N	2	published	Q502155	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+814	Леонид Агутин	person	2	советский и российский певец, поэт-песенник, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Putin%20at%20award%20ceremonies%20%282018-11-27%29%2046%20%28cropped%29.jpg?width=300	\N	19	published	Q337404	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+794	Валерий Миладович Сюткин	person	2	советский и российский певец и музыкант, композитор. Заслуженный артист России	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D0%B9%20%D0%A1%D1%8E%D1%82%D0%BA%D0%B8%D0%BD.%20%C2%AB%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C%20%D0%94%D0%B6%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%81%D0%B5%D0%B7%D0%BE%D0%BD%D1%8B%C2%BB.%2007.07.2019%20%28cropped%29.jpg?width=300	\N	10	published	Q504515	2026-12-14 16:58:55.79084+00	f	\N	1982	f
+795	Слава	person	2	российская певица, актриса и модель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BB%D0%B0%D0%B2%D0%B0%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202023%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	16	published	Q512027	2026-12-14 16:58:55.79084+00	f	\N	2001	f
+796	Елена Кипер	person	2	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/Lena%20Kiper.jpg?width=300	\N	5	published	Q512046	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+797	Инна Желанная	person	2	российская фолк-рок певица	https://commons.wikimedia.org/wiki/Special:FilePath/Inna%20Zhelannaya%20at%20Bod%C3%B8%20Jazz%20Open%202014.jpg?width=300	\N	8	published	Q516306	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+819	Алексей Воробьёв	person	67	российский музыкант, актёр, режиссёр	https://commons.wikimedia.org/wiki/Special:FilePath/Alex%20Sparrow%2004-11%20RN%20MOW.jpg?width=300	\N	39	published	Q315181	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+821	Ирина Аллегрова	person	12	советская и российская эстрадная певица, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Allegrova.jpeg?width=300	\N	25	published	Q467737	2026-12-14 16:58:55.79084+00	f	\N	1970	f
+825	Анастасия Сергеевна Задорожная	person	125	российская актриса и певица	https://commons.wikimedia.org/wiki/Special:FilePath/Nastya%20Zadorozhnaya.jpg?width=300	\N	18	published	Q487157	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+805	Макка Умаровна Сагаипова	person	5	российская певица	\N	\N	18	published	Q467048	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+806	Митя Фомин	person	19	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%82%D1%8F%20%D0%A4%D0%BE%D0%BC%D0%B8%D0%BD%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%201%29%20%28cropped%29.jpg?width=300	\N	10	published	Q388292	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+808	Julia Neigel	person	60	German singer	https://commons.wikimedia.org/wiki/Special:FilePath/Julia%20Neigel%20Mannheim.JPG?width=300	\N	8	published	Q443384	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+815	Сергей Лазарев	person	2	российский певец, актёр и телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/ESC2016%20-%20Russia%20Meet%20%26%20Greet%2008%20%28crop%29.jpg?width=300	\N	51	published	Q381884	2026-12-14 16:58:55.79084+00	f	\N	2001	f
+816	Светлана Андреевна Светикова	person	2	российская актриса, артистка мюзиклов, певица	\N	\N	5	published	Q442792	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+817	Анита Сергеевна Цой	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B8%D1%82%D0%B0%20%D0%A6%D0%BE%D0%B9.jpg?width=300	\N	19	published	Q461151	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+818	Мария Кац	person	2	русская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%B8%D1%8F%20%D0%9B%D1%8C%D0%B2%D0%BE%D0%B2%D0%BD%D0%B0%20%D0%9A%D0%B0%D1%86.jpg?width=300	\N	26	published	Q464199	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+820	Юлия Савичева	person	36	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Yulia%20Savicheva%20%28Jul%202024%29.png?width=300	\N	39	published	Q466411	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+822	Иван Андреевич Ургант	person	3	российский актёр, теле- и радиоведущий, певец, музыкант, писатель, композитор, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%202019.%20%D0%92%D0%B5%D0%B4%D1%83%D1%89%D0%B8%D0%B5%20%D0%98%D0%B2%D0%B0%D0%BD%20%D0%A3%D1%80%D0%B3%D0%B0%D0%BD%D1%82%20%D0%B8%20%D0%94%D0%B0%D1%88%D0%B0%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B0%20%28cropped%29.jpg?width=300	\N	35	published	Q442830	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+823	Татьяна Буланова	person	3	советская и российская эстрадная певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Tatiana%20Bulanova%20in%202013.jpg?width=300	\N	17	published	Q467118	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+793	Юрий Лоза	person	6	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/LozaY.jpg?width=300	\N	8	published	Q656551	2026-12-14 16:58:55.79084+00	f	\N	1977	f
+893	Игорь Пресняков	person	2	советский и российский гитарист-виртуоз, аранжировщик	\N	\N	20	published	Q715626	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+894	Саша	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Sasha%20Gradiva.jpg?width=300	\N	7	published	Q746172	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+922	Ольга Орлова	person	2	российская эстрадная певица, актриса, автор песен, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Orlova%20Olga.jpg?width=300	\N	12	published	Q1048435	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+802	Игорь Вячеславович Растеряев	person	3	российский актёр театра и кино, автор и исполнитель песен	https://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Rasteryaev%202015.jpg?width=300	\N	5	published	Q658320	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+803	Александр Яковлевич Розенбаум	person	3	советский и российский автор-исполнитель и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Rosenbaum%20%282022-05-27%29%2001.jpg?width=300	\N	19	published	Q663116	2026-12-14 16:58:55.79084+00	f	\N	1968	f
+924	Сергей Владимирович Шнуров	person	3	российский рок-музыкант, киноактёр, телеведущий, художник и общественный деятель. Лидер групп «Ленинград» и «Рубль».	https://commons.wikimedia.org/wiki/Special:FilePath/Sergei%20Shnurov.jpg?width=300	\N	23	published	Q921496	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+925	Зара	person	3	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Zara%20face%20bw%202016.jpg?width=300	\N	28	published	Q946406	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+828	Нина Аркадьевна Шацкая	person	52	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Nina%20Shatskaya%20in%20concert%20%282008%29.jpg?width=300	\N	10	published	Q3742671	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+873	Ольга Серябкина	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Olga%20Seryabkina%2005.jpg?width=300	\N	21	published	Q3320764	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+874	Татьяна Борисовна Найник	person	3	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%9D%D0%B0%D0%B9%D0%BD%D0%B8%D0%BA.jpg?width=300	\N	10	published	Q3516051	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+841	Тимур Тахирович Батрутдинов	person	136	российский комедийный актёр и телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Batrutdinov%20Timur.jpg?width=300	\N	11	published	Q4079472	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+885	Анастасия Карпова	person	158	певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anastasia%20Karpova.jpg?width=300	\N	12	published	Q3399600	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+889	Александр Георгиевич Васильев	person	3	советский и российский музыкант, поэт, композитор, автор и исполнитель песен, лидер группы Сплин	https://commons.wikimedia.org/wiki/Special:FilePath/Aleksander%20Vasil%27ev%20KSK%20Express.jpg?width=300	\N	10	published	Q1958810	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+920	Екатерина Дмитриевна Рябова	person	173	певица, представительница России на «Детском конкурсе песни Евровидение в 2009» и «Детском конкурсе песни Евровидение в 2011»	https://commons.wikimedia.org/wiki/Special:FilePath/Katya%20Rybova%20at%20JESC%202011.jpg?width=300	\N	21	published	Q972840	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+798	Псой Короленко	person	2	автор и исполнитель песен, перформансист, филолог (кандидат филологических наук), журналист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%81%D0%BE%D0%B9%20%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%BD%D0%BA%D0%BE.JPG?width=300	\N	11	published	Q540803	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+878	Варвара	person	156	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D1%80%D0%B2%D0%B0%D1%80%D0%B0%20WIKI.png?width=300	\N	10	published	Q1130763	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+892	Пелагея	person	19	российская певица, исполняющая русские и казачьи народные песни, романсы и авторские сочинения	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%9A%D1%80%D0%BE%D0%BA%D1%83%D1%81%20%D1%81%D0%B8%D1%82%D0%B8%20P0716v.jpg?width=300	\N	25	published	Q1593089	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+895	Елена Владимировна Ваенга	person	102	российская эстрадная певица, автор и композитор песен, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Elena%20Vaenga%20at%20Laima%20Rendez%20Vous%20Jurmala%202017%20%28cropped%29.jpg?width=300	\N	24	published	Q1626575	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+923	Елена Темникова	person	36	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Elena%20Temnikova%20%28cropped%29.jpg?width=300	\N	23	published	Q973066	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+791	Илья Игоревич Лагутенко	person	2	российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Ilya%20Lagutenko%20%40%20Park%20Live%20%28cropped%29.JPG?width=300	\N	13	published	Q1658597	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+896	Вячеслав Геннадьевич Бутусов	person	43	советский и российский рок-музыкант, певец, актёр, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Viacheslav%20Butusov%20Nautilius%20Pompilius%20butusov-15-50%20by%20Alexey%20Nikishin.jpg?width=300	\N	17	published	Q1862092	2026-12-14 16:58:55.79084+00	f	\N	1978	f
+897	Константин Евгеньевич Кинчев	person	2	советский и российский поэт, композитор, музыкант, лидер российской рок-группы группы «Алиса»	https://commons.wikimedia.org/wiki/Special:FilePath/Alisa%20autographs3%20%282%29.jpg?width=300	\N	12	published	Q1958166	2026-12-14 16:58:55.79084+00	f	\N	1974	f
+804	Стас Пьеха	person	3	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%82%D0%B0%D1%81%20%D0%9F%D1%8C%D0%B5%D1%85%D0%B0.jpg?width=300	\N	16	published	Q1340169	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+870	Максим Фадеев	person	36	российский музыкальный продюсер, композитор, режиссёр, автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%20%D0%A4%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2%20%28cropped%29.jpg?width=300	\N	22	published	Q2393147	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+871	Татьяна Котова	person	12	российская певица, актриса, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%9A%D0%BE%D1%82%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	27	published	Q2395728	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+877	Натали	person	155	советская и российская певица, композитор, автор песен, актриса и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B8%D1%86%D0%B0%20%D0%9D%D0%B0%D1%82%D0%B0%D0%BB%D0%B8%20%28%D0%9D%D0%B0%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%20%D0%A0%D1%83%D0%B4%D0%B8%D0%BD%D0%B0%29.png?width=300	\N	16	published	Q2392017	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+887	Владимир Кузьмин	person	2	советский и российский поп-рок-музыкант, народный артист Российской Федерации	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%83%D0%B7%D1%8C%D0%BC%D0%B8%D0%BD-%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%2021-10-12%20cr.jpg?width=300	\N	14	published	Q2380843	2026-12-14 16:58:55.79084+00	f	\N	1977	f
+926	Армен Григорян	person	2	советский и российский рок-музыкант, гитарист, автор песен, лидер рок-группы «Крематорий»	https://commons.wikimedia.org/wiki/Special:FilePath/Armen%20Grigoryan%20Krematoriy%20armen%203-2%21%20by%20Alexey%20Nikishin.jpg?width=300	\N	13	published	Q2472160	2026-12-14 16:58:55.79084+00	f	\N	1974	f
+927	Валерия Козлова	person	2	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Valeria%20Kozlova.jpg?width=300	\N	9	published	Q2502323	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+890	Светлана Яковлевна Сурганова	person	3	российский музыкант, поэт и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Swetlana%20Surganowa.jpg?width=300	\N	11	published	Q1967070	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+891	Николай Иванович Носков	person	159	советский и российский музыкант, певец, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%9D%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%20%D0%B2%202009%20%284%29.jpg?width=300	\N	78	published	Q1978163	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+792	Ирина Салтыкова	person	114	советская и российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B0%D0%BB%D1%82%D1%8B%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%98%D1%80%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	9	published	Q1527800	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+919	Альберт Кувезин	person	91	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Albert%20Kuvezin%2001.jpg?width=300	\N	11	published	Q2343970	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+853	Катя Лель	person	142	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Katya%20Lel%20%28Sep%202024%29.png?width=300	\N	17	published	Q2028602	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+860	Юлия Дмитриевна Чичерина	person	6	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/2015-04-24.%20%D0%94%D0%B5%D0%BD%D1%8C%20%D1%81%D0%BE%D0%BB%D0%B8%D0%B4%D0%B0%D1%80%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BC%D0%BE%D0%BB%D0%BE%D0%B4%D1%91%D0%B6%D0%B8%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%20406%20.jpg?width=300	\N	14	published	Q2024466	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+898	Ирина Богушевская	person	2	российская певица, поэтесса, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D1%80%D0%B8%D0%BD%D0%B0%20%D0%91%D0%BE%D0%B3%D1%83%D1%88%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F.JPG?width=300	\N	6	published	Q1973856	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+842	Марина Владимировна Девятова	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Marina%20Devyatova%20in%20Vitebsk.jpg?width=300	\N	15	published	Q2047105	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+899	Маша Распутина	person	162	российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/Rasputina.jpg?width=300	\N	19	published	Q1972287	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+827	Алевтина Геннадьевна Леонтьева	person	19	российская певица, диктор, психолог, филолог, актриса театра и кино	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%B2%D1%82%D0%B8%D0%BD%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D1%82%D1%8C%D0%B5%D0%B2%D0%B0.jpg?width=300	\N	5	published	Q4060768	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+900	Дина Фагимовна Гарипова	person	163	российская певица татарского происхождения, заслуженная артистка Татарстана, участница Евровидения 2013	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B8%D0%BD%D0%B0%20%D0%93%D0%B0%D1%80%D0%B8%D0%BF%D0%BE%D0%B2%D0%B0%20%D0%BD%D0%B0%20%D0%94%D0%B5%D0%B2%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%20Teens%202017.jpg?width=300	\N	47	published	Q2112976	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+886	Наталья «Хелависа» О’Шей	person	2	автор песен, музыкант, вокалистка и лидер музыкальных групп «Мельница», «Clann Lir», «Romanesque»	https://commons.wikimedia.org/wiki/Special:FilePath/Helavisa5.jpg?width=300	\N	10	published	Q2378234	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+901	Игорь Николаев	person	164	советский и российский музыкант и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Nikolaev%20.jpg?width=300	\N	17	published	Q1974797	2026-12-14 16:58:55.79084+00	f	\N	1980	f
+867	Луара Айрапетян	person	76	Молодой талант	https://commons.wikimedia.org/wiki/Special:FilePath/RIAN%20archive%20323354%20Russia%27s%20Lara%2C%2010%2C%20won%20the%20Grand%20Prix%20and%20the%20Lira%20special%20prize%20during%20the%20Sixth%20Children%27s%20International%20Music%20Contest%20Vitebsk-2008%2C%20part%20of%20the%20Slavyansky%20Bazar%20Music%20festival%20in%20Vitebsk.jpg?width=300	\N	14	published	Q2200262	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+845	Павел Алексеевич Воля	person	44	российский эстрадный артист разговорного жанра, телеведущий, киноактёр, резидент Comedy Club, поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Pavel%20Volya.jpg?width=300	\N	21	published	Q2064926	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+930	Елизавета Дрозд	person	43	российская певица	\N	\N	5	published	Q3041373	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+933	Олег Михайлович Газманов	person	175	советский и российский эстрадный певец, композитор и поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Urban%20Morphogenesis%202019%20Fest%2009%20%28cropped%29.jpg?width=300	\N	28	published	Q2994183	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+917	Оксана Александровна Почепа	person	12	российская певица, актриса, радиоведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Oxana%20Pochepa.jpg?width=300	\N	15	published	Q2595507	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+875	Гузель Уразова	person	153	Russian singer and musician	\N	\N	5	published	Q1990458	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+940	Михаэль Драу	person	26	российский вокалист, автор песен и писатель	https://commons.wikimedia.org/wiki/Special:FilePath/Michael%20Drau.jpg?width=300	\N	3	published	Q3000313	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+879	Меседа Абдулларисовна Багаудинова	person	5	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B5%D1%81%D0%B5%D0%B4%D0%B0%20%D0%91%D0%B0%D0%B3%D0%B0%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	12	published	Q2011324	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+880	Алексей Гоман	person	90	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BE%D0%BC%D0%B0%D0%BD%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9.jpg?width=300	\N	11	published	Q1987176	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+799	Сергей Николаевич Старостин	person	116	советский и российский этнограф, певец, автор песен, музыкальный продюсер и телеведущий; собиратель и исполнитель русского фольклора	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Starostin%2001.jpg?width=300	\N	6	published	Q1451229	2026-12-14 16:58:55.79084+00	f	\N	1977	f
+881	Альбина Борисовна Джанабаева	person	16	российская певица, актриса и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D1%8C%D0%B1%D0%B8%D0%BD%D0%B0%20%D0%94%D0%B6%D0%B0%D0%BD%D0%B0%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0.jpg?width=300	\N	14	published	Q1980070	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+883	Гарик Сукачёв	person	2	советский и российский рок-музыкант, поэт, композитор и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%B0%D1%80%D0%B8%D0%BA%20%D0%A1%D1%83%D0%BA%D0%B0%D1%87%D1%91%D0%B2%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%206%20%D0%B8%D1%8E%D0%BD%D1%8F%202010%20%D0%B3%D0%BE%D0%B4%D0%B0%20009.JPG?width=300	\N	16	published	Q1981460	2026-12-14 16:58:55.79084+00	f	\N	1977	f
+884	Дмитрий Юрьевич Маликов	person	2	советский и российский композитор, пианист, певец, актёр, продюсер и телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitriy%20Malikov%20at%20Slavianski%20Bazaar%202015%20%28cropped%29.jpg?width=300	\N	18	published	Q1989101	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+864	Ольга Арефьева	person	149	российская певица, музыкант, поэтесса, создательница и лидер группы «Ковчег»	https://commons.wikimedia.org/wiki/Special:FilePath/Olga%20Arefieva%202007.jpg?width=300	\N	8	published	Q2756671	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+928	Валерий Александрович Кипелов	person	2	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D0%B9%20%D0%9A%D0%B8%D0%BF%D0%B5%D0%BB%D0%BE%D0%B2%20%D0%B2%20%D0%A1%D0%B8%D0%BC%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D0%B5%2C%202018%20%28cropped%29.jpg?width=300	\N	15	published	Q2620486	2026-12-14 16:58:55.79084+00	f	\N	1979	f
+888	Марина Лизоркина	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%B8%D0%BD%D0%B0%20%D0%9B%D0%B8%D0%B7%D0%BE%D1%80%D0%BA%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	16	published	Q2660446	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+931	Александр Пушной	person	19	российский музыкант, телеведущий, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9F%D1%83%D1%88%D0%BD%D0%BE%D0%B9%20%26%20the%20band%2002.jpg?width=300	\N	7	published	Q3920968	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+847	Вадим Байков	person	16	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%B4%D0%B8%D0%BC%20%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D0%B4%D0%B8%D0%B5%D0%B2%D0%B8%D1%87%20%D0%91%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%20%28Vadim%20Gennadiyevich%20Baykov%29.jpg?width=300	\N	5	published	Q4075577	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+848	Надежда Бабкина	person	141	советская и российская народная и эстрадная певица	https://commons.wikimedia.org/wiki/Special:FilePath/BabkinaNG2012.jpg?width=300	\N	16	published	Q4074462	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+849	Mujuice	person	2	российский электронный музыкант, диджей, продюсер и исполнитель	\N	\N	4	published	Q4044629	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+850	ST	person	2	Российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/ST%20%28%D1%80%D1%8D%D0%BF%D0%B5%D1%80%29%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	7	published	Q4048911	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+851	Senmuth	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Senmuth-av.jpg?width=300	\N	2	published	Q4049289	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+832	Юлия Беретта	person	2	российская певица и актриса, автор песен, бывшая участница группы «Стрелки»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B5%D1%80%D0%B5%D1%82%D1%82%D0%B0%20%D0%AE%D0%BB%D0%B8%D1%8F.jpg?width=300	\N	5	published	Q4084840	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+964	Владимир Воленко	person	2	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%92%D0%BE%D0%BB%D0%B5%D0%BD%D0%BA%20%D0%95%D1%81%D1%82%D1%8C%20%D0%BE%20%D1%87%D1%91%D0%BC%20%D0%BF%D0%BE%D0%B4%D1%83%D0%BC%D0%B0%D1%82%D1%8C%202000.jpg?width=300	\N	2	published	Q4123081	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+833	Владимир Асимов	person	129	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%90%D1%81%D0%B8%D0%BC%D0%BE%D0%B2%20%D0%9D%D0%B0%D0%9D%D0%B0.jpg?width=300	\N	2	published	Q4071242	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+834	Григорий Безуглый	person	130	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B5%D0%B7%D1%83%D0%B3%D0%BB%D1%8B%D0%B9%20%D0%B8%20%D0%9C%D0%BE%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	2	published	Q4081045	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+855	Баста	person	12	российский музыкант, телерадиоведущий, актёр, сценарист, режиссёр и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B0%D1%81%D1%82%D0%B0%20%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%28cropped%29.jpg?width=300	\N	22	published	Q3986754	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+970	Сергей Иванович Войтенко	person	184	российский музыкант, основатель дуэта «Баян Микс»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%20%D0%92%D0%BE%D0%B9%D1%82%D0%B5%D0%BD%D0%BA%D0%BE%20%28cropped%29.jpg?width=300	\N	2	published	Q4122752	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+836	Александра Алмазова	person	3	Russian singer	\N	\N	3	published	Q4062731	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+974	Алексей Фёдорович Вишня	person	3	советский и российский рок-музыкант, поэт и звукорежиссёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%92%D0%B8%D1%88%D0%BD%D1%8F.jpg?width=300	\N	6	published	Q4112770	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+976	Светлана Владимирская	person	15	российская певица	\N	\N	2	published	Q4113241	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+978	Волкова Екатерина Юрьевна	person	70	российская актриса театра и кино, певица, автор песен, модель	https://commons.wikimedia.org/wiki/Special:FilePath/Ekaterina%20Yurievna%20Volkova%20Odessa%202013.jpg?width=300	\N	8	published	Q4123371	2026-12-14 16:58:55.79084+00	f	\N	1992	f
+862	Александр Сергеевич Асташёнок	person	57	российский поп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Alexandr%20Astashonok.jpg?width=300	\N	4	published	Q4071632	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+839	Сергей Григорьевич Беликов	person	134	Russian musician, singer and composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%91%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2.JPG?width=300	\N	6	published	Q4081916	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+984	Наталья Шоколадкина	person	193	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B0%D1%82%D0%B0%D1%88%D0%B0%20%D0%A8%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8%D0%BD%D0%B0%20%D0%9B%D0%B8%D1%86%D0%BE%20%D0%BA%20%D0%BB%D0%B8%D1%86%D1%83%202000.tif?width=300	\N	1	published	Q4123078	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+869	Артур Ацаламов	person	5	Российский певец, рок-музыкант, автор песен.	https://commons.wikimedia.org/wiki/Special:FilePath/Artur%20Atsalamov.jpg?width=300	\N	2	published	Q4073281	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+961	Вис Виталис	person	182	российский музыкант, композитор, поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Vis%20Vitalis%2015.jpg?width=300	\N	4	published	Q4112138	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+904	Юлия Зиганшина	person	20	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/Yuliya%20Ziganshina%20%282023-09-07%29.JPG?width=300	\N	3	published	Q4191759	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+830	Имран Айвазов	person	2	Georgian political and journalist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%20%D1%84%D0%BE%D1%82%D0%BE.jpg?width=300	\N	2	published	Q4058730	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+962	Дмитрий Варшавский	person	2	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%9A%D0%BE%D1%84%D0%B5%202008.jpg?width=300	\N	4	published	Q4104086	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+963	Наталья Ветлицкая	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/VetlitskayiaN.jpg?width=300	\N	5	published	Q4110001	2026-12-14 16:58:55.79084+00	f	\N	1984	f
+908	Алексей Сергеевич Глызин	person	129	советский и российский эстрадный певец и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Channel%20One%20Russia%20in%20Tula%20Kremlin%20%282016-09-15%29%2006.jpg?width=300	\N	7	published	Q4140477	2026-12-14 16:58:55.79084+00	f	\N	1977	f
+909	Антон Владимирович Зацепин	person	167	российский певец, танцор, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Anton%20Zatsepin%202020%20%28cropped%29.jpg?width=300	\N	5	published	Q4188970	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+835	Агния	person	131	Russian singer	\N	\N	1	published	Q4056994	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+969	В. П. Р.	person	183	Russian guitarist and poet	https://commons.wikimedia.org/wiki/Special:FilePath/VPR%20musician.jpg?width=300	\N	2	published	Q4101635	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+973	Василий Владимирович Васин	person	3	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Kirpichi%20group.jpg?width=300	\N	2	published	Q4105016	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+912	Лера Гехнер	person	3	российская джаз-исполнительца	https://commons.wikimedia.org/wiki/Special:FilePath/Lera%20Gehner%2001%20%28cropped%29.jpg?width=300	\N	2	published	Q4137818	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+913	Андрей Заблудовский	person	3	советский и российский рок-музыкант, участник бит-квартета «Секрет»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%97%D0%B0%D0%B1%D0%BB%D1%83%D0%B4%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.JPG?width=300	\N	2	published	Q4182487	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+977	Татьяна Сергеевна Зыкина	person	54	российская певица, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/01%20Tatiana%20Zykina.jpg?width=300	\N	2	published	Q4194823	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+837	Олег Борисович Аккуратов	person	132	российский пианист, джазовый импровизатор и певец, слепой с рождения	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Akkuratov.jpg?width=300	\N	4	published	Q4059652	2026-12-14 16:58:55.79084+00	f	\N	1995	f
+915	Марина Журавлёва	person	26	American singer	\N	\N	2	published	Q4181794	2026-12-14 16:58:55.79084+00	f	\N	1978	f
+840	Игорь Азаров	person	135	советский и российский композитор и певец, автор многих популярных песен конца 80-х — начала 90-х.	\N	\N	1	published	Q4058146	2026-12-14 16:58:55.79084+00	f	\N	1982	f
+982	Варя Демидова	person	42	композитор, пианистка, автор и исполнительница собственных песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D1%80%D1%8F%20%D0%94%D0%B5%D0%BC%D0%B8%D0%B4%D0%BE%D0%B2%D0%B0%20-%20%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B0%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC%D0%B0%20%D0%9A%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D0%BE.jpg?width=300	\N	2	published	Q4104139	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+844	Жанна Агузарова	person	138	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%96%D0%B0%D0%BD%D0%BD%D0%B0%20%D0%90%D0%B3%D1%83%D0%B7%D0%B0%D1%80%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	8	published	Q4057166	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+948	Елена Кукарская	person	34	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%9A%D1%83%D0%BA%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F.jpg?width=300	\N	1	published	Q4245709	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+991	Теона Дольникова	person	2	российская актриса и певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B5%D0%BE%D0%BD%D0%B0%20%D0%94%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0.JPG?width=300	\N	5	published	Q4165136	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+993	Александр Иванов	person	2	советский и российский рок-певец, автор песен, лидер группы «Рондо»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B9%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B2%D0%BE%D0%BB%D0%BD%D0%B5%202015.jpg?width=300	\N	4	published	Q4195941	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+994	Игорь Иванов	person	2	советский и российский эстрадный певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B5%D1%86%20%D0%B8%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2.jpeg?width=300	\N	4	published	Q4196160	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1008	Алексей Кортнев	person	2	советский и российский музыкант, актёр театра и кино, автор-исполнитель, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9A%D0%BE%D1%80%D1%82%D0%BD%D0%B5%D0%B2%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%206%20%D0%B8%D1%8E%D0%BD%D1%8F%202010%20%D0%B3%D0%BE%D0%B4%D0%B0%20004.JPG?width=300	\N	8	published	Q4234388	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1020	Мария Кравченко	person	82	российская актриса театра и кино, участница проекта «Comedy Woman» (2008-2019), бывшая участница команд КВН «Сборная МИСиС», «Сборная малых народов» и «Свои секреты»	\N	\N	2	published	Q4237365	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1022	Сергей Евгеньевич Кристовский	person	9	российский рок-музыкант, бас-гитарист группы Uma2rmaH	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg?width=300	\N	3	published	Q4241300	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1023	Владимир Евгеньевич Кристовский	person	9	российский музыкант, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D1%8C%D0%B5%D0%B2%D0%B8%D1%87.webp?width=300	\N	5	published	Q4241301	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+998	Илья Чёрт	person	3	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B8%D0%BB%D0%BE%D1%82%20%D0%BD%D0%B0%20%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%82%202010.jpg?width=300	\N	2	published	Q4200017	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1002	Роберт Кур	person	3	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Robert%20Kur%202009.jpg?width=300	\N	1	published	Q4247676	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+985	Михаил Гребенщиков	person	4	российский певец и актёр, теле- и радиоведущий	\N	\N	2	published	Q4148277	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+980	Анатолий Киреев	person	39	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Anatoly%20Nikolaevich%20Kireev%20at%20festival%20Platforma%202012.jpg?width=300	\N	2	published	Q4221208	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+929	Найк Борзов	person	95	российский музыкант и певец	https://commons.wikimedia.org/wiki/Special:FilePath/IGP4830%20%D0%BD%D0%B0%D0%B9%D0%BA%20%D0%B1%D0%BE%D1%80%D0%B7%D0%BE%D0%B2%20%2814485245615%29.jpg?width=300	\N	7	published	Q4093664	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+902	Владимир Григорьевич Дяденистов	person	165	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%94%D1%8F%D0%B4%D0%B5%D0%BD%D0%B8%D1%81%D1%82%D0%BE%D0%B2%20%28%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%20%D0%9C%D0%B0%D0%BD%D0%B4%D0%B5%D0%BB%D1%8C%D1%88%D1%82%D0%B0%D0%BC.%20%D0%92%D0%B5%D0%BA%20%D0%BC%D0%BE%D0%B9%2C%20%D0%B7%D0%B2%D0%B5%D1%80%D1%8C%20%D0%BC%D0%BE%D0%B9%2C%202019.10.26%29%20%282%29.jpg?width=300	\N	3	published	Q4172420	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+932	Михаил Владимирович Борзыкин	person	152	российский певец и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail%20Borzykin.jpg?width=300	\N	5	published	Q4093677	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+903	Павел Есенин	person	19	российский композитор аранжировщик и певец.	\N	\N	4	published	Q4177074	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+905	Жасмин	person	166	российская поп-певица, актриса, телеведущая, модель и дизайнер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A6%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D0%B8%D1%8F%20%D0%B2%D1%80%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D1%85%20%D0%BD%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%20%D0%A0%D0%A4%2021%20May%202015%204%20%28cropped%29.jpg?width=300	\N	18	published	Q4178347	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+934	Екатерина Болдышева	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D0%BB%D0%B4%D1%8B%D1%88%D0%B5%D0%B2%D0%B0%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	4	published	Q4090761	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+935	Евгения Борзых	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%91%D0%BE%D1%80%D0%B7%D1%8B%D1%85%202020.jpg?width=300	\N	2	published	Q4093680	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+936	Пётр Борисенко	person	2	российский актёр оперетты и певец	https://commons.wikimedia.org/wiki/Special:FilePath/UE3A5066-1.jpg?width=300	\N	1	published	Q4093775	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+937	Александр Николаевич Буйнов	person	2	российский певец, актёр, музыкант, композитор, шоумен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%91%D1%83%D0%B9%D0%BD%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9%20%D0%9B%D0%B5%D0%BF%D1%81%20%D1%81%D0%BE%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%29.jpg?width=300	\N	9	published	Q4098481	2026-12-14 16:58:55.79084+00	f	\N	1966	f
+906	Умка	person	2	российская певица, рок-музыкант, поэт, литературовед, литературный переводчик	https://commons.wikimedia.org/wiki/Special:FilePath/Umka-B2-2006.jpg?width=300	\N	7	published	Q4136048	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1110	Сергей Калугин	person	2	российский поэт, музыкант, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Kalugin.jpg?width=300	\N	7	published	Q4210394	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+955	Сергей Крылов	person	67	российский певец, шоумен и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Lvovich%20Krylov%201.jpg?width=300	\N	6	published	Q4242794	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+942	Ольга Бузова	person	3	российская теле- и радиоведущая, модель, певица и предпринимательница	https://commons.wikimedia.org/wiki/Special:FilePath/Olga%20Buzova%20%28Feb%202024%29.png?width=300	\N	27	published	Q4098374	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+911	Олег Алексеевич Гаркуша	person	3	музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D0%B5%D0%B3%20%D0%93%D0%B0%D1%80%D0%BA%D1%83%D1%88%D0%B0%20%D0%B2%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D0%B8%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D1%8F%20%D0%92%D0%B8%D1%88%D0%BD%D0%B8.jpg?width=300	\N	5	published	Q4133778	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1119	Марина Капуро	person	3	российская певица	\N	\N	4	published	Q4213260	2026-12-14 16:58:55.79084+00	f	\N	1969	f
+914	Лада Дэнс	person	46	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B0%D0%B4%D0%B0%20%D0%94%D1%8D%D0%BD%D1%81.png?width=300	\N	9	published	Q4172110	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+916	Евгений Головин	person	71	российский певец и актёр	\N	\N	1	published	Q4141813	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+944	Наташа Борзилова	person	1	Russian guitarist	\N	\N	0	published	Q4093649	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1029	Ирина Круг	person	39	российская эстрадная певица, исполнительница русского шансона	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Krug.png?width=300	\N	8	published	Q4241864	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+945	Рустем Баянович Булатов	person	10	российский певец, вокалист и автор песен рок-группы «Lumen»	https://commons.wikimedia.org/wiki/Special:FilePath/2013-12-13.%20Lumen%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%20134.jpg?width=300	\N	6	published	Q4098782	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+846	Роман Витальевич Билык	person	21	Российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D0%B2%D0%B5%D1%80%D0%B8%20%D0%BD%D0%B0%20VK%20Fest%202022.jpg?width=300	\N	9	published	Q4086751	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+826	Алёна Апина	person	50	советская и российская эстрадная певица	https://commons.wikimedia.org/wiki/Special:FilePath/Alyena%20Apina%2006%20%28cropped%29.jpg?width=300	\N	14	published	Q4067997	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+829	Ирина Апексимова	person	16	советская и российская актриса театра, кино и дубляжа, режиссёр театра и кино, сценаристка, театральный деятель, певица, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Apeximova%20Irina.jpg?width=300	\N	9	published	Q4067975	2026-12-14 16:58:55.79084+00	f	\N	1984	f
+831	Анастасия	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Anastasia.jpg?width=300	\N	5	published	Q4064909	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+852	Дмитрий Богданов	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitry%20Bogdanov%20%28cropped%29.jpg?width=300	\N	1	published	Q4089237	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+989	Сергей Высокосов	person	2	Soviet guitarist and composer	\N	\N	1	published	Q4129484	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+938	Полина Гагарина	person	2	российская эстрадная певица, композитор, актриса, модель	https://commons.wikimedia.org/wiki/Special:FilePath/20150517%20ESC%202015%20Polina%20Gagarina%201464%20%28cropped%29.jpg?width=300	\N	60	published	Q4131386	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+939	Сергей Юрьевич Галанин	person	2	советский и российский музыкант, поэт, композитор и певец	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Galanin-12-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	3	published	Q4132225	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+965	Наталия Гулькина	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%83%D0%BB%D1%8C%D0%BA%D0%B8%D0%BD%D0%B0%20%D0%9D.jpg?width=300	\N	7	published	Q4151894	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+966	Дельфин	person	2	российский поэт и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BB%D1%8C%D1%84%D0%B8%D0%BD%20Dolphin%20crop.jpg?width=300	\N	10	published	Q4157304	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+992	Алёна Высотская	person	195	российская певица	\N	\N	2	published	Q4129533	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+967	Ирина Грибулина	person	157	советский и российский композитор, певица и поэтесса	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Gribulina.jpeg?width=300	\N	9	published	Q4148958	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+968	Андрей Григорьев-Апполонов	person	157	российский певец, солист группы «Иванушки International»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2-%D0%90%D0%BF%D0%BE%D0%BB%D0%BB%D0%BE%D0%BD%D0%BE%D0%B22.jpg?width=300	\N	6	published	Q4149339	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+854	Блондинка КсЮ	person	9	российская рок-певица, имеющая 5 студийных альбомов	https://commons.wikimedia.org/wiki/Special:FilePath/Y%2041ebfdf0.jpg?width=300	\N	6	published	Q4088309	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+856	Галина Боб	person	44	российская актриса театра и кино, певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%B0%D0%BB%D0%B8%D0%BD%D0%B0%20%D0%91%D0%BE%D0%B1%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202016%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5%20%282%29.jpg?width=300	\N	8	published	Q4088515	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+971	Евгений Григорьев	person	36	российский музыкант-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%96%D0%B5%D0%BA%D0%B0.jpg?width=300	\N	2	published	Q4149286	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+972	Оксана Григорьева	person	185	Russian pianist and singer-songwriter	\N	\N	11	published	Q4149360	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+941	Лариса Гаджиева	person	176	российская певица	\N	\N	1	published	Q4131532	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+857	Боб Джек	person	3	Российский порнорежиссёр	https://commons.wikimedia.org/wiki/Special:FilePath/AdultDirector%20BobJack.jpg?width=300	\N	3	published	Q4088518	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+975	Николай Евгениевич Гусев	person	3	российский и советский рок-музыкант, композитор, аранжировщик и журналист	\N	\N	1	published	Q4152698	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+943	Родион Олегович Газманов	person	46	советский и российский эстрадный певец, актёр, сын Олега Газманова.	https://commons.wikimedia.org/wiki/Special:FilePath/Rodion%20Gazmanov%207.jpg?width=300	\N	4	published	Q4131704	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+858	Эвелина Висвалдисовна Блёданс	person	144	российская актриса театра и кино, певица и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Evelina%20Visvaldovna%20Bledans.jpg?width=300	\N	8	published	Q4088503	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+859	Сергей Бобунец	person	145	советский и российский рок-музыкант, певец, гитарист, поэт, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D0%B1%D1%83%D0%BD%D0%B5%D1%86%20%D1%81%D0%BE%D0%BB%D0%BE%202.jpg?width=300	\N	3	published	Q4088895	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+838	Эдуард Анатольевич Изместьев	person	133	российский композитор, аранжировщик, звукорежиссёр, саунд-продюсер и исполнитель песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%91%D0%B0%D0%BD%D0%B4%D0%B5%D1%80%D0%B0.jpg?width=300	\N	2	published	Q4065813	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+861	Бледный	person	146	российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%2025.17.jpg?width=300	\N	4	published	Q4088059	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+979	Елена Гришина	person	39	российская певица	\N	\N	1	published	Q4149894	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+981	Александра Гуркова	person	41	российская поп-певица, актриса и фотомодель	\N	\N	1	published	Q4152422	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+843	Татьяна Анциферова	person	137	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%86%D0%B8%D1%84%D0%B5%D1%80%D0%BE%D0%B2%D0%B0%20%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%BD%D0%B0.png?width=300	\N	4	published	Q4067794	2026-12-14 16:58:55.79084+00	f	\N	1970	f
+1006	Елена Погребижская	person	198	российский журналист, режиссёр и сценарист документального кино	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D0%B3%D1%80%D0%B5%D0%B1%D0%B8%D0%B6%D1%81%D0%BA%D0%B0%D1%8F%20%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%BD%D0%B0%202014%20%28cropped%29.jpg?width=300	\N	8	published	Q4366865	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1059	Алексей Потехин	person	212	бывший участник группы "Руки Вверх"	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D1%82%D0%B5%D1%85%D0%B8%D0%BD%202%20.jpg?width=300	\N	5	published	Q4374819	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1061	Владимир Пресняков-младший	person	6	советский и российский эстрадный певец, музыкант-клавишник, композитор, аранжировщик, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%9F%D1%80%D0%B5%D1%81%D0%BD%D1%8F%D0%BA%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9%20%D0%9B%D0%B5%D0%BF%D1%81%20%D1%81%D0%BE%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%D0%B4%D1%80%D1%83%D0%B7%D0%B5%D0%B9%29.jpg?width=300	\N	7	published	Q4377453	2026-12-14 16:58:55.79084+00	f	\N	1982	f
+1016	Анна Юрьевна Плетнёва	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anna%20Pletneva.jpg?width=300	\N	12	published	Q4364916	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1027	Ирина Понаровская	person	3	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Ponarovskaya.jpg?width=300	\N	9	published	Q4371812	2026-12-14 16:58:55.79084+00	f	\N	1971	f
+1078	Олег Протасов	person	215	Российский актёр, поэт и исполнитель русского шансона. Заслуженный артист России.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D0%B5%D0%B3%20%D0%9F%D1%80%D0%BE%D1%82%D0%B0%D1%81%D0%BE%D0%B2.jpg?width=300	\N	0	published	Q4381656	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+986	Анна Дубовицкая	person	50	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D1%83%D0%B1%D0%BE%D0%B2%D0%B8%D1%86%D0%BA%D0%B0%D1%8F300.jpg?width=300	\N	3	published	Q4169408	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+988	Ирина Викторовна Дубцова	person	16	российская певица, поэт и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D1%80%D0%B8%D0%BD%D0%B0%20%D0%94%D1%83%D0%B1%D1%86%D0%BE%D0%B2%D0%B0%20%D0%B2%20%D0%B6%D1%8E%D1%80%D0%B8%20%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B9%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B2%D0%BE%D0%BB%D0%BD%D1%8B%202016%20%28cropped%29.jpg?width=300	\N	12	published	Q4169909	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+907	Евгений Егоров	person	2	российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Epidemia-Israel2015-8.JPG?width=300	\N	2	published	Q4173749	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+995	Андрей Ковалёв	person	2	российский предприниматель, государственный деятель, музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Kovalev.jpg?width=300	\N	3	published	Q4225570	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+950	Александр Викторович Кутиков	person	2	певец, гитарист, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9A%D1%83%D1%82%D0%B8%D0%BA%D0%BE%D0%B2.jpg?width=300	\N	7	published	Q4249513	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+951	Александр Лаэртский	person	2	советский и российский музыкант, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Alaertskiy.jpg?width=300	\N	3	published	Q4255526	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1062	Сергей Михайлович Лемох	person	2	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Car-Man%202010.jpg?width=300	\N	5	published	Q4257946	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1063	Лигалайз	person	2	российский рэпер, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Berlin%20Noon%20Against%20Putin%20asv2024-03-17%20img32%20%28cropped%29.jpg?width=300	\N	7	published	Q4261158	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1015	Ираклий Пирцхалава	person	2	российский певец и радиоведущий грузинского происхождения	https://commons.wikimedia.org/wiki/Special:FilePath/IraklyP.JPG?width=300	\N	10	published	Q4363501	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+997	Елена Валентиновна Дриацкая	person	3	советская и российская певица, актриса театра и кино	\N	\N	1	published	Q4168166	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1000	Андрей Сергеевич Князев	person	3	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%9A%D0%BD%D1%8F%D0%B7%D0%B5%D0%B2%20%282%29%20%D0%BD%D0%B0%20BUBBLE%20Comics%20Con%202023.jpg?width=300	\N	8	published	Q4224933	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1001	Юлия Коган	person	3	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Yulia%20Kogan%20%28cropped%29.jpg?width=300	\N	3	published	Q4226013	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+956	Алексей Игоревич Лебединский	person	3	российский певец, композитор, фотохудожник, артист, рекламный деятель	\N	\N	2	published	Q4255931	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+957	Александр Леонидович Левшин	person	3	советский и российский режиссёр, певец, музыкант, композитор, радиоведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%B8%D0%B4%D0%BE%D0%B2%D0%B8%D1%87%20%D0%9B%D0%B5%D0%B2%D1%88%D0%B8%D0%BD.jpg?width=300	\N	2	published	Q4256825	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1075	Максим Леонидов	person	3	российский музыкант, певец, актер и поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Maxim%20Leonidov%20-%2030.11.2014%20-%2001.jpg?width=300	\N	7	published	Q4258792	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1003	Лена Князева	person	54	российская певица, актриса, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/Lena%20Knyzeva%202.jpg?width=300	\N	2	published	Q4224947	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1004	Юлия Олеговна Ковальчук	person	196	российская певица, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%BB%D0%B8%D1%8F%20%D0%9A%D0%BE%D0%B2%D0%B0%D0%BB%D1%8C%D1%87%D1%83%D0%BA%20%28cropped%29.jpeg?width=300	\N	8	published	Q4225546	2026-12-14 16:58:55.79084+00	f	\N	2001	f
+959	Игорь Кущев	person	180	Soviet composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B3%D0%BE%D1%80%D1%8C%20%D0%9A%D1%83%D1%89%D0%B5%D0%B2.jpg?width=300	\N	2	published	Q4250332	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1005	Виталий Дубинин	person	197	советский и российский рок-музыкант, композитор, бас-гитарист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D1%82%D0%B0%D0%BB%D0%B8%D0%B9%20%D0%94%D1%83%D0%B1%D0%B8%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	6	published	Q4169151	2026-12-14 16:58:55.79084+00	f	\N	1976	f
+960	Светлана Лазарева	person	181	советская и российская эстрадная певица	https://commons.wikimedia.org/wiki/Special:FilePath/21-03-18%20%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D0%BD%D0%B0%20.jpg?width=300	\N	4	published	Q4252843	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+946	Денис Васильевич Майданов	person	158	российский певец, композитор, поэт, актёр и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Denis%20Maydanov%20crop.jpg?width=300	\N	9	published	Q4274754	2026-12-14 16:58:55.79084+00	f	\N	2001	f
+947	Александр Лукьянов	person	177	Soviet composer	\N	\N	1	published	Q4269189	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1032	Ольга Рождественская	person	50	советская и российская певица	\N	\N	3	published	Q4396168	2026-12-14 16:58:55.79084+00	f	\N	1977	f
+949	Сергей Петрович Любавин	person	19	российский поп-певец, автор-исполнитель русского любовно-романтического шансона	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87%20%D0%9B%D1%8E%D0%B1%D0%B0%D0%B2%D0%B8%D0%BD%20%28%D0%94%D0%B5%D0%B4%D0%BE%D0%B2%29.jpg?width=300	\N	1	published	Q4271332	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1081	Николай Вячеславович Расторгуев	person	217	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Nikolay%20Rastorguyev%20%282017%29.jpg?width=300	\N	16	published	Q4390600	2026-12-14 16:58:55.79084+00	f	\N	1978	f
+1012	Игорь Лобанов	person	2	советский и российский спортсмен-саночник и музыкант, основатель группы «Слот»	https://commons.wikimedia.org/wiki/Special:FilePath/Cache%20by%20julia%20raskova.jpg?width=300	\N	7	published	Q4264597	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+952	Денис Алексеевич Мажуков	person	2	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/2021.%20%D0%94%D0%B5%D0%BD%D1%8C%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B0%20DSC%208097.jpg?width=300	\N	4	published	Q4274428	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+953	Сергей Владимирович Мазаев	person	2	советский и российский музыкант, певец, автор песен, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%9C%D0%B0%D0%B7%D0%B0%D0%B5%D0%B2%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5%206%20%D0%B8%D1%8E%D0%BD%D1%8F%202010%20%D0%B3%D0%BE%D0%B4%D0%B0%20006.JPG?width=300	\N	6	published	Q4274443	2026-12-14 16:58:55.79084+00	f	\N	1977	f
+954	Настя Макаревич	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B0%D1%81%D1%82%D0%B0%D1%81%D0%B8%D1%8F%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	3	published	Q4275253	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1064	Алексей Константинович Маклаков	person	2	советский и российский актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Aleksei%20Maklakov%20at%20football.jpg?width=300	\N	9	published	Q4275805	2026-12-14 16:58:55.79084+00	f	\N	1980	f
+1065	Евгения Малахова	person	2	Russian actress	\N	\N	2	published	Q4276601	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+1066	Инна Юрьевна Маликова	person	2	певица	https://commons.wikimedia.org/wiki/Special:FilePath/Malikova%20Inna%202017.jpg?width=300	\N	5	published	Q4277766	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1017	Пётр Иванович Подгородецкий	person	2	советский и российский музыкант, шоумен	https://commons.wikimedia.org/wiki/Special:FilePath/Pyotr%20Podgorodetsky%202012.jpg?width=300	\N	6	published	Q4367407	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1086	Светлана Разина	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Svetlana%20Razina.png?width=300	\N	4	published	Q4388572	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1037	Алексей Романов	person	2	советский и российский музыкант, гитарист, вокалист рок-групп «Воскресение», СВ, «Машина времени», «Кузнецкий мост».	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	4	published	Q4397120	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1087	Алексей Романоф	person	2	российский певец, композитор и продюсер. Экс-солист группы «Амега» (1998—2001, 2005), создатель и участник группы «Винтаж».	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D0%B0%D1%85%20%D0%BA%D0%BB%D0%B8%D0%BF%D0%B0%20%D0%95%D0%B2%D0%B0.jpg?width=300	\N	3	published	Q4397386	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+999	Денис Клявер	person	3	российский певец, актёр и композитор, экс-участник группы «Чай вдвоём»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D0%B8%D1%81%20%D0%9A%D0%BB%D1%8F%D0%B2%D0%B5%D1%80%20%282%29%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%A5%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%B2%D1%81%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%29.jpg?width=300	\N	6	published	Q4224524	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+1099	Александр Марцинкевич	person	226	российский певец и композитор	\N	\N	2	published	Q4283098	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1025	Олег Евгеньевич Погудин	person	3	советский и российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Pogudin.jpg?width=300	\N	8	published	Q4366928	2026-12-14 16:58:55.79084+00	f	\N	1979	f
+1026	Ева Леонидовна Польна	person	3	российская певица	\N	\N	6	published	Q4371210	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+1094	Андрей Александрович Разин	person	58	российский политик, менеджер, певец и музыкальный продюсер, наиболее известный по работе с группой «Ласковый май».	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%A0%D0%B0%D0%B7%D0%B8%D0%BD%20%D0%BD%D0%B0%20%D1%81%D1%86%D0%B5%D0%BD%D0%B5.jpg?width=300	\N	8	published	Q4388561	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1043	Рома Кенга	person	132	\N	\N	\N	4	published	Q4396993	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1096	Рада Рай	person	31	российская эстрадная певица, исполнительница русского шансона	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%B0%D0%B4%D0%B0%20%D0%A0%D0%B0%D0%B9.jpg?width=300	\N	2	published	Q4387091	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1045	Жанна Рождественская	person	207	советская и российская певица	\N	\N	6	published	Q4396162	2026-12-14 16:58:55.79084+00	f	\N	1970	f
+958	Лариса Викторовна Луста	person	98	петербургская эстрадная фолк-певица и актриса	\N	\N	1	published	Q4269769	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1048	Светлана Витальевна Рерих	person	209	российская певица	\N	\N	1	published	Q4393567	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1030	Анастасия Викторовна Полева	person	203	советская и российская рок-исполнительница, автор песен, лидер рок-группы «На́стя»	https://commons.wikimedia.org/wiki/Special:FilePath/Nastya%20Poleva%202013.jpg?width=300	\N	5	published	Q4369593	2026-12-14 16:58:55.79084+00	f	\N	1980	f
+1056	Виталий Окороков	person	50	российский композитор	\N	\N	2	published	Q4332674	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1143	Олег Михайлович Судаков	person	19	Советский и российский музыкант, поэт, художник и публицист	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Sudakov.jpg?width=300	\N	8	published	Q4445338	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+1144	Алёна Свиридова	person	51	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Alena%20Sviridova%2003%20%28cropped%29.jpg?width=300	\N	6	published	Q4410812	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1129	Вадим Рудольфович Самойлов	person	6	советский и российский рок-музыкант, гитарист, композитор, поэт, аранжировщик, звукорежиссёр и бывший вокалист рок-группы «Агата Кристи»	https://commons.wikimedia.org/wiki/Special:FilePath/Vadim%20Samoylov.jpeg?width=300	\N	4	published	Q4406690	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1013	Константин Николаевич Никольский	person	2	российский и советский рок-музыкант, певец, гитарист, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B92015%20%282%29.jpg?width=300	\N	6	published	Q4320889	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1014	Ксения Новикова	person	2	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%BE%D0%B2%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%9A%D1%81%D0%B5%D0%BD%D0%B8%D1%8F.jpg?width=300	\N	7	published	Q4322727	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1145	Елена Вячеславовна Перова	person	2	российская певица и музыкант, телеведущая, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Lena%20Perova%20%281%29.jpg?width=300	\N	8	published	Q4351645	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1019	Алексей Никонов	person	53	российский музыкант, поэт, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/PTVP%20Zal%20Ozhidaniya%20121108.jpg?width=300	\N	5	published	Q4321112	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1148	Сергей Михайлович Пенкин	person	44	российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Penkin.JPG?width=300	\N	6	published	Q4348544	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1149	Света	person	12	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D1%8C%20%D0%A0%D1%8B%D0%B1%D0%B0%D0%BA%D0%B0%202022%20%D0%B2%20%D0%9C%D1%83%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%B5%2003.jpg?width=300	\N	4	published	Q4410254	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+1024	Билли Новик	person	3	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Billy%20Novik%20%28%E2%84%961%29.jpg?width=300	\N	5	published	Q4322596	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1150	Вячеслав Петкун	person	3	российский рок-музыкант, лидер рок-группы "Танцы Минус"	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%204352%20Tantsy%20Minus.jpg?width=300	\N	2	published	Q4360317	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+1134	Пётр Самойлов	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%91%D1%82%D1%80%20%D0%A1%D0%B0%D0%BC%D0%BE%D0%B9%D0%BB%D0%BE%D0%B2.jpg?width=300	\N	0	published	Q4406716	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1122	Елена Никитаева	person	58	Russian singer, songwriter	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B0%D0%B5%D0%B2%D0%B0%20%D0%95%D0%BB%D0%B5%D0%BD%D0%B0.jpeg?width=300	\N	2	published	Q4319689	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+1135	Татьяна Петрова	person	237	российская певица	\N	\N	1	published	Q4360927	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1093	Леонид Фёдоров	person	3	советский и российский рок-музыкант, основатель и лидер рок-группы "АукцЫон"	https://commons.wikimedia.org/wiki/Special:FilePath/Leonid%20Fedorov.jpg?width=300	\N	6	published	Q4493988	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1057	Николай Тимофеев	person	8	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%A2%D0%B8%D0%BC%D0%BE%D1%84%D0%B5%D0%B5%D0%B2.jpg?width=300	\N	3	published	Q4457579	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+1139	Глеб Рудольфович Самойлов	person	240	советский и российский рок-музыкант, поэт, композитор, лидер группы The Matrixx, в прошлом — фронтмен «Агаты Кристи»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%BB%D0%B5%D0%B1%20%D0%A1%D0%B0%D0%BC%D0%BE%D0%B9%D0%BB%D0%BEff%20%26%20The%20MatriXX%2010.10.2015.jpg?width=300	\N	8	published	Q4406697	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+1101	Юлия Сергеевна Михальчик	person	227	российская певица, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%85%D0%B0%D0%BB%D1%8C%D1%87%D0%B8%D0%BA%20%D0%AE%D0%BB%D0%B8%D1%8F.jpg?width=300	\N	8	published	Q4298007	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+987	Андрей Владимирович Державин	person	194	советский и российский музыкант, певец, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Andrei%20Derzhavin%20at%20Nu%2C%20pogodi%21%20press%20conference%20%28crop%29.jpg?width=300	\N	7	published	Q4158899	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1007	Наталья Корецкая	person	199	Russian actress	\N	\N	1	published	Q4232949	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1104	Татьяна Кабанова	person	229	Russian singer	\N	\N	1	published	Q4206572	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+1105	Надежда Кадышева	person	230	российская певица, солистка ансамбля «Золотое кольцо»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B0%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%20%D0%9A%D0%B0%D0%B4%D1%8B%D1%88%D0%B5%D0%B2%D0%B0%20%D0%B8%D1%8E%D0%BB%D1%8C%202009%20%28upscaled%29.jpg?width=300	\N	26	published	Q4207433	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+990	Дима Бельф	person	2	Russian singer	\N	\N	0	published	Q4161642	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1106	Полина Иодис	person	2	российская певица и спортсменка	\N	\N	2	published	Q4202684	2026-12-14 16:58:55.79084+00	f	\N	1995	f
+1107	Ирсон Кудикова	person	2	российская певица, саксофонистка, музыкальный продюсер, киноактриса	https://commons.wikimedia.org/wiki/Special:FilePath/Irson%20kudikova.jpg?width=300	\N	7	published	Q4203441	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1108	Алексей Кабанов	person	2	российский певец, музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Kabanov%20Aleksey.jpg?width=300	\N	2	published	Q4206552	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1109	Андрей Владимирович Кагадеев	person	2	советский и российский рок-музыкант, бас-гитарист, основатель и лидер группы «НОМ»	https://commons.wikimedia.org/wiki/Special:FilePath/Nom-photo.jpg?width=300	\N	2	published	Q4207075	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1084	Мара	person	2	российская певица, музыкант, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B0%D1%80%D0%B0.jpg?width=300	\N	5	published	Q4281018	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1130	Сергей Минаев	person	2	советский и российский певец и музыкант, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Yurievich%20Minaev%2004.jpg?width=300	\N	4	published	Q4293955	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1085	Владимир Николаевич Маркин	person	219	советский и российский поп-певец, предприниматель, композитор и автор детских песен, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80.jpg?width=300	\N	7	published	Q4281952	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+1113	Стас Михайлов	person	157	российский эстрадный певец, автор песен, актёр и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Stas%20Mihaylov%20and%20Vladimir%20Putin%20%28cropped%29.jpg?width=300	\N	14	published	Q4297411	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1114	Сергей Юрьевич Казанин	person	231	актёр, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	4	published	Q4207633	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1115	Сати Сетгалиевна Казанова	person	232	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Kazanova%20Sati.jpg?width=300	\N	23	published	Q4207677	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1132	Сергей Матвеенко	person	236	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Matveenko%201.jpg?width=300	\N	2	published	Q4284651	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+1090	Александр Маршал	person	220	советский и российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Marshal%20%282015-10-24%29-1.jpg?width=300	\N	15	published	Q4283235	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+1021	Ольга Кормухина	person	9	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%20%D0%9A%D0%BE%D1%80%D0%BC%D1%83%D1%85%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	11	published	Q4233215	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1118	Михаил Иноземцев	person	3	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Wiki%20Inoz%202.jpg?width=300	\N	1	published	Q4201264	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1120	Алиса Мон	person	234	эстрадная певица и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Alisa%20Mon.jpg?width=300	\N	6	published	Q4301312	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1133	Мистер Малой	person	3	российский рэпер	\N	\N	1	published	Q4296489	2026-12-14 16:58:55.79084+00	f	\N	1992	f
+1136	Mot	person	238	российский хип-хоп исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D1%82%20%D0%BD%D0%B0%20VK%20Fest%202022%20%282%29%20%28cropped%29.jpg?width=300	\N	17	published	Q4289881	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1028	Светлана Вадимовна Копылова	person	92	российская певица и поэтесса	https://commons.wikimedia.org/wiki/Special:FilePath/Svetlana%20Kopylova%20portrait.jpg?width=300	\N	4	published	Q4232498	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1137	Олег Всеволодович Медведев	person	92	российский автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Olegmedvedev%2014july2009%20philarmonic.jpg?width=300	\N	4	published	Q4287305	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1138	Лера Массква	person	239	российская поп-певица	\N	\N	3	published	Q4284210	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1060	Елена Терлеева	person	62	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/TerleevaE.JPG?width=300	\N	5	published	Q4455841	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1070	Юлия Александровна Теуникова	person	2	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Julia%20Teunikova%202011-03-20%20Moscow.jpg?width=300	\N	3	published	Q4456757	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1140	Элтон Ибрагимов	person	60	Russian singer/dancer	\N	\N	1	published	Q5367851	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1074	Богдан Петрович Титомир	person	12	российский рэп-исполнитель, певец, диджей, композитор, телеведущий, танцор, музыкальный продюсер, актёр. Бывший участник дуэта «Кар-Мэн»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%20%D0%91%D0%BE%D0%B3%D0%B4%D0%B0%D0%BD.jpg?width=300	\N	7	published	Q4458336	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1168	Екатерина Станиславовна Самуцевич	person	2	участница феминистской панк-группы Pussy Riot, экс-участница арт-группы «Война»	https://commons.wikimedia.org/wiki/Special:FilePath/Yekaterina%20Samutsevich%20%28Pussy%20Riot%29%20at%20the%20Moscow%20Tagansky%20District%20Court%20-%20Denis%20Bochkarev.jpg?width=300	\N	17	published	Q5215874	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1042	Эдмунд Мечиславович Шклярский	person	3	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Edmund%20Shkliarskiy%20Piknik%20piknik%203-3%20by%20Alexey%20Nikishin.jpg?width=300	\N	4	published	Q4525013	2026-12-14 16:58:55.79084+00	f	\N	1972	f
+1077	Татьяна Тишинская	person	15	российская певица, выступающая в жанре шансона	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0%20%D0%A2%D0%B8%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%202.jpg?width=300	\N	2	published	Q4458840	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1141	Галина Хомчик	person	2	singer	https://commons.wikimedia.org/wiki/Special:FilePath/Galina%20Khomchek.jpg?width=300	\N	4	published	Q5518664	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1079	Павел Титов	person	216	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Pascal%202.JPG?width=300	\N	5	published	Q4458275	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1031	Салават Фатхетдинов	person	204	Татарский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Salavat%20Fathutdinov%20%282023-03-27%29.JPG?width=300	\N	6	published	Q4481482	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1058	Александр Суханов	person	50	советский и российский математик, композитор, бард	\N	\N	4	published	Q4446873	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1131	Зуфар Хайрутдинов	person	235	Народный артист Республики Татарстан, певец и композитор. Автор свыше 500 татарских песен.	\N	\N	2	published	Q4494841	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1067	Маргарита Суханкина	person	2	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Margarita%20Sukhankina.png?width=300	\N	5	published	Q4446869	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1068	Виктория Талышинская	person	2	российская певица, бывшая участница дуэта «Непара», участница дуэта «2 ОКеана»	https://commons.wikimedia.org/wiki/Special:FilePath/Pn-nepara-2006-1824.jpg?width=300	\N	3	published	Q4450634	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1069	Игорь Игоревич Тальков	person	2	российский певец, сын Игоря Талькова	https://commons.wikimedia.org/wiki/Special:FilePath/01%20Igor%27%20Talkov-mladshiy%20.jpg?width=300	\N	4	published	Q4450675	2026-12-14 16:58:55.79084+00	f	\N	2001	f
+1038	Владислав Михайлович Топалов	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Vlad%20Topalov%20%28cropped%29.jpg?width=300	\N	13	published	Q4460646	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1039	Александр Фадеев	person	2	российский артист, певец, танцовщик	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A4%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2%20%D0%B2%20%D1%80%D0%BE%D0%BB%D0%B8%20%D0%92%D0%B8%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%20%D0%B4%D0%B5%20%D0%92%D0%B0%D0%BB%D1%8C%D0%BC%D0%BE%D0%BD%D0%B0.jpg?width=300	\N	5	published	Q4480427	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1089	Евгений Хавтан	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Evgeniy%20Havtan%202008.jpg?width=300	\N	4	published	Q4494464	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1053	Марина Хлебникова	person	2	советская и российская певица, автор-исполнитель и теле-радиоведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%BB%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%9C%D0%B0%D1%80%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	5	published	Q4498055	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+1167	Сергей Чумаков	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D1%83%D0%BC%D0%B0%D0%BA%D0%BE%D0%B2%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	4	published	Q4518001	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+1073	Марк Иосифович Тишман	person	93	российский певец, композитор и телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%BA%20%D0%A2%D0%B8%D1%88%D0%BC%D0%B0%D0%BD%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%A5%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%B2%D1%81%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%29.jpg?width=300	\N	5	published	Q4458875	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1054	Андрей Храмов	person	9	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%A5%D1%80%D0%B0%D0%BC%D0%BE%D0%B2%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202023%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	2	published	Q4501185	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1076	Илья Сёмкин	person	3	российский рок-музыкант	\N	\N	2	published	Q4448740	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1095	Фёдор Валентинович Чистяков	person	3	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/FedorChistyakov2010.jpg?width=300	\N	4	published	Q4516623	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1044	Павел Маратович Фахртдинов	person	206	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Pavel%20Fahrtdinov3.jpg?width=300	\N	4	published	Q4481562	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1047	Ирина Ильинична Тонева	person	208	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%BE%D0%BD%D0%B5%D0%B2%D0%B0%20%D0%98%D1%80%D0%B8%D0%BD%D0%B0%20%D0%98%D0%BB%D1%8C%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D0%B0.jpg?width=300	\N	10	published	Q4460499	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1127	Станислав Ярушин	person	39	российский телеведущий, актёр, шоумен, певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AF%D1%80%D1%83%D1%88%D0%B8%D0%BD%20%D0%A1%D1%82%D0%B0%D0%BD%D0%B8%D1%81%D0%BB%D0%B0%D0%B2.jpg?width=300	\N	6	published	Q4539048	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1050	Марина Гавриловна Федункив	person	42	российская комедийная актриса	\N	\N	4	published	Q4482274	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1100	Сергей Чиграков	person	155	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Chigrakov%202013.jpg?width=300	\N	6	published	Q4515701	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1162	Роман Николаевич Рябцев	person	4	Композитор, поэт, певец, саунд-продюсер, видеоблогер, и экс- вокалист группы "Технология"	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%20%D0%A0%D1%8F%D0%B1%D1%86%D0%B5%D0%B2%20-%20%D0%BF%D0%BE%D1%8D%D1%82%2C%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%2C%20%D0%BF%D0%B5%D0%B2%D0%B5%D1%86%20-%202.jpg?width=300	\N	3	published	Q4402490	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+1163	Виктор Викторович Рыбин	person	49	советский и российский певец	\N	\N	2	published	Q4401514	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1055	Сергей Манукян	person	5	Russian vocalist, composer and musician (born 1955)	https://commons.wikimedia.org/wiki/Special:FilePath/Sergei%20Manukyan.jpg?width=300	\N	3	published	Q4280732	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1102	Ирина Нельсон	person	228	русская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Nelson.webp?width=300	\N	8	published	Q4316800	2026-12-14 16:58:55.79084+00	f	\N	1992	f
+1103	Юрий Леонидович Наумов	person	6	Русский музыкант, участник группы «Проходной двор»	https://commons.wikimedia.org/wiki/Special:FilePath/Naumov%20yuriy.jpg?width=300	\N	5	published	Q4314388	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+1111	Михаил Муромов	person	2	советский и российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Muromov.jpg?width=300	\N	6	published	Q4308167	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1112	Олег Анатольевич Нестеров	person	2	советский и российский музыкант, продюсер, писатель, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Nesterov%202008.jpg?width=300	\N	3	published	Q4317793	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1165	Руставели	person	2	российский музыкант, рэп-исполнитель, поэт	https://commons.wikimedia.org/wiki/Special:FilePath/Rustaveli%201.jpg?width=300	\N	5	published	Q4401088	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1124	Александра Владимировна Савельева	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Alexandra%20Savelyeva%20.jpg?width=300	\N	6	published	Q4403835	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1166	Екатерина Семёнова	person	2	советская и российская певица, композитор и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Ekaterina%20Semenova%204.jpg?width=300	\N	5	published	Q4415875	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1146	Валерий Скородед	person	2	советский и российский рок-музыкант, лидер группы "Монгол Шуудан"	https://commons.wikimedia.org/wiki/Special:FilePath/Valery%20Skoroded%20Mongol%20Shoodan%20skoroded%207-12%20by%20Alexey%20Nikishin.jpg?width=300	\N	3	published	Q4422299	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1088	Влад Соколовский	person	2	российский певец, автор-исполнитель, продюсер, танцор, актёр, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Vlad%20Sokovski.jpg?width=300	\N	8	published	Q4427390	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1116	Никита	person	233	популярный российский эстрадный певец	https://commons.wikimedia.org/wiki/Special:FilePath/Nikita%20%28vocalist%29.png?width=300	\N	4	published	Q4319677	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1117	Игорь Наджиев	person	76	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%93%D0%9E%D0%A0%D0%AC%20%D0%9D%D0%90%D0%94%D0%96%D0%98%D0%95%D0%92.jpg?width=300	\N	3	published	Q4311956	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1091	Павел Соколов	person	221	Russian singer and ballet dancer (born 1974)	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D0%BE%D0%B2%20%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB.jpg?width=300	\N	1	published	Q4427233	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1092	Евгения Валерьевна Смольянинова	person	86	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Evgenia%20Smolyaninova%2002.jpg?width=300	\N	3	published	Q4425107	2026-12-14 16:58:55.79084+00	f	\N	1982	f
+1147	Игорь Слуцкий	person	243	советский и российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BB%D1%83%D1%86%D0%BA%D0%B8%D0%B9%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87%20%D0%A4%D0%BE%D1%82%D0%BE.jpg?width=300	\N	3	published	Q4424070	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+1121	Алексей Мурашов	person	3	советский и российский рок-музыкант, участник бит-квартета «Секрет»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9C%D1%83%D1%80%D0%B0%D1%88%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4307910	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1169	Алексей Рыбин	person	3	российский музыкант и писатель	\N	\N	7	published	Q4401512	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1126	Виктор Салтыков	person	3	советский и российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%20%D0%A1%D0%B0%D0%BB%D1%82%D1%8B%D0%BA%D0%BE%D0%B2%20%28%D0%97%D0%B0%D0%BA%D0%B0%D0%BC%D1%81%D0%BA%2C%2023.10.2016%29%20%28cropped%29.jpg?width=300	\N	6	published	Q4406037	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+1151	Сергей Скачков	person	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Skachkov%2016.06.2012%283%29.jpg?width=300	\N	5	published	Q4421667	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1097	Людмила Соколова	person	196	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Velvet%20738801%20%281%29.tif?width=300	\N	2	published	Q4427291	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+1123	Ник Рок-н-ролл	person	57	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%20%D0%A0%D0%BE%D0%BA-%D0%BD-%D0%A0%D0%BE%D0%BB%D0%BB%20%D0%B8%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%20%D0%B2%20%D0%94%D0%9A%203.jpg?width=300	\N	5	published	Q4319576	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1171	Сергей Серков	person	57	участник первого состава группы «Ласковый май», участник групп «Мама», «Чернила для пятого класса», «Два капитана»	https://commons.wikimedia.org/wiki/Special:FilePath/202KMhX.jpg?width=300	\N	3	published	Q4417673	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1152	Андрей Александрович Смирнов	person	244	российский рок-музыкант, певец, гитарист и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Smirnov%20%28Everlost%29.jpg?width=300	\N	4	published	Q4424573	2026-12-14 16:58:55.79084+00	f	\N	2001	f
+1172	Светлана Рыбалченко	person	77	\N	\N	\N	0	published	Q4401453	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1080	Скарлетт	person	142	российско-американская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BA%D0%B0%D1%80%D0%BB%D0%B5%D1%82%D1%82-%D0%9E%D1%81%D0%BA%D0%B0%D1%80.%20%D0%9E%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0%20%D0%B0%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC%D0%B0%2C%202020%D0%B3.jpg?width=300	\N	6	published	Q4277998	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1173	Наталья Валентиновна Сенчукова	person	254	советская и российская танцовщица и певица	\N	\N	3	published	Q4416416	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1142	Ольга Стельмах	person	241	\N	\N	\N	0	published	Q4441601	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1033	Сергей Челобанов	person	158	советский и российский композитор, аранжировщик, певец	\N	\N	2	published	Q4508468	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1035	Роман Черницын	person	16	российский музыкант, певец, композитор. Солист групп «Plazma» и «Slow Motion».	\N	\N	0	published	Q4513703	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1082	Юрий Владимирович Охочинский	person	218	советский и российский певец	\N	\N	2	published	Q4340529	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1083	Владимир Шахрин	person	6	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Chaif%20in%20Yekaterinburg%20%28April%202023%29%20-%2011.jpg?width=300	\N	3	published	Q4521366	2026-12-14 16:58:55.79084+00	f	\N	1975	f
+1071	Сергей Евгеньевич Троицкий	person	2	советский и российский музыкант, автор музыки и песен, писатель, художник, продюсер контркультурных СМИ, шоумен, музыкальный продюсер, общественно-политический деятель	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Pauk%20in%20Dom%20Kultury%20%282020-10-03%29%20068.jpg?width=300	\N	5	published	Q4463490	2026-12-14 16:58:55.79084+00	f	\N	1982	f
+1072	Сергей Вячеславович Трофимов	person	2	российский певец, выступающий в жанре шансона, также известен как Трофим	https://commons.wikimedia.org/wiki/Special:FilePath/2012-03-05%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%A2%D1%80%D0%BE%D1%84%D0%B8%D0%BC%D0%BE%D0%B2.jpeg?width=300	\N	9	published	Q4463930	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+1052	Михаил Борисович Турецкий	person	2	российский шоумен, дирижёр, певец. Народный артист России	https://commons.wikimedia.org/wiki/Special:FilePath/Tureckiy-cb.jpg?width=300	\N	4	published	Q4465873	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1041	Михаил Шелег	person	205	\N	\N	\N	2	published	Q4522581	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1046	Вика Цыганова	person	26	российская певица, актриса и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Vika%20Cyganova%202.jpg?width=300	\N	8	published	Q4506342	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+1098	Женя Отрадная	person	225	российская певица	\N	\N	4	published	Q4339942	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1051	Лариса Черникова	person	13	российская певица	\N	\N	2	published	Q4513624	2026-12-14 16:58:55.79084+00	f	\N	1992	f
+1034	Шура	person	19	российский певец и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Shura.jpg?width=300	\N	7	published	Q4527921	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1036	Эдуард Шульжевский	person	25	Russian actor	\N	\N	1	published	Q4527577	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1040	Наталья Штурм	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Natalia%20Shturm3.jpg?width=300	\N	4	published	Q4527013	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1125	Юлия Олеговна Самойлова	person	194	певица, представитель России на конкурсе «Евровидение» в 2018 году	https://commons.wikimedia.org/wiki/Special:FilePath/Yuliya%20Samoylova%20%28singer%29%20-%202018%20-%2003.jpg?width=300	\N	40	published	Q6259288	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1049	Мурат Тхагалегов	person	142	Российский исполнитель в жанре кавказской эстрады	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%83%D1%80%D0%B0%D1%82%20%D0%A2%D1%85%D0%B0%D0%B3%D0%B0%D0%BB%D0%B5%D0%B3%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4466833	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1174	Арсланбек Султанбеков	person	255	Russian folk musician	\N	\N	8	published	Q6075874	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1128	Евгения Дмитриевна Любич	person	3	российская певица	\N	\N	5	published	Q6177465	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+1159	Виктория Лоба	person	21	Macedonian-Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%98%D0%B0%20%D0%9B%D0%BE%D0%B1%D0%B0%20%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82.jpg?width=300	\N	14	published	Q12905559	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1176	Антон Беляев	person	31	российский музыкант, основатель и фронтмен Therr Maitz	https://commons.wikimedia.org/wiki/Special:FilePath/Anton%20Belyaev.jpg?width=300	\N	4	published	Q15064447	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1178	Анна Хохлова	person	256	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BD%D0%B0%20%D0%A5%D0%BE%D1%85%D0%BB%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	2	published	Q15061617	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1180	Вячеслав Быков	person	19	Russian singer and composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%20%D0%92%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2.jpg?width=300	\N	2	published	Q15064832	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1193	Jenya	person	19	сейю	https://commons.wikimedia.org/wiki/Special:FilePath/Jenya%202019.jpg?width=300	\N	7	published	Q11226901	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1195	Рома Жёлудь	person	2	российский видеоблогер, певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%20%D0%96%D1%91%D0%BB%D1%83%D0%B4%D1%8C.jpg?width=300	\N	6	published	Q15052049	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1183	Светлана Ветрова	person	3	Russian singer, songwriter, composer, poet	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B2%D0%B5%D1%82%D0%BB%D0%B0%D0%BD%D0%B0%20%D0%92%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B0.JPG?width=300	\N	1	published	Q15064970	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1160	Svoy	person	11	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Svoy%20at%20ShapeShifter%20Lab%202014.jpg?width=300	\N	4	published	Q7488041	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1161	Сергей Евгеньевич Жуков	person	250	российский поп-певец	https://commons.wikimedia.org/wiki/Special:FilePath/Premia%20Runeta%202012%20-%20Ruki%20Vverh%202.jpg?width=300	\N	11	published	Q7454137	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1184	Ян Осин	person	59	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/Jan%20Osin.jpg?width=300	\N	3	published	Q15077149	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1153	Андрей Картавцев	person	32	советский и российский эстрадный певец, композитор, поэт.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%9A%D0%B0%D1%80%D1%82%D0%B0%D0%B2%D1%86%D0%B5%D0%B2%20%282018%29.jpg?width=300	\N	3	published	Q15068407	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1186	Анна Пингина	person	258	\N	\N	\N	1	published	Q15080756	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1181	Юлия Павловна Проскурякова	person	6	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%BE%D1%81%D0%BA%D1%83%D1%80%D1%8F%D0%BA%D0%BE%D0%B2%D0%B0%20%D0%AE%D0%BB%D0%B8%D1%8F.jpg?width=300	\N	2	published	Q15087097	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1158	Александр Валерьевич Коган	person	2	российский певец, композитор, киноактёр	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Kogan%27s%20rehearsal%20at%20Laima%20Rendez%20Vous%20Jurmala%202017%20%282%29.jpg?width=300	\N	5	published	Q15068965	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1209	Екатерина Ивановна Суржикова	person	2	советская и российская певица	\N	\N	2	published	Q15075182	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1187	Эля Чавес	person	2	Российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Elya%20Chavez%2C%20NY.jpg?width=300	\N	3	published	Q15076225	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1188	Олег Слепцов	person	2	Russian singer	\N	\N	1	published	Q15077330	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+1189	Юлия Паршута	person	157	российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%BB%D1%8F%20%D0%9F%D0%B0%D1%80%D1%88%D1%83%D1%82%D0%B0%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	9	published	Q15078987	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+1227	Софья Кара-оол-Дулуш	person	267	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D1%84%D1%8C%D1%8F%20%D0%9A%D0%B0%D1%80%D0%B0-%D0%BE%D0%BE%D0%BB-%D0%94%D1%83%D0%BB%D1%83%D1%88%20-%20%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%B0%D1%80%D1%82%D0%B8%D1%81%D1%82%D0%BA%D0%B0%20%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8%20%D0%A2%D1%8B%D0%B2%D0%B0.jpg?width=300	\N	4	published	Q18741272	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1199	Надежда Ангарская	person	260	российская актриса и певица, телеведущая	\N	\N	2	published	Q18015248	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1202	Александр Добронравов	person	2	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%BD%D1%80%D0%B0%D0%B2%D0%BE%D0%B2.jpg?width=300	\N	4	published	Q18043620	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1232	Александра Воробьёва	person	269	российская певица	\N	\N	5	published	Q18689550	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1211	Елена Борщёва	person	142	российская актриса и певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%91%D0%BE%D1%80%D1%89%D1%91%D0%B2%D0%B0%20-%20%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%A5%D1%83%D0%BB%D1%8C%D0%B5%D0%B2%D0%BD%D0%B0%20%D0%A1%D0%B0%D0%BD%D1%82%D0%B0-%D0%9C%D0%B0%D1%80%D0%B8%D1%8F%20%D0%93%D0%B5%D1%80%D1%80%D0%B0.jpg?width=300	\N	4	published	Q18084450	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1190	Михаил Житняков	person	259	российский рок-музыкант, певец, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%20%D0%96%D0%B8%D1%82%D0%BD%D1%8F%D0%BA%D0%BE%D0%B2%20%28%D0%92%D0%9E%D0%97%D0%94%D0%A3%D0%A5%20-%202013.%20%D0%94%D0%B5%D0%BD%D1%8C%202%29.jpg?width=300	\N	5	published	Q14466788	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+1191	Нина Кравиц	person	92	российский диджей, музыкальный продюсер и певица	https://commons.wikimedia.org/wiki/Special:FilePath/Nina%20Kraviz%2C%202012.jpg?width=300	\N	21	published	Q14829032	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1154	Даяна Кириллова	person	20	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/JESC%202013%20%28Russia%29%20Dayana%20Kirillova%20at%20rehearsal%201.jpg?width=300	\N	19	published	Q13423493	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1164	Юта	person	6	российская певица, музыкант, автор и исполнитель своих песен, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Russian%20singer%20Yuta%20%28cropped%29.jpg?width=300	\N	8	published	Q4535437	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1192	Elvira T	person	50	российская певица и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Elvira%20T%20%28cropped%29.jpg?width=300	\N	9	published	Q14932435	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1179	Вячеслав Никаноров	person	4	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0%20%D0%90%D0%BD%D0%B3%D0%B5%D0%BB%20%D0%9D%D0%B5%D0%B1%D0%B5%D1%81%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9C%D0%B8%D1%80%20%D0%B1%D0%B5%D0%B7%20%D0%BD%D0%B0%D1%80%D0%BA%D0%BE%D1%82%D0%B8%D0%BA%D0%BE%D0%B2%202018.jpg?width=300	\N	1	published	Q15617423	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1182	Алексей Серов	person	8	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%A1%D0%B5%D1%80%D0%BE%D0%B2.jpg?width=300	\N	5	published	Q15640373	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1170	Юлиан	person	37	российский эстрадный певец	https://commons.wikimedia.org/wiki/Special:FilePath/Julian%20Vasin.jpg?width=300	\N	4	published	Q4534349	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1156	Рамис Аймет	person	247	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ramis%20Aymet%20%282022-04-26%29.JPG?width=300	\N	4	published	Q13206792	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+1157	Инна Разумихина	person	248	российская певица и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%BD%D0%BD%D0%B0%20%D0%A0%D0%B0%D0%B7%D1%83%D0%BC%D0%B8%D1%85%D0%B8%D0%BD%D0%B0%20%28cropped%29.jpg?width=300	\N	2	published	Q15965911	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1198	Прохор Шаляпин	person	16	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD%20%D0%9F%D1%80%D0%BE%D1%85%D0%BE%D1%80%20%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	7	published	Q15726687	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1194	Евгений Маргулис	person	2	советский и российский певец, гитарист, бас-гитарист, автор песен, телеведущий.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%9C%D0%B0%D1%80%D0%B3%D1%83%D0%BB%D0%B8%D1%81%20cropped%20%28cropped%29.jpg?width=300	\N	5	published	Q14920637	2026-12-14 16:58:55.79084+00	f	\N	1975	f
+1196	Алёна Романова	person	67	Алёна Александровна Романова (род. 14 сентября 1983, Тула) — российская певица, автор песен, участник групп «Zventa Sventana», «АЛЁNА», «ДДТ».	https://commons.wikimedia.org/wiki/Special:FilePath/RockUznik%202013-09-22%207192%20%28cropped%29.jpg?width=300	\N	2	published	Q14943774	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1175	Леся Ярославская	person	102	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B5%D1%81%D1%8F%20%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%B0%D0%BB%D0%B5%20%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2.JPG?width=300	\N	5	published	Q16723440	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1206	Александр О’Шеннон	person	2	московский бард, поэт, художник и прозаик	https://commons.wikimedia.org/wiki/Special:FilePath/Osh%20foto%20wiki.jpg?width=300	\N	1	published	Q16684142	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1177	Владимир Вячеславович Шурочкин	person	2	советский и российский певец, композитор и продюсер, солист группы «Ласковый май»	\N	\N	4	published	Q16721243	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1185	Карина Зверева	person	3	российская актриса театра, кино и телевидения, танцовщица и артистка эстрады, модель, продюсер	\N	\N	4	published	Q16593985	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1208	Зайнаб Махаева	person	262	Эстрадная певица Дагестанского происхождения, поёт преимущественно на аварском языке	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D0%B0%D0%B9%D0%BD%D0%B0%D0%B1%20%D0%9C%D0%B0%D1%85%D0%B0%D0%B5%D0%B2%D0%B0.jpg?width=300	\N	1	published	Q16674971	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1210	Мафик	person	263	российский певец и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D0%B8%D1%81%20%D0%9C%D0%B0%D1%84%D0%B8%D0%BA.jpg?width=300	\N	3	published	Q16674963	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1212	Сергей Ли	person	264	\N	\N	\N	1	published	Q16671131	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1155	Рома Жуков	person	61	певец	https://commons.wikimedia.org/wiki/Special:FilePath/Roman%20Zhukov%2002.jpg?width=300	\N	4	published	Q15066661	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1234	Маргарита Корнеева	person	70	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Margarita%20Korneyeva.jpg?width=300	\N	1	published	Q19532936	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1197	Алина Артц	person	3	российская певица, телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/AlinaArttsMilkLive.jpg?width=300	\N	5	published	Q16272661	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+1201	Тина Кузнецова	person	20	российская певица, композитор и аранжировщик	https://commons.wikimedia.org/wiki/Special:FilePath/Tina%20at%20J%26M%20School%20concert%20%28150529%29%20%282%29.jpg?width=300	\N	4	published	Q18397706	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1207	Андрей Алексин	person	261	Russian musician and singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B8%D0%BD.%20%D0%97%D0%B0%20%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE%D0%BC.jpg?width=300	\N	3	published	Q16272040	2026-12-14 16:58:55.79084+00	f	\N	2001	f
+1230	Надежда Сысоева	person	43	российская актриса	\N	\N	1	published	Q18278449	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1256	Асланбекова Раяна Зайндиевна	person	5	Чеченская певица заслуженная артистка Чеченской республики, финалистка " Голос Дети 3 "	\N	\N	1	published	Q28371823	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1231	Александр Нефёдов	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D1%84%D1%91%D0%B4%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	1	published	Q18246905	2026-12-14 16:58:55.79084+00	f	\N	1978	f
+1203	Леван Емзарович Горозия	person	43	российский рэпер грузинского происхождения	https://commons.wikimedia.org/wiki/Special:FilePath/L%27One.jpg?width=300	\N	11	published	Q18395957	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1200	Kristina Si	person	67	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Kristina%20Si%20%D0%BD%D0%B0%20Europa%20Plus%20TV.%20Hit%20Non%20Stop%20%D0%B2%20%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA%D0%B5%202016%20%28cropped%29.jpg?width=300	\N	9	published	Q21079382	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1214	Пётр Владимирович Матрёничев	person	265	российский баянист, певец	https://commons.wikimedia.org/wiki/Special:FilePath/Matrenichev6.JPG?width=300	\N	4	published	Q18634590	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1205	Вадим Ананьев	person	41	Солистка ансамбля имени Александрова	https://commons.wikimedia.org/wiki/Special:FilePath/Solist%20Vadim%20Ananiev-1.jpg?width=300	\N	6	published	Q21088313	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+1215	Денис Седов	person	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/DenisSedov.jpg?width=300	\N	1	published	Q19916389	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1204	Ринат Каримов	person	5	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%B8%D0%BD%D0%B0%D1%82%20%D0%9A%D0%B0%D1%80%D0%B8%D0%BC%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q19742918	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+1238	Радик Мухарлямович Юльякшин	person	10	башкирский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Ufa-Song%20of%20the%20Year%202017-Radio%20Yuldash%20130.jpg?width=300	\N	12	published	Q20603889	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1219	Миляуша Таминдарова	person	20	певица, руководитель хора, доцент Казанской государственной консерватории, Заслуженный деятель искусств Республики Татарстан (2007)	https://commons.wikimedia.org/wiki/Special:FilePath/Milyausha%20Tamindarova%20%282024-04-11%29.JPG?width=300	\N	3	published	Q20591089	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1220	Алексей Неклюдов	person	2	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%D0%9D%D0%B5%D0%BA%D0%BB%D1%8E%D0%B4%D0%BE%D0%B22.png?width=300	\N	1	published	Q19911229	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1221	Рома Жиган	person	2	Российский рэпер и преступник	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%20%D0%96%D0%B8%D0%B3%D0%B0%D0%BD.jpg?width=300	\N	5	published	Q19916178	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1222	SHENA?	person	2	российская актриса театра и кино, автор-исполнитель, певица, продюсер и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/SHENA%3F%20NE%20LUBILI%20%28cropped%29.jpg?width=300	\N	7	published	Q19916595	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1216	Егор Крид	person	44	российский певец, рэпер, автор песен и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B3%D0%BE%D1%80%20%D0%9A%D1%80%D0%B8%D0%B4%20%D0%BD%D0%B0%20VK%20Fest%202022%20%28cropped%29.jpg?width=300	\N	31	published	Q20483301	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1213	Дмитрий Алексеевич Ланской	person	2	российский музыкант, певец, композитор, продюсер, режиссёр и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%2C%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.png?width=300	\N	2	published	Q21103967	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1228	Зуфар Билалов	person	268	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D1%83%D1%84%D0%B0%D1%80%20%D0%91%D0%B8%D0%BB%D0%B0%D0%BB%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D1%81%D1%86%D0%B5%D0%BD%D0%B5%20%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C.jpg?width=300	\N	2	published	Q22045575	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1236	Надежда Грицкевич	person	271	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%203903%20Naadya.jpg?width=300	\N	1	published	Q21094492	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+1229	Кристиан Костов	person	2	Российский и болгарский певец, видеоблоггер	https://commons.wikimedia.org/wiki/Special:FilePath/Kristian%20Kostov%20Kyiv%202017%20interview.jpg?width=300	\N	44	published	Q21932286	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1239	Борис Вениаминович Бурдаев	person	41	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%80%D0%B0%D1%82%D1%8C%D1%8F%20%D0%93%D1%80%D0%B8%D0%BC%D0%BC%202.jpg?width=300	\N	2	published	Q21091826	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+1218	Ганеева Венера Ахатовна	person	20	советская и российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Venera%20Ganeeva%20%282024-04-11%29.JPG?width=300	\N	6	published	Q20577470	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1241	Александр Бон	person	90	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%91%D0%BE%D0%BD.%20%D0%92%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%B0%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D1%85%20%D0%B4%D0%B5%D0%BB.jpg?width=300	\N	2	published	Q21089331	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1255	Софья Юрьевна Фисенко	person	180	Русская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D1%84%D1%8C%D1%8F%20%D0%A4%D0%B8%D1%81%D0%B5%D0%BD%D0%BA%D0%BE%2C%20%D0%BF%D0%BE%D0%B1%D0%B5%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0%20%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BE%D1%82%D0%B1%D0%BE%D1%80%D0%B0%20%D0%BD%D0%B0%20%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%BE%D0%B5%20%D0%95%D0%B2%D1%80%D0%BE%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%202016.jpg?width=300	\N	4	published	Q28096422	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1244	Таслима Низами	person	274	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Taslima%20Nizami.jpg?width=300	\N	2	published	Q26255573	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1299	Андрей Карат	person	293	российский певец	\N	\N	0	published	Q65124268	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1233	Валерий Сёмин	person	177	российский баянист, аранжировщик, певец, композитор, теле- и радиоведущий	\N	\N	1	published	Q21534908	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+1261	Яна Вева	person	3	singer, composer	https://commons.wikimedia.org/wiki/Special:FilePath/Yana%20Veva%20photo%20by%20Anna%20Rozhetskaya%20%28cropped%20version%29.jpg?width=300	\N	6	published	Q28465265	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+1226	Ольга Глазова	person	59	musical artist	\N	\N	2	published	Q28008713	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1235	Дарья Русакова	person	17	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B0%D1%80%D1%8C%D1%8F%20%D0%A0%D1%83%D1%81%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	1	published	Q21153578	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1243	Бакич Видяй	person	273	эрзянский популярный поп исполнитель. Автор песен. Продюсер.	https://commons.wikimedia.org/wiki/Special:FilePath/Bakich%20Vidyai%20PICT0004.jpg?width=300	\N	6	published	Q25687383	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1217	Кравц	person	67	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%80%D0%B0%D0%B2%D1%86%20-%20Atlas%20Weekend%202016%20-%20181431.jpg?width=300	\N	5	published	Q21640612	2026-12-14 16:58:55.79084+00	f	\N	1995	f
+1237	Даша Ростова	person	272	Russian musician	\N	\N	3	published	Q20666484	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1258	Лидия Исак	person	3	Moldovan singer	https://commons.wikimedia.org/wiki/Special:FilePath/ESC2016%20-%20Moldova%20Meet%20%26%20Greet%2010.jpg?width=300	\N	24	published	Q22964723	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1252	Ханна	person	74	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%B0%D0%BD%D0%BD%D0%B0%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%201%29%20%28cropped%29.jpg?width=300	\N	12	published	Q24351043	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1253	Игорь Бурнышев	person	54	российский певец, актёр и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/Burito%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D1%81%D1%81%D0%B2%D0%BE%D0%BB%D0%B5%20%D0%BD%D0%B0%20Big%20Love%20Show%202018%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	4	published	Q24351106	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1257	Юлианна Юрьевна Караулова	person	2	российская певица и телеведущая	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE%D0%BB%D0%B8%D0%B0%D0%BD%D0%BD%D0%B0%20%D0%9A%D0%B0%D1%80%D0%B0%D1%83%D0%BB%D0%BE%D0%B2%D0%B0%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202023%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%202%29%20%28cropped%29.jpg?width=300	\N	15	published	Q23656051	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1260	Pharaoh	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Pharaoh%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9C%D0%B0%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%20%D0%A4%D1%83%D0%BA%D0%BE%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%2807.09.2019%29%20%283%29%20%28cropped%29.jpg?width=300	\N	10	published	Q24350516	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1277	Дарья Антонюк	person	285	Российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Darya%20Antonyuk%2001%20%28cropped%29.jpg?width=300	\N	5	published	Q28935787	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1259	Сергей Сергеевич Болдырев	person	2	российский рок-музыкант, вокалист и гитарист, основатель группы Cloud Maze, автор проекта СИАМ	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D0%BB%D0%B4%D1%8B%D1%80%D0%B5%D0%B2%20%D0%BD%D0%BE%D1%87%D1%8C.jpg?width=300	\N	4	published	Q28496553	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+1290	Андрей Борисович Иванцов	person	66	российский певец и автор песен в жанре шансон	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%98%D0%B2%D0%B0%D0%BD%D1%86%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q29358949	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1248	Хаски	person	92	российский рэпер	\N	\N	9	published	Q39382321	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1274	Илья Геннадьевич Трофимов	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Ilya%20Trofimov%2002.jpg?width=300	\N	1	published	Q28500692	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1223	Миная Гейзалиевна Пенжалиева	person	93	российская певица	\N	\N	1	published	Q29865371	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+1289	Полина Сергеевна Богусевич	person	2	российская певица, победитель «Детского Евровидения» 2017 года с песней «Крылья»	https://commons.wikimedia.org/wiki/Special:FilePath/JESC%202017.%20Press%20conference%20of%20Polina%20Bohusevich.jpg?width=300	\N	20	published	Q43773905	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1267	Гречка	person	280	российская певица и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Grechka%2012.03.2020.jpg?width=300	\N	7	published	Q51598454	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1270	Герман Куулар	person	281	Культурный деятель республики Тыва	\N	\N	2	published	Q55653786	2026-12-14 16:58:55.79084+00	f	\N	1976	f
+1251	Анна Зак	person	157	израильская интернет-блогерша, модель и певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anna%20Zak.jpg?width=300	\N	16	published	Q29554348	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1288	Джемма Халид	person	2	Певица	\N	\N	3	published	Q34300061	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1254	Ангелина Данилова	person	3	Модель и Актриса	https://commons.wikimedia.org/wiki/Special:FilePath/190527%20Angelina%20Danilova%20%283%29.jpg?width=300	\N	13	published	Q29441544	2026-12-14 16:58:55.79084+00	f	\N	2016	f
+1249	Tatarka	person	18	российская рэп-исполнительница, видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/Tatarka%20%282019%29%20%28cropped%29.jpg?width=300	\N	10	published	Q32361736	2026-12-14 16:58:55.79084+00	f	\N	2016	f
+1224	Екатерина Сергеевна Кищук	person	67	российская певица и модель, экс-солистка группы Serebro	https://commons.wikimedia.org/wiki/Special:FilePath/Ekaterina-kischuk.jpg?width=300	\N	8	published	Q27832549	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1250	Анна Бутурлина	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BD%D0%B0%20%D0%91%D1%83%D1%82%D1%83%D1%80%D0%BB%D0%B8%D0%BD%D0%B0%20WIKI%20F.png?width=300	\N	6	published	Q28665511	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1263	Grivina	person	279	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Grivina%20in%202018.png?width=300	\N	2	published	Q51781948	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1264	Антоха MC	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%82%D0%BE%D1%85%D0%B0%20%D0%9C%D0%A1.jpg?width=300	\N	5	published	Q30879270	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1278	Данил Плужников	person	157	Певец из России, неоднократный лауреат российских и международных музыкальных конкурсов	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B0%D0%BD%D0%B8%D0%BB%20%D0%9F%D0%BB%D1%83%D0%B6%D0%BD%D0%B8%D0%BA%D0%BE%D0%B212.jpg?width=300	\N	2	published	Q53467305	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1298	Ярослав Бондаренко	person	4	Певец и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Yaroslav%20Bondarenko.png?width=300	\N	1	published	Q56572158	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1304	Лора Московская	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Lora%20Moscovsckaya.jpg?width=300	\N	1	published	Q60463160	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1262	Ульяна Яновна Синецкая	person	278	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Ulyana%20Sinetskaya%20%282019%29%20%28cropped%29.jpg?width=300	\N	10	published	Q47453279	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1272	Элджей	person	19	российский хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Sayonaraboy1.jpg?width=300	\N	11	published	Q47037314	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1273	CrazyMegaHell	person	283	видеоблогер и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD%20%D0%A2%D1%83%D1%88%D0%B5%D0%BD%D1%86%D0%BE%D0%B2%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202016%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5.jpg?width=300	\N	5	published	Q47011336	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1276	Федук	person	2	российский хип-хоп исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Feduk%202022.jpg?width=300	\N	10	published	Q47037259	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1225	Евгений Кемеровский	person	266	\N	https://commons.wikimedia.org/wiki/Special:FilePath/EK%209881%D0%BA%D0%B2.jpg?width=300	\N	2	published	Q29918729	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1280	Thomas Mraz	person	10	российский хип-хоп-исполнитель, певец, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Thomas%20Mraz%20%D0%BD%D0%B0%20T-%D0%94%D0%B2%D0%BE%D1%80%20%283%29.jpg?width=300	\N	4	published	Q60830712	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1281	Аян Ширижик	person	286	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%8F%D0%BD%20%D0%A8%D0%B8%D1%80%D0%B8%D0%B6%D0%B8%D0%BA.JPG?width=300	\N	2	published	Q60831101	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1282	Мерген Куулар	person	287	\N	\N	\N	1	published	Q60831153	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1292	Муся Тотибадзе	person	2	российская певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%83%D1%81%D1%8F%20%D0%A2%D0%BE%D1%82%D0%B8%D0%B1%D0%B0%D0%B4%D0%B7%D0%B5.jpg?width=300	\N	2	published	Q60829765	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1301	Лёша Свик	person	6	российский певец и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D1%91%D1%88%D0%B0%20%D0%A1%D0%B2%D0%B8%D0%BA%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%201%29.jpg?width=300	\N	7	published	Q62078492	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1265	Алексей Зубрев	person	2	Российский музыкант, певец, солист Народного ансамбля России «Гренада», педагог	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%20%D0%97%D1%83%D0%B1%D1%80%D0%B5%D0%B2%20-%20%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BD%D1%82%2C%20%D0%BF%D0%B5%D0%B2%D0%B5%D1%86%2C%20%D1%81%D0%BE%D0%BB%D0%B8%D1%81%D1%82%20%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B0%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%20%C2%AB%D0%93%D1%80%D0%B5%D0%BD%D0%B0%D0%B4%D0%B0%C2%BB%2C%20%D0%BF%D0%B5%D0%B4%D0%B0%D0%B3%D0%BE%D0%B3.jpg?width=300	\N	1	published	Q58046365	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1302	Иван Валеев	person	294	российский певец и музыкант	\N	\N	1	published	Q62033951	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1291	Matrang	person	85	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/MatrangA.jpg?width=300	\N	8	published	Q54834396	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1271	Мэйти	person	282	Russian singer	\N	\N	1	published	Q61434686	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1305	Саша Беляева	person	295	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Sasha%20Belyaeva%20Portrait%20of%20Self.jpg?width=300	\N	3	published	Q72969033	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1279	Rickey F	person	6	российский рэпер и баттл-рэпер	\N	\N	2	published	Q55103753	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1303	Big Baby Tape	person	2	российский рэпер и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Big%20Baby%20Tape%20%D0%BD%D0%B0%20Teen%20City%20Day%20%282023.05.27%29%20%28cropped%29.jpg?width=300	\N	12	published	Q59312925	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1284	Айза-Лилуна Хамзатовна Ай	person	5	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/20%20years%20of%20Runet%20%28by%20Dmitry%20Rozhkov%29%2050.jpg?width=300	\N	6	published	Q65157435	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1269	Grey Wiese	person	50	немецкий певец, автор песен и инфлюэнсер русского происхождения	https://commons.wikimedia.org/wiki/Special:FilePath/Grey%20Wiese%20free.jpg?width=300	\N	4	published	Q60838871	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1293	Niletto	person	34	российский певец и танцор	https://commons.wikimedia.org/wiki/Special:FilePath/Niletto%20%282%29%20%D0%BD%D0%B0%20VK%20Fest%202022%20%28cropped%29.jpg?width=300	\N	15	published	Q80331200	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1294	Кедр Ливанский	person	2	российский электронный музыкант, продюсер и диджей	\N	\N	7	published	Q79269651	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1296	Люся Чеботина	person	229	российская и актриса кино певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D1%8E%D1%81%D1%8F%20%D0%A7%D0%B5%D0%B1%D0%BE%D1%82%D0%B8%D0%BD%D0%B0%20%282%29%20%D0%BD%D0%B0%20%D0%B3%D1%80%D0%B0%D0%BD%D0%B4-%D1%84%D0%B8%D0%BD%D0%B0%D0%BB%D0%B5%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D1%81%D1%86%D0%B5%D0%BD%D0%B0%20%282022%29%20%28cropped%29.jpg?width=300	\N	11	published	Q80336783	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1306	DAVA	person	19	российский хип-хоп и рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Dava%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B%20%D1%85%D0%B0%D0%B9%D0%BF%D0%B0%29%20%28cropped%29.jpg?width=300	\N	8	published	Q85857897	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1283	Софья Алексеевна Таюрская	person	92	российская певица, участница группы Little Big	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D1%84%D1%8C%D1%8F%20%D0%A2%D0%B0%D1%8E%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%28Little%20Big%29%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202016%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	8	published	Q88538782	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1307	Thrill Pill	person	2	российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Thrill%20Pill.jpg?width=300	\N	6	published	Q85857953	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1312	Ирина Шачнева	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D1%80%D0%B8%D0%BD%D0%B0%20%D0%A8%D0%B0%D1%87%D0%BD%D0%B5%D0%B2%D0%B0.jpg?width=300	\N	2	published	Q85868481	2026-12-14 16:58:55.79084+00	f	\N	1971	f
+1300	Ольга Меганская	person	17	Российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%20%D0%9C%D0%B5%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%28%D0%92%D0%98%D0%90%20%D0%93%D1%80%D0%B0%29.jpg?width=300	\N	7	published	Q79055808	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1310	Василий Чекашов	person	297	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Vnchekashov.png?width=300	\N	2	published	Q85430492	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1311	Андрей Геннадьевич Бурдуков	person	92	\N	\N	\N	2	published	Q85858553	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1295	Диана Дмитриевна Анкудинова	person	292	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Diana%20Ankudinova%20%2804-01-2021%29.jpg?width=300	\N	9	published	Q75387461	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1297	Татьяна Маркова	person	16	советская и российская певица, композитор и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Tatyana%20Markova.png?width=300	\N	3	published	Q76424249	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1285	RADIO TAPOK	person	288	российский музыкант-мультиинструменталист и одноимённая рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Radio%20Tapok%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B2%20%D1%87%D0%B5%D1%81%D1%82%D1%8C%20%D0%94%D0%BD%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%20%282024%29.jpg?width=300	\N	3	published	Q87987554	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1309	Владимир Андреевич Котляров	person	84	Российский поэт и рокер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BE%D1%80%D0%BD%D0%BE%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D1%8B%2018.02.2018.jpg?width=300	\N	3	published	Q85861650	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1313	Кристина Владимировна Рамазанова	person	298	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%B0%D0%BC%D0%B0%D0%B7%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0%20%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	1	published	Q98123027	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+1308	Шарлот	person	41	российский музыкант	\N	\N	5	published	Q97343718	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1286	Kor-Lay	person	289	Российский кавер, хип-хоп исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Kor-Lay.jpg?width=300	\N	1	published	Q94659675	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1320	Slava Marlow	person	19	российский музыкальный продюсер, видеоблогер и рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Slava%20Marlow%20%D0%BD%D0%B0%20VK%20Fest%202022%20%282%29.jpg?width=300	\N	12	published	Q96755528	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1287	Игорь Владимирович Богомазов	person	3	российский певец, рэп-исполнитель, автор песен, бывший участник группы «Отпетые мошенники»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D0%B0%D1%80%D0%B8%D0%BA%20%D0%91%D0%BE%D0%B3%D0%BE%D0%BC%D0%B0%D0%B7%D0%BE%D0%B2%20%28cropped%29.jpg?width=300	\N	2	published	Q94957244	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1322	Инстасамка	person	300	российская поп-певица и рэп-исполнительница	https://commons.wikimedia.org/wiki/Special:FilePath/Instasamka%20%D0%BD%D0%B0%20VK%20Fest%202023%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28vertical%29%20%28cropped%29.jpg?width=300	\N	15	published	Q99578037	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1323	Soda Luv	person	194	российский хип-хоп исполнитель, автор песен и рэпер	\N	\N	4	published	Q107297211	2026-12-14 16:58:55.79084+00	f	\N	2016	f
+1324	Dead Blonde	person	301	российская рейв-исполнительница	https://commons.wikimedia.org/wiki/Special:FilePath/Dead%20Blonde%20%D0%BD%D0%B0%20VK%20Fest%202022%20%282%29.jpg?width=300	\N	8	published	Q107282203	2026-12-14 16:58:55.79084+00	f	\N	2020	f
+1356	Альбина Сексова	person	87	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Albina%20Sexova%2C%20Moscow%2C%209%20July%202022.jpg?width=300	\N	2	published	Q113076511	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1325	Хабиб	person	20	российский певец и видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%B0%D0%B1%D0%B8%D0%B1%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%A5%D0%B8%D1%82%20%D0%BD%D0%B0%20%D0%B2%D1%81%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%29.jpg?width=300	\N	8	published	Q107275172	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1321	Юлия Гаврилина	person	34	Российская видеоблогерша, певица и актриса	\N	\N	11	published	Q102326855	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1314	Mia Boyka	person	299	российская певица, телеведущая и киноактриса	https://commons.wikimedia.org/wiki/Special:FilePath/Mia%20Boyka%20%D0%B2%202025%20%D0%B3%D0%BE%D0%B4%D1%83%20%28cropped%29.jpg?width=300	\N	12	published	Q102234895	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1329	Милана Некрасова	person	280	Милана Некрасова	\N	\N	0	published	Q111906858	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1315	Егор Шип	person	2	российский музыкальный исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B3%D0%BE%D1%80%20%D0%A8%D0%B8%D0%BF%20%283%29%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	8	published	Q102261214	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1338	Зилия Бахтиева	person	302	\N	\N	\N	1	published	Q111585249	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1340	Кондратьев	person	303	российский певец, музыкант, автор-исполнитель, музыкальный продюсер, участник коллектива «Литвиненко»	\N	\N	2	published	Q111586768	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1316	Валя Карнавал	person	12	Российская видеоблогерша, тикток-блогерша, певица и актриса	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%BB%D1%8F%20%D0%9A%D0%B0%D1%80%D0%BD%D0%B0%D0%B2%D0%B0%D0%BB%20%282%29%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20-%202024%2C%20%D0%B4%D0%B5%D0%BD%D1%8C%201%29.jpg?width=300	\N	11	published	Q102265413	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1341	GROOVE	person	304	Российский певец, автор-исполнитель, Основатель музыкального коллектива «ЛИТВИНЕНКО».	\N	\N	4	published	Q111543928	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1327	Павел Пиковский	person	9	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Pavel%20Pikovsky%204915.jpg?width=300	\N	3	published	Q109681800	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1328	Тося Чайкина	person	3	российская певица, автор песен, композитор и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%BE%D1%81%D1%8F%20%D0%A7%D0%B0%D0%B9%D0%BA%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	1	published	Q109913015	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1337	Сергей Север	person	42	\N	\N	\N	1	published	Q112977000	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1326	Вячеслав Макаров	person	76	российский певец, актёр театра и шоумен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%202014%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	2	published	Q106689611	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1339	Mayot	person	34	российский хип-хоп-исполнинитель	\N	\N	4	published	Q112691652	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1330	Алина Симонова	person	41	российский автор-исполнитель	\N	\N	1	published	Q109860128	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1342	Юрий Салтыков	person	3	советский и российский актёр и шоумэн	\N	\N	1	published	Q112976948	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1331	Tatyana Mezhentseva	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Tatjana%20Me%C5%BCenciewa%20i%20Denbieriel%20Oor%C5%BCak%202019.jpg?width=300	\N	6	published	Q109651467	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1343	нексюша	person	32	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B5%D0%BA%D1%81%D1%8E%D1%88%D0%B0.jpg?width=300	\N	3	published	Q112670662	2026-12-14 16:58:55.79084+00	f	\N	2020	f
+1387	NITron	person	319	российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D0%BD%D0%B4%D1%8B%D0%BA%D0%BE%D0%B2%202024.jpg?width=300	\N	2	published	Q113495064	2026-12-14 16:58:55.79084+00	f	\N	2020	f
+1388	DIAO	person	320	российский композитор, музыкант, автор-исполнитель, музыкальный продюсер	\N	\N	8	published	Q113520697	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1344	Евгений Окунев	person	70	российский певец, автор-исполнитель, педагог	\N	\N	2	published	Q113621485	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1352	Shaman	person	180	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A8%D0%B0%D0%BC%D0%B0%D0%BD%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D0%B8%20%22%D0%A8%D0%B0%D0%BD%D1%81%D0%BE%D0%BD%20%D0%B3%D0%BE%D0%B4%D0%B0%20%E2%80%93%202025%22%20%2812-04-2025%29%20%28cropped%29.jpg?width=300	\N	19	published	Q112996409	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1366	Екатерина Яшникова	person	2	российская певица и видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%20%D0%AF%D1%88%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0.jpg?width=300	\N	2	published	Q110868003	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1345	Yanix	person	134	российский музыкант	\N	\N	5	published	Q113579626	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1347	Дарья Волосевич	person	305	российская певица, автор-песен и актриса. Участница ток шоу «Голос. Дети» (2018)	\N	\N	1	published	Q113644012	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1369	Ooes	person	155	российская певица	\N	\N	2	published	Q110387666	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1370	Сати Акура	person	225	Российская певица и кавер-исполнительница	\N	\N	0	published	Q110803984	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1393	Ислам Итляшев	person	99	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Islam%20Itlyashev.png?width=300	\N	7	published	Q110690846	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1333	Сюзанна	person	4	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%8E%D0%B7%D0%B0%D0%BD%D0%BD%D0%B0.jpg?width=300	\N	3	published	Q104803448	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1317	Алёна Аурум	person	116	российский видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/Alenka%20Star%20Be%20%E2%80%9823.jpg?width=300	\N	6	published	Q104523223	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1318	Карина Кросс	person	2	российский видеоблогер, певица, актриса	https://commons.wikimedia.org/wiki/Special:FilePath/Kara%20Kross%20%D0%BD%D0%B0%20VK%20Fest%202022.jpg?width=300	\N	7	published	Q104470457	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1334	Вера Мусаелян	person	145	Russian singer, musician, and songwriter	https://commons.wikimedia.org/wiki/Special:FilePath/Vera%20Musaelyan%2001.jpg?width=300	\N	5	published	Q108843921	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1390	Юлия Юрина	person	321	Украинская певица, автор песен и музыкантка российского происхождения	\N	\N	2	published	Q115203447	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1391	1Get Lost	person	322	российский музыкант, автор-исполнитель, .	\N	\N	0	published	Q113355385	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1392	Ваня Дмитриенко	person	43	российский певец, актёр кино	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D0%BD%D1%8F%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B5%D0%BD%D0%BA%D0%BE%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	8	published	Q113331799	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1394	Alexander Dei Russ	person	4	Российский певец, музыкант, киноактёр, актёр театра, модель, музыкальный продюсер	\N	\N	3	published	Q115604920	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1346	Стереополина	person	20	российская певица и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D0%BF%D0%BE%D0%BB%D0%B8%D0%BD%D0%B0%20%D0%B2%202023%20%D0%B3%D0%BE%D0%B4%D1%83.jpg?width=300	\N	5	published	Q116870408	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1353	Meanna	person	9	российская певица, музыкант, композитор и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Meanna-near-water.png?width=300	\N	1	published	Q116772073	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1351	Мария Шейх	person	42	российская певица, автор песен. Бывшая участница музыкального дуэта «2Маши»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%80%D0%B8%D1%8F%20%D0%A8%D0%B5%D0%B9%D1%85%20%D0%BD%D0%B0%20%C2%ABRuTv%C2%BB.jpg?width=300	\N	0	published	Q117288900	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1389	Молодой Платон	person	2	российский рэп-исполнитель	\N	\N	3	published	Q116213729	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1354	Анастасия Вишневская	person	306	\N	\N	\N	2	published	Q120280450	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1319	Антон Лиссов	person	3	российский музыкант, вокалист группы Jane Air, бэк-вокалист группы Little Big	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%20%D0%9B%D0%B8%D1%81%D1%81%D0%BE%D0%B2%20%D0%BD%D0%B0%20VK%20Fest%205.jpg?width=300	\N	4	published	Q103815164	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1355	84	person	307	Российский рэпер	\N	\N	3	published	Q117193239	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1350	Пророк Санбой	person	150	российский видеоблогер, андеграундный музыкант и певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%BE%D1%80%D0%BE%D0%BA%20%D0%A1%D0%B0%D0%BD%D0%B1%D0%BE%D0%B9.jpg?width=300	\N	3	published	Q109414482	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+1335	Сергей Васильев	person	3	российский композитор, режиссёр, автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%B5%D0%B2%201.jpg?width=300	\N	1	published	Q109469248	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1371	Андрей Барон	person	20	российский певец, автор песен, музыкальный продюсер. Участник КВН	\N	\N	1	published	Q120122547	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1365	Лев Соловьёв	person	19	российский певец	\N	\N	0	published	Q120495735	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1372	Татьяна Куртукова	person	26	российская певица, актриса и педагог	https://commons.wikimedia.org/wiki/Special:FilePath/Tatiana%20Kurtukova%20LEO%20Nov2024%20%28cropped%29.jpg?width=300	\N	11	published	Q131322115	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1378	Арсланов Раиль Равилевич	person	315	российский блогер и музыкант	\N	\N	1	published	Q124038893	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1367	Наталья Ерасова	person	311	\N	\N	\N	1	published	Q120281256	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1379	Евгений Светославович Войнов	person	316	советский и российский музыкант	\N	\N	0	published	Q124207747	2026-12-14 16:58:55.79084+00	f	\N	1978	f
+1373	Руслан Богатырёв	person	312	российский певец, автор песен, бодибилдер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD%20%D0%91%D0%BE%D0%B3%D0%B0%D1%82%D1%8B%D1%80%D1%91%D0%B2.jpg?width=300	\N	1	published	Q118475255	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1336	Мария Данииловна Зайцева	person	2	российская певица, автор песен и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Mariazaitseva.%20jpg.jpg?width=300	\N	1	published	Q109469278	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1386	Vacío	person	6	российский рэпер	\N	\N	3	published	Q124052800	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1332	PAKIN	person	16	Российский певец, музыкант, актёр театра, автор-исполнитель	\N	\N	2	published	Q112408341	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1348	Альварес Мария Александровна	person	56	Российский композитор, музыкант, певица, продюсер	\N	\N	0	published	Q117805388	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1349	Инна Стил	person	4	Russian singer	\N	\N	1	published	Q109411194	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1374	Анна Романовская	person	17	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B8%D1%86%D0%B0%20ROMANOVSKAYA%2C%202024%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	2	published	Q124414072	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1368	Никита Брага	person	3	венгерский актёр музыкального театра	\N	\N	2	published	Q125537852	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1364	Назим Исмагилов	person	20	Tatar rapper	\N	\N	1	published	Q123243727	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1376	Роман Николаевич Ланкин	person	19	российский певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%20%D0%9B%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%2016.08.2023%2001.jpg?width=300	\N	2	published	Q124771101	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1377	Estr0w0g3n	person	314	Музыкальный артист в жанре гиперпоп и фонк	\N	\N	0	published	Q124810499	2026-12-14 16:58:55.79084+00	f	\N	2023	f
+1360	Роман Каграманов	person	310	Российский певец, актёр, видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%20%D0%9A%D0%B0%D0%B3%D1%80%D0%B0%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BD%D0%B0%20VK%20Fest%202023%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20small.jpg?width=300	\N	1	published	Q131841428	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1381	Jakone	person	318	российский рэп-исполнитель	\N	\N	1	published	Q131545191	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1375	Тимран	person	313	Российский рэпер и певец.	\N	\N	0	published	Q130902037	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1382	Kiliana	person	21	российская певица	\N	\N	0	published	Q131551505	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1383	Afelia	person	134	Russian singer	https://commons.wikimedia.org/wiki/Special:FilePath/Afelia%20performing%20on%20VK%20Fest%202024.jpg?width=300	\N	2	published	Q124770437	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1384	Goro	person	25	Российский рэп-исполнитель	\N	\N	0	published	Q131551879	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1385	A.V.G	person	12	российский рэп-исполнитель	\N	\N	1	published	Q131551427	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1361	Ильгиз Шайхразиев	person	18	татарский певец, шоумен и автор песен	\N	\N	1	published	Q126373607	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1362	Дарья Равдина	person	3	российская певица	\N	\N	0	published	Q130265668	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1363	Лилая	person	46	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B5%D0%B2%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B8%D0%BB%D0%B0%D1%8F%2C%202022.jpg?width=300	\N	2	published	Q130286124	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1358	Капа	person	145	Российский рэп-исполнитель, певец, автор текстов, битмейкер, музыкант, режиссёр видеоклипов, музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%90%D0%9F%D0%90%20%D0%B2%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B5%2C%20%D1%83%20%D1%81%D1%82%D0%B5%D0%BB%D0%BB%D1%8B%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A1%D1%82%D0%B0%D1%80%D0%B0-%D0%97%D0%B0%D0%B3%D0%BE%D1%80%D0%B0%20%282024%29.jpg?width=300	\N	2	published	Q132753369	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+1359	Васса Железнова	person	309	российская певица, независимый музыкант и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D1%81%D1%81%D0%B0.jpg?width=300	\N	1	published	Q132891499	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1357	Ангел Вокс	person	12	musician	\N	\N	0	published	Q132201731	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1380	Дарья Виардо	person	317	Russian pop-folk singer	\N	\N	1	published	Q123472625	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1398	Илья Рыбалкин	person	3	Russian hip-hop and pop artist and music producer	\N	\N	0	published	Q136432044	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1400	Юрий Андреевич Николаенко	person	317	российский певец, музыкант, автор песен и актёр театра и кино	\N	\N	1	published	Q135411378	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1397	Анвар Нургалиев	person	325	башкирский и татарский эстрадный певец	\N	\N	1	published	Q137682328	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1401	Саша Квашеная	person	326	российская певица, автор-исполнитель, исполнитель кавер-версий, музыкальный стример	https://commons.wikimedia.org/wiki/Special:FilePath/Kvashenaya%20Sasha%20music%20video.jpg?width=300	\N	3	published	Q135676797	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1399	Адель Шайхитдинова	person	10	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Adel%20Shaikhitdinova%2C%20photo%20%28cropped%29.jpg?width=300	\N	5	published	Q136515593	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1403	By Индия	person	157	российский певец и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/By%20%D0%98%D0%BD%D0%B4%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D1%85%20%D0%B0%D1%81%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D0%B5%D1%8F%D1%85%203.2.3%20%284%29%20%28cropped%29.jpg?width=300	\N	3	published	Q140090238	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1405	Юрий Юлианович Шевчук	person	327	советский и российский рок-музыкант и основатель группы ДДТ	https://commons.wikimedia.org/wiki/Special:FilePath/Jurij-sjevtjuk-2007-08-14%20%2818.09.2008%20edit%29.jpg?width=300	\N	35	published	Q51094	2026-12-14 16:58:55.79084+00	f	\N	1979	f
+1406	Дима Билан	person	328	российский певец, автор песен, актёр кино и дубляжа	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%2040.%20%D0%94%D0%B8%D0%BC%D0%B0%20%D0%91%D0%B8%D0%BB%D0%B0%D0%BD.%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%2815%29.jpg?width=300	\N	83	published	Q42904	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+1410	Глюк’oZa	person	2	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Natalia%20Ionova%20%28Glukoza%29.jpg?width=300	\N	27	published	Q35385	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1395	Глеб Остапович Викторов	person	91	солист рок-группы «Три дня дождя»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D1%80%D0%B8%20%D0%B4%D0%BD%D1%8F%20%D0%B4%D0%BE%D0%B6%D0%B4%D1%8F%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	2	published	Q138005500	2026-12-14 16:58:55.79084+00	f	\N	2016	f
+1396	Магамет Дзыбов	person	324	наиболее известный под своим же именем Магамет Дзыбов — российский певец, автор-исполнитель и музыкант, исполняющий песен в жанрах поп-музыка и шансон, представитель кавказской эстрады	\N	\N	0	published	Q138147002	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1402	Милана Михайловна Пономаренко	person	2	российская певица	\N	\N	1	published	Q141737812	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1404	Сарги	person	16	российский певец	\N	\N	0	published	Q140889082	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1409	T-killah	person	2	российский рэп/хип-хоп/R’n’B исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/T-killah%203.jpg?width=300	\N	7	published	Q4142	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1413	Евгений Кисин	person	2	Russian classical pianist	https://commons.wikimedia.org/wiki/Special:FilePath/Evgeny%20Kissin%20in%202021.jpg?width=300	\N	44	published	Q160154	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+1414	Лев Александрович Журбин	person	2	русский композитор, аранжировщик и альтист	\N	\N	4	published	Q195817	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+1415	Юрий Абрамович Башмет	person	12	Советский и российский альтист, дирижёр, педагог, общественный деятель. Лауреат премии "Грэмми"	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Putin%20at%20award%20ceremonies%20%282026-06-12%29%2004.jpg?width=300	\N	30	published	Q156546	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1417	Юлианна Андреевна Авдеева	person	2	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/Avdeevea.jpg?width=300	\N	18	published	Q263059	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1418	Виктория Муллова	person	2	русская скрипачка	\N	\N	20	published	Q268575	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1416	Аркадий Фимович Шилклопер	person	2	валторнист, композитор, аранжировщик, импровизатор	https://commons.wikimedia.org/wiki/Special:FilePath/Arkadiy%20Shilkloper.jpg?width=300	\N	8	published	Q672039	2026-12-14 16:58:55.79084+00	f	\N	1962	f
+1428	Вивиана Софроницкая	person	2	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/Viviana%20Sofronitsky%20wiki.JPG?width=300	\N	13	published	Q440486	2026-12-14 16:58:55.79084+00	f	\N	1982	f
+1427	Анна Винницкая	person	312	Russian pianist	\N	\N	9	published	Q450534	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1423	Александр Сипягин	person	17	Russian musician	\N	\N	7	published	Q354016	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1424	Александр Рудин	person	2	российский виолончелист, пианист, дирижёр и художественный руководитель академического камерного оркестра «Musica Viva», профессор Московской консерватории, кафедры камерного ансамбля и оркестра	https://commons.wikimedia.org/wiki/Special:FilePath/Bravo%20Maestro%21.JPG?width=300	\N	8	published	Q337938	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1438	Лидия Кавина	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Lydia%20kavina.jpg?width=300	\N	13	published	Q448758	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1425	Алексей Игудесман	person	3	Russian violinist, conductor, presenter, writer and actor.	https://commons.wikimedia.org/wiki/Special:FilePath/091102%20Igudesman.JPG?width=300	\N	14	published	Q329409	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1430	Павел Колесников	person	19	российский пианист	\N	\N	5	published	Q2064967	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1431	Екатерина Владимировна Чемберджи	person	2	советская и немецкая пианистка	\N	\N	6	published	Q1736565	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1411	Никита Кошкин	person	2	Russian musician	\N	\N	6	published	Q461509	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1421	Ольга Конкова	person	2	джазовый музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Olga%20Konkova%20Buckleys%20Oslo%20Jazzfestival%20%28214729%29.jpg?width=300	\N	6	published	Q533162	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1412	Алина Ибрагимова	person	329	Russian-born violinist residing in the UK	https://commons.wikimedia.org/wiki/Special:FilePath/Alina%20Ibragimova.jpg?width=300	\N	17	published	Q466549	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+1419	Туган Таймуразович Сохиев	person	85	Russian conductor	https://commons.wikimedia.org/wiki/Special:FilePath/Tugan%20Sokhiev.jpg?width=300	\N	20	published	Q737849	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1420	Денис Леонидович Мацуев	person	92	российский пианист и музыкально-общественный деятель	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Putin%20at%20award%20ceremonies%20%282025-12-24%29%2028.jpg?width=300	\N	20	published	Q739505	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1450	Олег Митяев	person	39	советский и российский автор-исполнитель и актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Mityaev1.jpg?width=300	\N	9	published	Q1961524	2026-12-14 16:58:55.79084+00	f	\N	1978	f
+1422	Александр Мельников	person	2	Russian pianist (1973-)	\N	\N	11	published	Q548431	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1439	Павел Коган	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Pavel%20Kogan.jpg?width=300	\N	15	published	Q1398124	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1451	Илья Калер	person	2	Russian musician	\N	\N	6	published	Q1973537	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+1440	Владимир Александрович Волков	person	3	Russian musician (born 1960)	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Volkov%2C%20JFC%20Jazz%20Club%2C%20Saint-Petersburg%2C%20Russia%2C%202.2.2009.jpg?width=300	\N	4	published	Q1364208	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1452	Симон Набатов	person	2	Russian-American jazz pianist	https://commons.wikimedia.org/wiki/Special:FilePath/ZMF%20%282014%29%20Simon%20Nabatov%20jm16804.jpg?width=300	\N	5	published	Q2287729	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1432	Игорь Бутман	person	3	советский и российский саксофонист, народный артист РФ (2011)	https://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Butman%20IF%20Moscow%2004-2016.jpg?width=300	\N	9	published	Q1657675	2026-12-14 16:58:55.79084+00	f	\N	1976	f
+1448	Александр Князев	person	2	Russian cellist	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Kniazev%2C%202009%20%28cropped%29.jpg?width=300	\N	6	published	Q2833786	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1435	DJ Smash	person	42	российский ди-джей, композитор и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/The%20opening%20of%20the%20Confederations%20Cup%202017%20%284%29%20%28cropped%29.jpg?width=300	\N	12	published	Q2466741	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+1436	Алексей Круглов	person	332	московский джазмен, саксофонист, композитор, поэт, режиссёр-постановщик, исполнитель на духовых инструментах	https://commons.wikimedia.org/wiki/Special:FilePath/Leo%20Records%20Festival%20in%20Russia%20%282013%29%20-%2007.jpg?width=300	\N	4	published	Q2643966	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1437	Алексей Леонидович Огринчук	person	2	российский гобоист	\N	\N	5	published	Q2643993	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1426	Владимир Овчинников	person	330	Русский пианист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%B2%D0%B8%D1%87%D0%BD%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87.jpg?width=300	\N	8	published	Q1885948	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1433	Валентина Игошина	person	65	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/Valentina%20Igoshina.jpg?width=300	\N	9	published	Q2619428	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1434	Максим Удалов	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Maxim%20Udalov.jpg?width=300	\N	5	published	Q3624045	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1449	DJ Vadim	person	3	Russian DJ	https://commons.wikimedia.org/wiki/Special:FilePath/DJ%20Vadim.jpg?width=300	\N	7	published	Q3011358	2026-12-14 16:58:55.79084+00	f	\N	1995	f
+1444	Всеволод Гаккель	person	3	Гаккель Всеволод Яковлевич, музыкант, виолончелист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D0%B2%D0%B0%20%D0%93%D0%B0%D0%BA%D0%BA%D0%B5%D0%BB%D1%8C.jpg?width=300	\N	6	published	Q4132126	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1469	Николай Горбунов	person	2	Russian musician	\N	\N	1	published	Q4143716	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1443	Евгений Волощук	person	3	Russian musician	\N	\N	1	published	Q4124143	2026-12-14 16:58:55.79084+00	f	\N	1972	f
+1454	Александр Горбунов	person	46	Russian musician	\N	\N	1	published	Q4143683	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1445	Андрей Иков	person	2	Russian musician	\N	\N	1	published	Q4199013	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1453	Змей	person	12	российский рэпер, участник группы «Каста»	https://commons.wikimedia.org/wiki/Special:FilePath/Zmey%20%28Anton%20Mishenin%29%2C%20July%202019.jpg?width=300	\N	2	published	Q4192591	2026-12-14 16:58:55.79084+00	f	\N	1995	f
+1457	Jeeep	person	2	российский рэпер	\N	\N	2	published	Q4041819	2026-12-14 16:58:55.79084+00	f	\N	1992	f
+1458	Mutabor	person	2	российский рэп-исполнитель	\N	\N	1	published	Q4044674	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1459	RE-pac	person	2	Russian musician	\N	\N	1	published	Q4047827	2026-12-14 16:58:55.79084+00	f	\N	2001	f
+1460	Алексей Анатольевич Аграновский	person	2	советский и российский учёный и музыкант	\N	\N	1	published	Q4057030	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1461	Алексей Юрьевич Борисов	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Nochnoy%20Prospekt%20in%20Dom%20Kultury%20%282021-03-28%29%20079.jpg?width=300	\N	6	published	Q4093816	2026-12-14 16:58:55.79084+00	f	\N	1980	f
+1462	Владимир Алешков	person	3	Russian musician	\N	\N	1	published	Q4062183	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1463	Иван Васильев	person	3	Russian musician b. 1974	https://commons.wikimedia.org/wiki/Special:FilePath/Ivan%20VasilyevJPG.jpg?width=300	\N	2	published	Q4104619	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1464	Al Solo	person	74	Russian musician	\N	\N	1	published	Q4033655	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1466	Loc-Dog	person	80	российский рэпер, участник группы «Стороны Ра»	https://commons.wikimedia.org/wiki/Special:FilePath/Loc-Dog%202013.jpg?width=300	\N	6	published	Q4043113	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1467	Ильдар Амирович Абдразаков	person	10	российский оперный певец	https://commons.wikimedia.org/wiki/Special:FilePath/Ildar%20Abdrazakov.jpg?width=300	\N	21	published	Q4054479	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1465	Дмитрий Варшавчик	person	70	российский гитарист, автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitry%20Varshavchik.jpg?width=300	\N	1	published	Q4104106	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1468	Вячеслав Бухаров	person	4	Russian musician	\N	\N	1	published	Q4100475	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1441	Игорь Жевтун	person	34	советский и российский рок-музыкант, известный гитарист среди сибирских андеграундных коллективов	https://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Zhevtun%2022122018.jpg?width=300	\N	2	published	Q4178600	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1442	Алексей Булгаков	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%91%D1%83%D0%BB%D0%B3%D0%B0%D0%BA%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4098835	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1471	Дусер	person	3	Russian musician	\N	\N	1	published	Q4171179	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1455	Александр Конвисер	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9A%D0%BE%D0%BD%D0%B2%D0%B8%D1%81%D0%B5%D1%80.jpg?width=300	\N	0	published	Q4230411	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1446	Алексей Коробков	person	2	Russian musician	\N	\N	0	published	Q4233522	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1447	Сергей Кудряков	person	2	российский пианист	\N	\N	2	published	Q4244634	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1456	Гога Копылов	person	3	Russian musician	\N	\N	1	published	Q4232490	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1557	Dvrst	person	238	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Dvrst%20%D0%B2%202022%20%D0%B3%D0%BE%D0%B4%D1%83.jpg?width=300	\N	1	published	Q115750132	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1480	Мирослав Култышев	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%20%D0%9A%D1%83%D0%BB%D1%82%D1%8B%D1%88%D0%B5%D0%B2.JPG?width=300	\N	7	published	Q4246448	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1481	Денис Купцов	person	3	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D0%BD%D0%B8%D1%81%20%D0%92%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D0%B5%D0%B2%D0%B8%D1%87%20%D0%9A%D1%83%D0%BF%D1%86%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4247632	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+1478	Нигатив	person	335	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Nigativ%2C%20May%202021.jpg?width=300	\N	4	published	Q4318519	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1500	Дмитрий Ревякин	person	19	советский и российский рок-музыкант, лидер группы «Калинов Мост»	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitry%20Reviakin%20Kalinov%20Most%20by%20Alexey%20Nikishin.jpg?width=300	\N	2	published	Q4391876	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1489	Ирина Сурина	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Irina%20Surina.jpg?width=300	\N	2	published	Q4446519	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1486	Сергей Малов	person	3	Russian violinist and violist	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Malov.jpg?width=300	\N	5	published	Q4278094	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1472	Тимур Мартынов	person	3	Russian musician	\N	\N	1	published	Q4282797	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1488	Марина Поплавская	person	2	Russian operatic soprano	https://commons.wikimedia.org/wiki/Special:FilePath/Marina%20Poplavskaya06.jpg?width=300	\N	7	published	Q4372312	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1494	Сергей Прокофьев	person	2	российский рок-музыкант, барабанщик московской панк-группы Тараканы! и панк-рок-супергруппы Приключения Электроников	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B0%D1%80%D0%B0%D0%BA%D0%B0%D0%BD%D1%8B1812093.jpg?width=300	\N	1	published	Q4380402	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1510	Дмитрий Спирин	person	2	российский рок-музыкант и DJ, вокалист группы «Тараканы!»	https://commons.wikimedia.org/wiki/Special:FilePath/Tarakany%21%20Kubana%202012%203.jpg?width=300	\N	4	published	Q4431301	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1475	Стас Намин	person	2	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B0%D0%BC%D0%B8%D0%BD%20%D0%A1%D1%82%D0%B0%D1%81.jpg?width=300	\N	8	published	Q4441223	2026-12-14 16:58:55.79084+00	f	\N	1964	f
+1508	Олег Адольфович Сакмаров	person	20	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Oleg%20Sakmarov.jpg?width=300	\N	4	published	Q4405425	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1470	Юрий Мелисов	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE.%20%D0%9C%D0%B5%D0%BB%D0%B8%D1%81%D0%BE%D0%B2%20-%202025%20%28cropped%29.jpg?width=300	\N	1	published	Q4289504	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1473	Алексей Мещеряков	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9C%D0%B5%D1%89%D0%B5%D1%80%D1%8F%D0%BA%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q4292589	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1484	Дмитрий Ришко	person	3	российский музыкант-мультиинструменталист, бывший участник групп «Король и Шут» и «КняZz»	https://commons.wikimedia.org/wiki/Special:FilePath/Dominia%20Nosturi%2029032008%20Casper%2001.JPG?width=300	\N	2	published	Q4395023	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1474	Михаил Александрович Мень	person	334	российский политик	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%20%D0%9C%D0%B5%D0%BD%D1%8C%20%D0%98%D0%B7%D1%80%D0%B0%D0%B8%D0%BB%D1%8C%20%28cropped%29.jpg?width=300	\N	9	published	Q4290628	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+1487	Владислав Викторович Макаров	person	338	советский и российский художник и музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vladislav%20Makarov.jpg?width=300	\N	1	published	Q4275359	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1512	Павел Сажинов	person	345	\N	\N	\N	0	published	Q4404984	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1483	Максим Самосват	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Max%20Samosvat%202015.jpg?width=300	\N	5	published	Q4406879	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+1485	Александр Подорожный	person	337	Russian musician	\N	\N	1	published	Q4368140	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1490	Николай Слепнёв	person	3	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/17.04.2019.%20%D0%97%D0%B0%D1%81%D0%BB%D1%83%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D1%80%D1%82%D0%B8%D1%81%D1%82%20%D0%A0%D0%A4%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%A1%D0%BB%D0%B5%D0%BF%D0%BD%D1%91%D0%B2%20%D0%B2%20%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%8F%D0%BC%D0%B5%20%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B5%D0%B0%D1%82%D1%80%D0%B0%20%28%D0%A1%D0%9F%D0%B1%2C%20%D0%BA%D0%B0%D0%B4%D1%80%20%D0%B8%D0%B7%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%29.png?width=300	\N	1	published	Q4423337	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1491	Андрей Смирнов	person	3	Russian trombonist	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Smirnov.jpg?width=300	\N	1	published	Q4424580	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1502	Михаил Иванович Шевяков	person	2	\N	\N	\N	1	published	Q4522327	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1492	Яков Цвиркунов	person	3	Russian musician	\N	\N	2	published	Q4503602	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1496	Александр Шило	person	77	Russian smuggler	https://commons.wikimedia.org/wiki/Special:FilePath/10.04.2019%2C%20%D0%97%D0%B0%D1%81%D0%BB%D1%83%D0%B6%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D1%80%D1%82%D0%B8%D1%81%D1%82%20%D0%A0%D0%A4%20%D0%B4%D0%BE%D1%86%D0%B5%D0%BD%D1%82%20%D0%A1%D0%9F%D0%B1%20%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B8%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A8%D0%B8%D0%BB%D0%BE%20%D0%B2%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%B1%D0%B0%D1%81%D0%BE%D0%B2%D0%BE%D0%BC%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B5%20%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B8%20%D1%84%D1%80%D0%B0%D0%B3%D0%BC%D0%B5%D0%BD%D1%82%20%D1%84%D0%BE%D1%82%D0%BE.png?width=300	\N	1	published	Q4523824	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1501	Андрей Шатуновский	person	2	советский и российский барабанщик.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A8%D0%B0%D1%82%D1%83%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9.jpg?width=300	\N	2	published	Q4520983	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1477	Хамиль	person	12	российский рэпер, участник группы Каста	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D0%B0%D0%BC%D0%B8%D0%BB%D1%8C%20%D0%BD%D0%B0%20%D0%BA%D1%80%D1%8B%D1%88%D0%B5%20Photo%20%40katya%20mozina%20011.jpg?width=300	\N	3	published	Q4495279	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1511	Александр Титов	person	3	Russian conductor	\N	\N	3	published	Q4458238	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1493	Александр Щиголев	person	339	\N	\N	\N	2	published	Q4529070	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1476	Владимир Фельцман	person	2	российско-американский пианист	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Feltsman%20in%20New%20York.jpg?width=300	\N	8	published	Q4482551	2026-12-14 16:58:55.79084+00	f	\N	1963	f
+1495	Вадим Эйленкриг	person	2	Russian musician and music educator	\N	\N	2	published	Q4530040	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1504	Nel	person	342	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/NELMOSCOW.jpg?width=300	\N	1	published	Q7486728	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1506	Сергей Геннадьевич Ершов	person	343	российский актёр и сценарист, участник команды «Уральские пельмени»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D0%B4%D1%8C%D0%B5%D0%B2%D0%B8%D1%87%20%D0%95%D1%80%D1%88%D0%BE%D0%B2-.jpg?width=300	\N	1	published	Q15066470	2026-12-14 16:58:55.79084+00	f	\N	1998	f
+1513	Аида Гарифуллина	person	20	российская оперная певица	https://commons.wikimedia.org/wiki/Special:FilePath/Aida%20Garifullina%20Dec%202026%20%28cropped%29.jpg?width=300	\N	35	published	Q13203005	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1503	Юрий Васильевич Шишкин	person	341	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A8%D0%B8%D1%88%D0%BA%D0%B8%D0%BD%2C%20%D0%AE%D1%80%D0%B8%D0%B9%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%B5%D0%B2%D0%B8%D1%87.JPG?width=300	\N	3	published	Q15061052	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1497	Никита Аркадьевич Борисоглебский	person	48	российский скрипач	https://commons.wikimedia.org/wiki/Special:FilePath/Nikita%20Borisoglebsky%2C%20July%202018.jpg?width=300	\N	6	published	Q6357318	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1499	Роман Белавкин	person	2	IDM-музыкант, композитор, учёный, мастер ушу	\N	\N	3	published	Q7555839	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+1509	Арто Ринне	person	24	\N	https://commons.wikimedia.org/wiki/Special:FilePath/ArtoRinne.png?width=300	\N	3	published	Q11852840	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1515	Вячеслав Мясников	person	347	российский актёр кино и телевидения, юморист, участник шоу «Уральские пельмени», автор-исполнитель песен, сценарист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D1%8F%D1%81%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2C%20%D0%92%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87-.jpg?width=300	\N	3	published	Q15074614	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1516	Мария Логофет	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Leo%20Records%20Festival%20in%20Russia%20%282013%29%20-%2091.jpg?width=300	\N	2	published	Q15071301	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1507	Ирина Межуева	person	9	\N	\N	\N	1	published	Q11287191	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1518	Юрий Голубев	person	2	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Yuri%20Goloubev%20David%20Forman.JPG?width=300	\N	3	published	Q17859782	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1521	Роман Невелев	person	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Roman%20Nevelev%20DDT.jpg?width=300	\N	1	published	Q16680054	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1505	Артемий Артемьев	person	2	советский и российский композитор-эксперименталист и продюсер, работающий в жанре электроакустической музыки; автор музыки к документальным и игровым фильмам	\N	\N	4	published	Q16488720	2026-12-14 16:58:55.79084+00	f	\N	1988	f
+1517	Тати	person	2	российская певица, рэп-исполнительница	\N	\N	1	published	Q19915508	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+1514	Viktoria Kuprina	person	346	российская певица	\N	\N	1	published	Q19826033	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1519	Борислав Струлёв	person	2	виолончелист	https://commons.wikimedia.org/wiki/Special:FilePath/Strulev.jpg?width=300	\N	2	published	Q19907754	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1520	Роман Луговых	person	6	российский рок-музыкант, бард	https://commons.wikimedia.org/wiki/Special:FilePath/Romario%206X6.jpg?width=300	\N	3	published	Q21857054	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1530	Jordan Agro	person	39	Российский диджей, продюсер и подкастер.	\N	\N	0	published	Q29913634	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1522	Александр Викторович Цой	person	3	российский рок-музыкант, бывший гитарист группы «Para bellvm», автор музыки и дизайнер-оформитель	\N	\N	4	published	Q28482308	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1524	PLC	person	25	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Plc%20%D1%84%D0%BE%D1%82%D0%BE.jpg?width=300	\N	3	published	Q30887688	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1528	Александр Викторович Поелуев	person	12	\N	\N	\N	1	published	Q44155843	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1531	DK	person	20	российский ютубер, стример, музыкант и битмейкер	https://commons.wikimedia.org/wiki/Special:FilePath/DK%20%D0%BD%D0%B0%20%D0%92%D0%B8%D0%B4%D1%84%D0%B5%D1%81%D1%82%202018%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5.jpg?width=300	\N	3	published	Q47011405	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1526	Fellirium	person	2	Russian musician	\N	\N	0	published	Q47469180	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1555	Данир Сабиров	person	354	\N	\N	\N	2	published	Q112976932	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1523	Игорь Буторин	person	348	композитор, автор текстов, исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%B5%D0%BC%D1%8C%D0%B5%D1%80%D0%B0%20%D0%BF%D0%B5%D1%81%D0%BD%D0%B8.jpg?width=300	\N	0	published	Q27868005	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1534	Gone.Fludd	person	90	российский рэпер	\N	\N	4	published	Q57834452	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1536	Константин Легостаев	person	3	российский музыкант, певец, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%20%D0%9B%D0%B5%D0%B3%D0%BE%D1%81%D1%82%D0%B0%D0%B5%D0%B2%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%20%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B%20%D0%94%D0%B8%D1%81%D0%BA%D0%BE%D0%BC%D0%B0%D1%84%D0%B8%D1%8F%20%2808.04.2019%29.jpg?width=300	\N	2	published	Q56599004	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1525	Пика	person	12	российский рэпер	\N	\N	1	published	Q48954296	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1532	Александр Александрович Рамм	person	11	Russian cellist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A0%D0%B0%D0%BC%D0%BC%20%D0%B2%20%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%BC%20%D0%B7%D0%B0%D0%BB%D0%B5%20%D0%9A%D1%80%D0%B5%D0%BC%D0%BB%D1%8F.%2026%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202024%20%D0%B3%D0%BE%D0%B4%D0%B0.%20Kremlin.ru%20%28cropped%29.jpg?width=300	\N	4	published	Q48705911	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1527	Александр Краснов	person	50	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%92%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	0	published	Q48956510	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1529	Дмитрий Редько	person	19	Russian musician	\N	\N	0	published	Q50288390	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1537	Диляра Идрисова	person	10	Russian opera singer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%80%D1%82%D1%91%D0%BC%20%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%B2%20%D0%B8%20%D0%94%D0%B8%D0%BB%D1%8F%D1%80%D0%B0%20%D0%98%D0%B4%D1%80%D0%B8%D1%81%D0%BE%D0%B2%D0%B0%202017.jpg?width=300	\N	7	published	Q51918133	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+1539	Boris Garlitsky	person	2	Russian violinist	\N	\N	1	published	Q59905793	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1540	Зомб	person	60	российский рэпер	\N	\N	0	published	Q62961616	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1545	Андрей Кит	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%98%D0%A2%20%D0%BD%D0%B0%20%D0%92%D0%94%D0%9D%D0%A5%202012.jpg?width=300	\N	2	published	Q65134043	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1546	Евгений Пронин	person	21	Российский врач и рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%9F%D1%80%D0%BE%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	1	published	Q85865104	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+1541	Юрий Киселёв	person	3	российский поп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B5%D0%B4%D1%83%D1%89%D0%B8%D0%B5%20%D0%9B%D1%8E%D1%81%D1%8F%20%D0%A7%D0%B5%D0%B1%D0%BE%D1%82%D0%B8%D0%BD%D0%B0%20%D0%B8%20%D0%AE%D1%80%D0%BA%D0%B8%D1%81%D1%81%20%28%D0%91%D0%B5%D0%BB%D1%8B%D0%B5%20%D0%BD%D0%BE%D1%87%D0%B8%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0%20%E2%80%94%202021.%20%D0%97%D0%B2%D1%91%D0%B7%D0%B4%D1%8B%20%D1%85%D0%B0%D0%B9%D0%BF%D0%B0%29.jpg?width=300	\N	4	published	Q65158317	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1543	GSPD	person	145	российский рейв-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/GSPD%20%D0%BD%D0%B0%20VK%20Fest%202022.jpg?width=300	\N	3	published	Q80305030	2026-12-14 16:58:55.79084+00	f	\N	2016	f
+1542	Saluki	person	2	российский рэпер	\N	\N	2	published	Q65153498	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1533	Николай Аношкин	person	2	Советский, российский музыкант, трубач, артист, музыкальный педагог.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D0%BE%D1%88%D0%BA%D0%B8%D0%BD%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%20%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D1%8C%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	2	published	Q60832068	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1535	Basic Boy	person	10	российский хип-хоп исполнитель	\N	\N	1	published	Q60831140	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1548	Рома Трест	person	352	Артист из России	https://commons.wikimedia.org/wiki/Special:FilePath/Romatrest.jpg?width=300	\N	0	published	Q78016055	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1547	Нурминский	person	351	российский хип-хоп-исполнитель из Татарстана	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D1%83%D1%80%D0%BC%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%28%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B0%20FM%29.jpg?width=300	\N	3	published	Q97821271	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1538	Саян Бапа	person	349	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Sayan%20Bapa%2001.jpg?width=300	\N	3	published	Q60829123	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1544	Tony Igy	person	350	российский музыкант	\N	\N	8	published	Q91529037	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1551	Deep-Ex-Sense	person	254	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Deep-ex-sense.jpg?width=300	\N	2	published	Q109410305	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1552	Антон Маскелиаде	person	2	российский электронный музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%20%D0%9C%D0%B0%D1%81%D0%BA%D0%B5%D0%BB%D0%B8%D0%B0%D0%B4%D0%B5%2C%202017%20%D0%B3%D0%BE%D0%B4.jpg?width=300	\N	1	published	Q109410298	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+1549	polnalyubvi	person	353	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Polnalyubvi%20%D0%B2%202025%20%D0%B3%D0%BE%D0%B4%D1%83.png?width=300	\N	10	published	Q99975999	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1550	Фомин Алексей Сергеевич	person	67	Музыкант, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BD%D1%82%D0%B0%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D1%8F%20%D0%A4%D0%BE%D0%BC%D0%B8%D0%BD%D0%B0.jpg?width=300	\N	1	published	Q104836707	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1553	Iroh	person	2	российский рэпер и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/IrohFace.jpg?width=300	\N	1	published	Q109489737	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1558	Елена Газаева	person	85	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%93%D0%B0%D0%B7%D0%B0%D0%B5%D0%B2%D0%B0.%20%D0%A4%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%20%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D0%B4%D0%B8%D0%B9%20%D0%90%D0%B2%D1%80%D0%B0%D0%BC%D0%B5%D0%BD%D0%BA%D0%BE.jpg?width=300	\N	1	published	Q112976904	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1561	Павел Быков	person	87	российский оперный и эстрадный певец, писатель, режиссёр. Заслуженный артист Московской области , Заслуженный артист Удмуртской Республики[3	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB%20%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%20%D1%84%D0%BE%D1%82%D0%BE.jpg?width=300	\N	1	published	Q117355861	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1563	Максим Громов	person	357	российский актёр, музыкант, режиссёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%20%D0%93%D1%80%D0%BE%D0%BC%D0%BE%D0%B2%20photo.jpg?width=300	\N	3	published	Q122228446	2026-12-14 16:58:55.79084+00	f	\N	2016	f
+1554	Noa	person	2	российский рэпер, композитор, музыкальный продюсер, автор песен. Бывший участник объединения «Dead Dynasty»	\N	\N	2	published	Q116272467	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1559	Польмихан	person	356	российский видеоблогер, музыкант, рэпер и автор-исполнитель	\N	\N	0	published	Q116035958	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1562	Алексей Кравченко	person	32	российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20LEXX%20%D0%9A%D1%80%D0%B0%D0%B2%D1%87%D0%B5%D0%BD%D0%BA%D0%BE.jpg?width=300	\N	2	published	Q124753978	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1565	Зикси	person	2	Российский треп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Zixxxxxy.jpg?width=300	\N	0	published	Q123284434	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1569	Николай Николаевич Гринько	person	342	российский музыкант, сценарист, радиоведущий	\N	\N	1	published	Q120617573	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1564	Dmitriy Rs	person	20	российский музыкальный продюсер, музыкант. Основатель лейбла «Cartoon People Media»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%D0%91%D0%B8%D1%82%D1%83%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q118793338	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1566	Женя Грут	person	358	Музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%96%D0%B5%D0%BD%D1%8F%20%D0%93%D1%80%D1%83%D1%82.jpg?width=300	\N	0	published	Q119854735	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1556	Melis Treat	person	27	российский DJ, музыкальный продюсер, музыкант, композитор, аранжировщик, автор-исполнитель, саунд дизайнер.	\N	\N	2	published	Q113233845	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1568	Азамат Биштов	person	313	Russian musician	\N	\N	0	published	Q131674647	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1570	mzlff	person	2	российский стример, рэпер, участник рэп-баттлов	\N	\N	2	published	Q131621079	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1567	W1tch 1337	person	2	музыкант, блогер и саунд-продюсер	\N	\N	1	published	Q125604283	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1572	Рогачев Александр Васильевич	person	71	Исполнитель в жанрах рэп и хип-хоп	\N	\N	0	published	Q135179668	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1571	EVASHA	person	8	российский поп- и хип-хоп-исполнитель, блогер	\N	\N	0	published	Q133956850	2026-12-14 16:58:55.79084+00	f	\N	2020	f
+1575	Михаил Казаков	person	6	российский саксофонист, победитель самого престижного в мире ежегодного конкурса «Andorra SaxFest», лауреат Международного конкурса им	https://commons.wikimedia.org/wiki/Special:FilePath/Mikhail%20Kazakov.png?width=300	\N	1	published	Q136379733	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1573	pavlodarcev	person	6	Российский электронный музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Pavlodarcev%20portrait%202026.png?width=300	\N	0	published	Q141185354	2026-12-14 16:58:55.79084+00	f	\N	2020	f
+1577	Pepel Nahudi	person	359	российский рэпер и музыкант	\N	\N	1	published	Q141969146	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1580	YrMydriay	person	361	российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Artist%20YrMydriay%20Portrait.jpg?width=300	\N	0	published	Q141796333	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1581	Олег Седанцов	person	362	российский музыкант и модель, вокалист и автор песен группы «Пикчи!»	\N	\N	1	published	Q141812557	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1578	Травма	person	360	российский музыкант	\N	\N	1	published	Q140369172	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1576	Zedd	person	50	немецкий диджей и музыкальный продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Zedd%202014%20Divergent%20Premiere%20%28cropped%29.jpg?width=300	\N	47	published	Q21088	2026-12-14 16:58:55.79084+00	f	\N	2002	f
+1574	VOOLAND	person	90	Российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/VOOLAND%202026.png?width=300	\N	2	published	Q141544742	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1582	Рем Дигга	person	363	российский рэпер и битмейкер	\N	\N	6	published	Q4393080	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1583	ST1M	person	7	российский рэп-исполнитель и певец	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B0%20%D0%9B%D0%B5%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B2%20%28cropped%29.jpg?width=300	\N	7	published	Q3920015	2026-12-14 16:58:55.79084+00	f	\N	1999	f
+1584	5Плюх	person	2	российский рэп-исполнитель, участник рэп-группы F.Y.P.M	\N	\N	2	published	Q4031898	2026-12-14 16:58:55.79084+00	f	\N	2001	f
+1585	Slim	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Rapper%20slim.jpg?width=300	\N	6	published	Q4049618	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1651	Дора	person	50	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Dora%20%282020-12-22%29.jpg?width=300	\N	10	published	Q99640642	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1586	Влади	person	12	российский рэпер, участник группы «Каста»	https://commons.wikimedia.org/wiki/Special:FilePath/Rally-concert%20in%20support%20of%20Alexey%20Navalny%202013-09-06%204515%20Vladi.jpg?width=300	\N	5	published	Q4112948	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+1589	Рэпер Сява	person	42	российский музыкант, диджей, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D1%8F%D0%B2%D0%B0%20%28%D1%80%D1%8D%D0%BF%D0%B5%D1%80%29.jpg?width=300	\N	2	published	Q4402226	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1590	СД	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%94%20conscert%20seven%20Pab.jpg?width=300	\N	5	published	Q16635920	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1604	Obladaet	person	92	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/OBLADAET%20%D0%BD%D0%B0%20VK%20Fest%205%20%28cropped%29.jpg?width=300	\N	5	published	Q56311265	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1591	Слава КПСС	person	26	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BB%D0%B0%D0%B2%D0%B0%20%D0%9A%D0%9F%D0%A1%D0%A1%20%D0%BD%D0%B0%20VK%20Fest%202018%20%28cropped%29.jpg?width=300	\N	6	published	Q36817579	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1603	Boulevard Depo	person	10	российский хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Boulevard%20Depo%20performing%20live%20in%202018.png?width=300	\N	6	published	Q59359667	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1611	Владимир Галат	person	3	Russian rapper	\N	\N	1	published	Q109469272	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1608	Ramil’	person	9	российский певец и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Ramil%27%20%282021%29.png?width=300	\N	10	published	Q99912187	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1593	Mnogoznaal	person	366	российский рэп и хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Mnogoznaal.png?width=300	\N	1	published	Q39394698	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1617	Kai Angel	person	65	российский рэпер, музыкальный продюсер и клипмейкер	\N	\N	2	published	Q137427442	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1607	Seemee	person	34	российский хип-хоп-исполнинитель	\N	\N	1	published	Q112733015	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1596	Blago White	person	2	российский рэпер	\N	\N	3	published	Q111971341	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1599	Scally Milano	person	367	российский рэпер	\N	\N	2	published	Q112334138	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1610	kazd1	person	54	Русский музыкальный исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Kazd1.jpg?width=300	\N	0	published	Q113278936	2026-12-14 16:58:55.79084+00	f	\N	2021	f
+1612	Toxis	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Toxis%20%D0%BD%D0%B0%20%D0%A2-%D0%94%D0%B2%D0%BE%D1%80%202025%20%285%29%20%28cropped%29.jpg?width=300	\N	5	published	Q128331028	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1605	Icegergert	person	193	российский рэпер	\N	\N	5	published	Q131916953	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1595	Тихий	person	2	Российский рэп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%8D%D0%BF%D0%B5%D1%80%20%D0%A2%D0%B8%D1%85%D0%B8%D0%B9%20%D0%B2%20%D0%B3%D0%BE%D1%80%D0%B0%D1%85.jpg?width=300	\N	1	published	Q116276767	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+1622	VibeTGK	person	39	российский рэпер, MC и музыкальный продюсер	\N	\N	1	published	Q124769702	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+1606	Moneyken	person	2	российский продюсер	\N	\N	2	published	Q118116950	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1594	163onmyneck	person	34	российский рэпер	\N	\N	2	published	Q116981531	2026-12-14 16:58:55.79084+00	f	\N	2020	f
+1592	лил сиф	person	45	Российский исполнитель и автор песен из Костромы, более известный под псевдонимом лил сиф. Сольную карьеру начал в 2019 году выпуская кавер версии популярных треков, после стал выпускать собственные работы.	https://commons.wikimedia.org/wiki/Special:FilePath/Lil%20sif.jpg?width=300	\N	0	published	Q88645566	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1597	Macan	person	2	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Macan%20in%20June%202021.png?width=300	\N	9	published	Q117321504	2026-12-14 16:58:55.79084+00	f	\N	2019	f
+1609	Александр Сергеевич Тимарцев	person	3	ведущий и создатель онлайн-шоу Versus Battle	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A2%D0%B8%D0%BC%D0%B0%D1%80%D1%86%D0%B5%D0%B2.jpg?width=300	\N	4	published	Q81740094	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1615	Lildrughill	person	2	российский рэп-исполнитель и автор песен	\N	\N	1	published	Q141748020	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1616	Heronwater	person	45	российский рэпер, битмейкер и музыкальный продюсер	\N	\N	2	published	Q141736766	2026-12-14 16:58:55.79084+00	f	\N	2020	f
+1618	Куок	person	3	российский музыкант, автор песен и музыкальный продюсер	\N	\N	1	published	Q141737709	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1614	Obe 1 Kanobe	person	2	российский рэпер и баттл-рэпер	\N	\N	1	published	Q139579523	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1619	Егор Натс	person	368	российский певец, рэп-исполнитель и автор песен	\N	\N	1	published	Q141736817	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1620	Jakone	person	318	российский рэп-исполнитель, автор песен, аранжировщик и звукорежиссёр	\N	\N	1	published	Q141737692	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1621	9mice	person	11	российский рэпер и модель	\N	\N	2	published	Q141747109	2026-12-14 16:58:55.79084+00	f	\N	2021	f
+1598	Bushido Zho	person	2	российский хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Bushido%20Zho%202024.jpg?width=300	\N	4	published	Q113535695	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1623	Flesh	person	6	российский рэпер	\N	\N	1	published	Q141740576	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1600	White Punk	person	44	российский музыкальный продюсер и автор-исполнитель	\N	\N	1	published	Q113645949	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1601	Lovv66	person	65	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/LOVV66.jpg?width=300	\N	3	published	Q113676439	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1629	Анна Руднева	person	2	российская певица и актриса	\N	\N	2	published	Q4399500	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1627	Канцлер Ги	person	6	российская певица, автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%B9%D1%8F%20%D0%9A%D0%BE%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F.jpg?width=300	\N	1	published	Q4212752	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1628	Мария Владимировна Макарова	person	25	российская певица, автор песен, поэт, композитор, гитаристка, клавишница, флейтистка и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/MashaMakarova2013.JPG?width=300	\N	4	published	Q4275415	2026-12-14 16:58:55.79084+00	f	\N	1992	f
+1631	Елена Неклюдова	person	59	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BB%D0%B5%D0%BD%D0%B0%20%D0%9D%D0%B5%D0%BA%D0%BB%D1%8E%D0%B4%D0%BE%D0%B2%D0%B0%20-%20%22%D0%A2%D1%8B%20%D1%83%D1%81%D0%BB%D1%8B%D1%88%D0%B8%D1%88%D1%8C%21%22.jpg?width=300	\N	3	published	Q4316534	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1626	Boris Golovin	person	6	Russian singer-songwriter	\N	\N	4	published	Q2910955	2026-12-14 16:58:55.79084+00	f	\N	1976	f
+1632	Иван Кучин	person	370	Russian poet	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B2%D0%B0%D0%BD%20%D0%9A%D1%83%D1%87%D0%B8%D0%BD.jpg?width=300	\N	4	published	Q4250011	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1633	Юрий Лорес	person	371	Russian writer	https://commons.wikimedia.org/wiki/Special:FilePath/Yuriy%20Lores.jpg?width=300	\N	2	published	Q4267037	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1624	Тимур Муцураев	person	5	чеченский поэт, автор и исполнитель песен, участник войны в Чечне, оказавший на конфликт большое культурное влияние	\N	\N	18	published	Q737833	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1634	Александр Демидов	person	6	Российский актёр	https://commons.wikimedia.org/wiki/Special:FilePath/A%20demidov.jpg?width=300	\N	6	published	Q4157470	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1635	Константин Арсенев	person	372	российский поэт-песенник, композитор, автор-исполнитель, продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D1%80%D1%81%D0%B5%D0%BD%D0%B5%D0%B2%20%D0%9A.%D0%91..jpg?width=300	\N	2	published	Q4069948	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1630	Дария Ставрович	person	369	российская певица, бывшая вокалистка группы «Слот»	https://commons.wikimedia.org/wiki/Special:FilePath/Daria%20Stavrovich%20at%20Dobrofest%202022.jpg?width=300	\N	10	published	Q4438987	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1636	Константин Арбенин	person	3	российский музыкант, писатель и поэт	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%20%D0%90%D1%80%D0%B1%D0%B5%D0%BD%D0%B8%D0%BD.jpg?width=300	\N	2	published	Q4068659	2026-12-14 16:58:55.79084+00	f	\N	1994	f
+1637	Николай Бандурин	person	3	российский киноактёр артист эстрады, театра и кино, телеведущий	\N	\N	2	published	Q4077284	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1638	Михаил Анатольевич Башаков	person	3	российский автор-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Bashakov%202.jpg?width=300	\N	2	published	Q4080071	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1639	Григорий Васильевич Гладков	person	26	советский и российский бард, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Grigory%20Gladkov%20RuNet-2009.jpg?width=300	\N	3	published	Q4139299	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1654	Bahh Tee	person	2	российский певец азербайджанского происхождения	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20Bahh%20Tee%20%D0%BD%D0%B0%20%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%D0%B5%2027%D0%BC%D0%B0%D1%8F%202014.jpg?width=300	\N	7	published	Q12860316	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1663	Loqiemean	person	70	российский хип-хоп-исполнитель	https://commons.wikimedia.org/wiki/Special:FilePath/Loqiemean.png?width=300	\N	3	published	Q56310893	2026-12-14 16:58:55.79084+00	f	\N	2006	f
+1625	Елена Есенина	person	71	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%20%D0%90%D0%BA%D1%82%D1%80%D0%B8%D1%81%D0%BE%D0%B9%20%D0%95%D0%BB%D0%B5%D0%BD%D0%BE%D0%B9%20%D0%95%D1%81%D0%B5%D0%BD%D0%B8%D0%BD%D0%BE%D0%B9%20.jpg?width=300	\N	2	published	Q7274969	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1664	Филипп Август	person	39	российский музыкант, гитарист, композитор и автор песен, сын Олега Митяева.	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A4%D0%B8%D0%BB%D0%B8%D0%BF%D0%BF%20%D0%90%D0%B2%D0%B3%D1%83%D1%81%D1%82%20%28%D0%9C%D0%B8%D1%82%D1%8F%D0%B5%D0%B2%29.jpg?width=300	\N	2	published	Q56308625	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1655	Мария Булат	person	3	российская исполнительница авторской песни	https://commons.wikimedia.org/wiki/Special:FilePath/Maria%20Bulat.jpg?width=300	\N	1	published	Q28664593	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1657	Владимир Верушкин	person	3	Композитор, музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Verushkin%202.png?width=300	\N	0	published	Q136463216	2026-12-14 16:58:55.79084+00	f	\N	2014	f
+1660	Sabi	person	19	российская певица и автор-исполнитель собственных песен азербайджанского происхождения	\N	\N	3	published	Q137427819	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1786	UZRAIN	person	396	певец, рэпер и автор песен из Узбекистана	\N	\N	0	published	Q140184915	2026-12-14 16:58:58.429816+00	f	\N	2013	f
+1647	Анет Сай	person	48	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Anet%20Say%20for%20Strana%20FM%20in%20February%202021.png?width=300	\N	6	published	Q104485132	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1645	Диана Буркот	person	15	musical artist	https://commons.wikimedia.org/wiki/Special:FilePath/Diana-burkot-rote-sonne-munich%202025.jpg?width=300	\N	8	published	Q100391281	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1649	Алёна Швец	person	377	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BD%D0%B0%20%D1%88%D0%B2%D0%B5%D1%86%20%D0%B2%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F.jpg?width=300	\N	10	published	Q97211859	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1646	Mary Gu	person	375	российская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Mary%20Gu%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	9	published	Q102233671	2026-12-14 16:58:55.79084+00	f	\N	2018	f
+1642	Александр Геннадиевич Паршиков	person	373	российский музыкант и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Branimir%20singer%20russia.jpg?width=300	\N	3	published	Q57699955	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1656	Дмитрий Прянов	person	2	российский певец, композитор, автор песен и музыкальный продюсер	\N	\N	1	published	Q141765026	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1658	Biicla	person	84	российский музыкальный продюсер, диджей и автор песен	\N	\N	1	published	Q141738077	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1659	Pyrokinesis	person	378	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Pyrokinesis%20at%20CSKA%20Arena%2C%20Moscow%204.jpg?width=300	\N	4	published	Q110254196	2026-12-14 16:58:55.79084+00	f	\N	2013	f
+1653	Айгель Гайсина	person	18	российская певица и автор песен, поэтесса, переводчик и актриса озвучивания	\N	\N	3	published	Q108429246	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1644	Вася Братчук	person	2	Russian singer-songwriter	https://commons.wikimedia.org/wiki/Special:FilePath/Vasiabratchuk.jpg?width=300	\N	1	published	Q109356754	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1640	Клава Кока	person	6	российская певица, автор песен, видеоблогер, телеведущая и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%BB%D0%B0%D0%B2%D0%B0%20%D0%9A%D0%BE%D0%BA%D0%B0%20%D0%BD%D0%B0%20VK%20Fest%202025%20%D0%B2%20%D0%A1%D0%9F%D0%B1%20%28cropped%29.jpg?width=300	\N	18	published	Q61685163	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1648	Вячеслав Антонов	person	376	\N	\N	\N	3	published	Q112632557	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1661	Booker	person	3	российский музыкант, баттл-рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Booker%20%28rap%29.jpg?width=300	\N	4	published	Q114614211	2026-12-14 16:58:55.79084+00	f	\N	2011	f
+1641	Zivert	person	2	российская поп-певица	https://commons.wikimedia.org/wiki/Special:FilePath/Zivert%20%D0%BD%D0%B0%20VK%20Fest%202022%20%28cropped%29.jpg?width=300	\N	23	published	Q62079006	2026-12-14 16:58:55.79084+00	f	\N	2017	f
+1650	Демид	person	156	Русский музыкальный исполнитель	\N	\N	0	published	Q112322760	2026-12-14 16:58:55.79084+00	f	\N	2022	f
+1652	Джеймси	person	2	российский музыкальнт	\N	\N	0	published	Q112322641	2026-12-14 16:58:55.79084+00	f	\N	2022	f
+1643	Элина Чага	person	374	российская певица, автор слов,  композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Elina%20Chaga.tif?width=300	\N	2	published	Q63037734	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1662	Ева Власова	person	379	российская певица, автор песен и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%B2%D0%B0%20%D0%92%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D0%B0%20%D0%BD%D0%B0%20VK%20Fest%202026%20%D0%B2%20%D0%A1%D0%9F%D0%B1.jpg?width=300	\N	2	published	Q123750572	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1666	Bobina	person	2	российский диджей и музыкант	\N	\N	7	published	Q521683	2026-12-14 16:58:55.79084+00	f	\N	2003	f
+1667	Леонид Руденко	person	2	Russian music producer and DJ	https://commons.wikimedia.org/wiki/Special:FilePath/Leonid%20Rudenko%20%28Apr%202018%29.png?width=300	\N	10	published	Q676777	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1672	Владимир Комаров	person	19	российский инди-рок-музыкант, композитор, вокалист, продюсер и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/DJ%20Vladimir%20Komarov.jpg?width=300	\N	4	published	Q4229271	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1668	DJ MEG	person	85	producer	https://commons.wikimedia.org/wiki/Special:FilePath/Iu6dG1-dpL8.jpg?width=300	\N	3	published	Q4036903	2026-12-14 16:58:55.79084+00	f	\N	2008	f
+1670	DJ Грув	person	380	Russian composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%93%D1%80%D1%83%D0%B2%20%D1%81%D1%83%D0%BF%D1%80%D1%83%D0%B3%D0%B0.jpg?width=300	\N	6	published	Q4036909	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+1673	Игорь Вдовин	person	3	российский певец и композитор	\N	\N	2	published	Q4105668	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1674	Сергей Пименов	person	12	медиа продюсер, радиоведущий, DJ	\N	\N	1	published	Q4362914	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1675	Александр Поляков	person	12	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%9F%D0%BE%D0%BB%D1%8F%D0%BA%D0%BE%D0%B2%202010.jpg?width=300	\N	0	published	Q4371339	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1676	Юрий Алексеевич Усачёв	person	3	российский композитор, диджей и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/Usavev-Yuri.jpg?width=300	\N	3	published	Q4477644	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1671	DZA	person	381	российский дизайнер, композитор и продюсер	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A5%D0%BE%D0%BB%D0%B5%D0%BD%D0%BA%D0%BE%20%282021%29.jpg?width=300	\N	1	published	Q4036952	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1679	DVJ Bazuka	person	2	Russian DJ	\N	\N	1	published	Q2892453	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1680	Сергей Сасуникович Галоян	person	2	DJ, Music Producer, Composer (born 1981)	https://commons.wikimedia.org/wiki/Special:FilePath/Sergio%20Galoyan%203.jpg?width=300	\N	12	published	Q974544	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1665	Arty	person	269	российский музыкант и диджей, автор музыки в стиле транс и хаус	https://commons.wikimedia.org/wiki/Special:FilePath/Arty%20%28musician%29.jpg?width=300	\N	13	published	Q715890	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1681	Ivan Spell	person	3	\N	\N	\N	0	published	Q19906749	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1690	Yuri Kane	person	43	Russian trance DJ and producer	\N	\N	1	published	Q8061513	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1683	Pragmatica	person	2	Russian DJ, glamour model and adult entertainer	\N	\N	0	published	Q110876319	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1692	DJ Топор	person	2	советский и российский танцор брейк-данса, диджей, радиоведущий, граффити-художник, дизайнер, фотограф, театральный актёр	https://commons.wikimedia.org/wiki/Special:FilePath/DJ%20%D0%A2%D0%BE%D0%BF%D0%BE%D1%80%20%28Da%20Boogie%20Crew%29%20%D0%B2%20%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B5.png?width=300	\N	2	published	Q130286136	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1694	DJ LA	person	3	советский и российский танцор брейк-данса, хип-хоп-диджей, битмейкер	\N	\N	1	published	Q109410306	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1687	Roma Pafos	person	59	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/RomaPafos.jpg?width=300	\N	2	published	Q15264125	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+1688	Paul Vinitsky	person	84	Russian musician	\N	\N	1	published	Q16222524	2026-12-14 16:58:55.79084+00	f	\N	2004	f
+1689	Антон Андреевич Богданов	person	383	российский актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%20%D0%91%D0%BE%D0%B3%D0%B4%D0%B0%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	3	published	Q15064549	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1677	Александр Попов	person	50	российский музыкальный продюсер и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Popov%20at%20work.jpg?width=300	\N	5	published	Q5666223	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1678	Ivan Roudyk	person	19	Russian DJ	\N	\N	1	published	Q6097374	2026-12-14 16:58:55.79084+00	f	\N	1992	f
+1686	Rompasso	person	158	российский ди-джей и продюсер электронной музыки	\N	\N	2	published	Q105435091	2026-12-14 16:58:55.79084+00	f	\N	2015	f
+1693	Антон Хитров	person	4	Российский музыкальный продюсер и диджей	https://commons.wikimedia.org/wiki/Special:FilePath/The%20Khitrov%20official%20artist%20portrait%202026.jpg?width=300	\N	0	published	Q142408339	2026-12-14 16:58:55.79084+00	f	\N	2009	f
+1684	Дмитрий Гуменный	person	382	российский диджей, музыкальный продюсер, радиоведущий и видеоблогер	https://commons.wikimedia.org/wiki/Special:FilePath/DJ%20DIMIXER.jpg?width=300	\N	1	published	Q96249952	2026-12-14 16:58:55.79084+00	f	\N	2010	f
+1682	Shapov	person	28	Russian record producer and DJ	https://commons.wikimedia.org/wiki/Special:FilePath/Shapov.jpg?width=300	\N	4	published	Q60048479	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1685	DJ Репа	person	3	советский и российский диджей, композитор, аранжировщик, музыкальный продюсер, звукорежиссёр, поэт-песенник, певец, рэп-исполнитель и танцор брейк-данса	\N	\N	1	published	Q138608437	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1715	Доктор Александров	person	56	российский музыкант и врач	https://commons.wikimedia.org/wiki/Special:FilePath/Dr.Alexandrov-Nashestvie%2C%20Ramenskoe%2C%202001.08.04.JPG?width=300	\N	1	published	Q4164281	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1716	Рубен Казарьян	person	2	Russian guitarist	\N	\N	2	published	Q4208018	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1717	Игорь Кожин	person	2	Russian guitarist	\N	\N	0	published	Q4226353	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1718	Александр Крылов	person	2	музыкант	\N	\N	1	published	Q4242750	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1719	Владимир Густов	person	3	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Gustov%20%28December%2010%2C%202009%29%2001.jpg?width=300	\N	4	published	Q4152889	2026-12-14 16:58:55.79084+00	f	\N	1975	f
+1720	Андрей Крылов	person	3	Russian musician	\N	\N	2	published	Q4242754	2026-12-14 16:58:55.79084+00	f	\N	1972	f
+1721	Вадим Курылёв	person	3	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Kurilev%202009.jpg?width=300	\N	2	published	Q4249098	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1722	Александр Ляпин	person	3	советский и российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Liapin-Emmaus2007.jpg?width=300	\N	2	published	Q4272694	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1723	Игорь Жирнов	person	70	советский и российский музыкант	\N	\N	1	published	Q4180533	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+1724	Максим Иванов	person	29	музыкант, лидер и автор текстов песен группы «Торба-на-Круче»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	1	published	Q4196205	2026-12-14 16:58:55.79084+00	f	\N	1978	f
+1695	Виктор Зинчук	person	2	российский гитарист, композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Victor%20Zinchuk.jpg?width=300	\N	10	published	Q1093093	2026-12-14 16:58:55.79084+00	f	\N	1976	f
+1696	Сергей Константинович Маврин	person	20	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Mavrin.jpg?width=300	\N	9	published	Q3624313	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1701	Василий К.	person	90	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vasily%20k.jpg?width=300	\N	1	published	Q4104431	2026-12-14 16:58:55.79084+00	f	\N	1991	f
+1702	Юрий Алексеев	person	2	музыкант	\N	\N	0	published	Q4061734	2026-12-14 16:58:55.79084+00	f	\N	1982	f
+1703	Валерий Аркадин	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Valery%20Arkadin%202013%201.jpg?width=300	\N	2	published	Q4069403	2026-12-14 16:58:55.79084+00	f	\N	1989	f
+1704	Анастасия Бардина	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Anastassia%20Bardina.jpg?width=300	\N	3	published	Q4078136	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1705	Алексей Белов	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%B5%D0%BB%D0%BE%D0%B22.jpg?width=300	\N	1	published	Q4082151	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1706	Алексей Белов	person	2	советский и российский гитарист, рок-музыкант и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87%20%D0%91%D0%B5%D0%BB%D0%BE%D0%B2%20%282006%29.jpg?width=300	\N	2	published	Q4082155	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1707	Алексей Страйк	person	385	российский рок-музыкант, гитарист, композитор и продюсер	\N	\N	1	published	Q4061967	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1708	Андрей Большаков	person	2	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D0%BA%D0%BE%D0%B2%20%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%B8%D0%B7%20%D0%92%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%A0%D0%B0%D0%B7%D1%83%D0%BC%D0%B0.jpg?width=300	\N	2	published	Q4091122	2026-12-14 16:58:55.79084+00	f	\N	1976	f
+1709	Алексей Николаевич Бортничук	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/Alexey%20Bortnichuk.jpg?width=300	\N	3	published	Q4094777	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+1710	Алексей Бурков	person	2	Russian guitarist	\N	\N	0	published	Q4099635	2026-12-14 16:58:55.79084+00	f	\N	1996	f
+1711	Сергей Воронов	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%B2%20%281986%29.jpg?width=300	\N	2	published	Q4125654	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1697	Владимир Петрович Холстинин	person	15	советский и российский гитарист и композитор; один из основателей хеви-метал-группы «Ария»	https://commons.wikimedia.org/wiki/Special:FilePath/Aria%20-%20Kavarna%20-%205.jpg?width=300	\N	6	published	Q3624272	2026-12-14 16:58:55.79084+00	f	\N	1976	f
+1712	Евгений Быков	person	36	Soviet guitarist and composer	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D1%8B%D0%BA%D0%BE%D0%B2%2C%20%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	2	published	Q4100929	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1713	Андрей Юрьевич Васильев	person	3	Russian guitarist	\N	\N	2	published	Q4104527	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1714	Владимир Бегунов	person	386	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir%20Begunov.jpg?width=300	\N	5	published	Q4080557	2026-12-14 16:58:55.79084+00	f	\N	1985	f
+1698	Дмитрий Иванович Малолетов	person	173	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BB%D0%BE%D0%BB%D0%B5%D1%82%D0%BE%D0%B2%20%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%202014-06-18%2010-30.jpg?width=300	\N	2	published	Q4278350	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1699	Илья Мамонтов	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/Epidemia-Israel2015-4.JPG?width=300	\N	0	published	Q4280009	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1700	Юрий Николаевич Матвеев	person	384	российский гитарист, композитор и актёр	\N	\N	1	published	Q4284563	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1735	Сергей Владимирович Терентьев	person	388	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B5%D1%80%D1%8F-%D0%90%D1%80%D1%82%D0%B5%D1%80%D0%B8%D1%8F.jpg?width=300	\N	2	published	Q4455641	2026-12-14 16:58:55.79084+00	f	\N	1979	f
+1736	Александр Владимирович Костарев	person	19	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Kostarev.jpg?width=300	\N	5	published	Q4719333	2026-12-14 16:58:55.79084+00	f	\N	1976	f
+1737	Павел Анатольевич Яцына	person	25	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB%20%D0%AF%D1%86%D1%8B%D0%BD%D0%B0.jpg?width=300	\N	2	published	Q4539841	2026-12-14 16:58:55.79084+00	f	\N	1987	f
+1738	Виктор Троегубов	person	2	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Viktor%20Troegubov.jpg?width=300	\N	2	published	Q4463361	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+1739	Дмитрий Борисович Четвергов	person	2	советский и российский музыкант, гитарист, композитор, аранжировщик	https://commons.wikimedia.org/wiki/Special:FilePath/Dmytry%20Chetvergov%20dc-6-1%20by%20Alexey%20Nikishin.jpg?width=300	\N	4	published	Q4514954	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1740	Александр Щербина	person	2	Russian guitarist and poet	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A9%D0%B5%D1%80%D0%B1%D0%B8%D0%BD%D0%B0%2C%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AD%D0%B4%D1%83%D0%B0%D1%80%D0%B4%D0%BE%D0%B2%D0%B8%D1%87.jpg?width=300	\N	2	published	Q4528919	2026-12-14 16:58:55.79084+00	f	\N	1993	f
+1741	Алексей Смирнов	person	3	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B0%D1%84%D0%B503.jpg?width=300	\N	1	published	Q4424565	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1742	Виктор Сологуб	person	3	Russian guitarist and composer	https://commons.wikimedia.org/wiki/Special:FilePath/Viktor%20Sologub.jpg?width=300	\N	2	published	Q4428135	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1743	Ян Яненков	person	389	American guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AF%D0%BD%D0%B5%D0%BD%D0%BA%D0%BE%D0%B2%2C%20%D0%AF%D0%BD%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	1	published	Q4538041	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1744	Юрий Цалер	person	203	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Tsaler.jpg?width=300	\N	7	published	Q4503052	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+1725	Альберт Потапкин	person	387	\N	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%91%D0%BE%D1%80%D0%B8%D1%81%20%D0%93%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D1%89%D0%B8%D0%BA%D0%BE%D0%B2%2C%20%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82%20%D0%9F%D0%BE%D1%82%D0%B0%D0%BF%D0%BA%D0%B8%D0%BD%2C%20%D0%91%D0%BE%D1%80%D0%B8%D1%81%20%D0%A0%D1%83%D0%B1%D0%B5%D0%BA%D0%B8%D0%BD.jpg?width=300	\N	1	published	Q4374606	2026-12-14 16:58:55.79084+00	f	\N	1986	f
+1726	Владислав Медяник	person	43	российский исполнитель шансона	\N	\N	3	published	Q4288018	2026-12-14 16:58:55.79084+00	f	\N	1972	f
+1727	Владимир Леонардович Матецкий	person	2	советский и российский композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%82%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80.jpg?width=300	\N	7	published	Q4284783	2026-12-14 16:58:55.79084+00	f	\N	1968	f
+1728	Алик Микоян	person	2	советский и российский рок-музыкант, двоюродный брат Стаса Намина	\N	\N	3	published	Q4293093	2026-12-14 16:58:55.79084+00	f	\N	1967	f
+1729	Сергей Сергеевич Попов	person	2	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Sergey%20Popov%20Aria.jpg?width=300	\N	5	published	Q4372612	2026-12-14 16:58:55.79084+00	f	\N	1983	f
+1730	Дмитрий Процко	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D1%80%D0%BE%D1%86%D0%BA%D0%BE.jpg?width=300	\N	0	published	Q4382291	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1731	Олег Мишин	person	129	Russian guitarist	\N	\N	0	published	Q4298420	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1732	Александр Феликсович Скляр	person	2	советский и российский музыкант, автор песен, радиоведущий, актёр	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%A4.%20%D0%A1%D0%BA%D0%BB%D1%8F%D1%80%20%D0%BD%D0%B0%20%D1%84%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%20%D0%9D%D0%B0%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5-2008.jpg?width=300	\N	7	published	Q4421947	2026-12-14 16:58:55.79084+00	f	\N	1979	f
+1733	Андрей Сергеевич Резников	person	3	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Ryzhik%20%28Billy%27s%20Band%292.JPG?width=300	\N	2	published	Q4392446	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1734	Игорь Романов	person	3	Soviet guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%B3%D0%BE%D1%80%D1%8C%20%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2.jpg?width=300	\N	2	published	Q4397155	2026-12-14 16:58:55.79084+00	f	\N	1975	f
+1755	Алексей Павлович Зубарев	person	3	советский и российский рок-музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/Alexey%20Zubarev.jpg?width=300	\N	1	published	Q21099019	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1749	Владимир Захаров	person	390	российский певец, музыкант, композитор, лидер группы «Рок-Острова»	\N	\N	1	published	Q15066904	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1750	Денис Герасимов	person	2	Russian musician; nazi punk	https://commons.wikimedia.org/wiki/Special:FilePath/Denis%20Gerasimov.png?width=300	\N	2	published	Q15065310	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1751	Рустем Шагитов	person	391	\N	https://commons.wikimedia.org/wiki/Special:FilePath/Rustem%20Shagitov.jpg?width=300	\N	1	published	Q12292732	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1752	Андрей Горохов	person	37	Russian musician and songwriter	\N	\N	1	published	Q15065517	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1745	Василий Лопатин	person	2	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/Tarakany%21%20Kubana%202012%204.jpg?width=300	\N	2	published	Q16672094	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1746	Леонид Фомин	person	2	\N	\N	\N	0	published	Q16712310	2026-12-14 16:58:55.79084+00	f	\N	1990	f
+1754	Станислав Шклярский	person	3	Russian rock musician	\N	\N	1	published	Q24936667	2026-12-14 16:58:55.79084+00	f	\N	1997	f
+1758	Дмитрий Александрович Емельянов	person	392	российский музыкант и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/Dmitriy%20emelianov.jpg?width=300	\N	1	published	Q79996308	2026-12-14 16:58:55.79084+00	f	\N	2007	f
+1756	Андрей Рябов	person	3	musical artist	https://commons.wikimedia.org/wiki/Special:FilePath/Andrei%20Ryabov%20%28guitarist%29%2005.jpg?width=300	\N	6	published	Q26710566	2026-12-14 16:58:55.79084+00	f	\N	\N	f
+1747	Николай Стравинский	person	80	Russian musician	https://commons.wikimedia.org/wiki/Special:FilePath/Nikolay%20Stravinsky1.jpg?width=300	\N	3	published	Q16702358	2026-12-14 16:58:55.79084+00	f	\N	2005	f
+1748	Денис Хромых	person	13	российский рок-музыкант, гитарист и вокалист	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D1%80%D0%BE%D0%BC%D1%8B%D1%85%20%D0%94%D0%B5%D0%BD%D0%B8%D1%81%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B5%D0%B2%D0%B8%D1%87.jpg?width=300	\N	1	published	Q16714811	2026-12-14 16:58:55.79084+00	f	\N	2000	f
+1757	Валерий Долгин	person	359	Russian guitar player, songwriter	https://commons.wikimedia.org/wiki/Special:FilePath/2D6-LAD200.jpg?width=300	\N	3	published	Q28497855	2026-12-14 16:58:55.79084+00	f	\N	1981	f
+1753	Александр Мисько	person	25	Russian guitarist	https://commons.wikimedia.org/wiki/Special:FilePath/Alexandr%20Misko.jpg?width=300	\N	2	published	Q56311034	2026-12-14 16:58:55.79084+00	f	\N	2012	f
+1791	Шахноз	person	393	Uzbek songwriter and singer	https://commons.wikimedia.org/wiki/Special:FilePath/Shahnoz.jpg?width=300	\N	0	published	Q113106260	2026-12-14 16:58:58.429816+00	f	\N	1995	f
+1793	Shaxri	person	393	Узбекский молодой эстрадный певец	\N	\N	0	published	Q114067599	2026-12-14 16:58:58.429816+00	f	\N	2018	f
+1788	Дилдора Ниёзова	person	393	Uzbek singer	\N	\N	1	published	Q124669437	2026-12-14 16:58:58.429816+00	f	\N	2000	f
+1778	Наргиз Пулатовна Закирова	person	393	узбекистанская, российская и американская певица	https://commons.wikimedia.org/wiki/Special:FilePath/Nargiz%20Zakirova-1.jpg?width=300	\N	12	published	Q15041259	2026-12-14 16:58:58.429816+00	f	\N	1984	f
+1779	Нилюфар Усманова	person	393	Uzbekistani singer and actress	\N	\N	10	published	Q15055700	2026-12-14 16:58:58.429816+00	f	\N	1995	f
+1780	Насиба Абдуллаева	person	401	певица	https://commons.wikimedia.org/wiki/Special:FilePath/N%C9%99sib%C9%99%20Abullayeva%20%28cropped%29.jpg?width=300	\N	12	published	Q12828307	2026-12-14 16:58:58.429816+00	f	\N	1980	f
+1776	Алексей Георгиевич Чумаков	person	401	российский актёр, певец, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A7%D1%83%D0%BC%D0%B0%D0%BA%D0%BE%D0%B2%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9.jpg?width=300	\N	10	published	Q4517998	2026-12-14 16:58:58.429816+00	f	\N	\N	f
+1781	Улугбек Рахматуллаев	person	393	узбекский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Ozodbek%20Nazarbekov%2C%20Otabek%20Mahkamov%2C%20and%20Ulug%CA%BBbek%20Rahmatullayev%20%289.30.2012%29.JPG?width=300	\N	7	published	Q15971362	2026-12-14 16:58:58.429816+00	f	\N	2000	f
+1789	Sad Person	person	403	Российский певец, автор песен, музыкант, музыкальный продюсер. Основатель музыкального лейбла A.S.MusicX Group, резидент и участник музыкального лейбла Cartoon People Records	\N	\N	3	published	Q123368045	2026-12-14 16:58:58.429816+00	f	\N	\N	f
+1792	Сабина Мустаева	person	393	российская и узбекская певица	\N	\N	1	published	Q122766398	2026-12-14 16:58:58.429816+00	f	\N	2012	f
+1794	Бехзо́д Абдураи́мов	person	393	Uzbekistani musician	\N	\N	10	published	Q559457	2026-12-14 16:58:58.429816+00	f	\N	\N	f
+1795	Anna Malikova	person	393	Russian pianist	https://commons.wikimedia.org/wiki/Special:FilePath/An%205195.jpg?width=300	\N	8	published	Q561861	2026-12-14 16:58:58.429816+00	f	\N	1993	f
+1797	Самандар Хамрокулов	person	404	узбекский певец	https://commons.wikimedia.org/wiki/Special:FilePath/Samandar%20Xamraqulov11.jpg?width=300	\N	7	published	Q106391270	2026-12-14 16:58:58.429816+00	f	\N	1999	f
+1796	Джавахир Закиров	person	393	узбекский актёр	https://commons.wikimedia.org/wiki/Special:FilePath/Javohir%20Zokirov%20%282018%29.jpg?width=300	\N	2	published	Q12823918	2026-12-14 16:58:58.429816+00	f	\N	\N	f
+765	Pussy Riot	group	2	российская панк-рок группа	https://commons.wikimedia.org/wiki/Special:FilePath/Pussy%20Riot%20by%20Igor%20Mukhin.jpg?width=300	\N	79	hidden	Q7551	2026-12-14 16:58:53.900628+00	f	\N	2011	f
+788	Земфира	person	10	российская певица, поэт и композитор	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%97%D0%B5%D0%BC%D1%84%D0%B8%D1%80%D0%B0%20%D0%BD%D0%B0%20%D0%B2%D1%8B%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8%201%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202016%20%D0%B3%D0%BE%D0%B4%D0%B0%20%D0%B2%20%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%BC.jpg?width=300	\N	63	published	Q242454	2026-12-14 16:58:55.79084+00	t	\N	1998	f
+1602	Моргенштерн	person	10	российский музыкант	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B8%D1%88%D0%B5%D1%80%20%D0%9C%D0%BE%D1%80%D0%B3%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD%20%28cropped%29.jpg?width=300	\N	28	published	Q59194713	2026-12-14 16:58:55.79084+00	t	\N	2010	f
+1587	Oxxxymiron	person	3	российский рэпер	https://commons.wikimedia.org/wiki/Special:FilePath/Oxxxymiron%20RAW%20Berlin%20asv2022-04%20img14%20%28cropped%29.jpg?width=300	\N	20	published	Q4046107	2026-12-14 16:58:55.79084+00	t	\N	2001	f
+1247	Монеточка	person	6	российская певица, музыкант, композитор и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D0%BD%D0%B5%D1%82%D0%BE%D1%87%D0%BA%D0%B0%20%D0%BD%D0%B0%20VK%20Fest%202018%20%28cropped%29.jpg?width=300	\N	18	published	Q32361743	2026-12-14 16:58:55.79084+00	t	\N	2015	f
+1246	Face	person	10	российский рэп-исполнитель, певец и автор песен	https://commons.wikimedia.org/wiki/Special:FilePath/Face%20tele-club%20%28cropped%29.jpg?width=300	\N	16	published	Q42296351	2026-12-14 16:58:55.79084+00	t	\N	2015	f
+801	Борис Гребенщиков	person	3	советский и российский поэт, рок-музыкант, лидер группы «Аквариум»	https://commons.wikimedia.org/wiki/Special:FilePath/Aquarium-band-1.jpg?width=300	\N	33	published	Q542101	2026-12-14 16:58:55.79084+00	t	\N	1972	f
+865	Андрей Макаревич	person	2	советский и российский музыкант, певец, поэт, композитор, художник, продюсер, телеведущий	https://commons.wikimedia.org/wiki/Special:FilePath/Andrey%20Makarevich%20Hockenheim%20-%201.jpg?width=300	\N	32	published	Q2227698	2026-12-14 16:58:55.79084+00	t	\N	1968	f
+1429	Надежда Толоконникова	person	317	российская активистка, участница группы Pussy Riot	https://commons.wikimedia.org/wiki/Special:FilePath/Nadezhda%20Tolokonnikova%202014%20%28cropped%29.jpg?width=300	\N	39	published	Q288956	2026-12-14 16:58:55.79084+00	t	\N	2008	f
+1498	Мария Владимировна Алёхина	person	2	российская активистка, участница группы Pussy Riot	https://commons.wikimedia.org/wiki/Special:FilePath/Maria%20Alyokhina%20-%20Kyril%20Masheka%202%20-%20Riot%20Days.jpg?width=300	\N	20	published	Q6760992	2026-12-14 16:58:55.79084+00	t	\N	\N	f
+1275	Илья Прусикин	person	284	российский музыкант, продюсер и блогер, участник группы Little Big	https://commons.wikimedia.org/wiki/Special:FilePath/Little%20Big%20%2810%29%20%D0%BD%D0%B0%20VK%20Fest%205.jpg?width=300	\N	14	published	Q45550458	2026-12-14 16:58:55.79084+00	t	\N	\N	f
+868	Семён Слепаков	person	152	российский комик	https://commons.wikimedia.org/wiki/Special:FilePath/Semen%20Slepakov%20%282017-07-22%29%2011%20.jpg?width=300	\N	15	published	Q3718842	2026-12-14 16:58:55.79084+00	t	\N	2000	f
+910	Вася Обломов	person	12	российский музыкант, поэт, композитор, основатель и лидер группы «Чебоза»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B0%D1%81%D1%8F%20%D0%9E%D0%B1%D0%BB%D0%BE%D0%BC%D0%BE%D0%B2.jpg?width=300	\N	8	published	Q4143219	2026-12-14 16:58:55.79084+00	t	\N	1999	f
+1018	Максим Покровский	person	2	советский и российский музыкант, певец и композитор, актёр, автор песен и лидер группы «Ногу свело!»	https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D0%BA%D1%81%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B3%D1%80.%20%22%D0%9D%D0%BE%D0%B3%D1%83%20%D1%81%D0%B2%D0%B5%D0%BB%D0%BE%22.jpg?width=300	\N	7	published	Q4369318	2026-12-14 16:58:55.79084+00	t	\N	1988	f
+6	Аквариум	group	3	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Aquarium%20TA%202008.JPG?width=300	\N	28	published	Q119590	2026-12-14 16:58:53.900628+00	t	Участник группы Борис Гребенщиков внесён Минюстом России в реестр иностранных агентов.	1972	f
+59	Машина времени	group	2	советская и российская рок-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Time%20machine%20moscow%202018%20nazipov.jpg?width=300	\N	24	published	Q1492998	2026-12-14 16:58:53.900628+00	t	Участник группы Андрей Макаревич внесён Минюстом России в реестр иностранных агентов.	1969	f
+506	Little Big	group	3	российская рэйв-/поп-панк-группа	https://commons.wikimedia.org/wiki/Special:FilePath/Little%20Big%20Kaliningrad%202019%20%28cropped%29.jpg?width=300	\N	54	published	Q24261863	2026-12-14 16:58:53.900628+00	t	Участник группы Илья Прусикин внесён Минюстом России в реестр иностранных агентов.	2013	f
 \.
 
 
@@ -10362,29 +10363,43 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 33	RU	Архангельск	\N	64.543055555	40.5375	Q1851	294914	2026-12-14 20:45:41.83366+00
 36	RU	Курган	\N	55.440833333	65.341111111	Q13379	300763	2026-12-14 20:45:41.83366+00
 47	RU	Спас-Клепики	\N	55.133333333	40.166666666	Q196439	4455	\N
+22	RU	Благовещенск	\N	50.257777777	127.536388888	Q6934	239932	2026-12-14 20:48:58.691512+00
+15	RU	Люберцы	\N	55.678333333	37.894444444	Q141358	238534	2026-12-14 20:48:58.691512+00
+23	RU	Сыктывкар	\N	61.666666666	50.816666666	Q2143	219094	2026-12-14 20:51:31.463053+00
 40	RU	Фрязино	\N	55.95	38.05	Q197386	58535	\N
+897	RU	Абакан	\N	53.716666666	91.416666666	Q875	184284	2026-12-15 19:47:24.533849+00
+900	RU	Орск	\N	51.229	58.4681	Q47166	185362	2026-12-15 19:47:24.533849+00
+12	RU	Ростов-на-Дону	\N	47.2225	39.71	Q908	1143123	2026-12-15 20:00:59.648206+00
+25	RU	Краснодар	\N	45.033333333	38.983333333	Q3646	1154885	2026-12-15 20:00:59.648206+00
+5	RU	Грозный	\N	43.3125	45.698611111	Q5196	291687	2026-12-15 20:03:27.363625+00
+52	RU	Рыбинск	\N	58.05	38.833333333	Q193413	169579	2026-12-15 20:05:34.484624+00
+1	RU	Обнинск	\N	55.1	36.616666666	Q175651	132965	2026-12-15 20:10:15.737618+00
+55	RU	Назрань	\N	43.216666666	44.766666666	Q163935	126292	2026-12-15 20:14:42.458333+00
 64	RU	Глазов	\N	58.133333333	52.65	Q134433	85340	\N
-23	RU	Сыктывкар	\N	61.666666666	50.816666666	Q2143	219094	\N
 14	RU	Тамбов	\N	52.723055555	41.453888888	Q3544	254940	\N
 26	RU	Хабаровск	\N	48.483333333	135.066666666	Q4454	615600	\N
-5	RU	Грозный	\N	43.3125	45.698611111	Q5196	291687	\N
 54	RU	Ижевск	\N	56.85	53.216666666	Q5426	616297	\N
 60	RU	Барнаул	\N	53.356666666	83.787222222	Q6014	621598	\N
-12	RU	Ростов-на-Дону	\N	47.2225	39.71	Q908	1143123	\N
-22	RU	Благовещенск	\N	50.257777777	127.536388888	Q6934	239932	\N
-1	RU	Обнинск	\N	55.1	36.616666666	Q175651	132965	\N
-25	RU	Краснодар	\N	45.033333333	38.983333333	Q3646	1154885	\N
-52	RU	Рыбинск	\N	58.05	38.833333333	Q193413	169579	\N
-15	RU	Люберцы	\N	55.678333333	37.894444444	Q141358	238534	\N
-55	RU	Назрань	\N	43.216666666	44.766666666	Q163935	126292	\N
 2	RU	Москва	\N	55.750555555	37.6175	Q649	13274285	2026-12-14 20:26:20.438135+00
 4	RU	Воронеж	\N	51.671666666	39.210555555	Q3426	1041722	2026-12-14 20:28:56.360144+00
 156	RU	Балашиха	\N	55.8	37.95	Q104557	544303	2026-12-14 20:31:34.589806+00
 157	RU	Сочи	\N	43.585277777	39.720277777	Q39420	445149	2026-12-14 20:38:28.700888+00
 87	RU	Подольск	\N	55.431111111	37.545555555	Q19520	314934	2026-12-14 20:43:22.647973+00
 342	RU	Якутск	\N	62.027222222	129.731944444	Q6610	311760	2026-12-14 20:43:22.647973+00
+193	RU	Братск	\N	56.152	101.633	Q132732	219365	2026-12-14 20:51:31.463053+00
+155	RU	Дзержинск	\N	56.233333333	43.45	Q76493	213410	2026-12-14 20:54:13.543776+00
+134	RU	Красногорск	\N	55.821666666	37.338611111	Q155569	196987	2026-12-14 20:54:13.543776+00
+116	RU	Одинцово	\N	55.673333333	37.273333333	Q175742	189797	2026-12-14 20:54:13.543776+00
+937	RU	Старый Оскол	\N	51.298055555	37.835	Q196486	215937	2026-12-14 20:54:13.543776+00
+158	RU	Балаково	\N	52.03898	47.78392	Q104560	180694	2026-12-15 19:47:24.533849+00
+963	RU	Миасс	\N	55.05	60.1	Q105455	146650	2026-12-15 19:50:04.22363+00
+968	RU	Михайловск	\N	45.128333333	42.025555555	Q159112	113701	2026-12-15 19:53:10.415569+00
+936	RU	Северск	\N	56.6	84.85	Q193909	104982	2026-12-15 19:56:39.414666+00
+10	RU	Уфа	\N	54.726111111	55.9475	Q911	1144809	2026-12-15 20:00:59.648206+00
+129	RU	Мытищи	\N	55.916666666	37.733333333	Q23185	278693	2026-12-15 20:03:27.363625+00
+173	RU	Щёлково	\N	55.916666666	38	Q198369	139737	2026-12-15 20:08:10.359561+00
+152	RU	Пятигорск	\N	44.033333	43.05	Q41970	142895	2026-12-15 20:08:10.359561+00
 113	RU	Бугульма	\N	54.533333333	52.783333333	Q132806	78851	\N
-10	RU	Уфа	\N	54.726111111	55.9475	Q911	1144809	\N
 121	RU	Аткарск	\N	51.866666666	45	Q104143	21583	\N
 125	RU	Вытегра	\N	61	36.45	Q105392	10104	\N
 171	RU	Бажын-Алаак	\N	51.23031	91.73247	Q28482545	1204	\N
@@ -10410,20 +10425,14 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 138	RU	Туртас	\N	58.93867	69.13393	Q26631135	5120	\N
 165	RU	Зеленоборский	\N	66.845	32.361944444	Q2628600	3429	\N
 142	RU	Нальчик	\N	43.483333333	43.616666666	Q5265	245588	\N
-129	RU	Мытищи	\N	55.916666666	37.733333333	Q23185	278693	\N
-155	RU	Дзержинск	\N	56.233333333	43.45	Q76493	213410	\N
-158	RU	Балаково	\N	52.03898	47.78392	Q104560	180694	\N
-134	RU	Красногорск	\N	55.821666666	37.338611111	Q155569	196987	\N
-116	RU	Одинцово	\N	55.673333333	37.273333333	Q175742	189797	\N
-193	RU	Братск	\N	56.152	101.633	Q132732	219365	\N
-173	RU	Щёлково	\N	55.916666666	38	Q198369	139737	\N
-152	RU	Пятигорск	\N	44.033333	43.05	Q41970	142895	\N
 196	RU	Волжский	\N	48.783333333	44.766666666	Q98995	313034	2026-12-14 20:43:22.647973+00
+955	RU	Прокопьевск	\N	53.883333333	86.716666666	Q184147	170429	2026-12-15 20:05:34.484624+00
+974	RU	Уссурийск	\N	43.8	131.95	Q196934	178803	2026-12-15 20:05:34.484624+00
+197	RU	Внуково	\N	55.5997	37.28	Q861805	128383	2026-12-15 20:12:27.470097+00
 195	RU	Дудинка	\N	69.4	86.183333333	Q135482	19459	\N
 198	RU	Каменка	\N	60.445833333	29.080555555	Q4210918	7542	\N
 212	RU	Новокуйбышевск	\N	53.1	49.916666666	Q175124	95862	\N
 215	RU	Панкрушиха	\N	53.831944444	80.340555555	Q4344148	4108	\N
-197	RU	Внуково	\N	55.5997	37.28	Q861805	128383	\N
 217	RU	Лыткарино	\N	55.583333333	37.908333333	Q157779	66930	\N
 207	RU	Ртищево	\N	52.25	43.783333333	Q193371	36766	\N
 209	RU	Уяр	\N	55.816666666	94.316666666	Q197351	11779	\N
@@ -10438,6 +10447,10 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 229	RU	Петропавловск-Камчатский	\N	53.016666666	158.65	Q7951	162546	\N
 203	RU	Первоуральск	\N	56.916666666	59.95	Q19157	110999	\N
 297	RU	Магнитогорск	\N	53.383333333	59.033333333	Q95449	408487	2026-12-14 20:40:45.484332+00
+289	RU	Шахты	\N	47.7	40.233333333	Q198206	219111	2026-12-14 20:51:31.463053+00
+950	RU	Находка	\N	42.816666666	132.883333333	Q156658	133859	2026-12-15 20:10:15.737618+00
+954	RU	Орехово-Зуево	\N	55.8	38.966666666	Q176636	137198	2026-12-15 20:10:15.737618+00
+965	RU	Ессентуки	\N	44.043055555	42.864444444	Q135787	123138	2026-12-15 20:14:42.458333+00
 294	RU	Волжск	\N	55.866666666	48.35	Q133293	51054	\N
 295	RU	Сосенский	\N	54.05	35.966666666	Q196399	11215	\N
 293	RU	Кушва	\N	58.283333333	59.733333333	Q156284	26347	\N
@@ -10446,7 +10459,6 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 298	RU	Избербаш	\N	42.566666666	47.866666666	Q141666	59275	\N
 300	RU	Тобольск	\N	58.195277777	68.258055555	Q168782	99538	\N
 301	RU	Усачевская	\N	61.716238888	39.235861111	Q18804719	469	\N
-289	RU	Шахты	\N	47.7	40.233333333	Q198206	219111	\N
 50	RU	Саратов	\N	51.53	46.035	Q5332	838042	2026-12-14 20:28:56.360144+00
 70	RU	Томск	\N	56.488611111	84.952222222	Q976	544566	2026-12-14 20:31:34.589806+00
 46	RU	Калининград	\N	54.716666666	20.5	Q1829	488690	2026-12-14 20:33:46.758396+00
@@ -10457,17 +10469,30 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 145	RU	Нижний Тагил	\N	57.916666666	59.966666666	Q98967	328157	2026-12-14 20:40:45.484332+00
 88	RU	Вологда	\N	59.216666666	39.9	Q1957	311476	2026-12-14 20:43:22.647973+00
 185	RU	Саранск	\N	54.183333333	45.183333333	Q5343	309349	2026-12-14 20:45:41.83366+00
+69	RU	Элиста	\N	46.316666666	44.266666666	Q3977	104082	2026-12-15 19:56:39.414666+00
+21	RU	Таганрог	\N	47.233333333	38.9	Q170513	240055	2026-12-14 20:48:58.691512+00
 72	RU	Чистополь	\N	55.366666666	50.633333333	Q198102	57844	\N
 73	RU	Кимовск	\N	53.966666666	38.533333333	Q146419	25950	\N
 75	RU	Шёлтозеро	\N	61.370833333	35.358055555	Q2407935	915	\N
 79	RU	Усолье-Сибирское	\N	52.75	103.65	Q196925	71694	\N
+78	RU	Великий Новгород	\N	58.52099	31.27579	Q2235	222669	2026-12-14 20:51:31.463053+00
+100	RU	Южно-Сахалинск	\N	46.95	142.733333333	Q7859	181976	2026-12-15 19:47:24.533849+00
+51	RU	Керчь	\N	45.338611111	36.468055555	Q157065	151103	2026-12-15 19:50:04.22363+00
+106	RU	Северодвинск	\N	64.566666666	39.85	Q190499	155365	2026-12-15 19:50:04.22363+00
 83	RU	Невьянск	\N	57.483333333	60.2	Q165844	22079	\N
 81	RU	Снежинск	\N	56.083333333	60.733333333	Q196357	50711	\N
+101	RU	Невинномысск	\N	44.633333333	41.933333333	Q165806	113112	2026-12-15 19:53:10.415569+00
+180	RU	Новомосковск	\N	54.033333333	38.266666666	Q175161	115938	2026-12-15 19:53:10.415569+00
+97	RU	Бердск	\N	54.75	83.1	Q104991	101987	2026-12-15 19:57:59.318522+00
 89	RU	Климовск	\N	55.366666666	37.533333333	Q153684	56239	\N
+41	RU	Самара	\N	53.183333333	50.116666666	Q894	1154223	2026-12-15 20:00:59.648206+00
+137	RU	Стерлитамак	\N	53.619444444	55.961388888	Q196489	277410	2026-12-15 20:03:27.363625+00
 94	RU	Сузун	\N	53.783333333	82.316666666	Q916728	15256	\N
 105	RU	Чехов	\N	55.148055555	37.476944444	Q198087	86786	\N
 104	RU	Железногорск	\N	52.333333333	35.366666666	Q72536	94959	\N
 96	RU	Выкса	\N	55.319444444	42.173055555	Q134163	43842	\N
+91	RU	Кызыл	\N	51.716666666	94.45	Q6049	131981	2026-12-15 20:12:27.470097+00
+166	RU	Дербент	\N	42.057777777	48.288888888	Q131416	127084	2026-12-15 20:12:27.470097+00
 102	RU	Североморск	\N	69.069166666	33.416666666	Q193898	44486	\N
 176	RU	Хосрех	\N	41.993888888	47.270555555	Q4500268	1603	\N
 144	RU	Ялта	\N	44.499444444	34.155277777	Q128499	72013	\N
@@ -10488,28 +10513,16 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 396	UZ	Фергана	\N	40.386388888	71.786388888	Q486329	299200	\N
 403	UZ	Гелон	\N	39.066666666	67.45	Q108804105	5834	\N
 404	UZ	Наманган	\N	40.995277777	71.6725	Q492552	626120	\N
-41	RU	Самара	\N	53.183333333	50.116666666	Q894	1154223	\N
-78	RU	Великий Новгород	\N	58.52099	31.27579	Q2235	222669	\N
-69	RU	Элиста	\N	46.316666666	44.266666666	Q3977	104082	\N
-100	RU	Южно-Сахалинск	\N	46.95	142.733333333	Q7859	181976	\N
 90	RU	Мурманск	\N	68.966666666	33.083333333	Q1763	264339	\N
 177	RU	Сызрань	\N	53.166666666	48.466666666	Q2219	159587	\N
-91	RU	Кызыл	\N	51.716666666	94.45	Q6049	131981	\N
-51	RU	Керчь	\N	45.338611111	36.468055555	Q157065	151103	\N
-21	RU	Таганрог	\N	47.233333333	38.9	Q170513	240055	\N
-97	RU	Бердск	\N	54.75	83.1	Q104991	101987	\N
-166	RU	Дербент	\N	42.057777777	48.288888888	Q131416	127084	\N
-101	RU	Невинномысск	\N	44.633333333	41.933333333	Q165806	113112	\N
-180	RU	Новомосковск	\N	54.033333333	38.266666666	Q175161	115938	\N
 103	RU	Рубцовск	\N	51.516666666	81.2	Q193380	121698	\N
-137	RU	Стерлитамак	\N	53.619444444	55.961388888	Q196489	277410	\N
 95	RU	Видное	\N	55.55	37.7	Q133075	108683	\N
-106	RU	Северодвинск	\N	64.566666666	39.85	Q190499	155365	\N
 194	RU	Ухта	\N	63.566666666	53.7	Q197018	77164	\N
 232	RU	Верхний Куркужин	\N	43.695555555	43.274722222	Q4108694	3066	\N
 220	RU	Кореновск	\N	45.466666666	39.45	Q16971	40944	\N
 234	RU	Слюдянка	\N	51.659444444	103.706111111	Q181550	17906	\N
 238	RU	Крымск	\N	44.933333333	38	Q16978	54756	\N
+32	RU	Омск	\N	54.966666666	73.383333333	Q898	1101367	2026-12-15 20:00:59.648206+00
 226	RU	Всеволожск	\N	60.021388888	30.654166666	Q15248	78011	\N
 216	RU	Брынь	\N	54.002222222	35.048055555	Q4097386	758	\N
 204	RU	Аксаитово	\N	56.363611111	55.596111111	Q4059824	794	\N
@@ -10561,7 +10574,6 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 321	RU	Анапа	\N	44.894444444	37.316666666	Q15758	84804	\N
 322	RU	Новая Ляля	\N	59.05	60.6	Q173858	10454	\N
 306	RU	Емельяново	\N	56.170555555	92.672222222	Q1686759	15637	\N
-32	RU	Омск	\N	54.966666666	73.383333333	Q898	1101367	\N
 307	RU	Свободный	\N	51.383333333	128.133333333	Q193636	49825	\N
 315	RU	Джалиль	\N	55.025	52.736111111	Q695191	13171	\N
 311	RU	Сольцы	\N	58.116666666	30.316666666	Q196390	7999	\N
@@ -10588,8 +10600,10 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 345	RU	Опарино	\N	59.851666666	48.278333333	Q3882808	3581	\N
 337	RU	Алейск	\N	52.5	82.783333333	Q102603	24343	\N
 339	RU	Кировск	\N	59.875277777	30.981388888	Q15273	26986	\N
+24	RU	Петрозаводск	\N	61.783333333	34.35	Q1895	234577	2026-12-14 20:48:58.691512+00
 343	RU	Карпинск	\N	59.766666666	60	Q145406	24918	\N
 341	RU	Азов	\N	47.1	39.416666666	Q102762	79872	\N
+59	RU	Псков	\N	57.816666666	28.333333333	Q2214	185486	2026-12-14 20:54:13.543776+00
 347	RU	Луговой	\N	59.884722222	65.9	Q4268092	1589	\N
 346	RU	Киселёвск	\N	53.983333333	86.7	Q153663	80115	\N
 348	RU	Топчиха	\N	52.821111111	83.119722222	Q4460926	7730	\N
@@ -10626,78 +10640,25 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 390	RU	Ворсма	\N	55.983333333	43.266666666	Q133816	9872	\N
 391	RU	Елабуга	\N	55.766666666	52.033333333	Q135650	74451	\N
 392	RU	Кольчугино	\N	56.299166666	39.383055555	Q154747	37324	\N
-24	RU	Петрозаводск	\N	61.783333333	34.35	Q1895	234577	\N
-59	RU	Псков	\N	57.816666666	28.333333333	Q2214	185486	\N
-313	RU	Майкоп	\N	44.6	40.083333333	Q3752	137899	\N
 93	RU	Махачкала	\N	42.9825	47.505	Q5168	662660	\N
-99	RU	Черкесск	\N	44.222222222	42.0575	Q5326	123100	\N
-851	RU	Йошкар-Ола	\N	56.632777777	47.895833333	Q5449	285219	\N
 80	RU	Ульяновск	\N	54.316666666	48.366666666	Q5627	612516	\N
 45	RU	Кострома	\N	57.768055555	40.926944444	Q2592	264952	\N
-61	RU	Орёл	\N	52.968611111	36.069444444	Q3118	289503	\N
-873	RU	Ханты-Мансийск	\N	61	69	Q6329	113663	\N
 312	RU	Новороссийск	\N	44.716666666	37.766666666	Q15760	261973	\N
-258	RU	Армавир	\N	45	41.116666666	Q15767	185356	\N
-241	RU	Евпатория	\N	45.2	33.358333333	Q33345	105549	\N
-891	RU	Ковров	\N	56.360555555	41.319722222	Q102445	127831	\N
-892	RU	Бийск	\N	52.516666666	85.166666666	Q102667	179211	\N
-893	RU	Альметьевск	\N	54.9	52.3	Q103483	164293	\N
-382	RU	Ангарск	\N	52.566666666	103.916666666	Q103565	216973	\N
-895	RU	Арзамас	\N	55.383333333	43.8	Q103789	103538	\N
-897	RU	Абакан	\N	53.716666666	91.416666666	Q875	184284	\N
 7	RU	Тольятти	\N	53.516666666	49.416666666	Q1341	662683	\N
-900	RU	Орск	\N	51.229	58.4681	Q47166	185362	\N
-904	RU	Мурино	\N	60.051388888	30.438611111	Q1978797	116293	\N
-905	RU	Муром	\N	55.580854	42.053839	Q162677	104078	\N
 239	RU	Новый Уренгой	\N	66.084722222	76.678888888	Q175470	106890	\N
-379	RU	Ноябрьск	\N	63.201666666	75.451666666	Q175524	102938	\N
-911	RU	Батайск	\N	47.133333333	39.75	Q104649	124987	\N
-367	RU	Березники	\N	59.416666666	56.783333333	Q105002	132841	\N
 359	RU	Каменск-Уральский	\N	56.4	61.933333333	Q105444	160312	\N
 250	RU	Димитровград	\N	54.233333333	49.583333333	Q135285	108073	\N
-377	RU	Златоуст	\N	55.166666666	59.666666666	Q140087	157244	\N
-316	RU	Камышин	\N	50.083333333	45.4	Q144170	104220	\N
-919	RU	Каспийск	\N	42.883333333	47.633333333	Q145507	129833	\N
-920	RU	Хасавюрт	\N	43.25	46.583333333	Q147756	155144	\N
-921	RU	Копейск	\N	55.1	61.616666666	Q155148	143751	\N
-303	RU	Новошахтинск	\N	47.766666666	39.916666666	Q155809	100738	\N
-924	RU	Нефтекамск	\N	56.083333333	54.25	Q172601	133874	\N
-925	RU	Нефтеюганск	\N	61.1	72.6	Q172616	126690	\N
-926	RU	Нижневартовск	\N	60.938888888	76.595	Q172637	293130	\N
-927	RU	Нижнекамск	\N	55.633333333	51.816666666	Q172657	240842	\N
 929	RU	Новочебоксарск	\N	56.116666666	47.5	Q175433	120361	\N
 930	RU	Новочеркасск	\N	47.422222222	40.093888888	Q175452	160529	\N
 931	RU	Октябрьский	\N	54.483333333	53.483333333	Q176325	116510	\N
-302	RU	Салават	\N	53.366666666	55.933333333	Q193443	144970	\N
-936	RU	Северск	\N	56.6	84.85	Q193909	104982	\N
-937	RU	Старый Оскол	\N	51.298055555	37.835	Q196486	215937	\N
-269	RU	Энгельс	\N	51.501666666	46.122222222	Q198748	222115	\N
-37	RU	Коломна	\N	55.083333333	38.783333333	Q133026	164000	\N
 48	RU	Волгодонск	\N	47.516666666	42.15	Q133175	162908	\N
 49	RU	Долгопрудный	\N	55.933333333	37.5	Q135394	120907	\N
 945	RU	Домодедово	\N	55.433333333	37.75	Q135410	158046	\N
-946	RU	Кисловодск	\N	43.91	42.72	Q153676	125931	\N
-82	RU	Комсомольск-на-Амуре	\N	50.55	137	Q154801	233716	\N
-372	RU	Королёв	\N	55.916666666	37.816666666	Q155309	228095	\N
-950	RU	Находка	\N	42.816666666	132.883333333	Q156658	133859	\N
-951	RU	Ногинск	\N	55.85	38.433333333	Q175480	123020	\N
-317	RU	Норильск	\N	69.333333333	88.216666666	Q175517	175773	\N
-954	RU	Орехово-Зуево	\N	55.8	38.966666666	Q176636	137198	\N
-955	RU	Прокопьевск	\N	53.883333333	86.716666666	Q184147	170429	\N
-956	RU	Пушкино	\N	56.016666666	37.85	Q184322	112807	\N
 958	RU	Реутов	\N	55.762222222	37.856666666	Q193293	118065	\N
-959	RU	Серпухов	\N	54.916666666	37.4	Q194067	143618	\N
-960	RU	Адлерский район	\N	43.433611111	39.916111111	Q4262671	152223	\N
 961	RU	Артём	\N	43.35	132.183333333	Q103993	108274	\N
-963	RU	Миасс	\N	55.05	60.1	Q105455	146650	\N
-965	RU	Ессентуки	\N	44.043055555	42.864444444	Q135787	123138	\N
 966	RU	Жуковский	\N	55.601111111	38.116111111	Q136435	109831	\N
-968	RU	Михайловск	\N	45.128333333	42.025555555	Q159112	113701	\N
 969	RU	Раменское	\N	55.56694	38.23028	Q163643	121908	\N
-39	RU	Челябинск	\N	55.15	61.4	Q906	1176770	\N
-974	RU	Уссурийск	\N	43.8	131.95	Q196934	178803	\N
 356	RU	Химки	\N	55.889166666	37.445	Q197582	259399	\N
-206	RU	Электросталь	\N	55.8	38.45	Q198419	143048	\N
 92	RU	Иркутск	\N	52.289166666	104.28	Q6576	605708	2026-12-14 20:31:34.589806+00
 74	RU	Чебоксары	\N	56.133333333	47.25	Q5470	497061	2026-12-14 20:33:46.758396+00
 86	RU	Новокузнецк	\N	53.75	87.116666666	Q93910	528747	2026-12-14 20:33:46.758396+00
@@ -10710,6 +10671,46 @@ COPY public.cities (id, country_code, name, region, lat, lon, wikidata_id, popul
 77	RU	Белгород	\N	50.6	36.6	Q3323	321761	2026-12-14 20:43:22.647973+00
 864	RU	Череповец	\N	59.133333333	37.916666666	Q2144	298160	2026-12-14 20:45:41.83366+00
 85	RU	Владикавказ	\N	43.04	44.6775	Q5239	293287	2026-12-14 20:45:41.83366+00
+927	RU	Нижнекамск	\N	55.633333333	51.816666666	Q172657	240842	2026-12-14 20:48:58.691512+00
+82	RU	Комсомольск-на-Амуре	\N	50.55	137	Q154801	233716	2026-12-14 20:48:58.691512+00
+269	RU	Энгельс	\N	51.501666666	46.122222222	Q198748	222115	2026-12-14 20:51:31.463053+00
+372	RU	Королёв	\N	55.916666666	37.816666666	Q155309	228095	2026-12-14 20:51:31.463053+00
+382	RU	Ангарск	\N	52.566666666	103.916666666	Q103565	216973	2026-12-14 20:54:13.543776+00
+258	RU	Армавир	\N	45	41.116666666	Q15767	185356	2026-12-15 19:47:24.533849+00
+892	RU	Бийск	\N	52.516666666	85.166666666	Q102667	179211	2026-12-15 19:47:24.533849+00
+377	RU	Златоуст	\N	55.166666666	59.666666666	Q140087	157244	2026-12-15 19:50:04.22363+00
+920	RU	Хасавюрт	\N	43.25	46.583333333	Q147756	155144	2026-12-15 19:50:04.22363+00
+960	RU	Адлерский район	\N	43.433611111	39.916111111	Q4262671	152223	2026-12-15 19:50:04.22363+00
+873	RU	Ханты-Мансийск	\N	61	69	Q6329	113663	2026-12-15 19:53:10.415569+00
+904	RU	Мурино	\N	60.051388888	30.438611111	Q1978797	116293	2026-12-15 19:53:10.415569+00
+956	RU	Пушкино	\N	56.016666666	37.85	Q184322	112807	2026-12-15 19:53:10.415569+00
+241	RU	Евпатория	\N	45.2	33.358333333	Q33345	105549	2026-12-15 19:56:39.414666+00
+895	RU	Арзамас	\N	55.383333333	43.8	Q103789	103538	2026-12-15 19:56:39.414666+00
+905	RU	Муром	\N	55.580854	42.053839	Q162677	104078	2026-12-15 19:56:39.414666+00
+316	RU	Камышин	\N	50.083333333	45.4	Q144170	104220	2026-12-15 19:56:39.414666+00
+379	RU	Ноябрьск	\N	63.201666666	75.451666666	Q175524	102938	2026-12-15 19:57:59.318522+00
+303	RU	Новошахтинск	\N	47.766666666	39.916666666	Q155809	100738	2026-12-15 19:57:59.318522+00
+39	RU	Челябинск	\N	55.15	61.4	Q906	1176770	2026-12-15 20:00:59.648206+00
+851	RU	Йошкар-Ола	\N	56.632777777	47.895833333	Q5449	285219	2026-12-15 20:03:27.363625+00
+61	RU	Орёл	\N	52.968611111	36.069444444	Q3118	289503	2026-12-15 20:03:27.363625+00
+926	RU	Нижневартовск	\N	60.938888888	76.595	Q172637	293130	2026-12-15 20:03:27.363625+00
+893	RU	Альметьевск	\N	54.9	52.3	Q103483	164293	2026-12-15 20:05:34.484624+00
+37	RU	Коломна	\N	55.083333333	38.783333333	Q133026	164000	2026-12-15 20:05:34.484624+00
+317	RU	Норильск	\N	69.333333333	88.216666666	Q175517	175773	2026-12-15 20:05:34.484624+00
+921	RU	Копейск	\N	55.1	61.616666666	Q155148	143751	2026-12-15 20:08:10.359561+00
+302	RU	Салават	\N	53.366666666	55.933333333	Q193443	144970	2026-12-15 20:08:10.359561+00
+959	RU	Серпухов	\N	54.916666666	37.4	Q194067	143618	2026-12-15 20:08:10.359561+00
+206	RU	Электросталь	\N	55.8	38.45	Q198419	143048	2026-12-15 20:08:10.359561+00
+313	RU	Майкоп	\N	44.6	40.083333333	Q3752	137899	2026-12-15 20:10:15.737618+00
+367	RU	Березники	\N	59.416666666	56.783333333	Q105002	132841	2026-12-15 20:10:15.737618+00
+924	RU	Нефтекамск	\N	56.083333333	54.25	Q172601	133874	2026-12-15 20:10:15.737618+00
+891	RU	Ковров	\N	56.360555555	41.319722222	Q102445	127831	2026-12-15 20:12:27.470097+00
+919	RU	Каспийск	\N	42.883333333	47.633333333	Q145507	129833	2026-12-15 20:12:27.470097+00
+925	RU	Нефтеюганск	\N	61.1	72.6	Q172616	126690	2026-12-15 20:12:27.470097+00
+99	RU	Черкесск	\N	44.222222222	42.0575	Q5326	123100	2026-12-15 20:14:42.458333+00
+911	RU	Батайск	\N	47.133333333	39.75	Q104649	124987	2026-12-15 20:14:42.458333+00
+946	RU	Кисловодск	\N	43.91	42.72	Q153676	125931	2026-12-15 20:14:42.458333+00
+951	RU	Ногинск	\N	55.85	38.433333333	Q175480	123020	2026-12-15 20:14:42.458333+00
 \.
 
 
@@ -10753,6 +10754,7 @@ COPY public.goose_db_version (id, version_id, is_applied, tstamp) FROM stdin;
 3	2	t	2026-12-14 18:29:10.426105
 4	3	t	2026-12-14 19:06:19.786474
 5	4	t	2026-12-14 20:23:56.515214
+6	5	t	2026-12-15 19:42:07.58287
 \.
 
 
@@ -12586,6 +12588,1275 @@ COPY public.venues (id, city_id, osm_id, name, kind, address, website, phone, ca
 1824	28	way/1206703581	Молодость	theatre	\N	\N	\N	\N	54.7811253	32.0382933
 1825	28	way/1207507614	Смоленский государственный драматический театр им. А. С. Грибоедова	theatre	\N	https://www.dram-teatrsm.ru/	+7 481 2384501	\N	54.7833746	32.0465635
 1826	185	relation/20636082	Государственный музыкальный театр им. И. М. Яушева	theatre	улица Богдана Хмельницкого 36	https://www.muzteatr-saransk.ru/	+7 834 247-13-59	\N	54.1860904	45.1801034
+1827	21	node/1055305359	Club'1 (База)	nightclub	\N	\N	\N	\N	47.2054841	38.9389381
+1828	82	node/2078570545	Карамболь	nightclub	\N	\N	\N	\N	50.5427988	137.0045136
+1829	82	node/2287616531	Impulse, клуб	nightclub	\N	\N	\N	\N	50.5387203	137.0211869
+1830	927	node/2481954037	Титан	nightclub	\N	\N	\N	\N	55.6290715	51.8115712
+1831	927	node/2481956579	Лагуна	nightclub	\N	\N	\N	\N	55.6269599	51.7911508
+1832	24	node/3612302293	Контакт	nightclub	Красная улица 36	http://contact-ptz.ru/	\N	\N	61.7892415	34.3531208
+1833	15	node/5018515915	Паприка	nightclub	\N	\N	\N	\N	55.7166548	37.8870601
+1834	15	node/5018521570	Дуэт	nightclub	\N	\N	\N	\N	55.7157694	37.881347
+1835	24	node/10141105053	C.20	nightclub	\N	\N	\N	\N	61.7807201	34.3491726
+1836	82	way/77743933	"Queen", развлекательный центр	nightclub	проспект Первостроителей 31А	\N	+7 4217 535093	\N	50.5460561	136.9972256
+1837	24	node/13618026166	Гранд	events_venue	\N	\N	+7 981 4105055	\N	61.8085405	34.2820206
+1838	15	node/2736459888	Дом культуры "Энергетиков"	arts_centre	\N	\N	\N	\N	55.6378716	37.84232
+1840	15	node/5943429516	Академия развития интеллекта	arts_centre	\N	\N	\N	\N	55.6951462	37.8497102
+1842	15	node/7595185115	Семейный клуб "Радость Вилль"	arts_centre	\N	\N	\N	\N	55.7034405	37.8256565
+1843	24	node/8852440122	Кимберлитовая трубка	arts_centre	\N	\N	\N	\N	61.8076048	34.3344993
+1844	15	node/8974225496	Студия танца	arts_centre	\N	\N	\N	\N	55.7144528	37.8995627
+1845	24	node/10172312884	Петрозаводская детская школа искусств им. М.А. Балакирева	arts_centre	улица Фрунзе 14А	http://shkolaiskusstv.ru/	+78142764324	\N	61.7795217	34.334905
+1846	15	node/11764763821	Изобретариум	arts_centre	\N	\N	\N	\N	55.7017925	37.890566
+1847	15	node/13019032535	Культурно-досуговый центр "Томилино-Октябрьский"	arts_centre	\N	\N	\N	\N	55.6485236	37.9554521
+1848	24	node/13197414586	Кайса	arts_centre	\N	https://vk.com/kajsastudio	+7 952 2001167	\N	61.781867	34.3718563
+1849	21	node/14272901302	Арт Школа №1	arts_centre	Греческая улица 99	\N	\N	\N	47.2154766	38.9309853
+1850	21	node/14272901501	Арт школа №1	arts_centre	Мечниковский переулок 2	\N	\N	\N	47.2160039	38.9298363
+1851	15	way/28327838	Дом культуры	arts_centre	Октябрьский проспект 200	\N	\N	\N	55.6760823	37.8976155
+1852	24	way/41813444	Детский театральный центр	arts_centre	улица Суворова 2	https://dtcentr.nubex.ru/	\N	\N	61.7844498	34.3292427
+1853	24	way/42080720	Карельская государственная филармония	arts_centre	улица Кирова 12	https://kgfptz.ru/	+78142769208	\N	61.791207	34.3720769
+1854	24	way/42081029	Петрозаводская детская школа искусств им. М.Балакирева	arts_centre	Мичуринская улица 5	http://www.shkolaiskusstv.ru/	\N	\N	61.781281	34.3423297
+1855	15	way/45833299	Дом культуры "Заречье"	arts_centre	1-я Вольская улица 11	\N	\N	\N	55.683729	37.9223379
+1856	15	way/46766783	Дом культуры "Силикат"	arts_centre	микрорайон Силикат 32	\N	\N	\N	55.6489068	37.8578841
+1858	15	way/68324358	Дом культуры "Звёздный"	arts_centre	улица Гаршина 3	\N	\N	\N	55.663077	37.9538431
+1859	82	way/70204727	ДК Авиастроителей	arts_centre	улица Калинина 7	\N	\N	\N	50.5789136	137.0681262
+1860	82	way/77594075	Дворец творчества детей и молодёжи	arts_centre	Интернациональный проспект 1	\N	\N	\N	50.5293437	137.0143135
+1861	21	way/92701326	Дом детского творчества	arts_centre	улица Чехова 267	\N	\N	\N	47.2203102	38.891137
+1862	15	way/96008385	Дом культуры Томилинской птицефабрики	arts_centre	1Б	\N	\N	\N	55.6516752	37.9308116
+1863	24	way/161680447	Дом культуры "Машиностроитель"	arts_centre	набережная Варкауса 11	\N	\N	\N	61.8021833	34.3497954
+1864	24	way/265588744	ДШИ им. Балакирева	arts_centre	переулок Попова 5А	http://shkolaiskusstv.ru/	+78142750130	\N	61.7680701	34.3058925
+1865	82	relation/6817104	Дом Молодежи	arts_centre	проспект Мира 2	\N	\N	\N	50.5325745	137.0280467
+1866	82	node/1439209092	ДК "Алмаз"	community_centre	Культурная улица 18	\N	\N	\N	50.6008753	137.0390571
+1867	24	node/1711812034	Центр молодежи	community_centre	\N	http://www.kmolodegi.ru/	+78142578493	\N	61.7776575	34.3725857
+1868	82	node/2108340221	Станция юных техников	community_centre	\N	\N	\N	\N	50.5458436	137.0236034
+1869	15	node/4405649593	Станция юных техников	community_centre	\N	\N	\N	\N	55.7020873	37.8904993
+1870	15	node/4646706300	Дом культуры	community_centre	\N	\N	\N	\N	55.6378248	37.8421721
+1871	927	node/4706943149	ДК Альфа	community_centre	улица 30 лет Победы 3	\N	\N	\N	55.629648	51.8003093
+1872	927	node/4811582921	Дом культуры	community_centre	\N	\N	\N	\N	55.5992822	51.7751587
+1873	24	node/4937994824	Танцевальный клуб "Ритм"	community_centre	\N	\N	\N	\N	61.7910928	34.358579
+1874	24	node/4966546323	Центр народного творчества и культурных инициатив Республики Карелия	community_centre	площадь Ленина 2	https://etnocenter.ru/	+78142559500	\N	61.7879463	34.36588
+1875	15	node/5073629999	Культурный центр "Лидер"	community_centre	\N	\N	\N	\N	55.7032361	37.8447536
+1876	15	node/5645773381	Центр культуры досуга и спорта "Истоки"	community_centre	\N	https://istoki.org.ru/	+7 495 3776210 единая справочная - пн-чт 9:00-18:00;пт 9:00-17:00	\N	55.7174818	37.8080654
+1877	22	node/5736985421	"Софтиум" Школа программирования для детей	community_centre	улица 50 лет Октября 27	http://софтиум.дети	+7 914 3889874	\N	50.2639487	127.5356515
+1878	15	node/7663711579	Люберецкий дворец культуры	community_centre	\N	https://l-d-k.ru	+7 495 5542279	\N	55.6731014	37.8703175
+1879	24	node/10002810592	Синий кориdoor	community_centre	\N	\N	\N	\N	61.7846071	34.3708513
+1880	24	node/10068704690	Карельский региональный центр молодежи	community_centre	\N	https://krcm10.ru/	+78142560625	\N	61.7890979	34.3734287
+1881	24	node/10141571901	Agriculture-club	community_centre	\N	\N	\N	\N	61.7810088	34.3505348
+1882	927	node/10197059017	Притяжение	community_centre	\N	\N	\N	\N	55.6837268	51.8149755
+1883	24	node/10206957717	#Smena loft	community_centre	\N	\N	\N	\N	61.7847071	34.3561547
+1884	24	node/10233773987	Ресурсный медиацентр карелов, вепсов и финнов	community_centre	\N	https://www.omamedia.ru/mediacenter/	\N	\N	61.790266	34.3796338
+1885	22	node/11882958456	Городской дом культуры	community_centre	\N	\N	\N	\N	50.2580487	127.5134974
+1886	22	node/11989437296	Олимпик	community_centre	\N	\N	\N	\N	50.3042373	127.5136004
+1887	22	node/12130887330	工人文化宫	community_centre	\N	\N	\N	\N	50.2502373	127.494683
+1888	22	node/12470731084	Радуга	community_centre	улица Дьяченко 5/3	\N	\N	\N	50.2932008	127.5233372
+1889	24	node/13907381508	Культурно-досуговый центр	community_centre	улица Репникова 9	\N	8(8142)52-89-89	\N	61.7620388	34.4233099
+1890	82	node/13969812386	Джунгли	community_centre	Химическая улица 2	\N	\N	\N	50.5436824	136.975692
+1891	15	way/35480327	Муниципальное автономное учреждение культуры «Центр культуры и отдыха»	community_centre	3-е Почтовое отделение 30	\N	\N	\N	55.6811388	37.8773094
+1892	24	way/41864679	Городской дом культуры	community_centre	площадь Кирова 1	https://kultura.ptz.ru/zapis/gorodskoj-dom-kultury	+78142785577	\N	61.7865879	34.3827752
+1893	24	way/42032901	Дом ремесел	community_centre	улица Кирова 13	https://etnocenter.ru/	+78142559500,111	\N	61.7908116	34.3708397
+1894	15	way/43339045	Дом культуры "Новокосино"	community_centre	Городецкая улица 10Б	\N	\N	\N	55.7384816	37.8639063
+1895	15	way/47011024	Школа детского и юношеского творчества	community_centre	улица Кирова 22А к1	\N	\N	\N	55.6758493	37.8893105
+1896	82	way/77709723	ДК Железнодорожников	community_centre	улица Чапаева 1	\N	\N	\N	50.5430916	136.9889783
+1897	21	way/90125467	Дворец молодёжи	community_centre	Петровская улица 107	\N	\N	\N	47.220039	38.9206239
+1898	21	way/99520305	Дом культуры	community_centre	улица Ленина 212	\N	\N	\N	47.2310582	38.9062119
+1899	22	way/115577631	Общественно Культурный Центр	community_centre	Краснофлотская улица	\N	\N	\N	50.2555162	127.5449111
+1900	21	way/117557713	Дворец культуры	community_centre	Большая Бульварная улица 12 к1	\N	\N	\N	47.2425134	38.8911843
+1901	927	way/132715444	Дом дружбы народов	community_centre	проспект Химиков 74Б	\N	\N	\N	55.6418878	51.8309866
+1902	24	way/265588742	Культурно-досуговый центр Древлянка	community_centre	переулок Попова 9	https://www.gdk.karelia.ru/	+78142750080	\N	61.767581	34.3040226
+1903	927	way/289990498	Дворец творчества детей и молодёжи им. И.Х. Садыкова	community_centre	улица Тукая 21	\N	\N	\N	55.6237817	51.8109467
+1904	21	way/391532221	Петрушинский сельский дом культуры	community_centre	улица Ворошилова 102А	\N	\N	\N	47.1804934	38.857935
+1905	22	way/540435172	Дом культуры села Плодопитомник	community_centre	\N	\N	\N	\N	50.3101918	127.4904558
+1906	21	relation/1405926	Дворец "Олимп"	community_centre	Заводская улица 20/3	\N	\N	\N	47.2382551	38.9236336
+1907	21	relation/1846784	Приморский	community_centre	улица Свободы 10	\N	\N	\N	47.2048331	38.8952504
+1908	15	relation/2007030	Дом культуры Белая Дача	community_centre	4	\N	\N	\N	55.6610675	37.8537468
+1909	82	relation/4232822	Дворец Культуры Судостроителей	community_centre	аллея Труда 22	\N	\N	\N	50.5432817	137.0223834
+1910	22	relation/9087428	Дворец культуры Федерации профсоюзов Амурской области	community_centre	улица Горького 129	\N	\N	\N	50.2666921	127.53745
+1911	21	relation/9440125	Новобессергеневский дом культуры	community_centre	улица Коминтерна 33	\N	\N	\N	47.183199	38.843457
+1912	82	relation/13986071	Дом Культуры Строителей	community_centre	Красногвардейская улица 35	\N	+7 4217 540077 (вахта)	\N	50.549307	137.0097313
+1913	82	relation/14271204	Детско-юношеский центр (ДЮЦ) ЮНОСТЬ	community_centre	\N	\N	\N	\N	50.5461442	136.9688816
+1914	24	node/365583910	Государственный национальный театр Республики Карелия	theatre	проспект Карла Маркса 19	https://n-teatr.ru/	+78142782674;+78142766535	\N	61.7875892	34.3797221
+1915	15	node/424282782	Радуга	theatre	\N	\N	+7 903 7932831	\N	55.6484879	37.9542151
+1916	24	node/1139753572	Театр Кукол	theatre	\N	https://puppet.krl.muzkult.ru/	+78142785092	\N	61.7876194	34.3789346
+1917	22	node/1239532509	Общественно культурный центр	theatre	Краснофлотская улица 126	\N	\N	\N	50.2555828	127.5449532
+1918	22	node/1768297274	Амурский областной театр драмы	theatre	\N	\N	\N	\N	50.259363	127.51404
+1919	82	node/2077430066	Театр Юного Зрителя	theatre	\N	\N	+7 4217 573734	\N	50.5340897	137.0255038
+1920	82	node/2683406556	Театр КнАМ	theatre	проспект Первостроителей 15	\N	\N	\N	50.5378955	137.0094837
+1921	22	node/4015672933	ОДНТ-работа	theatre	улица Ленина 167	\N	+7 963 8045372	\N	50.2598412	127.5227862
+1922	15	node/4989770033	Рыжий театр	theatre	\N	\N	\N	\N	55.7158634	37.8885129
+1923	15	node/5077594821	Чердак	theatre	\N	\N	\N	\N	55.6515709	37.9309466
+1924	15	node/6658444466	Актовый зал ГУУ	theatre	\N	\N	\N	\N	55.713493	37.8166009
+1925	24	node/7112753934	Театр драмы Республики Карелия «Творческая мастерская»	theatre	\N	https://tmteatr.ru/	+7 814 278-05-43	\N	61.7910846	34.3717924
+1926	15	node/13019032534	Театр кукол	theatre	\N	\N	\N	\N	55.6484337	37.9554167
+1989	23	node/12382466423	Орбита	community_centre	\N	https://cdod25.ru/	+7 (8212) 221327	\N	61.6941995	50.8161255
+1927	24	way/42081067	Музыкальный театр Республики Карелия	theatre	площадь Кирова 4	https://mrteatr.ru/	+7 881 422-02-21	\N	61.7873907	34.3845072
+1928	24	way/42081748	Дом Кантеле. Национальный ансамбль респ. Карелия "Кантеле"	theatre	проспект Карла Маркса 6	\N	\N	\N	61.788207	34.3832605
+1929	82	way/74445332	Драматический театр Комсомольска-на-Амуре	theatre	проспект Первостроителей 11	http://dramtheatre.kms.ru/	+7 421 7340247	\N	50.534931	137.011554
+1930	22	way/114072553	Амурский областной театр драмы	theatre	улица Ленина 146	\N	\N	\N	50.2593859	127.5140296
+1931	22	way/114504884	Областная филармония	theatre	Пионерская улица 1	\N	\N	\N	50.2586797	127.5311333
+1932	22	way/165370656	Амурский областной театр кукол	theatre	улица Шевченко 60/4	https://amurkukly.ru/	+7 416 2772636	\N	50.2704952	127.5294751
+1933	21	way/222378070	МАУ "Городской дом культуры"	theatre	Петровская улица 104-1	https://gdk-taganrog.ru/	\N	\N	47.21812	38.9260165
+1934	927	way/237366654	Театр юного зрителя	theatre	Центральная улица 5	\N	+7 855 5456582	\N	55.6828288	51.8157913
+1935	21	way/335650095	Таганрогский театр им. А. П. Чехова	theatre	Петровская улица 90	https://www.chehovsky.ru/	+7 863 438-34-93	\N	47.2162361	38.9287333
+1936	21	way/335748512	Зелёный театр	theatre	\N	\N	\N	\N	47.2198716	38.9274261
+1937	78	node/298367592	Baza	nightclub	\N	\N	\N	\N	58.5433779	31.260169
+1938	23	node/703183563	СССР	nightclub	\N	\N	\N	\N	61.6896724	50.8127481
+1940	372	node/2810104627	Gatsby Night Club	nightclub	\N	\N	\N	\N	55.9062936	37.8512962
+1941	78	node/3058772306	Пикник	nightclub	\N	\N	\N	\N	58.5175245	31.2567121
+1942	78	node/3370744831	Железный Папа	nightclub	\N	\N	\N	\N	58.5391343	31.2695276
+1943	289	node/4318660490	Челентано	nightclub	\N	\N	89885107000	\N	47.708862	40.2099965
+1944	78	node/5841499697	Genesis	nightclub	\N	\N	\N	\N	58.5234234	31.2872551
+1945	78	node/5842011103	ДискоБар 9.0	nightclub	\N	\N	\N	\N	58.566909	31.2773317
+1946	78	node/5842032111	Дом Быта, лофт-бар	nightclub	\N	\N	\N	\N	58.5370047	31.2711139
+1947	78	node/5842058497	Диалог	nightclub	\N	\N	\N	\N	58.5290014	31.2938221
+1948	78	node/5842074494	Зазеркалье	nightclub	\N	\N	\N	\N	58.5417547	31.2247672
+1949	78	node/9038847713	Max	nightclub	\N	\N	\N	\N	58.53243	31.259679
+1950	23	node/11969142082	Маяковский	nightclub	\N	\N	\N	\N	61.6626342	50.8303213
+1951	23	node/12252307053	Ozon	nightclub	\N	\N	+7 908 7172465	\N	61.6709768	50.8330112
+1952	372	node/10128325670	Villa	events_venue	\N	https://villabyarcobaleno.ru/	\N	\N	55.9609695	37.7487123
+1954	78	node/12798842099	Lumiere	events_venue	\N	\N	+7 908 2958001	\N	58.527439	31.2941855
+1955	78	node/306366309	Дворец творчества	arts_centre	\N	\N	\N	\N	58.5222295	31.2669042
+1956	23	node/12190164097	Республиканский дом творчества	arts_centre	\N	http://rdtkomi.ru/	\N	\N	61.669205	50.8261058
+1957	372	way/31556212	Дворец культуры им. Калинина	arts_centre	улица Терешковой 1	\N	\N	\N	55.9184033	37.8141609
+1958	78	way/88180448	На торгу	arts_centre	Ильина улица 2	https://natorgu.com/	\N	\N	58.518991	31.2863911
+1960	289	way/103461215	Дом детского творчества	arts_centre	Советская улица 168	\N	\N	\N	47.7114388	40.2109277
+1961	289	way/115768110	Дом Детского Творчества	arts_centre	улица Энтузиастов 119	\N	\N	\N	47.6892604	40.2547323
+1962	372	way/119609100	Районный дворец молодежи	arts_centre	Силикатная улица 12	\N	\N	\N	55.9279126	37.7743521
+1963	372	way/300486341	Культурно-информационный центр "Леонидовка"	arts_centre	\N	\N	\N	\N	55.9213498	37.7840848
+1966	78	node/287826431	Культурный центр «Диалог»	community_centre	\N	\N	\N	\N	58.5286625	31.2935795
+1967	372	node/1754739992	ГДО	community_centre	\N	\N	\N	\N	55.9380738	37.8335814
+1968	289	node/3898848588	Центр Коммунальных Услуг	community_centre	\N	\N	\N	\N	47.7053554	40.2126053
+1969	372	node/4375941089	Центр развития творчества детей и юношества	community_centre	Пионерская улица 34А	https://crtdu.3dn.ru/	\N	\N	55.914849	37.8191635
+1971	193	node/5736985321	Софтиум	community_centre	\N	http://софтиум.дети	+7 984 2730330	\N	56.1724054	101.613214
+1972	372	node/6027817369	Детский технопарк «Кванториум»	community_centre	Пионерская улица 34	\N	\N	\N	55.9107918	37.8346879
+1973	23	node/6290437368	Республиканский Центр Образования	community_centre	\N	\N	\N	\N	61.6642446	50.7978703
+1974	23	node/9125039529	Дворец творчества	community_centre	\N	https://dvoreckomi.ru/	+7 (8212) 214823	\N	61.6707122	50.8386299
+1980	269	node/10159011405	Подростковый клуб «Богатырь»	community_centre	\N	\N	\N	\N	51.5265739	46.0482797
+1981	269	node/10159011406	Подростковый клуб «Дружба»	community_centre	\N	\N	\N	\N	51.5312453	46.0645178
+1982	269	node/10159011407	Подростковый клуб «Надежда»	community_centre	\N	\N	\N	\N	51.5320679	46.0516861
+1983	372	node/10887410892	Галактика	community_centre	\N	\N	\N	\N	55.9135781	37.7297511
+1984	23	node/12003572758	Дворец творчества	community_centre	\N	https://dvoreckomi.ru/	\N	\N	61.6679766	50.8455143
+1985	23	node/12005918020	Республиканский центр дополнительного образования детей	community_centre	\N	https://rcdokomi.ru	8 800 3008111	\N	61.6699905	50.8419673
+1986	23	node/12009085371	Кванториум	community_centre	\N	https://rcdokomi.ru	8 800 3008111	\N	61.6670512	50.8369322
+1987	23	node/12169666094	Дом развития культуры и искусства	community_centre	\N	https://drki-kirova21.ru/	+7 (8212) 442422	\N	61.6515209	50.8255457
+1988	23	node/12237357229	Олимп	community_centre	\N	\N	+7 (8212) 311336	\N	61.6576146	50.794492
+1990	269	node/12560843471	ДК Мелиоратор	community_centre	\N	\N	\N	\N	51.4940695	46.1697617
+1991	23	node/12574596325	Дом творчества	community_centre	\N	http://rdtkomi.ru/	+7 (8212) 286449	\N	61.6731542	50.834914
+1992	372	node/13319478081	Культурно-просветительский центр «МОСТ»	community_centre	\N	\N	+7 495 5820341	\N	55.8897592	37.719885
+1993	23	node/13985469147	Молодежный центр г. Сыктывкара	community_centre	\N	https://molcentrscw.ru/	\N	\N	61.6787218	50.8237851
+1994	78	way/28268149	ДКМ Город	community_centre	Псковская улица 1	\N	\N	\N	58.5228924	31.259546
+1995	372	way/31425772	ДиКЦ Костино	community_centre	улица Дзержинского 26	\N	\N	\N	55.9152307	37.8550321
+1996	372	way/48554476	Дом культуры «Текстильщик»	community_centre	Советская улица 8	\N	\N	\N	55.9513962	37.8347387
+1997	289	way/100113534	Клуб ш.Южная	community_centre	переулок Громова 61	\N	\N	\N	47.6994286	40.152164
+1998	289	way/100955488	Клуб имени Артема	community_centre	улица 50 лет ВЛКСМ 25	\N	\N	\N	47.7148823	40.2288663
+1999	289	way/103563794	Центр искусств им. Д.Б. Кабалевского	community_centre	Текстильная улица 53	\N	\N	\N	47.7247219	40.2497402
+2000	372	way/105437836	Дом графики «Челюскинская»	community_centre	\N	https://www.shr.su/about/doma-tvorchestva/dom-grafiki-chelyuskinskaya/	+7 916 1881198	\N	55.9489773	37.8060584
+2001	289	way/107541350	Дворец культуры им. Ольги Мешковой	community_centre	улица Михайлова 1	\N	\N	\N	47.6903745	40.2776478
+2002	269	way/108072245	Дружба	community_centre	улица Ломоносова 21А	\N	\N	\N	51.4729548	46.1474919
+2003	269	way/109768198	Строитель	community_centre	проспект Строителей 7	\N	\N	\N	51.4772072	46.1313424
+2004	372	way/112156929	Учебно-методический и реадмисcионный центр „Болшево”»	community_centre	\N	\N	\N	\N	55.9226783	37.8812183
+2005	269	way/128970255	Искра	community_centre	\N	\N	\N	\N	51.4585421	46.1104301
+2006	289	way/158480286	Дворец культуры	community_centre	улица Крупской 49	\N	\N	\N	47.6736131	40.2020095
+2007	372	way/180002615	Дом культуры "Молодежный культурный центр"	community_centre	Советская улица 18	\N	\N	\N	55.9466826	37.8682848
+2008	289	way/192964849	Дом культуры им. Красина	community_centre	Красинская улица 42А	\N	\N	\N	47.6823544	40.2350717
+2009	372	way/409033903	Дом культуры "Современник"	community_centre	улица Комбикормовый завод 22А	\N	\N	\N	55.9587134	37.864298
+2010	372	way/635746791	Цент культуры "Клязьма"	community_centre	Сологубовская улица 3	\N	\N	\N	55.9747285	37.8287586
+2011	23	way/690345263	Октябрь	community_centre	Советская улица 53	https://octoberkomi.ru/	\N	\N	61.6667611	50.8453844
+2012	269	way/725164264	Дом культуры пос. Приволжский	community_centre	улица Вавилова 2	\N	\N	\N	51.5153119	46.2195106
+2013	372	way/737901243	Центр культуры и досуга Болшево	community_centre	Советская улица 71	\N	\N	\N	55.9396065	37.868662
+2014	372	way/835875286	Экоцентр	community_centre	\N	\N	\N	\N	55.8784778	37.7865393
+2015	372	way/1421968833	Галактика	community_centre	\N	https://gal.edummr.ru/	\N	\N	55.9007484	37.7191411
+2016	289	relation/1027440	ДК "Текстильщик"	community_centre	Текстильная улица 19А	\N	\N	\N	47.7278249	40.2487197
+2017	289	relation/13281989	ДК Обувщиков	community_centre	Садовая улица 10Б	\N	\N	\N	47.7033	40.2055833
+2018	78	node/291213364	ДК Акрон	theatre	\N	\N	\N	\N	58.5306679	31.2385493
+2019	78	node/416322544	Летняя эстрада	theatre	\N	\N	\N	\N	58.5241245	31.2771697
+2020	78	node/558838848	Новгородский театр для детей и молодежи «Малый»	theatre	\N	https://www.kingfestival.ru/	+7 960 2050787	\N	58.5310472	31.2303388
+2021	289	node/1135203979	Шахтинский драматический театр («Пласт»)	theatre	улица Шевченко 143	http://www.teatrplast.ru/	\N	\N	47.7087764	40.2101021
+2022	289	node/1234600038	клуб	theatre	\N	\N	\N	\N	47.7270546	40.207105
+2023	23	node/1707051902	Национальный музыкально-драматический театр	theatre	\N	http://komiteatr.ru/	+7 821 2243889	\N	61.6717003	50.8394564
+2024	372	node/2652773112	Королёвский театр юного зрителя	theatre	\N	https://kortuz.ru/	\N	\N	55.9140752	37.8415235
+2025	78	node/4570994137	Кудесы	theatre	\N	\N	\N	\N	58.5200317	31.2868361
+2026	78	node/4851202316	Дом молодёжи	theatre	\N	\N	\N	\N	58.5021703	31.2093466
+2027	78	node/4936456122	Дом молодёжи	theatre	\N	\N	\N	\N	58.5407448	31.2636907
+2028	269	node/6271076299	Самокат	theatre	\N	https://www.teatrsamokat.ru/	+7 845 223-86-23	\N	51.531592	46.0441317
+2029	78	way/27676506	Филармония	theatre	8	\N	\N	\N	58.5219161	31.2749157
+2030	78	way/28258195	Театр драмы	theatre	Великая улица 14	https://teatrvn.ru/	+7 816 2788305	\N	58.5297526	31.2818255
+2031	372	way/52060275	ФЭСТ	theatre	улица Щербакова 6А	https://www.thefest.ru/	+7 495 5862299	\N	55.9088506	37.734694
+2032	78	way/88053510	Дом культуры имени Васильева	theatre	Дворцовая улица 3	\N	\N	\N	58.5204169	31.2841201
+2033	269	way/88453708	Саратовская областная филармония имени Шнитке	theatre	Соборная площадь 9	http://www.sarphil.com/	+7 8452 262438	\N	51.527131	46.0345904
+2034	289	way/104487794	Здание кинотеатра	theatre	\N	\N	\N	\N	47.7063242	40.2054868
+2035	193	way/105867203	Братский театр кукол «Тирлямы»	theatre	проспект Ленина 28	http://tirlyam.teatrbratsk.ru/	+7 395 2467657	\N	56.1484302	101.6329841
+2036	269	way/111730754	Театр оперетты	theatre	Театральная улица 2	https://www.operetta-saratov.ru/	+7 845 355-59-11	\N	51.5000668	46.1212985
+2037	193	way/114669065	Братский драматический театр	theatre	улица Мира 37	http://бдтеатр.рф	+7 395 3257616;+7 395 3257661;+7 395 3419190	\N	56.1568403	101.6232344
+2038	372	way/127161468	Огниво	theatre	Шараповская улица 4 к1	http://www.ognivo.ru/	+7 495 583-36-70	\N	55.9130729	37.7501496
+2039	23	way/146724915	Театр оперы и балета	theatre	Коммунистическая улица 32	https://www.komiopera.ru/	+7 821 2240833	\N	61.66617	50.8192243
+2040	23	way/648879687	Драматический театр	theatre	Первомайская улица 56	https://komidrama.ru	+78212243192	\N	61.669579	50.8252193
+2041	269	way/682144366	театр кукол Теремок	theatre	Бабушкин взвоз 16	http://www.teremok-saratov.ru/	+7 845 2231960	\N	51.5261794	46.0384164
+2042	23	way/708086476	Филармония	theatre	улица Ленина 61	https://filarmoniakomi.ru	+7 (8212) 200755	\N	61.6682846	50.8389
+2043	155	node/666178755	Восток-Запад	nightclub	\N	\N	\N	\N	56.2409791	43.4226981
+2044	937	node/858504392	Вегас	nightclub	\N	\N	\N	\N	51.3103935	37.8952329
+2045	59	node/997657336	Лидер	nightclub	\N	\N	\N	\N	57.8168054	28.3148756
+2046	382	node/1437262217	Зодиак, клуб-бар	nightclub	\N	\N	\N	\N	52.531553	103.8592808
+2047	59	node/2044704895	КСК Супер	nightclub	\N	https://www.superpskov.ru	\N	\N	57.8088962	28.3655329
+2048	382	node/2105404649	Dolce Vita	nightclub	19	\N	\N	\N	52.529891	103.856529
+2049	382	node/2105404664	Черная кошка (Cocktail Bar)	nightclub	7	\N	\N	\N	52.530002	103.861145
+2050	382	node/2154058150	Галактика	nightclub	2	\N	\N	\N	52.5392038	103.8870531
+2051	116	node/2430132297	Гармония	nightclub	\N	\N	\N	\N	55.644994	37.348302
+2052	134	node/3789162726	Ля-Фа	nightclub	\N	http://la-fa.biz	+7 925 7778655	\N	55.8357322	37.3859908
+2053	134	node/4451074142	De Niro	nightclub	\N	http://www.deniroclub.ru	+7 925 5093398	\N	55.8317236	37.3024719
+2054	937	node/4820593734	Кумар	nightclub	\N	\N	\N	\N	51.3244296	37.8842105
+2055	116	node/6048885063	Lounge Club Vins	nightclub	\N	\N	+7 985 4826462	\N	55.6705287	37.2942372
+2056	59	node/10976262530	Победа	nightclub	\N	\N	+7 906 2223185	\N	57.813062	28.3465102
+2057	134	node/12015391725	Republic	nightclub	\N	https://republicmoscow.ru/	\N	\N	55.8310193	37.4059461
+2058	155	way/50576904	Галактика	nightclub	бульвар Космонавтов 8Б	\N	\N	\N	56.2282743	43.3859803
+2059	59	way/84015395	Бинго	nightclub	улица Максима Горького 22	http://www.club-bingo.ru/	+7 8112 563939	\N	57.8147042	28.3226092
+2060	59	way/124519698	Оазис	nightclub	улица Рокоссовского 7А	\N	\N	\N	57.8171894	28.2732579
+2061	134	node/2294131465	Republic Hall	events_venue	\N	http://www.rhall.ru/	+7 495 9988883	\N	55.8311187	37.4058635
+2062	134	node/7700609436	Зал русских традиций	events_venue	\N	http://zalrustradicii.ru/	+7 915 0246067	\N	55.8355722	37.3537349
+2063	134	node/8659112599	Домашний уют	events_venue	\N	https://pominki-moscow.ru/	+7 495 2316659	\N	55.8507228	37.3548856
+2064	134	node/10937831251	Сироп	events_venue	\N	https://sirop.rest/	+7 926 3551015	\N	55.87843	37.3629892
+2065	134	node/12372367101	Тропик Loft	events_venue	\N	https://tropik-loft.clients.site/	\N	\N	55.8355286	37.3180836
+2066	134	relation/5143596	Монсоро	events_venue	\N	https://lmg.house/#Monsoro	\N	\N	55.8447837	37.2629887
+2067	937	node/902604046	Дом художника	arts_centre	\N	\N	\N	\N	51.3003978	37.829567
+2068	937	node/910567454	ЦРТДиЮ №2	arts_centre	\N	\N	\N	\N	51.3169311	37.883654
+2069	937	node/910567887	ЦДЮТ №2	arts_centre	\N	\N	\N	\N	51.3130373	37.8878156
+2070	937	node/939239664	МКУК «Федосеевский культурно-досуговый Центр»	arts_centre	\N	http://fedoseevka-kdc.ru/fsmdk/	+7(4725) 22-35-37	\N	51.3536961	37.8008381
+2071	59	node/1192522287	Псковская областная филармония	arts_centre	\N	\N	\N	\N	57.8166922	28.3386789
+2072	134	node/1421989059	Музейно-выставочный центр «Тушино»	arts_centre	бульвар Яна Райниса 19 к1	http://vz-tushino.ru/	+7 495 4931467	\N	55.8489908	37.4289268
+2073	155	node/1576421415	Детская школа искусств №5	arts_centre	\N	\N	\N	\N	56.2289636	43.3988062
+2074	134	node/2064547015	Молодежный центр	arts_centre	\N	http://mc-kr.ru;http://mcentre.online/	+7 495 5633490;+7 495 5633368	\N	55.8415616	37.3428307
+2075	116	node/2660994028	Мечта	arts_centre	\N	https://www.kscmechta.com/	\N	\N	55.6811765	37.2703869
+2076	116	node/2660994029	Центр народного творчества и методической работы	arts_centre	\N	\N	\N	\N	55.6784284	37.2618838
+2077	937	node/3021197873	Старооскольский дом ремёсел	arts_centre	\N	\N	\N	\N	51.3141843	37.8623965
+2078	134	node/6092570661	Своя жизнь	arts_centre	\N	http://svoyazhizn.ru/	+7 495 1202366	\N	55.8414612	37.3573834
+2079	937	node/7883972551	Баррэ	arts_centre	\N	\N	\N	\N	51.3119013	37.8850315
+2080	59	way/39012970	Центр семьи	arts_centre	площадь Ленина 1	\N	\N	\N	57.8201846	28.3325331
+2081	155	way/45867280	Детская школа искусств №7	arts_centre	улица Галкина 3А	\N	\N	\N	56.2296562	43.406308
+2082	155	way/48594064	Станция юных техников	arts_centre	проспект Циолковского 6А	\N	\N	\N	56.2362342	43.4518384
+2083	155	way/48594073	Центр художественных ремесел	arts_centre	проспект Циолковского 4Б	\N	\N	\N	56.2365298	43.4537435
+2084	59	way/87477230	Центр народного творчества	arts_centre	улица Некрасова 10	https://ocnt-pskov.org/	\N	\N	57.8125113	28.3373386
+2085	59	way/96345995	Дом ремёсел	arts_centre	улица Некрасова 8	https://ocnt-pskov.org/	\N	\N	57.8124335	28.336839
+2086	116	way/97286030	Барвихинский клуб	arts_centre	39	\N	\N	\N	55.724818	37.2748437
+2087	116	way/148236009	Дом культуры "Дубки", репетиционная база	arts_centre	Советская улица 7	https://rep-baza.livejournal.com/	\N	\N	55.6636365	37.212603
+2088	116	way/242467591	Дом пионеров	arts_centre	\N	\N	\N	\N	55.6796318	37.1908756
+2089	155	way/338868735	Дворец детского творчества	arts_centre	площадь Ленина 1	http://ddt-dzr.ru/	\N	\N	56.245377	43.4544133
+2090	134	way/939780807	Башня	arts_centre	Волоколамское шоссе 71А с1	\N	\N	\N	55.8121943	37.4232424
+2091	59	node/996408219	Народные хореографические коллективы «Радость», «Сувенир», «Щелкунчик»	community_centre	\N	\N	\N	\N	57.8145182	28.2971699
+2092	59	node/996409146	Детский центр «Ритм»	community_centre	\N	\N	+7 8112 151609	\N	57.8119492	28.2930475
+2093	59	node/2078824121	Молодёжный центр	community_centre	\N	https://pgmcpskov.ru/	\N	\N	57.8234091	28.3185596
+2094	382	node/2154196274	ДК Нефтехимиков	community_centre	улица Ленина 25	\N	\N	\N	52.54449	103.8874291
+2095	937	node/2172156775	Детский лагерь "Космос"	community_centre	\N	\N	\N	\N	51.25001	37.8806266
+2096	382	node/2193140077	Победа	community_centre	улица Кирова 26	\N	\N	\N	52.5508851	103.8848687
+2097	59	node/2441115462	Детский центр "Надежда"	community_centre	\N	\N	\N	\N	57.8252129	28.3619673
+2098	134	node/2670710473	Культурный центр "Красногорье"	community_centre	\N	http://kc-krasnogorie.ru	+7 495 5622199	\N	55.8134866	37.3417316
+2099	134	node/3406216431	Центр развития творчества детей и юношества	community_centre	\N	http://krascrtd.edumsko.ru	+7 495 5626610	\N	55.8218298	37.3222542
+2100	59	node/3662171834	Дом детства и юношества "Радуга"	community_centre	\N	https://pskov-raduga.ru/	+7 8112 298145	\N	57.8212351	28.3238412
+2101	134	node/3735158785	Крылья	community_centre	Уваровский переулок 12	https://krylya.mos.ru/	8-495-495-91-10	\N	55.8269177	37.3508023
+2102	134	node/4072445251	Дворец творчества детей и молодежи "Неоткрытые острова"	community_centre	\N	http://dtdim.mskobr.ru	\N	\N	55.854246	37.4322519
+2103	134	node/4073220809	Центр детского творчества «Цветик-Семицветик»	community_centre	\N	\N	+7 498 6534076	\N	55.8068496	37.3247918
+2104	134	node/5073630002	Клуб "Современник"	community_centre	\N	\N	+7 499 7401025	\N	55.8040444	37.3980536
+2105	116	node/5073630007	Культурный центр "Внуково"	community_centre	\N	https://ccvnukovo.ru	+7 495 7362383	\N	55.6133922	37.2949135
+2106	59	node/5093236124	Турники и тренажёры	community_centre	\N	\N	\N	\N	57.8174803	28.2804837
+2107	134	node/5240193553	Клуб "Досуг"	community_centre	\N	https://club-dosug.ru/	\N	\N	55.8365585	37.3180012
+2108	134	node/5243099180	Культурно-досуговый клуб «Мечта»	community_centre	\N	https://kdk-krasn.ru/kulturno-dosugovyy-klub-mechta-filial-mau-kdk-kras/	\N	\N	55.8336886	37.324474
+2109	134	node/5737583771	Азбука детский клуб	community_centre	\N	\N	\N	\N	55.830643	37.3518687
+2110	134	node/5930816333	Детский технопарк «Кванториум»	community_centre	\N	\N	\N	\N	55.8137059	37.3390827
+2111	116	node/6124566485	ЦРК	community_centre	\N	https://cnt-odintsovo.ru/	\N	\N	55.6817543	37.2693985
+2112	134	node/6173451785	Дом Культуры TushinoHall	community_centre	\N	https://tushinohall.ru/	+7 926 2114737	\N	55.839457	37.4090278
+2113	382	node/7018936485	Бильярдный клуб "Кардинал"	community_centre	\N	\N	+7 902 5146325	\N	52.5253011	103.9023556
+2114	134	node/7204105274	Центр активного долголетия	community_centre	\N	\N	+7 925 3600704	\N	55.8076861	37.3282009
+2115	134	node/7256117396	Культурный центр "Рублёво"	community_centre	\N	https://rublevoart.ru/	+7 499 7273887	\N	55.7901718	37.3537366
+2116	134	node/7452291186	Portkey	community_centre	\N	\N	+7 903 7130105	\N	55.8430074	37.4409803
+2117	134	node/7545516162	Культурный центр "Митино"	community_centre	\N	https://www.dkmitino.ru/	\N	\N	55.8418407	37.3662454
+2118	134	node/7691260386	Центр культуры и досуга	community_centre	улица Томаровича 1	http://www.mukckd.ru/	+7 498 6985029	\N	55.8586884	37.3922882
+2119	134	node/8753726706	Зазеркалье	community_centre	\N	\N	\N	\N	55.8397464	37.4391888
+2120	134	node/8889750566	Клуб "Досуг"	community_centre	\N	https://club-dosug.ru/	\N	\N	55.8227693	37.3397854
+2121	134	node/8955236715	Семейный центр культуры и досуга	community_centre	\N	\N	\N	\N	55.8297788	37.2461522
+2122	382	node/9187132733	Школа бизнеса, права и искусств	community_centre	\N	\N	\N	\N	52.54772	103.88468
+2123	382	node/9187132737	Детская художественная школа №1	community_centre	\N	\N	\N	\N	52.548176	103.884353
+2124	134	node/9628663666	Неоткрытые острова	community_centre	\N	https://dtdim.mskobr.ru/	\N	\N	55.826876	37.3505715
+2125	134	node/9842747035	Крылья	community_centre	1-й Тушинский проезд 4	https://krylya.mos.ru/	+7(495) 495-91-10	\N	55.833322	37.422476
+2126	134	node/9842747037	Крылья	community_centre	улица Героев Панфиловцев 22 к1	https://krylya.mos.ru/	+7(495) 495-91-10	\N	55.8576929	37.4123154
+2127	134	node/9842747038	Крылья	community_centre	бульвар Яна Райниса 45 к1	https://krylya.mos.ru/	+7(495) 491-18-61	\N	55.8499271	37.4069068
+2128	134	node/9842747039	Крылья	community_centre	Пятницкое шоссе 6 к 3	https://krylya.mos.ru/	+7(495) 495-91-10	\N	55.8375778	37.3903007
+2129	134	node/9842747040	Крылья	community_centre	улица Фабрициуса 56 к1	https://krylya.mos.ru/	+7(495) 495-91-10	\N	55.844659	37.4226511
+2130	134	node/9842747041	Крылья	community_centre	бульвар Яна Райниса 2 к1	https://krylya.mos.ru/	+7(495) 4959110	\N	55.850842	37.4330674
+2131	134	node/9842747042	Крылья	community_centre	Аэродромная улица 11	https://krylya.mos.ru/	+7(495) 495-91-10	\N	55.8465487	37.4323364
+2132	134	node/9842747046	Крылья	community_centre	Туристская улица 31 к1	https://krylya.mos.ru/	+7(495) 495-91-10	\N	55.8575009	37.419259
+2133	134	node/9859941188	Крылья	community_centre	Светлогорский проезд 5	https://krylya.mos.ru/	\N	\N	55.8446387	37.4017761
+2134	134	node/9859998027	Крылья	community_centre	Аэродромная улица 12 к1	https://krylya.mos.ru/	+7 8-495-495-91-10	\N	55.8479042	37.4342785
+2135	134	node/9860003757	Крылья	community_centre	Туристская улица 1	https://krylya.mos.ru/	\N	\N	55.8448269	37.4236986
+2136	134	node/9860113915	Крылья	community_centre	\N	https://krylya.mos.ru/	8-495-495-91-10	\N	55.8496941	37.4374955
+2137	134	node/9860121491	Крылья	community_centre	Митинская улица 43	https://krylya.mos.ru/	\N	\N	55.8496296	37.3527729
+2138	134	node/9860129159	Крылья	community_centre	Пятницкое шоссе 45	https://krylya.mos.ru/	\N	\N	55.8583072	37.3489866
+2139	134	node/10775173841	Крылья	community_centre	Строгинский бульвар 14 к3	https://krylya.mos.ru/	\N	\N	55.8035777	37.3982669
+2140	134	node/10775173842	Строгино	community_centre	улица Маршала Катукова 15 к2	https://krylya.mos.ru/	\N	\N	55.8102788	37.4065867
+2141	134	node/10775173843	Крылья	community_centre	Неманский проезд 7 к2	https://krylya.mos.ru/	\N	\N	55.8117716	37.3937317
+2142	134	node/11046546015	Соседский клуб	community_centre	\N	\N	\N	\N	55.8296477	37.2373331
+2143	382	node/11806943432	ДК Энергетик	community_centre	\N	\N	\N	\N	52.5483795	103.875633
+2144	134	node/12120259057	Татарский культурный центр	community_centre	\N	https://islamkrasnogorsk.ru/	\N	\N	55.83582	37.3165373
+2145	134	node/12254773685	Крылья	community_centre	улица Генерала Белобородова 14 к2	https://krylya.moscow	\N	\N	55.8345421	37.3538588
+2146	116	node/13685592955	Маяк	community_centre	\N	\N	\N	\N	55.6404063	37.30916
+2147	134	node/13743454549	Согласие	community_centre	\N	\N	\N	\N	55.8542737	37.3619394
+2148	134	way/31543864	Культурный центр "Митино"	community_centre	Митинская улица 31 к1	https://www.dkmitino.ru/	+7 495 7941020	\N	55.8463525	37.3557694
+2149	134	way/40773152	Дом культуры "Салют"	community_centre	Первомайская улица 8	\N	\N	\N	55.833062	37.3289789
+2150	937	way/42443644	ДК Молодежный	community_centre	7А	\N	\N	\N	51.3164033	37.8812581
+2151	937	way/44578061	Дом культуры "Комсомолец"	community_centre	бульвар Дружбы 1	\N	\N	\N	51.2814246	37.8043196
+2152	155	way/48594063	Дворец культуры химиков	community_centre	проспект Ленина 62	\N	\N	\N	56.2371699	43.4565315
+2153	134	way/49198412	Дом культуры Красный Октябрь	community_centre	Вишнёвая улица 7	\N	\N	\N	55.8301651	37.4457416
+2154	134	way/50075787	Дворец творчества детей и молодёжи	community_centre	Ангелов переулок 2 к2	\N	\N	\N	55.8549932	37.3484871
+2155	937	way/51196764	Центр молодёжных инициатив	community_centre	улица Ленина 20	\N	\N	\N	51.2929681	37.8392631
+2156	134	way/51423075	Центр внешкольной работы «Синяя птица»	community_centre	улица Фабрициуса 17 к2	\N	\N	\N	55.842827	37.4368979
+2157	134	way/54857270	Культурно-спортивный комплекс РХТУ	community_centre	улица Вилиса Лациса 21	\N	\N	\N	55.8632311	37.4213668
+2158	59	way/65693112	Дом офицеров	community_centre	улица Комдива Кирсанова 5	\N	\N	\N	57.8063922	28.318427
+2159	116	way/72907824	Дом культуры "Солнечный"	community_centre	Комсомольская улица 9Б	\N	\N	\N	55.6672108	37.2862831
+2160	59	way/87509121	Псковский областной центр развития одаренных детей и юношества	community_centre	улица Яна Фабрициуса 24	\N	\N	\N	57.8056223	28.3569761
+2161	937	way/108453676	Федосеевский ТЦ	community_centre	Трудовой переулок 49	\N	\N	\N	51.3536577	37.8022196
+2162	116	way/222796159	Клуб	community_centre	улица Ленина 23	\N	\N	\N	55.6353532	37.2583755
+2163	155	way/276668193	ДК им. Я.М. Свердлова	community_centre	улица Лермонтова 2	\N	\N	\N	56.2525383	43.3979583
+2164	116	way/484652580	Дом культуры "Луч"	community_centre	Чоботовский проезд 7	\N	\N	\N	55.6531836	37.3530832
+2165	116	way/582548122	ДК Молодежный	community_centre	1-е Успенское шоссе 2А	https://vk.com/club43243449	\N	\N	55.6623985	37.1829453
+2166	59	relation/1575987	Городской культурный центр	community_centre	площадь Победы 1	\N	\N	\N	57.8073152	28.3412315
+2167	937	node/902481043	Старооскольский театр для детей и молодёжи	theatre	\N	http://www.teatroskol.ru/	+7 472 544-52-80	\N	51.2972468	37.8321141
+2168	116	node/7112745836	Театр Натальи Бондаревой	theatre	\N	https://www.odin-teatr.com	+7 495 5912038	\N	55.677245	37.282644
+2169	155	node/13824153481	Дзержинский театр кукол	theatre	\N	\N	+7 8313 266879	\N	56.2355558	43.4668145
+2170	155	way/43990366	Дзержинский театр драмы	theatre	бульвар Мира 28	https://www.dzerteatr.ru/	+7 831 3356084	\N	56.2379526	43.441725
+2171	59	way/49136214	Академический театр драмы имени А.С. Пушкина	theatre	улица Пушкина 13	\N	+7 811 2291803	\N	57.8170663	28.3397232
+2172	59	way/61677185	Театр кукол	theatre	Конная улица 3	\N	\N	\N	57.817889	28.3237245
+2173	59	way/61732126	БКЗ филармонии	theatre	улица Некрасова 24	http://filarmonia.pskov.ru/	\N	\N	57.8139601	28.3383722
+2174	59	way/66313706	Зелёный театр	theatre	\N	\N	\N	\N	57.8101611	28.3405424
+2175	116	way/807237473	Live Арена	theatre	Западная улица 145	https://livearena.ru/	\N	\N	55.7063185	37.3554119
+2176	892	node/1366797336	Cherry	nightclub	улица имени Героя Советского Союза Трофимова 21	\N	+7 3854 367590	\N	52.514056	85.160144
+2177	897	node/1619510915	Малибу	nightclub	\N	\N	+7 3902 233359	\N	53.7436034	91.4360452
+2178	897	node/1619553275	Ночной пикник	nightclub	\N	http://www.picnic-abakan.ru/	\N	\N	53.7381161	91.4347883
+2179	158	node/3772993998	Аура	nightclub	\N	\N	\N	\N	52.0269666	47.7817596
+2180	158	node/4509145098	Бездна	nightclub	\N	\N	\N	\N	52.0181164	47.8356559
+2181	900	node/5339025618	Тип-топ	nightclub	\N	\N	\N	\N	51.2281232	58.4834104
+2182	900	node/5340548321	Империя	nightclub	\N	\N	\N	\N	51.234012	58.5343749
+2183	900	node/5645735223	Звёздная кошка	nightclub	\N	\N	\N	\N	51.2207354	58.4798089
+2184	900	node/7389080885	Резиденция Влада Землянскова	nightclub	\N	\N	\N	\N	51.2378223	58.4794164
+2185	900	node/7972750538	Геометрия	nightclub	\N	\N	\N	\N	51.2265746	58.4928203
+2186	100	node/9941374706	Bebi-Klub	nightclub	\N	\N	\N	\N	46.950963	142.7560119
+2187	158	node/11939318892	Мистик	nightclub	\N	\N	\N	\N	52.010667	47.7824534
+2188	892	way/59539024	Черри	nightclub	улица имени Героя Советского Союза Трофимова 21	\N	\N	\N	52.514077	85.1600154
+2189	100	way/84615874	Сатурн	nightclub	улица Дзержинского 21	\N	\N	\N	46.9634391	142.7376178
+2190	100	way/87046020	Loona	nightclub	\N	\N	\N	\N	46.9638378	142.7471825
+2191	158	way/113577502	Мега	nightclub	Советская улица 57	\N	\N	\N	52.0412243	47.7804284
+2192	900	way/1551565752	Newton	nightclub	проспект Ленина 142	\N	\N	\N	51.2574071	58.4414373
+2193	258	way/249680626	Банкет Холл	events_venue	2-й Шоссейный проезд 2	\N	+7 861 3754898;+7 918 4357575	\N	44.9409696	41.131375
+2194	897	node/1619329665	МБУДО "Детская художественная школа им.Д.И.Каратанова"	arts_centre	Хакасская улица 62	https://школа-каратанова.абакан.рф	\N	\N	53.7205369	91.447653
+2195	100	node/8166001933	МБУ "ЮСКО"	arts_centre	улица Ленина 156	https://sakh-orch.ru	\N	\N	46.9662335	142.7276458
+2196	900	way/126035888	Дворец культуры нефтехимиков	arts_centre	проспект Ленина 41	\N	\N	\N	51.2344643	58.4715302
+2197	900	way/126039184	Молодёжный центр	arts_centre	проспект Ленина 41	\N	\N	\N	51.2344332	58.4706249
+2198	100	relation/1263458	Дворец детско-юношеского творчества	arts_centre	Коммунистический проспект 20	http://dvorec-sakhalin.ru/	\N	\N	46.960736	142.7461364
+2199	897	node/5259796729	Зоопарк	community_centre	\N	\N	\N	\N	53.7147209	91.4002219
+2200	897	node/8021668022	Культурно-досуговый центр "Заречье"	community_centre	Флотская улица 16	https://заречье.абакан.рф/	+7 3902 298729	\N	53.7111948	91.5071649
+2201	897	node/8057562252	МАУ "Ансамбль "Звоны"	community_centre	проспект Ленина 41	https://звоны.абакан.рф	\N	\N	53.7229542	91.4555973
+2202	897	node/8058892751	Духовой Оркестр Абакана	community_centre	проспект Ленина 69	https://xn--e1ajlicfh.xn--80aaac0ct.xn--p1ai/	\N	\N	53.721646	91.4399797
+2203	897	node/8061457739	Центр культуры и народного творчества имени С. П. Кадышева	community_centre	проспект Ленина 76	https://centr-kadisheva.ru	\N	\N	53.7245608	91.448516
+2204	100	node/8072998869	Муниципальное бюджетное учреждение Городской детский хореографический центр "Мечта"	community_centre	Комсомольская улица 300А	http://sakhalinmechta.ru/	\N	\N	46.9331799	142.750218
+2205	100	node/8073417459	Русский терем	community_centre	проспект Мира 92	https://sakh-rusterem.ru	\N	\N	46.9630573	142.7394867
+2206	258	node/13641044886	Дворец детского и юношеского творчества	community_centre	\N	https://dduyt.ru	\N	\N	45.0013763	41.1296743
+2207	892	way/44676724	Городской Дворец Культуры	community_centre	Горно-Алтайская улица 56	http://www.gdkbiysk.ru/	+8 3854 448344	\N	52.5132186	85.145054
+2208	100	way/84617869	Родина	community_centre	проспект Мира 83	http://rodina-dk.ru/	\N	\N	46.96721	142.7398993
+2209	100	way/87035965	Корейский культурный центр	community_centre	проспект Мира 83А	\N	\N	\N	46.9670651	142.7407092
+2210	900	way/94370062	Великан	community_centre	Советская улица 67	\N	\N	\N	51.2084843	58.5586773
+2211	900	way/95624261	ДК Металлургов	community_centre	проспект Никельщиков 52	\N	\N	\N	51.2429999	58.5582524
+2212	158	way/111974842	Городской ДК	community_centre	набережная Леонова 1А	\N	\N	\N	52.0115562	47.7888487
+2213	897	way/137135207	Дом культуры	community_centre	Хлебная улица 27	\N	\N	\N	53.710484	91.430803
+2214	258	way/244716679	Армавирский социально-психологический институт	community_centre	Комсомольская улица 127	\N	+7 86137 40573	\N	45.0003827	41.1300458
+2215	258	way/281274502	Дом культуры	community_centre	улица Ленина 153	\N	\N	\N	45.0597631	41.1139902
+2216	258	way/282246027	Дом культуры	community_centre	Школьная улица 6	\N	\N	\N	45.0050945	41.1758788
+2217	158	way/298668806	Городской центр искусств им. М.Э.Сиропова	community_centre	Коммунистическая улица 124	https://gcibalakovo.ru/	8 845 346 41 91	\N	52.0409213	47.7969438
+2218	258	way/316934664	Дом культуры Железнодорожников	community_centre	улица Советской Армии 3	\N	\N	\N	45.0000287	41.084043
+2219	897	way/864569104	Культурно-досуговый центр "Южный"	community_centre	Аскизская улица 145	https://кдц-южный.абакан.рф	+7 3902 202350;+7 3902 202351	\N	53.7001229	91.4220028
+2220	100	way/1071796546	Дом культуры Дальнее	community_centre	\N	\N	\N	\N	46.9861061	142.6842082
+2221	892	node/1101255534	Бийский городской драматический театр	theatre	\N	http://bskdrama.ru/	+7 385 4336865	\N	52.5396422	85.2253217
+2222	897	node/1590427637	Хакасская республиканская филармония	theatre	\N	\N	\N	\N	53.7244052	91.4485727
+2223	897	node/7112753887	Хакасский театр драмы и этнической музыки «Читiген»	theatre	\N	https://www.chitigen.ru/	+7 902 4670042	\N	53.7209804	91.4521372
+2273	960	way/213087670	Молдовка	community_centre	Костромская улица 58	\N	\N	\N	43.4530742	39.953811
+2224	897	node/12336551502	Драматический гастрономический театр	theatre	\N	\N	+7 902 4678974;+7 952 7474310	\N	53.71514	91.481905
+2225	158	way/52484155	Балаковский театр юного зрителя им. Е. А. Лебедева	theatre	\N	\N	+7 845 344-59-43	\N	52.0185075	47.782979
+2226	100	way/78627853	Сахалинский театр кукол	theatre	Коммунистический проспект 28А	http://molute.ru/	+7 424 2458070	\N	46.9599949	142.7414933
+2227	100	way/79176764	Чехов-центр	theatre	Коммунистический проспект 35	http://chekhov-center.ru	\N	\N	46.9585139	142.7393628
+2228	897	way/80859897	Драматический театр имени М.Ю. Лермонтова	theatre	улица Щетинкина 12	\N	\N	\N	53.7210435	91.4449698
+2229	100	way/84609259	Новая Сцена Чехов-Центра	theatre	Сахалинская улица 52	https://www.chekhov-center.ru	\N	\N	46.9647147	142.7290851
+2230	900	way/95630129	Орский государственный драматический театр им. А.С. Пушкина	theatre	проспект Ленина 27	https://www.orsk-teatr.ru/	+7 353 720-30-09	\N	51.2290204	58.4732434
+2231	897	way/145423829	Хакасский национальный театр кукол «Сказка»	theatre	улица Карла Маркса	https://skazka-theatre.ru/	+7 390 2227143	\N	53.718429	91.4403595
+2232	258	way/146168501	Городской дворец культуры	theatre	улица Кирова 53	\N	+7 861 3739195	\N	44.9971237	41.130601
+2233	258	way/244716664	Армавирский театр драмы и комедии	theatre	улица Ленина 84	https://www.armteatr.ru/	+7 861 3732040	\N	44.99836	41.1285705
+2234	158	way/698213085	Парковая эстрада	theatre	\N	\N	\N	\N	52.0338137	47.7839599
+2235	897	relation/1970200	Дом жележнодорожников	theatre	Пирятинская улица 20	\N	\N	\N	53.7031647	91.4000958
+2236	106	node/2321200136	Египет	nightclub	\N	\N	\N	\N	64.5582602	39.8631715
+2237	106	node/2393190134	Аркалис	nightclub	\N	\N	\N	\N	64.5578515	39.8606405
+2238	106	node/3514679922	Nautilus	nightclub	\N	\N	\N	\N	64.5479901	39.762448
+2239	106	node/3515629065	Рим	nightclub	\N	\N	\N	\N	64.5582281	39.8629389
+2240	106	node/4400366190	Legenda Bar	nightclub	\N	\N	+7 921 2434393	\N	64.5514401	39.8032947
+2241	51	node/4910768725	Лайм	nightclub	\N	\N	\N	\N	45.3541623	36.4733702
+2242	963	way/90415798	Setka	nightclub	\N	\N	\N	\N	55.0627589	60.1259267
+2243	963	way/90990198	Клуб-кафе "Викинг"	nightclub	улица Романенко 91Б	\N	\N	\N	55.0485669	60.1128559
+2244	960	node/11958139252	Cafe El Paraiso	events_venue	\N	https://cafe-el-paraiso.clients.site	+7 918 6085553	\N	43.4261615	39.9153792
+2245	960	node/935133512	Детская музыкальная школа №3	arts_centre	\N	\N	\N	\N	43.4230127	39.9221432
+2246	960	way/77860294	Детская художественная школа №2	arts_centre	улица Кирова 21	\N	\N	\N	43.4228381	39.9213132
+2247	106	way/101338930	Детский центр культуры "Улыбка"	arts_centre	улица Карла Маркса 67А	\N	\N	\N	64.5514831	39.7557448
+2248	106	way/101723099	Дворец молодежи "Строитель"	arts_centre	проспект Ленина 47	\N	+7 8184 566914	\N	64.5536667	39.8347004
+2249	106	node/1201890445	НТЦ «Звёздочка»	community_centre	\N	\N	\N	\N	64.5942943	39.8075607
+2250	106	node/2583559961	Детско-юношеский центр (3-е зд.)	community_centre	\N	\N	\N	\N	64.5540023	39.7939456
+2251	377	node/4478328389	Дом детского творчества	community_centre	\N	\N	\N	\N	55.1708954	59.6624943
+2252	51	node/4909585725	Турист-вем	community_centre	\N	\N	\N	\N	45.3633203	36.47144
+2253	51	node/4909585727	Фонд Деметри	community_centre	\N	\N	\N	\N	45.3542935	36.4628871
+2254	106	node/6418492563	Детский клуб "Кораблик"	community_centre	\N	\N	+7 953 2631068	\N	64.5927845	39.8037836
+2255	960	node/7686948287	Сочи парк	community_centre	\N	\N	\N	\N	43.4044742	39.9643542
+2256	106	node/8758137301	ДЮЦ (4-е зд.)	community_centre	\N	\N	\N	\N	64.5393502	39.7948062
+2257	963	node/12579418375	Городской Дом культуры	community_centre	\N	https://vk.com/gdkmiass	+7 3513 578422;+7 3513 559868	\N	54.9874256	60.1018506
+2258	963	node/13688009501	Дом народного творчества	community_centre	\N	http://dnt-miass.chel.muzkult.ru	+7 3513 240701	\N	55.0842714	60.1355405
+2259	960	way/54269152	Дом культуры	community_centre	Петрозаводская улица 10	\N	\N	\N	43.4566319	39.9229214
+2260	377	way/82542726	ДК "Булат"	community_centre	\N	\N	\N	\N	55.1728825	59.6699371
+2261	963	way/86701360	ДК Строителей	community_centre	Керченская улица 15	\N	\N	\N	55.0868132	60.1342223
+2262	963	way/86702235	Дворец культуры автомобилестроителей	community_centre	проспект Автозаводцев 21	\N	\N	\N	55.0592732	60.1093142
+2263	106	way/101339903	Детско-юношеский центр (1-е зд.)	community_centre	проспект Труда 54	\N	\N	\N	64.5486712	39.8046107
+2264	106	way/101574384	ЦКиОМ	community_centre	улица Бойчука 2	\N	\N	\N	64.5605307	39.819885
+2265	106	way/101723305	ДИТР	community_centre	проспект Ленина 9	\N	\N	\N	64.5653737	39.8245138
+2266	106	way/101723630	Молодежный центр	community_centre	Первомайская улица 13А	\N	\N	\N	64.5701923	39.8397677
+2267	51	way/110896273	Умка	community_centre	улица Ворошилова 19	\N	\N	\N	45.3361177	36.4448897
+2268	51	way/112555215	ДК Корабел	community_centre	улица Орджоникидзе 88	https://dk-korabel.com/	\N	\N	45.3000656	36.4272122
+2269	963	way/120527918	Дворец культуры «Горняк»	community_centre	улица Кирова 53	\N	\N	\N	55.0498219	60.0754635
+2270	51	way/121758700	Городской культурный центр им. Ю. Богатикова	community_centre	улица Свердлова 6	\N	\N	\N	45.3490375	36.4729371
+2271	963	way/127291825	ДК Динамо	community_centre	улица Готвальда 38	\N	\N	\N	55.0806174	60.0931522
+2272	106	way/144524766	СРЦН "Солнышко"	community_centre	\N	\N	\N	\N	64.5418457	39.8212136
+2274	106	way/343414977	Северный кванториум (Корпус 2)	community_centre	\N	\N	\N	\N	64.5602809	39.7940845
+2275	51	way/410321011	КДДЮТ	community_centre	улица Орджоникидзе 45	http://kerchddut.krimedu.com	\N	\N	45.2916398	36.417473
+2276	377	way/445319463	Культурный центр	community_centre	33	\N	\N	\N	55.1341915	59.6700501
+2277	106	node/1590591333	Дом Корабела	theatre	\N	\N	\N	\N	64.5632465	39.8229651
+2278	960	node/3045102886	Мандарин Холл	theatre	\N	\N	\N	\N	43.419239	39.9244318
+2279	106	node/5387497504	Автограф	theatre	проспект Ленина	\N	\N	\N	64.5536427	39.8344936
+2280	960	node/7803374254	Цирк клоуна БАО	theatre	\N	https://klownbao.ru/	+7 968 2006200	\N	43.4032358	39.9653155
+2281	960	node/9904689717	Южное Взморье	theatre	\N	\N	\N	\N	43.4301192	39.9148772
+2282	377	way/45069404	Златоустовский государственный драматический театр «Омнибус»	theatre	2	https://omnibuszlat.ru/	+7 351 3620290	\N	55.1714382	59.6706777
+2283	960	way/48976711	РДК "Адлер"	theatre	улица Ульянова 84/4	\N	\N	\N	43.4318993	39.9266653
+2284	106	way/89216386	Северодвинский драматический театр	theatre	улица Ломоносова 77	http://xn--29-6kcash2c4aerc.xn--p1ai/	+7 8184 542490;+7 8184 540800	\N	64.5511068	39.7941043
+2285	51	way/117674747	Театр им. А.С. Пушкина	theatre	\N	\N	\N	\N	45.3528595	36.4734931
+2286	960	way/374062013	Кукольный театр "Сочи Парк"	theatre	\N	\N	\N	\N	43.4050259	39.968409
+2287	960	way/767693765	Белый зал	theatre	\N	\N	\N	\N	43.4032409	39.9686244
+2288	960	way/803025072	Концертный центр «Сириус»	theatre	улица Чемпионов 5	https://concert.sirius.ru/	\N	\N	43.4086591	39.9711761
+2289	873	node/1255547042	Дэнс бар	nightclub	\N	\N	\N	\N	60.9694086	69.0557857
+2292	180	node/2652344709	Кафе "Шарм"	nightclub	\N	\N	\N	\N	54.0041575	38.2881745
+2293	873	node/4315247291	Vox	nightclub	\N	\N	\N	\N	61.0116495	69.0353853
+2296	180	node/10202905017	Синева океанов ночного явления ш	nightclub	\N	http://www.klubinka.com	\N	\N	54.0353487	38.2597152
+2297	180	way/178844576	Эста	nightclub	улица Трудовые Резервы 39	\N	\N	\N	54.0179244	38.2868737
+2298	904	node/13269353699	Десятое королевство	events_venue	\N	\N	+7 999 669-63-25	\N	60.0592563	30.4390602
+2299	904	node/13269353700	Party hall	events_venue	\N	https://d-v-show.ru/	+7 993 974-85-34	\N	60.0560788	30.4402384
+2300	904	node/13316895267	Чудесарий	events_venue	\N	\N	+7 999 292-29-42	\N	60.0711662	30.4248226
+2301	904	node/14201269072	Волшебная страна	events_venue	\N	\N	+7 911 009-46-02	\N	60.0605825	30.4024504
+2302	904	way/136432908	Silver	events_venue	проспект Просвещения 49А	https://silverbanket.ru/	+7 921 9479009	\N	60.044202	30.3717928
+2303	904	node/1499066806	Художественная школа Анастасии Корниловой	arts_centre	\N	https://kornilovaschool.ru	\N	\N	60.0242038	30.3818421
+2304	904	node/2390815956	Дом детства и юношества "Мир"	arts_centre	\N	\N	\N	\N	60.0488355	30.3345953
+2305	904	node/2449050447	Хоровая студия мальчиков и юношей	arts_centre	\N	\N	\N	\N	60.0153617	30.3914114
+2306	904	node/3118998996	Дом детского творчества Юность	arts_centre	\N	https://ddt-unost.spb.ru/	+7 812 5108861	\N	60.0431556	30.3200913
+2307	904	node/3246207867	Детская школа искусств	arts_centre	проспект Просвещения 82 к1	\N	+7 812 5317920	\N	60.0373827	30.4125042
+2308	904	node/4351703847	Арлекин	arts_centre	\N	\N	\N	\N	60.0321201	30.4053168
+2309	904	node/7760351706	Петербургская маска	arts_centre	\N	https://pitermaska.ru/	+7 812 9549654	\N	60.040839	30.316356
+2310	904	node/11396229875	Артбука	arts_centre	\N	\N	\N	\N	60.053298	30.3127356
+2311	904	node/11465707688	Настоящее	arts_centre	\N	\N	\N	\N	60.0526704	30.3124572
+2312	904	node/11887635501	Артбука	arts_centre	\N	https://www.artbuka.ru	+79111429976	\N	60.0237385	30.3274931
+2313	904	node/13315816293	Художественная школа Анастасии Корниловой	arts_centre	\N	https://hudozhestvennaja-shkola-ulitsa-kustodieva.clients.site/	+7 812 3176001	\N	60.0429655	30.3591753
+2314	180	way/43577185	Детская школа искусств	arts_centre	\N	\N	\N	\N	54.030503	38.2576908
+2315	180	way/43577825	Дворец детского и юношеского творчества	arts_centre	\N	\N	\N	\N	54.0125817	38.2814648
+2316	180	way/43580093	Детская железная дорога	arts_centre	\N	\N	\N	\N	54.0147258	38.2796598
+2317	904	way/51873628	Детская школа искусств №1 им. Г.В.Свиридова	arts_centre	проспект Просвещения 40	\N	\N	\N	60.0520834	30.3439574
+2318	904	way/105764498	ДДТ "Союз"	arts_centre	\N	http://www.unionddt.ru/	\N	\N	60.0137179	30.3658804
+2319	873	way/108536774	Центр искусств	arts_centre	улица Пискунова 1/1	\N	\N	\N	61.0000911	69.017693
+2320	180	way/119730159	ДК "Строителей"	arts_centre	Московская улица 10	\N	\N	\N	54.0102355	38.2973701
+2321	956	way/158261663	Культурный центр	arts_centre	25	\N	\N	\N	56.0056145	37.7975516
+2322	873	way/596634695	Вэнкорт	arts_centre	Объездная улица 5А	\N	\N	\N	61.0059732	68.9855257
+2323	101	node/1535213150	ДК Горького	community_centre	улица Менделеева 25	\N	\N	\N	44.6447501	41.9319675
+2324	904	node/3657945963	Дом детского творчества "Олимп"	community_centre	\N	\N	\N	\N	60.0548798	30.3610427
+2325	904	node/3710090889	Подростково-молодёжный клуб "Спасатель"	community_centre	\N	\N	\N	\N	60.0377237	30.4304655
+2326	101	node/4015932419	Дом культуры	community_centre	\N	\N	\N	\N	44.5777854	41.8948384
+2327	873	node/4315246590	Патриот	community_centre	\N	\N	\N	\N	61.0110817	69.0353258
+2328	904	node/5415390327	клуб Рондо	community_centre	\N	\N	\N	\N	60.0600216	30.4804435
+2329	180	node/5796953462	Культурно-досуговый центр	community_centre	\N	http://kdcnov.ru/	\N	\N	54.0333595	38.2825148
+2330	956	node/6161799989	Молодёжный центр "Маяк"	community_centre	\N	\N	\N	\N	56.0103092	37.8214987
+2331	904	node/8750815834	Клуб робототехники «Магиструм»	community_centre	\N	http://magistrumclub.ru	+7 911 9277706	\N	60.052796	30.3145771
+2332	904	node/9472345111	Дом культуры «Галактика»	community_centre	\N	http://galactica.finzal.ru	+7 812 4174059	\N	60.0007182	30.4352309
+2333	904	node/10579875066	Хэппи Маус	community_centre	\N	\N	+79934765362	\N	60.0422484	30.3307013
+2334	904	node/11883791900	СлаймиКо	community_centre	\N	https://slimeco.ru/	+7 911 2839457	\N	60.058794	30.3333916
+2335	904	node/14129548523	АПУ КДЦ "Бугры"	community_centre	\N	\N	\N	\N	60.1108706	30.4327109
+2336	180	way/43867522	ДК Гипсовый	community_centre	Рудничная улица 6	\N	\N	\N	54.0422744	38.2436049
+2337	956	way/48975326	РДК "Строитель"	community_centre	Вокзальная улица 15	https://www.dk-stroitel.ru	\N	\N	56.0444597	37.855514
+2338	873	way/69976284	КДЦ "Октябрь"	community_centre	улица Дзержинского 7	\N	\N	\N	61.0039823	69.0244175
+2339	180	way/91062357	ДК "Азот"	community_centre	улица Куйбышева 15Б	\N	\N	\N	54.0202683	38.2964614
+2340	873	way/97936180	Окружной дом народного твочества	community_centre	улица Гагарина 10	\N	\N	\N	60.9993398	69.0207654
+2341	873	way/102148526	КВЦ "Югра-Экспо"	community_centre	Студенческая улица 19	\N	\N	\N	61.014476	69.0496576
+2342	873	way/108867813	Дом Дружбы Народов	community_centre	улица Мира 14А	\N	\N	\N	61.0042974	69.0193876
+2343	873	way/110361914	КТЦ "Югра-Классик"	community_centre	улица Мира 22	\N	\N	\N	61.0064199	69.0253879
+2344	956	way/111787984	Дворец культуры «Юбилейный»	community_centre	Первомайская улица 13	\N	\N	\N	55.9762465	37.9083038
+2345	904	way/136432912	Фестиваль	community_centre	проспект Просвещения 47	https://xn----gtbyjafgkjo.xn--p1ai/festival_place	\N	\N	60.0444179	30.3708148
+2346	956	way/139705627	Дом Культуры "Пушкино"	community_centre	улица Некрасова 3	\N	\N	\N	56.0133574	37.84774
+2348	873	way/214932317	Технопарк	community_centre	Промышленная улица 15	\N	\N	\N	61.0013661	68.9940177
+2349	180	way/313545368	ДК Заводского района	community_centre	1-я Транспортная улица 23А	\N	\N	\N	54.0799248	38.2226925
+2351	101	way/542919242	Культурно-досуговый центр Родина	community_centre	улица Ленина 85А	\N	\N	\N	44.6203744	41.9504501
+2353	873	way/838508639	Национальный центр "Россия"	community_centre	улица Георгия Величко 1	https://russia.ru/hantymansiysky/about_center	\N	\N	60.9653485	69.022568
+2354	956	way/1421568155	Арт дача	community_centre	\N	https://dacha-art.ru/	+7 926 0845534	\N	56.0070187	37.8027922
+2355	904	relation/5464693	Дворец детского(юношеского) творчества Выборгского района	community_centre	улица Сантьяго-де-Куба 4 к2	\N	\N	\N	60.0343943	30.3505912
+2356	904	relation/15457387	ЦВР «Академический»	community_centre	\N	http://cvrakadem.ru	+7 812 5556644	\N	60.0212478	30.3960742
+2357	904	node/617643059	Аквариум (детский)	theatre	\N	\N	\N	\N	60.0365095	30.4127906
+2358	904	node/1213118524	Куклы	theatre	\N	\N	\N	\N	60.0097828	30.358752
+2359	180	node/1231653881	Новомосковский филиал Тульского академического театра драмы	theatre	\N	http://nmsk.tuldramteatr.ru/	+7 487 6260404	\N	54.0094684	38.2910214
+2360	101	node/1535173942	Дом Культуры	theatre	\N	\N	\N	\N	44.6380396	41.9349726
+2361	904	node/1681287257	Гиппократ	theatre	\N	http://hippokrat-club.narod2.ru/	\N	\N	60.0099584	30.3523596
+2362	180	node/3413669584	ДК Железнодорожников	theatre	\N	\N	\N	\N	54.0315211	38.2570513
+2363	904	node/4709611592	Белый зал СПбПУ	theatre	\N	https://whitehall.spbstu.ru/	+7 812 5527645	\N	60.0074614	30.3729735
+2364	873	node/4818127321	Театр кукол	theatre	\N	https://hmtk.ru/	+7 346 790-33-55	\N	61.0055265	69.0305455
+2365	956	node/7112753944	Музыкально-драматический театр г. Ивантеевка	theatre	\N	http://teatr-ivanteevka.ru/	+7 496 5364621	\N	55.970187	37.911842
+2366	904	node/13261836707	Мельпомена	theatre	\N	\N	+7 981 844-39-38	\N	60.0601265	30.4339742
+2367	904	node/13514834877	Соты	theatre	\N	https://teatralinayploshadkasoty.tilda.ws?	\N	\N	60.0686449	30.4353177
+2368	956	way/39683776	КДЦ "Первомайский"	theatre	улица Дзержинского 1А	\N	\N	\N	55.9701829	37.9118912
+2369	180	way/103690948	Театр драмы им. М. Горького	theatre	Октябрьская улица 21	\N	\N	\N	54.0095039	38.2906952
+2370	956	way/1240734098	Летний театр	theatre	\N	\N	\N	\N	56.0145696	37.8465482
+2371	895	node/2138785151	Чёрная пантера	nightclub	\N	\N	\N	\N	55.370189	43.827285
+2372	241	node/4109582896	Versal	nightclub	\N	\N	\N	\N	45.1894392	33.3569833
+2373	241	node/4477926495	Серебро	nightclub	\N	\N	+7-978-0140600	\N	45.1999041	33.3568081
+2374	895	node/4537102689	ОЗОН	nightclub	\N	\N	\N	\N	55.3814827	43.7716709
+2375	905	node/6285425510	Край света	nightclub	\N	\N	\N	\N	55.5957725	42.0387259
+2376	905	node/6397863669	Венеция	nightclub	\N	\N	+7 (49234) 4-00-04	\N	55.5799632	42.0044808
+2377	241	way/124799159	XO	nightclub	\N	\N	\N	\N	45.1820735	33.3596259
+2378	241	way/124800487	"mariopark"	nightclub	\N	\N	\N	\N	45.1829817	33.3607292
+2379	241	way/124802782	Клуб "Белый"	nightclub	улица Фрунзе 1А	https://www.instagram.com/beliygram	+79780140600	\N	45.1833754	33.3595379
+2380	241	way/124804415	Amsterdam	nightclub	\N	\N	\N	\N	45.1818283	33.3567413
+2381	241	way/126375582	Малибу	nightclub	\N	\N	\N	\N	45.1805905	33.3535667
+2382	241	way/134064340	Фараон	nightclub	\N	\N	\N	\N	45.16157	33.2899065
+2383	241	way/435951861	Танцплощадка	nightclub	\N	\N	\N	\N	45.1803822	33.3571271
+2384	241	relation/9743636	"INOUT"	nightclub	улица Полупанова 25А	\N	\N	\N	45.1856729	33.3405567
+2385	905	node/1267126780	ДК им. 1100-летия г. Мурома	arts_centre	\N	\N	+7 (49234) 3-63-73	\N	55.5759969	42.0491157
+2386	905	node/5377337663	Орлёнок	arts_centre	\N	http://orlenok.izmuroma.ru	+74923436756	\N	55.5687004	42.0581316
+2387	895	node/9472230599	Палитра	arts_centre	улица Кирова 46	\N	+7-930-7045714	\N	55.3962039	43.8194361
+2388	895	way/110262779	ДК Ритм	arts_centre	улица Калинина 19	https://dk-ritm.vsite.biz/	\N	\N	55.3999845	43.8209493
+2389	316	way/162385420	ДК Текстильщик	arts_centre	улица Ленина 17	\N	+7 84457 94143	\N	50.1041766	45.4224126
+2390	316	way/204099593	Художественная школа	arts_centre	проезд Феоктистова 12А	\N	\N	\N	50.0999552	45.4229261
+2391	316	way/360599127	ДЮЦ	arts_centre	улица Федоркова 2	\N	\N	\N	50.0917935	45.4183268
+2392	241	node/4911889222	спорт клуб " РОСС"	community_centre	\N	\N	\N	\N	45.1963851	33.3457756
+2393	241	node/5241292723	Дом культуры	community_centre	\N	\N	\N	\N	45.2511094	33.3736727
+2394	905	node/5911130808	Клуб Муром	community_centre	\N	\N	\N	\N	55.5508434	42.0800775
+2395	241	node/6312862386	Концертный зал	community_centre	\N	\N	\N	\N	45.180856	33.3572447
+2396	241	node/6312862489	Сцена	community_centre	\N	\N	\N	\N	45.1982964	33.3792989
+2397	905	node/6722694188	Военно-исторический клуб Железные клены	community_centre	\N	\N	+7 (920) 626-42-06	\N	55.5700745	41.9965455
+2398	905	node/6725977643	Клуб имени Ленина	community_centre	\N	\N	\N	\N	55.5691782	42.0003274
+2399	905	node/6774122998	Военно-спортивный клуб имени В. И. Саплина	community_centre	\N	\N	+7 (49234) 4-76-76	\N	55.5696741	42.0166969
+2400	905	node/7218259001	Роботрек	community_centre	\N	\N	+7 (996) 194-55-56	\N	55.57814	42.0471668
+2401	905	node/7244116443	Детство.ru	community_centre	\N	\N	+7‒919‒006‒55‒77	\N	55.5752125	42.0454802
+2402	241	node/7817527586	Сквер ветеранов ВОВ	community_centre	\N	\N	\N	\N	45.1945228	33.353534
+2403	895	node/11578672569	КУМ "Алый парус"	community_centre	\N	\N	\N	\N	55.3977794	43.8342502
+2404	241	node/13015839801	Малый Иерусалим	community_centre	\N	\N	\N	\N	45.1994827	33.3805984
+2405	69	way/87204560	Дом Народного Творчества, Республиканский, ГБУ	community_centre	улица Джангара 11	\N	\N	\N	46.3134217	44.2554735
+2406	69	way/88056964	Дворец Шахмат	community_centre	переулок Уралан 19	\N	\N	\N	46.2973063	44.2981162
+2407	69	way/90104472	Дом культуры	community_centre	улица Чкалова 26	\N	\N	\N	46.2724065	44.2356841
+2408	895	way/110959681	Дом Культуры	community_centre	улица Горького 25	\N	\N	\N	55.3903758	43.8174506
+2409	936	way/118900653	Городской дом культуры им. Н. Островского	community_centre	Коммунистический проспект 39	https://гдк.зато-северск.рф/	+7 3823 547166; +7 3823 548385	\N	56.6031378	84.8689548
+2410	241	way/120353941	Центр детского творчества "Ровесник"	community_centre	улица Революции 75	https://rovesnik-evpatoria.webnode.ru	\N	\N	45.1919668	33.370036
+2411	895	way/154432568	ДК	community_centre	Школьная улица 2	\N	\N	\N	55.3559645	43.8621514
+2412	905	way/493908730	Центр внешкольной работы	community_centre	Московская улица 91	http://cvr-murom.edusite.ru	\N	\N	55.574922	42.0254034
+2413	905	way/494622938	Дом культуры Железнодорожников	community_centre	Привокзальная площадь имени Н.Ф. Гастелло 4	\N	\N	\N	55.5652282	42.0164816
+2414	905	way/637405316	Сельский дом культуры	community_centre	Комсомольская улица 2А	\N	\N	\N	55.546107	42.0246336
+2415	895	way/1330873518	Арзамасский центр культурного развития	community_centre	Молодёжная улица 11	https://arzckr.ru/	\N	\N	55.4020409	43.8461039
+2416	905	node/1747341396	Дворец культуры	theatre	\N	https://teatr-murom.ru/	\N	\N	55.5760639	42.0493216
+2417	936	node/4101940395	Северский музыкальный театр	theatre	\N	http://smteatr.ru/	+7 382 3529113	\N	56.5923999	84.9082124
+2418	241	node/7112745856	Театр-студия кукол «Марионетки»	theatre	Интернациональная улица 17	http://teatrmarionetki.ru	+7 978 774-55-18;+7 (36569) 3-63-79	\N	45.1992725	33.3812982
+2419	69	node/7112753939	Государственный театр танца Калмыкии «Ойраты»	theatre	улица Ленина 201А	http://gttk-oiraty.ru/	+7 847 222-73-02	\N	46.3087734	44.2501509
+2420	69	node/8862564385	ТЮЗ	theatre	\N	\N	\N	\N	46.3132806	44.2554679
+2421	69	node/8904485647	Русский театр драмы и комедии	theatre	улица М. Горького 23	\N	\N	\N	46.3097463	44.2685488
+2422	69	node/10653569107	Письмо британский русский театр драмы и Комедии	theatre	\N	\N	\N	\N	46.3098413	44.2687957
+2423	69	way/87536352	Государственный концертный зал Республики Калмыкия	theatre	улица А.С. Пушкина 5	\N	\N	\N	46.3061089	44.2715896
+2424	69	way/87660437	Калмыцкий государственный драматический театр имени Баатра Басангова	theatre	улица им. А.И.Сусеева 21	https://kalmteatr.ru/	+7 847 223-49-12	\N	46.3049051	44.2632157
+2425	895	way/112586355	Театр драмы	theatre	улица Кирова 35	\N	\N	\N	55.3946662	43.817216
+2426	936	way/118892417	Северский театр для детей и юношества	theatre	Коммунистический проспект 48	http://sevtdu.tomsk.ru/	+7 952 1768318	\N	56.5996058	84.8861623
+2427	241	way/119467505	Театр им. Пушкина	theatre	Театральная площадь 1	\N	\N	\N	45.1900726	33.3678108
+2428	241	way/124799158	Концертный зал "Отдых"	theatre	\N	\N	\N	\N	45.1810373	33.3571261
+2429	241	way/126488406	Театр «Золотой ключик»	theatre	улица Бартенева 3/2	https://golden-key.info/	+7 978 149-25-87	\N	45.191476	33.3726751
+2485	10	node/10105898350	Сова	nightclub	\N	\N	\N	\N	54.7380112	55.991238
+2430	905	way/163052866	Дом Народного Творчества	theatre	улица Лакина 2А	\N	\N	\N	55.5720663	42.0645698
+2431	316	way/204500010	Драматический театр	theatre	улица Некрасова 6	\N	+7 84457 26244;+7 84457 26331	\N	50.0952234	45.4218867
+2432	241	way/807957079	Концертный зал	theatre	\N	\N	\N	\N	45.1704828	33.2984223
+2433	241	way/925504372	Летний кинотеатр	theatre	\N	\N	\N	\N	45.163813	33.2866451
+2434	69	way/958149634	Русский театр драмы и комедии	theatre	улица М. Горького 23	\N	\N	\N	46.3096532	44.26857
+2435	241	relation/11145764	Летний кинотеатр	theatre	\N	\N	\N	\N	45.163813	33.2866451
+2436	379	node/11900322184	Дворец Культуры и кино Русь	community_centre	\N	\N	\N	\N	63.197514	75.4581852
+2437	97	way/52023467	Городской центр культуры и досуга	community_centre	\N	\N	\N	\N	54.7630714	83.0976666
+2438	97	way/52172969	Дворец культуры «Родина»	community_centre	48Б	\N	\N	\N	54.7455706	83.0567794
+2439	379	way/126345165	Культурно-спортивный комплекс "Ямал"	community_centre	улица Энтузиастов 43	https://kskyamal.ru	+73496324974	\N	63.1840287	75.4313538
+2440	379	way/146049996	ДК "Нефтяник"	community_centre	улица Ленина 12	\N	\N	\N	63.1931316	75.4375728
+2441	379	way/146241893	Культурно-спортивный комплекс "Ямал"	community_centre	Советская улица 51	https://kskyamal.ru	+7(3496) 32-49-74	\N	63.1910922	75.4491206
+2442	303	way/355306647	Дворец культуры	community_centre	проспект Ленина 50	\N	\N	\N	47.7629267	39.9406573
+2443	97	node/12779027152	Театральное отделение БДМШ им. Г. Свиридова	theatre	\N	\N	+7 38341 37158	\N	54.7635478	83.0867189
+2444	303	way/109234044	Новошахтинский драматический театр	theatre	Садовая улица 31	https://nmdt.ru/	+7 928 175-68-86	\N	47.7557503	39.9364339
+2445	97	way/181734298	Кинозал	theatre	\N	\N	\N	\N	54.7255287	83.0289542
+2446	39	node/11393117913	МТС Live Холл	music_venue	\N	https://chel-live-hall.mts.ru	\N	3500	55.1677683	61.3760984
+2447	39	node/11393132585	Taganay Music Hall	music_venue	\N	\N	\N	\N	55.1678234	61.3768065
+2448	39	node/11951301127	Ozz	music_venue	\N	\N	\N	\N	55.1560967	61.376328
+2449	10	node/12606136722	Колизео	music_venue	\N	https://tinkoffhall.ru/zaly/kolizeo	\N	\N	54.7379147	55.9712847
+2450	12	node/13521930083	Кроп Arena	music_venue	\N	https://arenahall.info/	+7 938 8677755	\N	47.240884	39.7514543
+2451	25	node/13521977876	Кроп Arena	music_venue	\N	https://arenahall.info/	+7 938 8677755	\N	45.0451939	38.9841432
+2452	25	node/393289978	Барсук	nightclub	\N	\N	\N	\N	45.0199101	38.9740389
+2453	41	node/683089843	Монолит	nightclub	\N	\N	\N	\N	53.0907332	49.9741558
+2454	12	node/762981182	Фемели	nightclub	\N	\N	240-89-83	\N	47.2206519	39.7138704
+2455	41	node/983152498	Полёт	nightclub	\N	https://polet-club.ru/	+7(846)270-93-70	\N	53.2129138	50.1732682
+2456	25	node/1055740710	Havana	nightclub	\N	https://www.havanaclub-krasnodar.ru	+7 861 2592049	\N	45.0368018	38.9676611
+2457	10	node/1107391392	Dом Печати	nightclub	\N	\N	\N	\N	54.7379025	55.9705992
+2458	25	node/1475316385	Погребок	nightclub	\N	\N	\N	\N	45.0211913	38.9699715
+2459	25	node/1516282797	Digger Club	nightclub	\N	\N	\N	\N	45.028741	38.9741056
+2460	32	node/1528101440	Shuttle 8	nightclub	\N	\N	\N	\N	54.9456818	73.4235127
+2461	10	node/1776745649	Уют	nightclub	\N	\N	\N	\N	54.714608	55.8300704
+2462	12	node/1838940392	КАРАОКЕ КЛУБ ГОЛОС	nightclub	\N	https://geometria.ru/karaoke-klub-golos	250-01-02	\N	47.231292	39.7088832
+2463	10	node/1842315425	Проспект	nightclub	\N	\N	\N	\N	54.7772892	56.0292476
+2464	12	node/2447228185	Мёд	nightclub	\N	https://nightmed.ru/	2-666-302	\N	47.2332478	39.736188
+2465	12	node/2550329907	Heaven bar	nightclub	\N	http://www.fabrika-club.ru/	+7(863)221-40-01	\N	47.2271091	39.7139695
+2466	12	node/3042114949	EMBARGO	nightclub	\N	\N	\N	\N	47.2031534	39.795396
+2467	12	node/3051986461	КАЛИНКА ХАУС	nightclub	\N	https://geometria.ru/kalinkaclub	8 (863) 221-35-53	\N	47.247556	39.7136347
+2468	12	node/3074861856	Zапой	nightclub	\N	\N	8(863) 270-24-26	\N	47.2146214	39.7180012
+2469	12	node/3285189703	Затерянный мир	nightclub	\N	http://vk.com/zm_rostov	222-03-03	\N	47.208988	39.6412717
+2470	12	node/3411983993	LUDOVIC	nightclub	улица Города Волос 10	http://vk.com/club_ludovic	+7 (928) 114-44-10	\N	47.2276262	39.7070632
+2471	12	node/3423178350	Ухо и Медведь	nightclub	Будённовский проспект 42	http://vk.com/earandbear	+7 (928) 903-01-61 , 255-70-13	\N	47.2221031	39.7070474
+2472	12	node/3424736311	Багдад кальян-клуб	nightclub	Будённовский проспект 42	https://bagdad.gidm.ru/	+7 (863) 255-73-28	\N	47.2227107	39.7067698
+2473	12	node/4009278245	Баба Люба	nightclub	улица Шаумяна 71	http://vk.com/baba_luba_club	+7(863)269-87-68, +7(928)624-39-11	\N	47.2212956	39.7162306
+2474	32	node/4162501113	Kukla	nightclub	\N	\N	\N	\N	54.9861094	73.374662
+2475	12	node/4353565654	Артефакт	nightclub	Будённовский проспект 35	http://vk.com/artefactcafe	+7 (863)269-57-0	\N	47.2221023	39.7065018
+2476	12	node/4375144089	анти кафе пират	nightclub	\N	\N	\N	\N	47.2874528	39.7414261
+2477	25	node/4464783393	Бар 13	nightclub	\N	\N	\N	\N	45.0287735	38.9697853
+2478	12	node/4541362890	Рок-Клуб "Подземка"	nightclub	\N	\N	\N	\N	47.2493551	39.7633465
+2479	41	node/5118089823	Фонтан	nightclub	\N	\N	\N	\N	53.0851986	49.982342
+2480	41	node/5691140521	Ночь	nightclub	\N	http://iguana-club.ru	+7 927 2066622	\N	53.1941306	50.092598
+2481	39	node/5931848188	Опера	nightclub	\N	\N	\N	\N	55.1651687	61.4051111
+2482	39	node/6515127819	ELSE	nightclub	\N	\N	\N	\N	55.1670758	61.3954478
+2483	39	node/9957281782	Hookah place	nightclub	улица Тимирязева 19	\N	\N	\N	55.158392	61.4146895
+2484	10	node/10029001549	Pro Bar	nightclub	\N	\N	\N	\N	54.7257827	55.9475203
+2486	10	node/10105903361	Black Forest	nightclub	\N	\N	\N	\N	54.7377924	55.9910552
+2487	10	node/10576718673	Level	nightclub	\N	\N	+7 347 2988818;+7 963 1368818	\N	54.7254958	55.9436077
+2488	39	node/10596184361	Р.И.М.	nightclub	\N	https://art-maska.ru	+7 351 2250650;+79193305400;+79193588800	\N	55.1454529	61.4136332
+2489	41	node/10655248713	Естествознание	nightclub	\N	\N	\N	\N	53.18735	50.0988609
+2490	41	node/10655254106	Потрачено	nightclub	\N	\N	\N	\N	53.2128435	50.1258423
+2491	41	node/10655266103	Zажигалка	nightclub	\N	\N	\N	\N	53.2038771	50.1436023
+2492	10	node/10803968080	Естествознание	nightclub	\N	\N	\N	\N	54.7250975	55.937734
+2493	10	node/11379115054	Meetpoint	nightclub	\N	\N	\N	\N	54.7253773	55.9435565
+2494	25	node/11449702536	Ко-ко	nightclub	\N	\N	\N	\N	45.0609222	38.9633121
+2495	32	node/11983620015	Zажигалка	nightclub	\N	\N	\N	\N	54.9981922	73.3536232
+2496	25	node/12541096604	Новые лица	nightclub	\N	https://lica-karaoke.ru	+7 918 3413666	\N	45.0334884	38.9704397
+2497	10	node/12617326493	Мечты	nightclub	\N	\N	\N	\N	54.7275529	55.9459923
+2498	39	node/13611662305	Галактика развлечений	nightclub	\N	https://www.galaxy-club.ru/	73-73-151	\N	55.1921382	61.369366
+2499	25	node/13944707038	Arena Hall	nightclub	улица Вишняковой 1/10 с2	https://arenahall.info/krd	+7 861 2168383	\N	45.0117048	38.9918939
+2500	32	node/14015020001	Пк клуб	nightclub	проспект Мира 12	\N	\N	\N	55.0237702	73.300641
+2501	41	way/41651463	Метелица- С	nightclub	Революционная улица 146	\N	\N	\N	53.1940781	50.1800755
+2502	25	way/43719408	РЦ Кристал Палас	nightclub	улица Красных Партизан 228	\N	\N	\N	45.0489951	38.96904
+2503	10	way/95497428	Тинькофф Холл	nightclub	улица 50-летия Октября 19	https://tinkoffhall.ru/	\N	\N	54.7380415	55.9711229
+2504	39	way/103386401	Радуга	nightclub	улица Борьбы 10А	\N	\N	\N	55.1112672	61.6246534
+2505	32	way/171977520	Angar	nightclub	\N	\N	\N	\N	54.9980616	73.3461374
+2506	12	way/261612167	Бухарест	nightclub	Просёлочная улица 9А	\N	\N	\N	47.2098726	39.6476266
+2507	39	way/575446143	Мятный носорог	nightclub	проспект Ленина 13А/1	\N	\N	\N	55.1600693	61.4427635
+2508	32	node/3905293739	Vegas	events_venue	\N	\N	\N	\N	54.9838542	73.383732
+2509	32	node/3905293754	Елена	events_venue	\N	\N	\N	\N	54.9712578	73.3994826
+2510	32	node/3905300671	Сиель	events_venue	\N	\N	\N	\N	54.9673073	73.383372
+2511	32	node/3923476151	Анна	events_venue	\N	\N	\N	\N	55.027679	73.2489538
+2512	32	node/4212686684	Шанэль	events_venue	улица Ленина 24	https://www.shanel55.ru/	+7 3812 21 38 68;+7 905 099 09 50;+7 913 630 84 25	\N	54.9789082	73.377492
+2513	32	node/5312306769	Банкет Холл	events_venue	\N	\N	\N	\N	55.0326648	73.2865244
+2514	41	node/9954960417	Эдельвейс	events_venue	\N	http://edelveis-kompleks63.ru/	+79879448000	\N	53.0755	50.2157769
+2515	10	node/10576718660	Открытая кухня	events_venue	\N	https://openkitchenufa.ru	+7 937 3525699	\N	54.7142437	56.0014718
+2516	39	node/10697233975	Династия	events_venue	\N	https://vk.link/dynastya74	+7 351 7298889;+7 919 3027879	\N	55.1933232	61.3071764
+2517	25	node/10759606590	Кружева	events_venue	\N	https://ресторанкружева.рф	+7 918 4640364;+7 918 6512003	\N	45.0554019	39.0161339
+2518	25	node/10759614165	Moments	events_venue	\N	https://moments-hall.ru/	+7 988 1555931	\N	45.053681	38.941766
+2519	10	node/10844161222	Restobanket	events_venue	\N	https://banket-zal-ufa.ru	+7 347 2005506	\N	54.7143553	55.9360635
+2520	32	node/10885967057	Белый кролик	events_venue	\N	\N	+7 950 797-21-11	\N	54.9966043	73.356354
+2521	32	node/10885967066	ПаркМеню	events_venue	\N	https://parkmenu.ru/	+7 381 2908888;+7 913 1498888	\N	55.0540415	73.2546097
+2522	10	node/10976200665	Borisov	events_venue	\N	https://borisovevent.ru	+7 927 3534192;+7 927 9317117	\N	54.714002	55.9519583
+2523	12	node/11104644645	Рассказы	events_venue	\N	\N	+7 928 1470555	\N	47.2243973	39.7234082
+2524	41	node/11594121824	Мирталь	events_venue	\N	https://mirtal-restaurant.ru/	+7 962 6079790	\N	53.1812792	50.1560587
+2525	25	node/11843553801	Villa Italy	events_venue	\N	https://vihotel.ru	+7 800 1007709	\N	45.0649318	38.9933646
+2526	10	node/11991892755	Епифанычъ	events_venue	\N	https://epifanych.ru	+7 917 7529470	\N	54.7152012	55.962553
+2527	32	node/12096673016	Тoпаz | Diamond	events_venue	\N	\N	+7 906 9199552	\N	54.9468157	73.2889262
+2528	10	node/12142052677	Sunhall	events_venue	\N	https://suncatering.ru/menu	+7 963 9055003	\N	54.7283159	55.9862851
+2529	39	node/12212172855	Классное время	events_venue	\N	\N	\N	\N	55.1919664	61.3344012
+2530	10	node/12298889915	Премьер	events_venue	\N	https://trend.restaurant/premiere	+7 347 2466656	\N	54.6924658	56.0047711
+2531	41	node/13202973801	Лекторий во дворе "дома птиц"	events_venue	Молодогвардейская улица 93	\N	\N	\N	53.1901395	50.0988427
+2532	10	node/697304866	Спутник	arts_centre	\N	\N	\N	\N	54.6949971	55.8208059
+2533	39	node/943242781	Галерея «OKNO»	arts_centre	\N	http://oknogallery.ru	+7 351 2679282	\N	55.1565856	61.3709418
+2534	41	node/1150714254	Дворец Культуры имени Ленина	arts_centre	\N	\N	\N	\N	53.0985034	49.9502763
+2535	32	node/1296231518	Студия декоративно-прикладного искусства	arts_centre	\N	\N	\N	\N	54.9824861	73.4098587
+2536	10	node/1434759527	Детская школа искусств № 3	arts_centre	\N	\N	\N	\N	54.7060697	55.8333412
+2537	10	node/1437201611	Центр детского творчества "Умелец"	arts_centre	\N	\N	\N	\N	54.7835844	56.1285548
+2538	10	node/1437538681	Детская школа искусств № 3	arts_centre	\N	\N	\N	\N	54.699729	55.8359473
+2539	25	node/1600464546	Наш круг	arts_centre	\N	\N	\N	\N	45.0288188	38.9115271
+2540	25	node/1887033441	Студия PNL	arts_centre	\N	\N	\N	\N	45.0242334	38.9604787
+2541	25	node/2148773764	Galich hall	arts_centre	\N	http://www.galichhall.com/	\N	\N	45.058096	38.9286197
+2542	12	node/5077283455	Гончарная школа "Круг"	arts_centre	\N	\N	\N	\N	47.2227333	39.7166537
+2543	25	node/5344962060	Городской центр культуры	arts_centre	\N	\N	\N	\N	45.024205	39.0684878
+2544	25	node/5349516283	Художественная галерея "Эпоха"	arts_centre	\N	\N	\N	\N	45.0326364	38.9763761
+2545	25	node/5349516284	Фотогалерея "Школа"	arts_centre	\N	\N	\N	\N	45.0243372	39.0314331
+2546	25	node/5349516286	Выставочный центр "Сантал"	arts_centre	\N	\N	\N	\N	45.022483	38.9742592
+2547	25	node/5349516287	Музей культуризма "Самсон"	arts_centre	\N	\N	\N	\N	45.0414963	38.9755198
+2548	25	node/5349516288	Галерея-мастерская российского художника Натана	arts_centre	\N	\N	\N	\N	45.0449361	38.9940619
+2549	25	node/5349516298	Выставочный центр "Лестница"	arts_centre	\N	\N	\N	\N	45.0185025	38.9659966
+2550	25	node/5349516299	Кубань ЭКСПОЦЕНТР	arts_centre	\N	\N	\N	\N	45.063348	38.9930749
+2551	25	node/5349516300	Краснодарский краевой филиал Российского фонда культуры	arts_centre	\N	\N	\N	\N	45.0266708	38.9705363
+2552	25	node/5349516301	Картинная галерея Оскара Рая	arts_centre	\N	\N	\N	\N	45.0205435	39.025244
+2553	25	node/5349516302	Дом творчества Владимира Высоцкого	arts_centre	\N	\N	\N	\N	45.0471116	38.9747876
+2554	25	node/5349516303	Выставочный центр "Глюк"	arts_centre	\N	\N	\N	\N	45.0210526	38.9644839
+2555	25	node/5349516308	Галерея Ларина	arts_centre	\N	\N	\N	\N	45.0264808	38.9690456
+2556	25	node/5349516309	Выставочный зал Краснодарского художественного училища	arts_centre	\N	\N	\N	\N	45.0313024	38.9785436
+2557	25	node/5349516310	Галерея современного искусства "Бронзовая лошадь"	arts_centre	\N	\N	\N	\N	45.0392018	38.9632544
+2558	25	node/5349516311	Художественная галерея "Арт-Союз"	arts_centre	\N	\N	\N	\N	45.0195712	38.9639674
+2559	25	node/5349516313	XOXO	arts_centre	\N	\N	\N	\N	45.0655869	38.9911169
+2560	25	node/5349516314	Художественная галерея "Апрель"	arts_centre	\N	\N	\N	\N	45.028485	38.9937021
+2561	25	node/5349516315	Художественная галерея "G.V."	arts_centre	\N	\N	\N	\N	45.0250216	38.9658837
+2562	25	node/5349516316	Фотогалерея "eSpectro"	arts_centre	\N	\N	\N	\N	45.0517632	39.0058207
+2563	25	node/5349516317	Art Лес. Jewelry gallery	arts_centre	\N	\N	\N	\N	45.0368643	38.972886
+2564	25	node/5349516318	Art South Location	arts_centre	\N	\N	\N	\N	45.0631387	38.9898703
+2565	10	node/5373733677	Башкирская государственная филармония имени Хусаина Ахметова	arts_centre	\N	http://qr-ufa.info/objects/028.html	\N	\N	54.7282939	55.9396757
+2566	32	node/5455664037	Детская художественная школа №2	arts_centre	Революционная улица 11	\N	\N	\N	54.9307769	73.3279198
+2567	25	node/5493549758	Галерея 7-Арт	arts_centre	\N	\N	\N	\N	45.0304821	38.9688814
+2568	25	node/5493549759	Дворец творчества	arts_centre	\N	\N	\N	\N	45.0245716	38.9728318
+2569	39	node/5520303037	Детская школа искусств	arts_centre	\N	\N	\N	\N	55.1651387	61.4434507
+2570	32	node/5634081521	Экспериментальная муз. школа	arts_centre	\N	http://ЭДМШ.рф	\N	\N	54.9575748	73.3805309
+2571	12	node/6142928109	Галерея 16-я линия	arts_centre	\N	https://16thline.ru/	+7-863-2506841	\N	47.2306959	39.7593565
+2572	25	node/6708415407	Школа рисования MACLUB	arts_centre	Красная улица 65	https://ma-club.ru/	+7 988 3208565	\N	45.0286514	38.9716806
+2573	25	node/6761385910	Типография	arts_centre	\N	https://typography-online.ru/	+7 988 1535315	\N	45.0641323	38.991133
+2574	39	node/8839210564	Я	arts_centre	\N	\N	+7 351 2002033;+7 912 3096122	\N	55.1602683	61.4155725
+2575	10	node/10576718688	Я рисую	arts_centre	\N	https://lovedraw.ru	+7 927 9500150	\N	54.771388	56.058447
+2576	10	node/10928760626	Микеланджело	arts_centre	\N	\N	\N	\N	54.7279987	55.9469196
+2577	25	node/13231709350	Небо&Сова	arts_centre	\N	https://nebosova.ru/	+7 918 9722020	\N	45.0641077	38.9745596
+2578	10	node/13506302301	Росток	arts_centre	Дагестанская улица 16	https://demadebc.ru/	+7 347 281-21-63;+7 347 287-12-13	\N	54.7146373	55.8353126
+2579	39	node/13519243794	Кококо	arts_centre	\N	\N	+7 922 6372930	\N	55.1800523	61.2814942
+2580	25	way/26940545	Дом офицеров	arts_centre	\N	\N	\N	\N	45.078733	38.9731095
+2581	41	way/28759435	Поиск - Центр внешкольного развития	arts_centre	улица Осипенко 32А	\N	\N	\N	53.2079284	50.1406422
+2582	25	way/30809764	Дворец искусств «Премьера»	arts_centre	улица Стасова 175	https://www.to-premiera.com/	\N	\N	45.0248625	39.0425865
+2583	25	way/30958670	Дом культуры Всероссийского общества слепых	arts_centre	Московская улица 65А	\N	\N	\N	45.0631116	39.0011266
+2584	39	way/32784281	Арт-центр «Театр+Кино»	arts_centre	улица Пушкина 64	\N	\N	\N	55.1580593	61.4087584
+2585	25	way/35476211	Художественный музей имени Ф.А. Коваленко	arts_centre	Красная улица 15 А	\N	\N	\N	45.0183948	38.9678647
+2586	41	way/35841420	Молодёжный клуб "Русь"	arts_centre	Коммунистическая улица 38Б	\N	\N	\N	53.0978005	49.9449781
+2587	25	way/37405389	Дом культуры Всероссийского общества глухих	arts_centre	Клубная улица 14	\N	\N	\N	45.0627416	38.9794483
+2588	41	way/42115279	ДК им. Литвинова	arts_centre	проспект Кирова 145	\N	\N	\N	53.219318	50.2653989
+2589	32	way/55337318	Центр детского творчества	arts_centre	\N	\N	\N	\N	55.0438703	73.3042655
+2590	25	way/78580690	Концертный зал Краснодарского музыкального колледжа им. Н. А. Римского-Корсакова	arts_centre	улица Пушкина 19	\N	\N	\N	45.0175395	38.9619779
+2591	25	way/90952692	Краснодарский дом ученых	arts_centre	Красноармейская улица 30	\N	\N	\N	45.0211405	38.9718279
+2592	25	way/90952877	Краснодарский гарнизонный дом офицеров	arts_centre	Красноармейская улица 48	\N	\N	\N	45.0230781	38.9725624
+2593	25	way/90953188	Дом культуры учащейся молодежи	arts_centre	Пашковская улица 146	\N	\N	\N	45.0304175	38.9854605
+2594	41	way/92974966	Дворец детского творчества	arts_centre	улица Куйбышева 151	\N	\N	\N	53.1957525	50.0949786
+2595	39	way/100305770	Концертный зал им. С.С.Прокофьева	arts_centre	улица Труда 92А	\N	+ 7 351 264-76-71	\N	55.1681654	61.4010921
+2596	10	way/130121107	Центр детского творчества Советского района	arts_centre	\N	\N	\N	\N	54.7509535	56.0032133
+2597	25	way/194585035	Детская школа искусств №4	arts_centre	\N	\N	\N	\N	45.0193755	39.0765152
+2598	25	way/300633164	Дворец бракосочетаний "Екатерининский зал"	arts_centre	Офицерская улица 47	\N	\N	\N	45.0601389	38.9873798
+2599	25	way/553082795	Центр народного искусства	arts_centre	\N	\N	\N	\N	45.0563255	39.0071703
+2600	12	relation/2021896	Creative Space.PRO	arts_centre	улица Суворова 52А	https://creativespace.pro/	+7-863-2707848	\N	47.2251806	39.7288631
+2601	25	relation/3775999	Центр культуры и досуга	arts_centre	Славянская улица 28	\N	\N	\N	45.0649479	38.9312382
+2602	25	relation/8127834	Концертный зал	arts_centre	\N	\N	\N	\N	45.0434759	38.9757092
+2603	25	relation/12240517	Пашковский городской дом культуры	arts_centre	\N	\N	\N	\N	45.0322278	39.121075
+2604	25	relation/17929042	Концертный зал органной и камерной музыки	arts_centre	\N	\N	\N	\N	45.0348237	38.9744889
+2605	10	node/252330935	Дворец культуры Уфимского моторостроительного производственного объединения	community_centre	\N	\N	\N	\N	54.8060552	56.1154283
+2606	10	node/252330952	ДК им. Серго Орджоникидзе	community_centre	\N	\N	\N	\N	54.8194304	56.0684192
+2607	25	node/526843356	Центр национальных культур	community_centre	\N	\N	\N	\N	45.0284516	38.9737564
+2608	41	node/746309316	Детско-юношеский центр	community_centre	\N	\N	\N	\N	53.0947694	49.9518649
+2609	12	node/1926655365	Дом культуры железнодорожников	community_centre	\N	\N	\N	\N	47.1391519	39.752871
+2610	39	node/2398314796	Дворец культуры «Энергетик»	community_centre	\N	\N	\N	\N	55.130413	61.4640529
+2611	32	node/4010768928	Дворец культуры имени Красной Гвардии	community_centre	\N	\N	\N	\N	54.9382013	73.3825123
+2612	39	node/4021850998	Центр детского творчества «Гармония»	community_centre	\N	http://garmonia-74.ru	+7 351 7345550	\N	55.1676392	61.4597934
+2613	41	node/4087731371	Самарский Дворец ветеранов	community_centre	\N	\N	\N	\N	53.1949746	50.2009273
+2614	41	node/4114130223	Самарский областной детский эколого-биологический центр	community_centre	улица Врубеля 19	\N	\N	\N	53.2170603	50.1731793
+2615	41	node/4323564300	Музыкально-филармонический центр "Консерватория" (СГИК)	community_centre	\N	https://smrgaki.ru/	+78463332479	\N	53.1966448	50.0979585
+2616	12	node/4724384389	Художественная студия "Апельсин"	community_centre	\N	\N	\N	\N	47.2023701	39.6262955
+2617	12	node/4725470489	Золотой колос	community_centre	\N	\N	\N	\N	47.2397875	39.7614738
+2618	41	node/4752910785	Центр системного консультирования	community_centre	\N	http://цск63.рф	+7 927 7299929;+7 961 3810111	\N	53.2099026	50.1674958
+2619	12	node/4912273822	Аудитория №1	community_centre	\N	\N	\N	\N	47.236556	39.6947655
+2620	10	node/4988342122	пляж "солнечный берег"	community_centre	улица Набережная реки Уфы 9 к2	\N	\N	\N	54.758963	56.0598497
+2621	12	node/5148188822	Коворкинг "Gаraж"	community_centre	\N	\N	\N	\N	47.238183	39.7122188
+2622	39	node/5206263126	Танцевально-спортивный центр «Виктория»	community_centre	\N	https://vk.com/club129045191	89123108880	\N	55.1437802	61.4394983
+2623	12	node/5334648410	Дом детского творчества	community_centre	\N	\N	\N	\N	47.2025021	39.6174623
+2624	12	node/5451990630	Дом культуры	community_centre	\N	\N	\N	\N	47.3041999	39.8291815
+2625	39	node/5624141530	Арт-студия «Русское небо»	community_centre	\N	https://kupala74.ru	+7 951 4751146	\N	55.1454544	61.4417897
+2626	10	node/5749630921	Еврейский национальный культурный центр	community_centre	\N	\N	\N	\N	54.7774925	56.0206657
+2627	39	node/5916017177	Челябинский областной киноцентр им. С.А. Герасимова	community_centre	Свердловский проспект 56	https://киновсем.рф	+7 351 2636533	\N	55.1641808	61.3881555
+2628	41	node/6051677386	Кириллица	community_centre	\N	https://kirillica-center.ru	+7 846 9259459	\N	53.261	50.2111
+2629	39	node/6180291085	Дворец культуры Челябинского завода металлоконструкций	community_centre	\N	\N	+7 922 7511090	\N	55.1093416	61.4746931
+2630	41	node/6356930486	Спарта	community_centre	\N	http://spartasamara.ru	+7 846 3757520	\N	53.259691	50.2087533
+2631	12	node/6594244887	Учёный Кот	community_centre	\N	http://www.kotouchka.ru	8 (863) 279 91 04	\N	47.2933692	39.6958094
+2632	12	node/6594252085	Учёный Кот	community_centre	\N	http://www.kotouchka.ru	8 (863) 279 91 04	\N	47.2562802	39.6377479
+2633	12	node/7141574056	БэбиЛэнд	community_centre	\N	\N	+79614004344	\N	47.2014146	39.6480173
+2634	39	node/7235123311	Клуб микрорайона «Шершни»	community_centre	\N	https://klubshershni.wixsite.com/klubshershni	+7 351 2326515	\N	55.1501799	61.3073641
+2635	10	node/7796147287	Арт-Квадрат	community_centre	\N	\N	\N	\N	54.7279338	55.9471595
+2876	61	node/10563189572	Концертный зал ОГИК	theatre	\N	\N	\N	\N	52.9775332	36.0533246
+2636	39	node/7837765772	Дом культуры имени Маяковского	community_centre	\N	\N	\N	\N	55.0552598	61.5303764
+2637	39	node/8283509840	Детский технопарк «Кванториум»	community_centre	\N	https://robo74.ru/kvantorium/	+7 904 8086010	\N	55.1519287	61.4041154
+2638	39	node/8422177961	Областной центр дополнительного образования детей	community_centre	\N	https://ocdod74.ru	+7 351 2250108	\N	55.149924	61.3844052
+2639	39	node/8437593164	Дом культуры «Сосновка»	community_centre	\N	http://дк-сосновка.рф	+7 351 7307949	\N	55.0665717	61.2651622
+2640	41	node/8569362318	Дом практик "Эйва"	community_centre	\N	https://m.vk.com/eywadom	+79874491489	\N	53.179794	50.0875321
+2641	10	node/8635420139	АлексМастер	community_centre	\N	\N	+7 937 3380223	\N	54.7306298	55.9248814
+2642	39	node/8819454031	Дворец культуры завода «Станкомаш»	community_centre	\N	\N	+7 351 2562722	\N	55.1438873	61.4395142
+2643	41	node/8907340648	Оксфокс	community_centre	проспект Карла Маркса 196	\N	+7 846 225-18-38	\N	53.2169304	50.1920146
+2644	12	node/8954125267	Дом детского творчества	community_centre	\N	\N	+7 863 2433500	\N	47.2137083	39.6145384
+2645	12	node/8977353477	Дом детского творчества	community_centre	улица Верещагина 10	https://ddt-rostov.ru	+7 (863) 262-69-49	\N	47.2155672	39.6778432
+2646	12	node/9031733509	Центр дополнительного образования детей	community_centre	\N	https://cdodrostov.narod.ru/	\N	\N	47.2541415	39.696393
+2647	12	node/9050154264	Центр детского творчества	community_centre	\N	https://cdtrnd.ru/	+7 863 2355693	\N	47.2982531	39.7132547
+2648	12	node/9148465147	Детская школа искусств	community_centre	\N	\N	+7 863 2510833	\N	47.2310583	39.7816363
+2649	12	node/9343692699	Дом культуры	community_centre	улица Ленина 170	\N	\N	\N	47.1141824	39.7469854
+2650	41	node/9687580300	Мастер плюс	community_centre	\N	\N	\N	\N	53.20032	50.1532321
+2651	39	node/9780972509	Детская филармония	community_centre	\N	https://philarmonia.ru	+7 351 2253619	\N	55.2003561	61.3201851
+2652	39	node/9800982483	Яркий старт	community_centre	\N	\N	+7 919 3221010	\N	55.1535737	61.3810502
+2653	10	node/10029021693	Дом офицеров	community_centre	\N	\N	\N	\N	54.7271024	55.9421757
+2654	39	node/10239649358	Детский центр «RoboSTEAMul»	community_centre	\N	https://robosteamul.com	\N	\N	55.1718532	61.5451488
+2655	10	node/10914386199	Аврора	community_centre	\N	\N	\N	\N	54.6962703	55.995274
+2656	10	node/10997645395	Искатель	community_centre	\N	\N	\N	\N	54.734109	55.950633
+2657	32	node/11227683104	Дворец имени А. М. Малунцева	community_centre	\N	https://www.omsk-gcnt.ru/dvorets-im-a-m-maluntseva	\N	\N	55.0300929	73.2778209
+2658	32	node/11268474293	Дом пионеров	community_centre	\N	\N	\N	\N	55.0335431	73.2649281
+2659	32	node/11347917871	Детская школа искусств 5	community_centre	\N	http://www.omskdshi5.ru	+7 3812 55 79 89	\N	54.932684	73.3272918
+2660	10	node/11634304284	Детский технопарк	community_centre	\N	\N	\N	\N	54.729568	55.9608232
+2661	39	node/12028789628	Алфавит	community_centre	\N	\N	\N	\N	55.1180586	61.6186451
+2662	39	node/12028848441	Глаголица	community_centre	\N	\N	\N	\N	55.0580267	61.5240557
+2663	10	node/12168223570	Урал	community_centre	\N	\N	\N	\N	54.7312536	55.9508153
+2664	10	node/12246170750	Любящие сердца	community_centre	\N	\N	\N	\N	54.6882826	55.9972314
+2665	32	node/12311685094	Патриот	community_centre	\N	\N	\N	\N	55.0278074	73.2924494
+2666	39	node/12430406512	VERartA	community_centre	\N	https://verarta74.orgs.biz/	+7 951 2440505	\N	55.2112613	61.2829775
+2667	10	node/13128332939	Уфимский Дом культуры глухих	community_centre	\N	\N	\N	\N	54.7529881	56.0139821
+2668	12	node/13307949575	Дом культуры	community_centre	\N	\N	\N	\N	47.1019088	39.6423089
+2669	39	node/13748972816	Анонимные алкоголики	community_centre	\N	https://vk.com/aachel	+7 992 5155650	\N	55.1784863	61.3953674
+2670	39	node/14045505563	Дом культуры общества слепых	community_centre	\N	\N	\N	\N	55.1663802	61.3819268
+2671	41	way/23098906	ДК Металлургов	community_centre	проспект Металлургов 75	\N	\N	\N	53.2324957	50.27734
+2672	41	way/25684627	Дом офицеров Самарского гарнизона	community_centre	улица Шостаковича 7	\N	\N	\N	53.1958149	50.098797
+2673	39	way/32657517	Дом архитектора	community_centre	проспект Ленина 41А	\N	\N	\N	55.1598245	61.4136879
+2674	39	way/33463191	Культурно-досуговый центр ЧКПЗ	community_centre	Уральская улица 1	\N	+7 351 2536542	\N	55.1230893	61.5122675
+2675	32	way/35901117	Дворец культуры Железнодорожник	community_centre	6-я Станционная улица 31	https://дкжд.рф/	+7 3812 42 32 83	\N	54.9241117	73.4642438
+2676	41	way/38423076	Нефтяник	community_centre	Кишинёвская улица 13	\N	\N	\N	53.1161721	50.0775626
+2677	32	way/40263602	Дворец культуры имени Баранова	community_centre	улица Богдана Хмельницкого 214	\N	\N	\N	54.9601534	73.4130674
+2678	41	way/41663084	Аврора	community_centre	улица Мориса Тореза 107	\N	\N	\N	53.1950923	50.1990404
+2679	41	way/42605850	Созвездие	community_centre	улица Специалистов 27	\N	\N	\N	53.0831441	50.0908266
+2680	41	way/43344110	Луч	community_centre	Изыскательская улица 212	\N	\N	\N	53.2465473	50.3103336
+2681	41	way/43350683	Заря	community_centre	проезд 9 Мая 16	\N	\N	\N	53.1999924	50.2186419
+2682	32	way/47197197	Дворец молодёжи	community_centre	улица Перелёта 1	\N	\N	\N	54.9876875	73.2802393
+2683	32	way/48434656	Современник	community_centre	Ипподромная улица 12	https://cds55.ru/	+7 3812 32 04 11	\N	54.9637261	73.4082146
+2684	32	way/49962628	ДК Козицкого	community_centre	улица Рабиновича 93	\N	\N	\N	54.9974305	73.3762837
+2685	39	way/52118371	Центр делового сотрудничества	community_centre	улица Коммуны 87	\N	+7 351 2631747	\N	55.1621186	61.3977063
+2686	32	way/55351007	Химик	community_centre	проспект Королёва 1	\N	\N	\N	55.042304	73.2949782
+2687	39	way/55883630	Дом культуры ЧЭРЗ	community_centre	переулок Островского 8	\N	\N	\N	55.187156	61.390728
+2688	41	way/57150322	КДЦ "Заволжье"	community_centre	Стадионная улица 1А	\N	\N	\N	53.229044	50.0530768
+2689	12	way/58412146	ДК "РостВертол"	community_centre	проспект Ленина 105 к3	\N	\N	\N	47.2485111	39.7167933
+2690	39	way/60873125	Дом культуры имени Петрякова	community_centre	Электровозная улица 11	\N	\N	\N	55.0975068	61.5550239
+2691	32	way/65059993	Дворец культуры Кировского округа	community_centre	улица Бетховена 33	\N	\N	\N	54.9312516	73.3296308
+2692	12	way/72453107	ДК «Факел»	community_centre	улица Мира 1	\N	\N	\N	47.269159	39.8580555
+2693	12	way/74112696	ДК Железнодорожников СКЖД	community_centre	улица Гусева 2А	http://lendvorets.ru	\N	\N	47.2197998	39.6852995
+2694	10	way/79540944	Дворец профсоюзов	community_centre	улица Кирова 1	\N	\N	\N	54.731965	55.9441369
+2695	12	way/85635573	Дом культуры им. Ю.А.Гагарина	community_centre	19А	\N	\N	\N	47.1270665	39.7756378
+2696	39	way/85640522	Дворец культуры железнодорожников	community_centre	улица Цвиллинга 54	\N	\N	\N	55.1526103	61.4080994
+2697	12	way/85643523	Городской культурно-досуговый центр	community_centre	площадь Ленина 5	https://gkdc-bataysk.rnd.muzkult.ru/	\N	\N	47.1385582	39.7460225
+2698	39	way/86439850	Дом культуры «Мечел»	community_centre	улица Ярослава Гашека 1	\N	\N	\N	55.2582572	61.4057558
+2699	12	way/86802368	Дом культуры	community_centre	Трудовая улица 1А	\N	\N	\N	47.3115778	39.643689
+2700	32	way/88149590	Д/К Рубин	community_centre	2-я Военная улица 2	\N	\N	\N	54.9491202	73.4123735
+2701	39	way/88519747	ДК Юбилейный	community_centre	посёлок Советов 8	\N	\N	\N	55.1191025	61.5884541
+2702	39	way/92312690	Дворец культуры ЧЭМК	community_centre	Российская улица 34	\N	\N	\N	55.1828073	61.413938
+2703	39	way/93181840	Дворец пионеров и школьников имени Н.К. Крупской	community_centre	Свердловский проспект 59	https://chel-dpsh.ru	+7 351 2200851	\N	55.1647267	61.3909509
+2704	39	way/93185720	Дворец культуры ЧТЗ	community_centre	проспект Ленина 8	https://www.dkchtz.narod.ru	+7 351 7784614	\N	55.1608096	61.453807
+2705	10	way/94399148	Артерия	community_centre	проспект Октября 67/2	https://arteria.center	+7 800 2016702	\N	54.7622404	56.0108471
+2706	10	way/96216851	Йэшлек House	community_centre	улица Пушкина 86	\N	\N	\N	54.7226693	55.9389381
+2707	39	way/103764106	Строитель	community_centre	шоссе Металлургов 70Б	\N	\N	\N	55.2479546	61.3769719
+2708	39	way/104400854	Дворец пионеров	community_centre	Свердловский проспект 59/2	\N	\N	\N	55.1651728	61.3900958
+2709	39	way/104400863	Дворец пионеров	community_centre	Свердловский проспект 59/1	\N	\N	\N	55.1651981	61.3916378
+2710	39	way/114925895	Дворец культуры «Данко»	community_centre	Электростальская улица 33	\N	\N	\N	55.2519039	61.3887996
+2711	39	way/117031959	Дом культуры «Бригантина»	community_centre	Капитанская улица 10А	\N	\N	\N	55.0841118	61.3376675
+2712	10	way/127293154	Орион	community_centre	Таллинская улица 17	\N	\N	\N	54.7050687	55.8358365
+2713	12	way/134583947	Центр развития творчества детей и юношества	community_centre	улица Туполева 8/2	https://crtdu61.ru/	+7 863 2932639	\N	47.2814702	39.807388
+2714	12	way/156345131	ДК "Ростсельмаш"	community_centre	проспект Сельмаш 3	\N	\N	\N	47.2497674	39.763536
+2715	32	way/167941153	Клуб, библиотека	community_centre	улица 40 лет Ракетных Войск 11/2	\N	\N	\N	55.032478	73.4997073
+2716	12	way/176212463	Центр дополнительного образования детей	community_centre	улица Мечникова 148/1	\N	+7 863 2322564	\N	47.2360685	39.7078842
+2717	39	way/180354883	Клуб	community_centre	\N	\N	\N	\N	55.080585	61.5369768
+2718	41	way/190572927	Клуб "Победа"	community_centre	проспект Кирова 72А	\N	\N	\N	53.2230782	50.2566569
+2719	10	way/193503181	Дворец культуры Химиков	community_centre	Первомайская улица 47	\N	\N	\N	54.8158155	56.0904902
+2720	39	way/194159966	Социальный дом ветеранов	community_centre	улица Художника Русакова 4	\N	\N	\N	55.1861284	61.3423755
+2721	39	way/196911538	Бригантина	community_centre	Комсомольская улица 46А	\N	\N	\N	55.0604977	61.5158542
+2722	12	way/201456492	ДК "Молодежный"	community_centre	улица Толпинского 114	\N	\N	\N	47.2588442	39.8591976
+2723	39	way/202285232	Центр детского творчества	community_centre	\N	http://cdt74.ru	+7 351 7983076	\N	55.1907222	61.3390832
+2724	39	way/202446942	Поселковый клуб	community_centre	Шершнёвская улица 68	\N	\N	\N	55.1850402	61.2714089
+2725	12	way/203635553	Здание частного мужского реального училища С.Я. Ягубьянца	community_centre	1-я Майская улица 34/14	http://cvrdosug.ru/	+7 863 2535011	\N	47.2307255	39.7547612
+2726	39	way/206610982	Центр детского творчества «Гармония»	community_centre	\N	http://garmonia-74.ru	+7 351 7962836	\N	55.1820456	61.3484648
+2727	32	way/246746317	Дом детского творчества	community_centre	улица Лизы Чайкиной 23	https://www.ddtoao.ru/	+7 3812 53 65 09;+7 3812 53 65 02;+7 3812 53 62 93	\N	54.9683857	73.4302202
+2728	41	way/407622797	ДК Самарец	community_centre	улица Победы 96А	\N	\N	\N	53.2153846	50.2499036
+2729	12	way/480806991	ДК Русь	community_centre	Ставропольская улица 50Б	\N	\N	\N	47.1201821	39.6787792
+2730	41	way/488163207	ДК Лопатино	community_centre	Советская улица 11	\N	\N	\N	53.0807075	50.2225848
+2731	12	way/515927016	Дом культуры	community_centre	Заводская улица 15	\N	\N	\N	47.1000553	39.7238931
+2732	32	relation/222757	Дворец пионеров	community_centre	улица Красный Путь 155	\N	\N	\N	55.0136585	73.3237104
+2733	12	relation/1213995	Гарнизонный дом офицеров г. Ростова-на-Дону	community_centre	Таганрогская улица 161	\N	\N	\N	47.2602232	39.6482785
+2734	10	node/289418838	Башкирский государственный театр оперы и балета	theatre	\N	http://bashopera.ru/	+7 347 2738472	\N	54.7225891	55.9444937
+2735	10	node/518699415	Башкирский академический театр драмы имени Мажита Гафури	theatre	\N	https://bashdram.ru/	+7 347 2734743	\N	54.7187933	55.9407051
+2736	41	node/665791649	Время тайн	theatre	\N	https://www.vremyatain.ru	+7 846 352-22-08	\N	53.0986711	49.9760748
+2737	12	node/667730678	Ростовский государственный музыкальный театр	theatre	Большая Садовая улица 134	https://rostovopera.ru	+7 863 2640707	\N	47.2245897	39.7325855
+2738	32	node/1140994857	Омский областной театр юных зрителей имени ХХ-летия Ленинского комсомола	theatre	\N	https://tuzomsk.ru/	+7 381 231-79-49	\N	54.9788886	73.3795075
+2739	32	node/1235419356	Омский дом дружбы	theatre	\N	\N	\N	\N	54.9493173	73.4242327
+2740	10	node/1535121189	Государственный концертный зал «Башкортостан»	theatre	\N	https://gkzbashkortostan.ru/	\N	\N	54.7300672	55.9508207
+2741	12	node/2598777176	18+	theatre	\N	https://16thline.ru/makaronka/teatr_18/	+7-863-2473517	\N	47.2314643	39.7600409
+2742	12	node/2672852679	Ростовский Независимый Драматический Театр	theatre	\N	http://drteatr.blogspot.ru/	+7-863-220-60-06	\N	47.2846097	39.7218803
+2743	32	node/3285283361	Дом актёра имени Н.Д. Чонишвили	theatre	\N	https://domakteraomsk.ru/	+7 381 2312200;+7 381 2353037	\N	54.9738118	73.3790395
+2744	32	node/4020087663	Зал органной и камерной музыки	theatre	4	https://omfil.ru/	+7 3812 200 849	\N	54.9836075	73.374662
+2745	41	node/4323669998	Учебный театр СГИК	theatre	улица Фрунзе 138	https://smrgaki.ru/	+7 846 3332532	\N	53.1949903	50.0960255
+2746	10	node/4621603592	the ТЕАТР	theatre	\N	\N	\N	\N	54.7249092	55.9437643
+2747	10	node/4689494889	Городской дворец культуры	theatre	\N	\N	\N	\N	54.7961754	56.0370388
+2748	12	node/4796244834	МБУ ДО Дом детского творчества	theatre	\N	https://ddt-bataysk.ru/	\N	\N	47.1364814	39.7454421
+2749	10	node/5373733678	Большой зал	theatre	\N	\N	\N	\N	54.7283445	55.9398672
+2750	10	node/5373733679	Малый зал	theatre	\N	\N	\N	\N	54.7281856	55.9398223
+2751	32	node/5961105854	Просто театр	theatre	\N	\N	\N	\N	54.985128	73.3751478
+2752	12	node/6440667430	Зелёный театр	theatre	\N	\N	\N	\N	47.2293364	39.7444517
+2753	41	node/6772309735	Открытая сцена	theatre	\N	\N	\N	\N	53.1965669	50.0921765
+2754	12	node/7112745866	Ростовский частный театр «Человек в кубе»	theatre	Большая Садовая улица 66	https://teatr3.com/	+7 928 601-10-99	\N	47.2210227	39.7130147
+2755	10	node/7112753885	Учебный театр имени Габдуллы Гилязева	theatre	\N	https://ufaart.ru/sveden/struktura/uchebnyj-teatr-imeni-gabdully-gilyazeva-2	+7 347 2732865	\N	54.720134	55.9497428
+2756	32	node/7112753901	Омский драматический театр «Галерка»	theatre	\N	https://www.galerka-omsk.ru/	+7 381 295-51-51	\N	54.9524535	73.4140348
+2757	41	node/7112753910	Лукоморье	theatre	\N	https://www.lukmor.ru/	+7 846 340-21-16	\N	53.193547	50.110506
+2758	41	node/7112753914	Город	theatre	\N	https://www.gorodteatr.com	+7 960 8315959	\N	53.209061	50.13591
+2759	41	node/7112753915	Крылья	theatre	\N	https://theatre-wings.ru	+7 905 301-41-32	\N	53.2230785	50.2568015
+2760	10	node/7112753936	Башкирский государственный театр кукол	theatre	\N	https://teatrkukol-ufa.ru/	+7 (347) 246-12-51	\N	54.7858988	56.0355198
+2761	41	way/25685360	Самарская государственная филармония	theatre	улица Фрунзе 141	\N	\N	\N	53.1915765	50.094909
+2762	32	way/38534010	Цирк	theatre	проспект Карла Маркса 43Б	https://www.circus-omsk.ru/	+7 3812 31 65 91;+7 3812 20 81 97	\N	54.9561553	73.389603
+2763	41	way/40660527	Цирк	theatre	Молодогвардейская улица 220	\N	\N	\N	53.2053771	50.1152436
+2764	41	way/40674611	Самарский академический театр драмы им. М. Горького	theatre	площадь Чапаева 1	\N	\N	\N	53.1976816	50.0974373
+2765	32	way/40723959	Омский государственный театр куклы, актера, маски «Арлекин»	theatre	проспект Карла Маркса 41А	https://www.arlekin-omsk.ru/	+7 381 231-35-38	\N	54.9575043	73.3874944
+2766	41	way/41367948	Театр "Мастерская"	theatre	Чернореченская улица 15	\N	\N	\N	53.193292	50.1301457
+2767	32	way/49831270	Драматический лицейский театр	theatre	улица Красный Путь 18Б	https://www.liceydrama.ru/	+7 381 222-01-04	\N	54.9956446	73.3599758
+2768	32	way/50534038	Студия Л. Ермолаевой	theatre	улица Химиков 27	\N	\N	\N	55.0352397	73.2877766
+2769	41	way/51436477	СамАрт	theatre	улица Льва Толстого 109	\N	\N	\N	53.1875686	50.1108965
+2770	32	way/52568032	Концертный зал	theatre	улица Ленина 27А	\N	\N	\N	54.9769496	73.3790211
+2771	32	way/52735075	Омский государственный академический театр драмы	theatre	улица Ленина 8А	https://www.omskdrama.ru/	\N	\N	54.9879414	73.3712441
+2823	129	node/5073631024	Территориальная клубная система "Товарищ"	community_centre	\N	\N	\N	\N	55.8865044	37.656802
+2772	32	way/55563422	Омский государственный драматический «Пятый театр»	theatre	улица Красный Путь 153	https://5ththeatreomsk.ru/	+7 381 224-03-63	\N	55.0125877	73.3291931
+2773	32	way/56009752	Звёздный	theatre	улица 22 Апреля 20А	\N	\N	\N	55.0428282	73.2807739
+2774	10	way/61740304	Русский драматический театр	theatre	проспект Октября 79	https://www.rusdram.ru/	+7 347 2359588	\N	54.7715154	56.0227955
+2775	10	way/61740323	Уфимский государственный цирк	theatre	проспект Октября 73	https://ufacircus.ru/	\N	\N	54.7677994	56.0174523
+2776	10	way/69322261	Дворец Молодёжи	theatre	улица 50-летия Октября 21	\N	\N	\N	54.7393826	55.9807093
+2777	12	way/72644779	Здание Нахичеванского городского театра	theatre	площадь Свободы 3	https://www.svoboda-3.ru	+7 863 2539844;+7 863 2511833	\N	47.2298158	39.7643738
+2778	12	way/72824198	Областной дом народного творчества	theatre	площадь Карла Маркса 5/1	https://folkro.ru	+7 863 2516609	\N	47.2308607	39.764524
+2779	41	way/78353974	Дворец Культуры Железнодорожников	theatre	улица Льва Толстого 94	\N	\N	\N	53.1894492	50.1073698
+2780	10	way/79540949	Национальный молодежный театр Республики Башкортостан имени Мустая Карима	theatre	улица Ленина 62	\N	+7 347 2738344	\N	54.732259	55.9514458
+2781	10	way/93352543	Уфимский государственный татарский театр «Нур»	theatre	улица 50 лет СССР 36	https://www.teatrnur.ru/	+7 347 2487970	\N	54.7485101	56.019622
+2782	41	way/131943134	Самарский театр кукол	theatre	улица Льва Толстого 82	http://www.samarapuppet.ru/	+7 846 333-51-48	\N	53.1900602	50.1041606
+2783	41	way/255033362	Камерная сцена театра драмы	theatre	Некрасовская улица 27	\N	\N	\N	53.189662	50.0922609
+2784	32	way/307761938	Омский государственный музыкальный театр	theatre	\N	https://www.muzteatr-omsk.ru/	+7 381 231-81-27	\N	54.9824999	73.3831969
+2785	41	way/309728336	Самарская площадь	theatre	Садовая улица 231	https://www.theater-samara.ru/	+7 846 337-77-50	\N	53.1986838	50.1132311
+2786	41	relation/6055934	Самарский академический театр оперы и балета	theatre	площадь Куйбышева 1	https://opera-samara.ru/	+7 846 3322509	\N	53.1951822	50.1032023
+2787	851	node/1024809148	Stone club	nightclub	\N	\N	\N	\N	56.6389386	47.8900567
+2788	851	node/1355432253	Опера	nightclub	\N	\N	\N	\N	56.6269725	47.914205
+2789	851	node/10844187160	Holmes	nightclub	\N	\N	+7 836 2305758	\N	56.6224586	47.8890717
+2790	851	node/12096716478	Марий Сем	nightclub	\N	\N	+7 917 7022647	\N	56.6261977	47.8379112
+2791	926	node/12841011501	Точка	nightclub	\N	\N	+79090403090	\N	60.9546835	76.5964812
+2792	137	way/107415704	Коломбо	nightclub	улица Сакко и Ванцетти 66А	\N	\N	\N	53.6251266	55.95451
+2793	926	way/114125379	Пирамида	nightclub	улица 60 лет Октября 6А	\N	\N	\N	60.928118	76.5531103
+2794	926	way/129284914	Мираж	nightclub	\N	\N	\N	\N	60.940507	76.591483
+2796	851	node/10844187194	ДаниLove	events_venue	\N	https://дом-отдыха-йошкар-ола.рф	+7 964 8627788	\N	56.6657729	47.9925567
+2797	926	node/11185652461	У Татьяны	events_venue	\N	https://1689386731176628.2gis.biz	+7 346 6220289;+7 346 6626902;+7 932 4235174;+7 950 5342735	\N	60.9446157	76.5426009
+2798	851	node/11747764166	Арарат	events_venue	\N	\N	+7 836 2600207	\N	56.635141	47.8351647
+2799	926	node/12411878094	Прованс	events_venue	\N	\N	+7 346 6544242;+7 922 6517743	\N	60.9437456	76.5404016
+2800	137	way/401151623	Непоседа	events_venue	улица Богдана Хмельницкого 39	\N	\N	\N	53.6168009	55.9592777
+2801	5	way/885528179	Firdaws Grand Hall	events_venue	\N	\N	\N	\N	43.3193553	45.6974553
+2802	851	way/1390698885	Клуб 42	events_venue	\N	\N	+7 836 2232232	\N	56.6194352	47.8468863
+2803	137	node/1229174217	Мэри Поппинс студия развития детей	arts_centre	\N	\N	\N	\N	53.6015271	55.9476263
+2804	137	node/1279071629	Центр развития творчества детей и юношества	arts_centre	\N	\N	\N	\N	53.6263577	55.9326347
+2805	61	node/2183625518	Дворец пионеров и школьников	arts_centre	\N	http://www.orlyata-orel.ru/	\N	\N	52.970873	36.0605046
+2806	129	node/3975914037	Детский центр творчества "Лосиноостровский"	arts_centre	\N	\N	\N	\N	55.8776397	37.6959328
+2807	851	node/9329473629	Детская школа искусств №5	arts_centre	\N	\N	\N	\N	56.6498846	47.9697638
+2810	851	way/158008782	Национальная художественая галерея	arts_centre	Ленинский проспект 24	\N	\N	\N	56.6318218	47.8872197
+2812	137	way/417214565	Детская художественная школа №1	arts_centre	Пионерская улица 1А	\N	\N	\N	53.6400245	55.9684855
+2813	129	node/3105129129	Актовый зал	community_centre	\N	http://mgsu.ru/resources/DKMGSU/	+7 499 1835329	1160	55.8588595	37.6941541
+2815	129	node/1762312352	Дом культуры «Юность»	community_centre	\N	\N	\N	\N	55.869587	37.6829006
+2816	851	node/2964060850	Ровесник	community_centre	\N	\N	\N	\N	56.6395192	47.8790928
+2817	129	node/4101227490	Центр досуга и спорта Лосинка	community_centre	улица Коминтерна 46	\N	\N	\N	55.8714808	37.6911368
+2818	137	node/4177661934	Эльдорадо, детско-подростковый клуб	community_centre	улица Сакко и Ванцетти 53	\N	\N	\N	53.6232513	55.9580459
+2819	137	node/4177661935	Kinder land, детский развивающий центр	community_centre	улица Сакко и Ванцетти 63	\N	\N	\N	53.6230875	55.9585207
+2821	129	node/4417772414	Сёма	community_centre	\N	https://sema-medvedkovo.ru	+7 910 0035122	\N	55.8823732	37.657962
+2822	129	node/5073629997	Московский многофункциональный культурный центр	community_centre	\N	\N	\N	\N	55.8705855	37.7137919
+2824	129	node/5073631027	Дом культуры "Смена"	community_centre	\N	\N	\N	\N	55.8973342	37.6270419
+2825	129	node/5840618285	Центр досуга и спорта "Паллада"	community_centre	\N	https://gbucdspallada.wixsite.com/gbu-cds-pallada	+7 499 4766320	\N	55.8818248	37.6529626
+2827	5	node/6434559786	Антикафе ЦСИ	community_centre	проспект В.В.Путина 20	\N	\N	\N	43.32032	45.6860535
+2828	129	node/6585218519	Культурный центр на Коминтерна	community_centre	улица Коминтерна 11/7	https://m-c-m-c.ru/	8 (495) 471-45-66	\N	55.8645236	37.6793155
+2829	129	node/6610715855	Пять плюс	community_centre	\N	\N	+7 499 2900151;+7 926 1851209	\N	55.8657378	37.6740141
+2830	129	node/8202813548	Дом культуры "Бородино"	community_centre	\N	https://ck-podmoskovie.ru/struktura/borodino2/	\N	\N	55.9634587	37.6690212
+2831	129	node/9635488944	Московский многофункциональный культурный центр	community_centre	Ярославское шоссе 124	https://m-c-m-c.ru/	+7 (499) 181-83-64	\N	55.8707401	37.712939
+2832	61	node/10758750278	Центр детского творчества №2	community_centre	\N	\N	\N	\N	52.9734282	36.0930156
+2835	851	node/13898208730	Знаменский дом культуры	community_centre	\N	\N	\N	\N	56.646869	47.9823158
+2836	851	node/14376409829	Полион	community_centre	\N	\N	\N	\N	56.637741	47.831329
+2837	851	node/14405307602	Детский клуб "Лидер"	community_centre	\N	\N	\N	\N	56.6356703	47.8340104
+2838	851	way/29432883	ДК им. ХХХ-летия Победы	community_centre	Первомайская улица 109	\N	\N	\N	56.6385932	47.8891768
+2839	137	way/52717852	Дворец пионеров	community_centre	проспект Ленина 47	\N	\N	\N	53.6375537	55.938086
+2840	851	way/55943437	ДК Российской Армии	community_centre	улица Героев Сталинградской Битвы 35	https://www.dkra12.ru/	\N	\N	56.6244754	47.9482469
+2841	851	way/56044181	ДК ГУ "Марийскавтодор"	community_centre	улица Орая 51А	\N	\N	\N	56.6461657	47.895939
+2842	851	way/71337766	ДК Дзержинского	community_centre	Кремлёвская улица 4	\N	\N	\N	56.638108	47.8984217
+2843	851	way/85437999	Центр досуга и культуры	community_centre	Советская улица 23	\N	\N	\N	56.6332494	47.8025119
+2844	851	way/87448880	Республиканский центр татарской культуры	community_centre	улица Мира 28	\N	\N	\N	56.6343808	47.9441817
+2845	61	way/96635686	КДЦ "Металлург"	community_centre	улица Металлургов 17	\N	\N	\N	53.0137122	36.139716
+2847	137	way/107060942	Детско-подростковый клуб "Комета"	community_centre	Вокзальная улица 26А	\N	+7 3473 286150	\N	53.637074	55.9589731
+2848	926	way/107435811	Дворец искусств	community_centre	улица Ленина 7	\N	\N	\N	60.9405247	76.55877
+2849	137	way/109356042	РДК	community_centre	Фестивальная улица 1А	\N	\N	\N	53.5891215	55.9084888
+2850	926	way/129304580	Молодёжный Центр	community_centre	улица Маршала Жукова 8	\N	\N	\N	60.9442052	76.5656807
+2851	5	way/134557256	Культурный центр «Дворец приёмов»	community_centre	\N	\N	\N	\N	43.3193686	45.6991501
+2852	926	way/174866456	ВДНХ	community_centre	Индустриальная улица 7	\N	\N	\N	60.9294207	76.5286587
+2853	61	way/309612625	Дом культуры	community_centre	улица Киреевского 18	\N	\N	\N	52.9874881	35.9758237
+2854	5	way/401631052	Дворец торжеств «София»	community_centre	улица Вахи Алиева 5	\N	\N	\N	43.3302149	45.6785157
+2855	851	way/429804016	Дом дружбы народов Республики Марий Эл	community_centre	Ленинский проспект 26Б	\N	\N	\N	56.6322241	47.8844455
+2856	61	way/611547049	Дом культуры	community_centre	\N	\N	\N	\N	52.9814038	35.9762571
+2857	129	way/751519677	Дом культуры "Бородино"	community_centre	\N	https://ck-podmoskovie.ru/struktura/borodino/	\N	\N	55.9540434	37.6467967
+2859	851	way/1052019888	Дворец Культуры им. В. И. Ленина	community_centre	улица Машиностроителей 22А	\N	\N	\N	56.6400675	47.8687309
+2860	926	way/1372266459	ДК Октябрь	community_centre	улица 60 лет Октября 11/2	\N	\N	\N	60.9318522	76.5616824
+2862	5	way/1446999542	Центр развития детского (юношеского) технического творчества	community_centre	\N	\N	\N	\N	43.3361597	45.6746469
+2863	137	relation/16673294	ДК Сода	community_centre	улица Тукаева 9	\N	\N	\N	53.6424001	55.9660205
+2864	129	node/1108372752	Московский государственный историко-этнографический театр	theatre	\N	http://etnoteatr.ru/	+7 499 1841711	\N	55.8638153	37.6810376
+2865	61	node/1122283795	Орловский государственный академический театр имени И. С. Тургенева	theatre	\N	http://theaterorel.ru/	+7 486 276-16-39	\N	52.9701858	36.0655358
+2866	61	node/1186935652	Орловский театр кукол	theatre	\N	https://teatrkukol-orel.ru/	+7 486 255-48-03	\N	52.9712665	36.0749297
+2867	137	node/1260542377	Городской дворец культуры	theatre	\N	\N	\N	\N	53.6284774	55.9233622
+2868	61	node/1374970449	Орловский Театр Юного Зрителя	theatre	\N	\N	\N	\N	52.963076	36.067441
+2869	137	node/1415237187	театр Танца	theatre	\N	\N	\N	\N	53.6191146	55.9624166
+2870	926	node/2342898376	Амфитеатр	theatre	\N	\N	\N	\N	60.9268851	76.5697811
+2872	5	node/6860539185	Чеченский Государственный ансамбль танца "Вайнах"	theatre	улица Шейха Али Митаева 10	\N	\N	\N	43.3232655	45.6963063
+2873	926	node/6906827961	Городской драматический театр г. Нижневартовск	theatre	Спортивная улица 1	https://dramydramy.ru/	+7 346 645-52-10	\N	60.9445899	76.585079
+2874	5	node/7112745883	Чеченский государственный театр юного зрителя	theatre	\N	http://www.tyuzchr.com	+7 938 908-17-02	\N	43.3382296	45.6803825
+2875	129	node/9017469894	Белая Обезьяна	theatre	Ярославское шоссе 124	https://www.teatrbo.ru/	\N	\N	55.8705285	37.7139865
+2877	5	node/10673587055	Чеченская государственная филармония им. А. Шахбулатова	theatre	\N	\N	\N	\N	43.3192151	45.6989261
+2878	851	way/29432886	Марийский национальный театр драмы им. М. Шкетана	theatre	площадь Ленина 2	https://shketan.ru/	+7 (8362)63-00-18	\N	56.6317416	47.8915734
+2880	851	way/56053281	Академический русский театр драмы им. Георгия Константинова	theatre	площадь Никонова 1	https://русдрамтеатр.рф	+7 836 2453482	\N	56.6347875	47.9024721
+2881	851	way/88368601	Театр-центр для детей и молодёжи	theatre	Вознесенская улица 87	https://www.mari-tuz.ru/	+7 836 2304670	\N	56.6306038	47.8986711
+2882	851	way/92924749	Театр оперы и балета им. Э. Сапаева	theatre	Комсомольская улица 130	https://operaballet.net/ru	+7 836 2566070	\N	56.6329943	47.8904816
+2883	5	way/101804788	Театрально-концертный зал	theatre	\N	\N	\N	\N	43.3233793	45.6835379
+2884	137	way/107530520	Городской Дворец Культуры (ГДК)	theatre	проспект Октября 35	\N	\N	\N	53.6284012	55.9235162
+2885	137	way/107530537	Стерлитамакский государственный башкирский драматический театр	theatre	проспект Ленина 30В	\N	+7 347 3430596	\N	53.6373871	55.9347894
+2886	61	way/116606453	Драматический театр «Русский стиль» им. М. М. Бахтина	theatre	улица Тургенева 18	http://rs-teatr.ru/	+7 486 276-20-24	\N	52.9679022	36.0607521
+2888	137	way/127978164	Русский драматический театр	theatre	улица Худайбердина 18	https://rusdramteatr.ru/	+7 347 3255567	\N	53.6196947	55.963443
+2889	5	way/128801397	Грозненский русский драматический театр им. М. Ю. Лермонтова	theatre	\N	http://www.lteatr.ru/	+7 (928) 738-11-38	\N	43.3192842	45.7214341
+2890	5	way/128805962	Чеченский государственный драматический театр им. Х. Нурадилова	theatre	\N	https://teatr-nuradilova.mk95.ru/	+7 871 222-28-09	\N	43.3208213	45.6895102
+2891	926	way/129489397	Нижневартовский Театр юного зрителя	theatre	улица 60 лет Октября 18/1	http://nvtyuz.ru/	+7 346 641-78-40	\N	60.9304461	76.5649113
+2892	851	way/383639405	Филармония	theatre	Вознесенская улица 75	\N	\N	\N	56.6327682	47.8994675
+2893	61	way/587244900	Открытый театр	theatre	\N	\N	\N	\N	52.9675273	36.0664353
+2894	851	way/1052243741	Республиканский театр кукол	theatre	Царьградский проспект 35	https://teatrkukolmariel.ru/mai	+7 836 2452522	\N	56.6370158	47.9085141
+2895	129	relation/21918013	Московский Новый драматический театр	theatre	улица Проходчиков 2	https://newteatr.ru/	+7 499 1820347	\N	55.8738804	37.7207309
+2896	52	node/847872213	Концертный зал ДК Авиатор	concert_hall	\N	\N	\N	\N	58.0556706	38.8211749
+2897	974	node/1222474822	"Барт" бильярдный клуб	nightclub	\N	\N	\N	\N	43.7891348	131.9440618
+2898	52	node/1440344301	Палуба	nightclub	\N	\N	\N	\N	58.0375669	38.8706183
+2899	52	node/1440344316	Лабиринт	nightclub	\N	\N	\N	\N	58.0370666	38.869931
+2900	37	node/1806842964	Галактика	nightclub	\N	\N	\N	\N	55.0745552	38.7976911
+2901	974	node/2865686327	ДМ	nightclub	\N	\N	\N	\N	43.7897595	131.949542
+2902	37	node/3405721608	SinCity	nightclub	\N	\N	\N	\N	55.0531905	38.7544248
+2903	37	node/3405721611	Гагарин	nightclub	\N	\N	\N	\N	55.0532428	38.7545244
+2904	52	node/4102217925	Арт-Клуб "Перекрёсток"	nightclub	улица Чкалова 93	https://www.perekrestokclub.ru/	\N	\N	58.051949	38.827065
+2905	317	node/4137668090	Рублёв	nightclub	\N	\N	+7 3919 225555	\N	69.3570096	88.1809758
+2906	974	node/5388421822	Xtreme	nightclub	\N	http://bowling-xtreme.ru	+7 4234 393037	\N	43.8565599	131.9566601
+2907	317	way/93733188	Торнадо	nightclub	Талнахская улица 32А	\N	\N	\N	69.3522085	88.2144573
+2908	317	way/93745216	Европа	nightclub	\N	\N	\N	\N	69.3533862	88.2056499
+2909	317	way/93745255	Красноярские столбы	nightclub	Ленинский проспект 41	\N	\N	\N	69.3550497	88.1879133
+2910	974	node/11726827236	Nova Hall	events_venue	\N	\N	+7 951 0077311	\N	43.7889547	131.9574469
+2911	52	node/617091372	ЦДЮТ	arts_centre	\N	https://sun-ryb.edu.yar.ru/	\N	\N	58.0563825	38.7895402
+2912	974	node/1058102309	Детская студия искусств г. Уссурийска	arts_centre	\N	\N	\N	\N	43.7679894	131.9802296
+2913	317	node/1089231632	Художественная галлерея	arts_centre	\N	\N	\N	\N	69.3619682	88.1946715
+2914	955	node/1788778769	Культурно-выставочный комплекс Вернисаж	arts_centre	\N	\N	\N	\N	53.8689764	86.6470027
+2915	52	node/2887573991	Детская школа искусств №6	arts_centre	улица 50 лет ВЛКСМ 32А	\N	\N	\N	58.0544149	38.7748373
+2916	37	node/9032662401	Арт-квартал «Патефонка»	arts_centre	\N	https://патефонка.рф/	\N	\N	55.1012772	38.7662619
+2917	317	node/9355647107	Ня танса	arts_centre	\N	\N	\N	\N	69.3430725	88.2286645
+2918	317	way/93745246	Городской Центр Культуры	arts_centre	улица Орджоникидзе 15	\N	\N	\N	69.3606208	88.191732
+2919	37	way/171543849	ДК «Тепловозостроитель»	arts_centre	улица Октябрьской Революции 324	\N	\N	\N	55.0887903	38.7840712
+2920	37	way/176636015	Культурный Центр "Дом Озерова"	arts_centre	Красногвардейская улица 2	\N	\N	\N	55.1016651	38.7601222
+2921	37	way/201531160	ДК Цементник	arts_centre	Советская улица 60А	http://www.dkcementnik.ru/	\N	\N	55.0520946	38.8445692
+2922	974	way/259508164	Дом культуры "Родина"	arts_centre	Артёмовская улица 1Б	\N	\N	\N	43.8316402	131.8882915
+2923	955	node/1419340349	ДК Искорка	community_centre	\N	\N	\N	\N	53.867067	86.6402137
+2924	317	node/4460694689	Джуманджи	community_centre	\N	\N	\N	\N	69.3608025	88.1767237
+2925	37	node/4735923231	Молодёжный центр "Выбор"	community_centre	\N	\N	\N	\N	55.0990906	38.7589492
+2926	974	node/4792500921	ДК "Нива"	community_centre	\N	\N	+7 4234 392748	\N	43.8555379	131.9541294
+2927	52	node/6153632618	Творческое пространство "Там-Там"	community_centre	улица Зои Космодемьянской 1А	\N	\N	\N	58.057923	38.8096152
+2928	893	node/8761480268	МБУ "Районный дом культуры"	community_centre	\N	\N	88553317028	\N	54.8993551	52.2775942
+2929	52	node/10198465904	МУК Дом Культуры Слип	community_centre	\N	http://dk-slip.ru/	\N	\N	58.0466599	38.8988731
+2930	52	node/13231738573	Антилопа	community_centre	\N	https://vk.com/detskiy_center_rybynsk	+7 961 0228800	\N	58.0480307	38.8616413
+2931	974	node/13951689375	Централизованная клубная система	community_centre	Раздольная улица 2	\N	\N	\N	43.7525962	131.9471554
+2932	317	way/93681785	Дворец Культуры	community_centre	Ленинский проспект 9	\N	\N	\N	69.3451383	88.2049375
+2933	955	way/99466999	Дворец детского творчества им. Ю.А. Гагарина	community_centre	улица Артёма 8	\N	\N	\N	53.8837704	86.7465732
+2934	955	way/106735963	ДК имени Маяковского	community_centre	Институтская улица 49	\N	\N	\N	53.8838941	86.6461629
+2935	37	way/109432020	Клуб	community_centre	\N	\N	\N	\N	55.1368908	38.7309731
+2936	893	way/109743671	Молодёжный центр	community_centre	улица Ленина 21	\N	\N	\N	54.903624	52.3044739
+2937	955	way/124692758	Кинотеатр им Островского	community_centre	улица Артёма 6	\N	\N	\N	53.8842956	86.7478171
+2938	955	way/124693555	Дворец культуры им. Артема	community_centre	площадка Фрунзе 3	\N	\N	\N	53.8835088	86.7537588
+2939	955	way/125269860	дом культуры "Ясная поляна"	community_centre	\N	\N	\N	\N	53.9113024	86.7941151
+2940	893	way/160513021	ДК Урсала	community_centre	Советская улица 121А	\N	88553364276	\N	54.9329101	52.3660072
+2941	955	way/173472579	Дворец культуры шахтёров	community_centre	улица Морозовой 62	\N	\N	\N	53.9216774	86.7095248
+2942	974	way/215795761	Дом офицеров Российской армии	community_centre	Советская улица 31	\N	\N	\N	43.7932566	131.9483113
+2943	37	way/228660357	Центр культуры и досуга"Юность"	community_centre	улица Яна Грунта 22	\N	\N	\N	55.1017055	38.7606938
+2944	974	way/352037019	Юность	community_centre	улица Агеева 75А	\N	\N	\N	43.7838287	131.9567899
+2945	974	way/362488602	ДК "Дружба"	community_centre	Русская улица 10	\N	\N	\N	43.8093216	131.9866965
+2946	974	way/364716224	ДК Искра	community_centre	Владивостокское шоссе 26А	\N	\N	\N	43.7677262	131.9806077
+2947	52	node/370765833	Рыбинский драматический театр	theatre	\N	https://www.teatr-dramy.ru/	+7 485 2222132	\N	58.0481268	38.8566698
+2948	52	node/539426400	Рыбинский театр кукол	theatre	\N	\N	+7 485 2217704	\N	58.043285	38.832689
+2949	974	node/2275111021	Театр драмы имени В. Ф. Комиссаржевской Уссурийского городского округа	theatre	\N	https://usteatr.ru/	+74234324090	\N	43.7919714	131.9447733
+2950	317	node/9355600642	Норильский заполярный театр драмы им. Вл. Маяковского	theatre	\N	\N	\N	\N	69.3528293	88.1961656
+2951	893	node/11747363672	Лёгкие крылья	theatre	\N	\N	\N	\N	54.9046031	52.2462498
+2952	37	node/12514042601	Театр Струве	theatre	\N	\N	\N	\N	55.0886128	38.7927109
+2953	37	node/13002548901	Кукольный театр "Скоморох"	theatre	\N	\N	\N	\N	55.1050808	38.7649331
+2954	317	node/13254121284	студия-театр Артистёнок	theatre	\N	\N	\N	\N	69.3448057	88.1910646
+2955	974	node/14092339119	Драматический театр Восточного военного округа	theatre	\N	\N	\N	\N	43.7933011	131.9487176
+2956	317	way/93677978	Норильский Заполярный театр драмы имени Вл. Маяковского	theatre	Ленинский проспект 34	https://www.northdrama.ru/	+7 3919 226654	\N	69.3529562	88.1964304
+2957	893	relation/9226359	Татарский государственный драматический театр	theatre	улица Ленина 37	http://tatar-almetteatr.ru	+7 885 5345469	\N	54.9005104	52.2979586
+2958	959	node/1227757999	Росинка	nightclub	\N	\N	\N	\N	54.9184629	37.4186497
+2959	152	node/4863855721	Ечевский club	nightclub	проспект Кирова 27	\N	\N	\N	44.0362886	43.0789632
+2960	302	node/7459104835	Алладин	nightclub	\N	\N	\N	\N	53.3403869	55.9458929
+2962	959	way/125337729	Большевик	nightclub	\N	\N	\N	\N	54.9009899	37.3621304
+2963	152	node/11622221342	Султан	events_venue	\N	\N	+7 909 7553344	\N	44.0310788	43.0906372
+2964	152	way/262281088	Россия	events_venue	Ипподромная улица 2Б	\N	\N	\N	44.0478077	43.001395
+2965	206	node/1526819059	дом творчества	arts_centre	\N	\N	\N	\N	55.8487419	38.4221002
+2966	152	node/4035270237	Смайл	arts_centre	Украинская улица 44А	http://anticafesmile.ru/	+7 928 3659945	\N	44.0472842	43.0405317
+2967	173	node/7159392736	Детский центр "Знайка"	arts_centre	\N	\N	\N	\N	55.9277226	37.9832945
+2968	173	way/46623561	Дом Культуры	arts_centre	17А	\N	\N	\N	55.9161964	38.1072605
+2969	173	way/62274313	Комплексный молодёжный центр	arts_centre	\N	\N	\N	\N	55.9257599	37.981745
+2971	206	way/105742141	Клуб "МОГЭС"	arts_centre	24	\N	\N	\N	55.844871	38.4149975
+2972	206	way/115723940	Художественная школа	arts_centre	Западная улица 15	\N	\N	\N	55.7702548	38.4257415
+2973	206	way/123221217	ДК "Красный Электрик"	arts_centre	Центральная улица 8	\N	\N	\N	55.8313767	38.4813515
+2974	959	node/1484608968	ДК "Россия"	community_centre	\N	\N	\N	\N	54.9246763	37.4348068
+2975	173	node/3664526226	ЦКиД «Факел»	community_centre	Вокзальная улица 2	\N	+7 496 5672397	\N	55.9604768	38.0512579
+2976	173	node/3957515582	Городской дом культуры «Заречный»	community_centre	\N	\N	\N	\N	55.9255346	37.9988809
+2977	959	node/4992993721	Дом ветеранов	community_centre	\N	\N	\N	\N	54.9168075	37.4167819
+2978	173	node/6399618285	Военно-патриотический клуб "КАСКАД"	community_centre	\N	\N	\N	\N	55.943745	37.9764901
+2979	921	node/7746075698	Дом культуры им. Ильича	community_centre	\N	http://www.dkilicha.ru	\N	\N	55.1357057	61.6466501
+2980	921	node/7781878546	Дом культуры	community_centre	\N	\N	\N	\N	55.1369169	61.6713855
+2981	959	node/11883672157	Детский клуб «Мятный слон»	community_centre	\N	https://mintyelephant.tilda.ws/	+7 926 2883288	\N	54.9253987	37.4435829
+2983	173	way/47708539	Щёлковский районный культурный комплекс	community_centre	улица Пушкина 22	\N	\N	\N	55.9238088	37.9766022
+2985	173	way/86812962	Щёлковский городской дом культуры «Спутник»	community_centre	улица Неделина 18А	\N	\N	\N	55.9445383	37.9771865
+2987	921	way/93125680	Дом культуры имени Бажова	community_centre	улица Лизы Чайкиной 33	\N	\N	\N	55.0567653	61.6066557
+2988	173	way/95780953	Дом культуры	community_centre	Центральная улица 19	\N	\N	\N	55.9085295	38.1018751
+2989	302	way/156450718	ДК "Нефтехимик"	community_centre	улица Гагарина 2А	\N	\N	\N	53.3617154	55.9274147
+2991	959	way/314076839	Дворец молодежи	community_centre	площадь Ленина 13	\N	\N	\N	54.9133931	37.4182575
+2992	959	way/314096662	ДК "Исток"	community_centre	улица Красный Текстильщик 6А	\N	\N	\N	54.9198064	37.3822431
+2993	959	way/336106026	Текстильщик	community_centre	Клубный переулок 1	\N	\N	\N	54.9062005	37.4045538
+2994	959	way/493393592	Дом культуры	community_centre	\N	\N	\N	\N	54.8573123	37.4258078
+2995	302	way/581585069	Агидель	community_centre	улица Островского 70	\N	\N	\N	53.3416259	55.9373555
+2996	173	way/662866551	Дом культуры	community_centre	\N	\N	\N	\N	55.9076277	37.9390868
+2997	921	way/801586503	Дом культуры имени Угольщиков	community_centre	улица Борьбы 14	\N	\N	\N	55.1129228	61.6268162
+2998	921	relation/4226873	Дом культуры имени Кирова	community_centre	проспект Славы 14	\N	\N	\N	55.1085932	61.6097354
+2999	152	node/388173953	Театр Оперетты	theatre	\N	http://operetta.su	+7 879 3392221	\N	44.0370667	43.0836735
+3000	959	node/3216274341	Камерный молодежный театр «Зазеркалье»	theatre	\N	\N	+7 4967 763079	\N	54.9200062	37.3820366
+3001	206	node/5323864090	Мажоръ	theatre	\N	http://ckdosug.ru/	+7 496 5713072	\N	55.7916177	38.4378106
+3002	152	node/5702720222	Детский кукольный театр "Золотой ключик"	theatre	\N	\N	\N	\N	44.0361446	43.0668324
+3003	173	node/7112745858	Щёлковский театр	theatre	\N	https://tkcentre.ru/	+7 496 2501114	\N	55.9166402	38.0102978
+3004	302	node/7112753925	Салаватский государственный башкирский драматический театр	theatre	\N	\N	+7 347 6330650	\N	53.352031	55.943537
+3005	959	way/85620052	Серпуховский музыкально-драматический театр	theatre	улица Чехова 58/27	http://www.gorteatr.ru/	+7 4967 721994	\N	54.9105407	37.4220987
+3006	152	way/104907122	Концертный зал "Камертон"	theatre	улица Дунаевского 5	\N	\N	\N	44.0325772	43.0655427
+3007	206	way/108023147	ДК им. К. Маркса	theatre	улица Карла Маркса 9	\N	\N	\N	55.7940265	38.4644835
+3008	206	way/119237408	Культурный центр им. Н.П. Васильева	theatre	улица Карла Маркса 7	\N	\N	\N	55.7922647	38.4659096
+3009	206	way/168350229	Московский областной театр драмы и комедии	theatre	улица 3-го Интернационала 65А	https://motdik.ru/	+7 496 5145288	\N	55.8547391	38.4401769
+3010	152	way/233408492	Лермонтовская галерея	theatre	проспект Кирова 21А	https://kursal.ru/halls/hall-lermontovskaya-galereya/	\N	\N	44.0366449	43.0819672
+3011	206	way/938145099	Сцена	theatre	\N	\N	\N	\N	55.8487378	38.4302277
+3012	954	node/1459927348	Чикаго	nightclub	\N	\N	\N	\N	55.7914964	38.946847
+3013	954	node/1467928330	Апрель	nightclub	\N	\N	\N	\N	55.8090825	38.9895751
+3014	367	node/3009877648	MEN'S CLUB	nightclub	улица Карла Маркса 20	\N	\N	\N	59.3973154	56.7976164
+3015	954	node/3732165780	Казарма	nightclub	\N	\N	\N	\N	55.8129218	39.0026477
+3016	313	node/4269624491	Мажор	nightclub	\N	\N	\N	\N	44.6262796	40.0572028
+3017	954	node/7680846743	Chalet	nightclub	\N	\N	\N	\N	55.797666	38.8839844
+3018	1	node/14380841033	ДАДА	nightclub	\N	\N	\N	\N	55.1154177	36.6223926
+3019	950	way/156420165	DIAMOND night club	nightclub	улица Луначарского 17	\N	\N	\N	42.8096609	132.865997
+3020	950	node/1352392738	МАУК "Дом молодежи"	arts_centre	\N	http://www.mdmdks.ru/	\N	\N	42.8431857	132.8939157
+3021	1	node/4936631289	Городской клуб ветеранов	arts_centre	проспект Маркса 56	http://xn--80abdbna5aixktwj.xn--p1ai/	\N	\N	55.117728	36.6007835
+3022	313	node/10579869194	Студия танца Абреки	arts_centre	\N	\N	\N	\N	44.6165888	40.1165356
+3023	954	node/14135615985	Дом культуры "Современник"	arts_centre	\N	\N	\N	\N	55.7530357	38.9323231
+3024	1	way/35154723	Дворец Культуры	arts_centre	проспект Ленина 126	\N	\N	\N	55.1096287	36.5907942
+3025	954	way/39815944	ДШИ им. Я. Флиера	arts_centre	улица Якова Флиера 1	https://flierschool.ru/	\N	\N	55.8036668	38.9751256
+3026	954	way/47390810	Родник	arts_centre	улица Мира 12	\N	\N	\N	55.8158315	39.0081817
+3027	954	way/58228212	Дом культуры	arts_centre	Заводская улица 8	\N	\N	\N	55.7964164	38.8863309
+3028	1	way/89383307	ДК ФЭИ	arts_centre	проспект Ленина 15	\N	\N	\N	55.0900216	36.5992227
+3079	919	way/1150151376	Маяк	events_venue	Маячная улица	\N	\N	\N	42.8665536	47.6726223
+3029	950	way/109673552	Приморский краевой колледж искусств ( филиал)	arts_centre	улица 25 Октября 13	\N	\N	\N	42.7853518	132.8520732
+3030	1	way/113297282	ДК Созвездие	arts_centre	Московская улица 95	\N	\N	\N	55.0899925	36.6621006
+3031	950	way/121968690	МБОУ ДОД Станция юных техников	arts_centre	Молодёжная улица 7	\N	\N	\N	42.7984156	132.8736263
+3032	950	way/130506962	МБУ ДО Дом детского творчества	arts_centre	Верхне-Морская улица 104А	\N	\N	\N	42.7961564	132.8686884
+3033	950	way/161302116	ДОЦ "Дети с небес", ДОЦ "Дерево"	arts_centre	улица Пирогова 6	\N	\N	\N	42.7777768	132.8599775
+3034	954	way/171420534	Озерецкий РДК	arts_centre	31А	\N	\N	\N	55.8230255	39.0673661
+3035	954	way/398256703	ДШИ им. Я. Флиера	arts_centre	Мадонская улица 10Б	https://flierschool.ru/	\N	\N	55.8000673	38.9713713
+3036	950	way/461782657	МБОУ ДО Дом детского творчества "Лотос"	arts_centre	улица Арсеньева 13А	\N	\N	\N	42.7799877	132.8736678
+3037	954	way/555272516	Школа искусств	arts_centre	Заводская улица 6	\N	\N	\N	55.7978198	38.8836218
+3038	367	relation/897921	Культурно-деловой центр	arts_centre	улица Льва Толстого 50	\N	\N	\N	59.4036862	56.8116587
+3039	954	relation/3612814	ЦДТ Родник	arts_centre	\N	\N	\N	\N	55.8158325	39.0079619
+3040	1	node/4900230222	Диво Клуб	community_centre	\N	http://o-divo.ru	+74843996262	\N	55.1238793	36.6223185
+3041	950	node/6424895318	Международный морской клуб	community_centre	\N	http://www.marineclub.info	+7 4236 656250	\N	42.8118169	132.8635014
+3042	950	node/6424895319	Центр культуры Находкинского городского округа	community_centre	\N	https://dkm-nakhodka.ru/	+7 4236 655122	\N	42.8115694	132.8634616
+3043	950	node/9958213024	Дом культуры им. Ю. Гагарина	community_centre	\N	https://dkgagarina.ru/	\N	\N	42.7866206	132.8511063
+3044	367	node/10069157518	Кинотеатр "Авангард"	community_centre	\N	\N	\N	\N	59.4087628	56.7924187
+3045	1	node/14105858626	Центр мастеров	community_centre	\N	\N	\N	\N	55.1174686	36.6188802
+3046	367	way/28514872	ДК Ленина	community_centre	\N	\N	\N	\N	59.4102784	56.793752
+3047	367	way/50064535	Атмосфера	community_centre	Трактовая улица 17Б	\N	\N	\N	59.3799666	56.7424652
+3048	1	way/91383154	Дом ученых	community_centre	проспект Ленина 129	\N	\N	\N	55.1099267	36.5871559
+3049	367	way/93174572	УСОЛЬСКИЙ ДОМ КУЛЬТУРЫ	community_centre	улица Свободы 138	\N	\N	\N	59.4280994	56.6845036
+3050	367	way/93174579	ЦЕНТР ДОСУГА	community_centre	улица Свободы 136	\N	\N	\N	59.4268735	56.6851396
+3051	924	way/114308941	Дом Культуры	community_centre	улица Карла Маркса 1	\N	\N	\N	56.127672	54.171852
+3052	924	way/123692317	Дворец Молодёжи	community_centre	\N	\N	\N	\N	56.097771	54.234838
+3053	924	way/123692358	Дворец творчества	community_centre	\N	\N	\N	\N	56.0935658	54.2312959
+3054	1	way/270439502	МКУ "Дом культуры Кривское"	community_centre	улица Мигунова 3	https://dkrivsk.clan.su/	\N	\N	55.1322411	36.5346502
+3055	367	relation/280335	ДК Металлургов	community_centre	Юбилейная улица 88	\N	+7 3424 261443	\N	59.404916	56.84305
+3056	924	relation/5488091	Городской центр культуры	community_centre	\N	\N	\N	\N	56.0916211	54.2383686
+3057	367	node/313452480	Театр "Бенефис"	theatre	\N	https://teatrbenefis.ru/	+7 342 4263646	\N	59.4104943	56.7936
+3058	313	node/1216076025	Городской Дом культуры "Гигант"	theatre	\N	\N	\N	\N	44.6021193	40.1030787
+3059	950	node/7112745846	Народный театр «Рампа»	theatre	\N	https://www.teatrrampa.ru/	+7 423 6745906	\N	42.843045	132.893889
+3060	367	node/7112753890	Березниковский драматический театр	theatre	\N	https://berteatr.com/	+7 342 4229721	\N	59.403598	56.811857
+3061	313	node/11257777888	Театр у трёх дорог	theatre	\N	\N	\N	\N	44.6074127	40.1081676
+3062	1	node/12899082799	Молодёжный театр	theatre	\N	http://www.mt.obninsk.ru/	\N	\N	55.1202445	36.5816537
+3063	954	way/40231737	КДЦ "Зимний театр"	theatre	улица Бугрова 5	http://www.zimteatr.ru	\N	\N	55.8029438	38.9947824
+3064	954	way/44618024	ДК ОАО "Карболит"	theatre	улица Дзержинского 37	\N	\N	\N	55.7924117	38.9315998
+3065	954	way/44741669	ЦКД "Мечта"	theatre	Парковская улица 9А	\N	\N	\N	55.8180762	38.9995064
+3066	954	way/47390763	КРК "Миллениум" (ДК Текстильщиков)	theatre	Московская улица 1	http://ozmillenium.ru/	+7 985 805 57 19 +7 977 435 70 44	\N	55.8123458	39.0044651
+3067	313	way/85779622	Концертный зал "Нальмэс"	theatre	Краснооктябрьская улица 61	\N	\N	\N	44.618313	40.1059959
+3068	950	way/191051283	Театр кукол	theatre	Находкинский проспект 32	https://teatrkukolnakhodka.ru/	+7 423 6657118	\N	42.8114759	132.8788012
+3069	313	way/242250964	Русский государственный драматический театр им. А. С. Пушкина	theatre	улица Пушкина 179	https://rgdt.ru/	+7 877 2525923	\N	44.6004403	40.1046171
+3070	924	way/371946632	Большая сцена	theatre	\N	\N	\N	\N	56.0877383	54.2415007
+3071	313	relation/19902122	Филармония	theatre	Пионерская улица 300	https://filarmoniya-ra.ru/zolotoi-kuvschin	\N	\N	44.6090477	40.0993931
+3073	919	node/3856069104	MANSORY CLUB	nightclub	\N	\N	\N	\N	42.8974118	47.6307645
+3074	925	node/3996694425	Норд	nightclub	\N	\N	\N	\N	61.0847047	72.633789
+3075	925	node/13739539495	Корона	nightclub	\N	\N	\N	\N	61.0974781	72.5878984
+3076	891	way/236244722	Националь	nightclub	улица Труда 4/1	\N	\N	\N	56.3664575	41.3200597
+3077	919	node/5468560821	Б/з "Греция"	events_venue	\N	\N	\N	\N	42.8801401	47.6408461
+3078	919	way/404353947	Банкетный зал "Греция"	events_venue	улица Абдулманапова 2	\N	\N	\N	42.8801528	47.6407887
+3080	891	way/100870461	ДК "Современник"	arts_centre	Подлесная улица 1	\N	\N	\N	56.3604423	41.3274531
+3081	91	way/134323210	Республиканская школа искусств	arts_centre	улица Чульдум 45	\N	\N	\N	51.715986	94.4398014
+3082	166	way/166675998	Музыкальная школа №2	arts_centre	улица Ленина 60А	\N	\N	\N	42.0568095	48.2928206
+3083	891	way/462941124	Родина	arts_centre	Волго-Донская улица 1	\N	\N	\N	56.3497759	41.2825388
+3084	919	way/533752403	Дом культуры	arts_centre	улица Гагарина 5А	\N	\N	\N	42.8982145	47.5546593
+3085	919	node/4208982989	Боулинг	community_centre	\N	\N	\N	\N	42.8948291	47.6381699
+3087	919	node/9798785717	Форт Боярд	community_centre	улица Халилова 44А	https://www.fortboyard05.ru/	+7 928 521-11-31	\N	42.9004776	47.6296345
+3088	91	node/11607254295	Детский университет	community_centre	\N	\N	\N	\N	51.7217962	94.450625
+3090	925	way/53334896	Кванториум Югры 86 Детский технопарк	community_centre	улица Ленина 18	\N	\N	\N	61.1048323	72.645189
+3091	197	way/63083118	Дом культуры	community_centre	1-й микрорайон 49	\N	\N	\N	55.6019953	37.3457243
+3092	197	way/95134177	Филимонковское	community_centre	3	\N	\N	\N	55.5503705	37.3271536
+3093	925	way/128815300	ДК "Юность"	community_centre	14	\N	\N	\N	61.0984617	72.6106545
+3094	91	way/134329782	Центр русской культуры	community_centre	улица Кочетова 101	\N	\N	\N	51.7172793	94.4231272
+3095	891	way/164830853	Дом культуры им. Ногина	community_centre	улица Абельмана 75	\N	\N	\N	56.3814085	41.3105931
+3096	925	way/179295345	КРК "Империя"	community_centre	Сургутская улица 3	\N	\N	\N	61.0970879	72.58802
+3097	919	way/181311073	Дворец культуры	community_centre	улица М.Халилова	\N	\N	\N	42.8896	47.642952
+3098	919	way/181311089	Дворец культуры завода "Дагдизель"	community_centre	улица Мира 7	\N	\N	\N	42.8897434	47.6422783
+3099	925	way/204033419	Дом культуры "Камертон"	community_centre	Центральная улица 31	\N	\N	\N	61.155017	72.6545606
+3101	891	way/236077871	ДК Дегтярева	community_centre	Социалистическая улица 5	\N	\N	\N	56.3636267	41.3196263
+3102	91	way/343042821	Дворец молодёжи	community_centre	улица Кочетова 72	\N	\N	\N	51.718872	94.4279577
+3103	197	way/621957278	Концертный зал	community_centre	\N	\N	\N	\N	55.5947198	37.2027542
+3104	197	way/709741792	Мой социальный центр	community_centre	Радужная улица 33	\N	\N	\N	55.5880623	37.3732768
+3105	925	relation/1417102	СКЦ "Обь"	community_centre	32	\N	\N	\N	61.0868246	72.6049604
+3106	891	relation/8108381	ДК Ленина	community_centre	\N	\N	\N	\N	56.3661434	41.3051261
+3107	891	relation/8109696	Развлекательный центр Арсенал	community_centre	\N	\N	\N	\N	56.3568669	41.3268975
+3108	166	node/6468306851	Дербентский муниципальный татский театр	theatre	\N	\N	\N	\N	42.0596005	48.2923092
+3109	91	node/7112753896	Тувинский государственный театр кукол	theatre	\N	https://www.puppets17.ru/	+7 394 2223348	\N	51.7178938	94.4365883
+3110	166	way/125132791	Государственный лезгинский музыкально-драматический театр им. С. Стальского	theatre	улица Буйнакского 49Б	http://лезги-театр.рф	+7 872 404-27-60	\N	42.0540773	48.2945643
+3111	925	way/128179278	Театр кукол "Волшебная флейта"	theatre	39	https://teatrugansk.ru/	+7 346 322-73-48	\N	61.0958157	72.6250594
+3112	91	way/133123549	Национальный музыкально-драматический театр Республики Тыва им. В. Кок-оола	theatre	улица Ленина 33	https://theatre-tuva.ru/	+7 394 2221566	\N	51.7200373	94.4395367
+3113	166	way/357668349	Азербайджанский государственный драматический театр	theatre	улица Ленина 42	https://azerteatr.ru/	+7 872 404-77-43	\N	42.0575758	48.2963344
+3114	166	way/383067573	Табасаранский драматический театр	theatre	улица имени Э.К. Пашабекова 15	http://табасарантеатр.рф	\N	\N	42.0599842	48.2950978
+3115	946	node/1667303115	Карал	nightclub	проспект Дзержинского 24	\N	\N	\N	43.9055695	42.730041
+3116	946	node/5120193318	Снежный барс	nightclub	\N	\N	\N	\N	43.94154	42.7297522
+3117	99	way/150205922	НЕОН	nightclub	Октябрьская улица 336Б	\N	\N	\N	44.197354	42.0539754
+3119	946	node/4843586494	Выставочный зал	arts_centre	\N	\N	\N	\N	43.9022469	42.7142632
+3121	951	way/109916990	МУК «Районный Дом культуры»	arts_centre	улица Текстилей 31	http://rdk-noginsk.ru	\N	\N	55.8813421	38.4357453
+3124	951	node/4538155718	Молзинский СДК	community_centre	Советская улица 61	http://dk-molzino.mo.muzkult.ru/	8(496)512-78-68	\N	55.891939	38.3816241
+3125	951	node/5099938427	Конюшня	community_centre	\N	\N	\N	\N	55.8637034	38.4956785
+3126	99	node/5770390654	шахматный клуб	community_centre	\N	\N	\N	\N	44.2318772	42.047775
+3127	99	node/5772541553	торговый центр «Вега»	community_centre	\N	\N	\N	\N	44.2234575	42.0471072
+3128	99	node/6939466339	Дворец детского (юношеского) творчества им. Ю. А. Гагарина	community_centre	\N	http://ddt09.ru	+7 8782 263305	\N	44.2282784	42.0540187
+3129	99	node/6939466351	Центр военно-патриотического воспитания молодежи	community_centre	\N	http://cvpvm09.ru	+7 8782 263392	\N	44.2282856	42.0539323
+3131	99	node/9757188118	Филармония	community_centre	\N	\N	\N	\N	44.2264903	42.0486868
+3132	946	node/11011349045	Дружба	community_centre	\N	\N	\N	\N	43.8955702	42.71431
+3133	965	node/14135553401	Дом культуры	community_centre	улица Тельмана 66	https://vk.ru/dksanamer	\N	\N	44.0722745	42.8553451
+3136	965	way/463311155	Банкетный зал «Оазис»	community_centre	\N	\N	\N	\N	44.0709555	42.8461367
+3139	946	way/601300981	Центр военно-патриотического воспитания, туризма и экскурсий «ЦЕНТУР»	community_centre	улица Авиации 30	https://centurkmv.ru	+7 87937 30252	\N	43.9012132	42.7090242
+3140	946	way/946586758	Комплекс курзала	community_centre	\N	\N	\N	\N	43.9016546	42.7192463
+3141	99	relation/10242746	Дворец культуры	community_centre	улица Гутякулова 2Б	\N	\N	\N	44.248603	42.0410023
+3144	55	node/7112753888	Студия театра, кино и телевидения «Зокх»	theatre	\N	http://www.zokx.ru/	+7 873 222-11-28	\N	43.218133	44.781682
+3145	55	node/7112753895	Ингушский государственный драматический театр имени Идриса Базоркина	theatre	\N	https://ingdramteatr.ru/	+7 873 222-40-56	\N	43.2348506	44.7451258
+3149	965	way/170132664	Концертный зал им. Шаляпина	theatre	Кисловодская улица 2	\N	\N	\N	44.0442252	42.8578183
+3150	99	way/287513999	Республиканский черкесский драматический театр им. М. О. Акова	theatre	проспект Ленина 42	\N	+7 782 2264190	\N	44.2278216	42.0456975
+3151	946	way/298113183	Северо-Кавказская государственная филармония имени В. И. Сафонова	theatre	улица Карла Маркса 3А	\N	\N	\N	43.9014734	42.7193574
+3152	946	way/314852079	Театр-музей «Благодать»	theatre	проспект Дзержинского 11А	https://tmblagodat.ru/	+7 87937 67047	\N	43.9004097	42.7266963
+3153	946	way/314990763	Кисловодский государственный цирк имени Г. М. Трахтенберга	theatre	проспект Победы 12	http://www.circus-kislovodsk.ru	+7 87937 29658	\N	43.9139658	42.7196874
+3154	99	way/321354578	Летний амфитеатр	theatre	\N	\N	\N	\N	44.2299936	42.0391853
+3156	946	way/946522055	Музыкальная раковина	theatre	\N	\N	\N	\N	43.9022035	42.7187595
 \.
 
 
@@ -12614,14 +13885,14 @@ SELECT pg_catalog.setval('public.genres_id_seq', 96, true);
 -- Name: goose_db_version_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.goose_db_version_id_seq', 5, true);
+SELECT pg_catalog.setval('public.goose_db_version_id_seq', 6, true);
 
 
 --
 -- Name: venues_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.venues_id_seq', 1826, true);
+SELECT pg_catalog.setval('public.venues_id_seq', 3156, true);
 
 
 --
@@ -12800,5 +14071,5 @@ ALTER TABLE ONLY public.venues
 -- PostgreSQL database dump complete
 --
 
-\unrestrict dqjfgZJiIYm5nJq8z0afmnBH6zZVOgtaIjQk3lpc215a2ZMkX7rUaGFoab3dzns
+\unrestrict 2I3snR7A1ZTrkcn3YpTy5YEXtTCY5y0aRR1kJQt44xvwjHHB2uKZlzVIg109VDU
 

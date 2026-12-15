@@ -21,7 +21,7 @@ export default function TimeMachine() {
   const cluster = useMapStore((s) => s.cluster)
   const tour = useTourStore((s) => s.active)
 
-  const { data: years, isError } = useYears(country)
+  const { data: years, isError } = useYears(country, genre)
   const { data: cities, isPlaceholderData } = useCities(country, genre)
   const { data: genres = [] } = useGenres(country)
   const [playing, setPlaying] = useState(false)

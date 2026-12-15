@@ -1,17 +1,16 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCities, useCityArtists, useCityVenues, useGenres, usePlaces, type City, type Genre } from '../api'
-import ArtistLinks from '../panel/ArtistLinks'
 import ClusterPanel from '../panel/ClusterPanel'
 import { AgentFootnote, AgentMark } from '../panel/ForeignAgent'
 import { cityWindowFrame } from '../panel/frames'
-import GenreTags from '../panel/GenreTags'
 import Window from '../panel/Window'
 import { plural } from '../plural'
 import { useMapStore } from '../store'
 import { distanceKm, routeKm, shortRoute } from './route'
 import { SHORTLIST, downloadText, loadSheet, toCsv, type TourSheet } from './export'
 import TourPrint from './TourPrint'
+import VenueField from './VenueField'
 import { VENUE_KINDS } from './venueKinds'
 import { EMPTY_PLAN, STATUS_LABELS, encodePlan, type BookingStatus } from './tourStore'
 import { useTourStore } from './tourStore'
@@ -140,79 +139,83 @@ export default function TourPanel() {
         {stops.length > 0 && (
           <div className="flex flex-col gap-2 border-b border-line p-3">
             <TitleField />
-            <div className="flex flex-wrap items-center gap-1.5">
-              <SizePicker size={size} onChange={setSize} />
-              <button
-                onClick={suggest}
-                disabled={!canSuggest}
-                title="Заменит текущий маршрут"
-                className="rounded-lg border border-line px-2.5 py-1 text-xs text-ink-2 hover:bg-raised disabled:opacity-50"
-              >
-                Предложить маршрут
-              </button>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                onClick={copyLink}
-                className="rounded-lg bg-accent-soft px-2.5 py-1 text-xs text-accent-ink hover:bg-accent-soft-2"
-              >
-                Скопировать ссылку
-              </button>
-              <button
-                onClick={() => {
-                  clear()
-                  setCopy(null)
-                }}
-                className="rounded-lg border border-line px-2.5 py-1 text-xs text-ink-2 hover:bg-raised"
-              >
-                Очистить
-              </button>
-              {stops.length > 1 && (
+            {/* Three rows, one job each: fill the route, send it out, tidy the list. */}
+            <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 text-xs">
+              <span className="text-ink-3">Автоподбор</span>
+              <div className="flex items-center gap-2">
+                <SizePicker size={size} onChange={setSize} />
+                <span className="text-ink-3">городов</span>
                 <button
-                  onClick={() => setFolded(stops.every((c) => folded.has(c.id)) ? new Set() : new Set(stops.map((c) => c.id)))}
-                  className="rounded-lg border border-line px-2.5 py-1 text-xs text-ink-2 hover:bg-raised"
+                  onClick={suggest}
+                  disabled={!canSuggest}
+                  title="Заменит текущий маршрут городами, где больше всего артистов выбранного жанра"
+                  className={`${QUIET} ml-auto`}
                 >
-                  {stops.every((c) => folded.has(c.id)) ? 'Развернуть все' : 'Свернуть все'}
+                  Подобрать
                 </button>
-              )}
-              <span role="status" className="text-xs text-ink-2">
-                {copy?.ok && 'Ссылка скопирована'}
-                {copy && !copy.ok && 'Скопируйте ссылку вручную:'}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs text-ink-3">Экспорт</span>
-              <button
-                onClick={() => exportTour(setPrinting)}
-                disabled={exportState === 'loading'}
-                title="Откроется окно печати: выберите «Сохранить как PDF»"
-                className="rounded-lg border border-line px-2.5 py-1 text-xs text-ink-2 hover:bg-raised disabled:opacity-50"
-              >
-                PDF или печать
-              </button>
-              <button
-                onClick={() =>
-                  exportTour((sheet) =>
-                    downloadText(
-                      `tour-${sheet.createdAt.toISOString().slice(0, 10)}.csv`,
-                      toCsv(sheet, genres),
-                      'text/csv;charset=utf-8',
-                    ),
-                  )
-                }
-                disabled={exportState === 'loading'}
-                title="Файл CSV, открывается в Excel двойным щелчком"
-                className="rounded-lg border border-line px-2.5 py-1 text-xs text-ink-2 hover:bg-raised disabled:opacity-50"
-              >
-                Таблица для Excel
-              </button>
-              <span role="status" className="text-xs text-ink-2">
-                {exportState === 'loading' && 'Собираем данные…'}
-                {exportState === 'failed' && (
-                  <span className="text-danger">Не удалось загрузить группы. Проверьте соединение и повторите.</span>
+              </div>
+
+              <span className="text-ink-3">Поделиться</span>
+              <div className="grid grid-cols-3 overflow-hidden rounded-lg border border-line">
+                <button onClick={copyLink} className={SEGMENT} title="Скопировать ссылку на этот маршрут">
+                  Ссылка
+                </button>
+                <button
+                  onClick={() => exportTour(setPrinting)}
+                  disabled={exportState === 'loading'}
+                  title="Откроется окно печати: выберите «Сохранить как PDF»"
+                  className={`${SEGMENT} border-l border-line`}
+                >
+                  PDF
+                </button>
+                <button
+                  onClick={() =>
+                    exportTour((sheet) =>
+                      downloadText(
+                        `tour-${sheet.createdAt.toISOString().slice(0, 10)}.csv`,
+                        toCsv(sheet, genres),
+                        'text/csv;charset=utf-8',
+                      ),
+                    )
+                  }
+                  disabled={exportState === 'loading'}
+                  title="Файл CSV, открывается в Excel двойным щелчком"
+                  className={`${SEGMENT} border-l border-line`}
+                >
+                  Excel
+                </button>
+              </div>
+
+              <span className="text-ink-3">Список</span>
+              <div className="flex items-center gap-2">
+                {stops.length > 1 && (
+                  <button
+                    onClick={() => setFolded(stops.every((c) => folded.has(c.id)) ? new Set() : new Set(stops.map((c) => c.id)))}
+                    className={QUIET}
+                  >
+                    {stops.every((c) => folded.has(c.id)) ? 'Развернуть все' : 'Свернуть все'}
+                  </button>
                 )}
-              </span>
+                <button
+                  onClick={() => {
+                    clear()
+                    setCopy(null)
+                  }}
+                  title="Убрать все города, название и заметки"
+                  className={`${QUIET} ml-auto hover:border-danger hover:text-danger`}
+                >
+                  Очистить
+                </button>
+              </div>
             </div>
+            <p role="status" className="text-xs text-ink-2 empty:hidden">
+              {copy?.ok && 'Ссылка скопирована.'}
+              {copy && !copy.ok && 'Скопируйте ссылку вручную:'}
+              {exportState === 'loading' && 'Собираем данные…'}
+              {exportState === 'failed' && (
+                <span className="text-danger">Не удалось загрузить группы. Проверьте соединение и повторите.</span>
+              )}
+            </p>
             {copy && !copy.ok && (
               <input
                 readOnly
@@ -278,15 +281,14 @@ export default function TourPanel() {
 
 function SizePicker({ size, onChange }: { size: number; onChange: (size: (typeof SIZES)[number]) => void }) {
   return (
-    <div className="flex items-center gap-1.5 text-xs text-ink-2">
-      <span>Городов</span>
+    <div className="flex items-center text-xs text-ink-2" role="group" aria-label="Сколько городов подобрать">
       <div className="flex overflow-hidden rounded-lg border border-line">
         {SIZES.map((n) => (
           <button
             key={n}
             onClick={() => onChange(n)}
             aria-pressed={size === n}
-            className={`px-2.5 py-1 tabular-nums -outline-offset-2 ${
+            className={`h-8 px-2.5 tabular-nums -outline-offset-2 ${
               size === n ? 'bg-raised-2 text-ink' : 'text-ink-2 hover:bg-raised'
             }`}
           >
@@ -298,8 +300,25 @@ function SizePicker({ size, onChange }: { size: number; onChange: (size: (typeof
   )
 }
 
+/** A plain bordered button of the toolbar; every control there is this tall. */
+const QUIET =
+  'h-8 rounded-lg border border-line px-3 text-xs text-ink-2 hover:bg-raised hover:text-ink disabled:cursor-default disabled:opacity-50'
+const SEGMENT =
+  'h-8 text-xs text-ink-2 -outline-offset-2 hover:bg-raised hover:text-ink disabled:cursor-default disabled:opacity-50'
+
+/** Short names for a row of links under a group. */
+const LINK_NAMES: [kind: string, name: string][] = [
+  ['yandex', 'Яндекс Музыка'],
+  ['spotify', 'Spotify'],
+  ['youtube', 'YouTube'],
+  ['bandcamp', 'Bandcamp'],
+  ['vk', 'ВКонтакте'],
+  ['telegram', 'Telegram'],
+  ['site', 'сайт'],
+]
+
 const FIELD =
-  'w-full rounded-lg border border-line bg-surface-solid px-2 py-1 text-xs text-ink outline-none focus:border-accent'
+  'h-8 w-full rounded-lg border border-line bg-surface-solid px-2 text-xs text-ink outline-none focus:border-accent'
 
 /** "2027-03-14" as "14 марта"; noon keeps the day the same in any time zone. */
 const shortDate = (iso: string) =>
@@ -362,7 +381,11 @@ function Stop({
   // artist is tied to the place of birth and may live anywhere by now. The
   // server sends the most popular first, so the head of the list is the shortlist.
   const { data: artists, isLoading, isError } = useCityArtists(city.id, genre)
-  const shortlist = artists?.filter((a) => a.kind === 'group').slice(0, SHORTLIST) ?? []
+  // Groups that asked to open come first: they are the ones to write to.
+  const shortlist = (artists ?? [])
+    .filter((a) => a.kind === 'group')
+    .sort((a, b) => Number(b.open_to_support === true) - Number(a.open_to_support === true))
+    .slice(0, SHORTLIST)
   // Venues from OpenStreetMap to pick from; typing a venue of one's own stays possible.
   const { data: found } = useCityVenues(city.id)
   const venues = found?.venues ?? []
@@ -434,25 +457,12 @@ function Stop({
             className={FIELD}
           />
         </label>
-        <label className="flex flex-col gap-0.5 text-[11px] text-ink-3">
-          Площадка
-          <input
-            type="text"
-            value={plan.venue}
-            maxLength={120}
-            list={venues.length > 0 ? `venues-${city.id}` : undefined}
-            placeholder={venues.length > 0 ? 'Выберите или впишите' : undefined}
-            onChange={(e) => setPlan(city.id, { venue: e.target.value })}
-            className={FIELD}
-          />
-          <datalist id={`venues-${city.id}`}>
-            {venues.map((v) => (
-              <option key={v.id} value={v.name}>
-                {VENUE_KINDS[v.kind] ?? v.kind}
-              </option>
-            ))}
-          </datalist>
-        </label>
+        <VenueField
+          value={plan.venue}
+          venues={venues}
+          inputClassName={FIELD}
+          onChange={(venue) => setPlan(city.id, { venue })}
+        />
         <label className="col-span-2 flex flex-col gap-0.5 text-[11px] text-ink-3">
           Заметка
           <textarea
@@ -460,7 +470,7 @@ function Stop({
             maxLength={500}
             rows={1}
             onChange={(e) => setPlan(city.id, { note: e.target.value })}
-            className={`${FIELD} resize-y`}
+            className={`${FIELD} h-auto min-h-8 resize-y py-1.5`}
           />
         </label>
       </div>
@@ -502,7 +512,7 @@ function Stop({
         </p>
       )}
 
-      <h4 className="mt-3 text-[11px] font-medium tracking-wider text-ink-3 uppercase">На разогрев · группы, основанные здесь</h4>
+      <h4 className="mt-3 text-[11px] font-medium tracking-wider text-ink-3 uppercase">На разогрев · местные группы</h4>
       {isLoading && <p className="mt-1 text-sm text-ink-3">Загружаем…</p>}
       {isError && <p className="mt-1 text-sm text-danger">Не удалось загрузить артистов.</p>}
       {artists && shortlist.length === 0 && (
@@ -515,48 +525,80 @@ function Stop({
         </p>
       )}
       {shortlist.length > 0 && (
-        <ul className="mt-1 flex flex-col divide-y divide-line">
-          {shortlist.map((artist) => (
-            <li key={artist.id} className="py-2.5 last:pb-0">
-              <p className="flex items-baseline gap-0.5 text-sm font-medium text-ink">
-                <span className="truncate">{artist.name}</span>
-                <AgentMark artist={artist} />
-              </p>
-              <div className="mt-1.5">
-                <GenreTags slugs={artist.genres} genres={genres} />
-              </div>
-              <ArtistLinks artist={artist} />
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <button
-                  onClick={() =>
-                    setPlan(city.id, plan.groupId === artist.id ? { groupId: null, status: '' } : { groupId: artist.id, status: '' })
-                  }
-                  aria-pressed={plan.groupId === artist.id}
-                  className={`rounded-lg border px-2.5 py-1 text-xs ${
-                    plan.groupId === artist.id
-                      ? 'border-accent bg-accent-soft text-accent-ink'
-                      : 'border-line text-ink-2 hover:bg-raised-2'
-                  }`}
-                >
-                  {plan.groupId === artist.id ? 'Выбрана на разогрев' : 'Выбрать на разогрев'}
-                </button>
-                {plan.groupId === artist.id && (
-                  <select
-                    aria-label={`Статус переговоров: ${artist.name}`}
-                    value={plan.status}
-                    onChange={(e) => setPlan(city.id, { status: e.target.value as BookingStatus })}
-                    className="rounded-lg border border-line bg-raised px-2 py-1 text-xs text-ink outline-none focus:border-accent"
+        <ul className="mt-1.5 flex flex-col gap-1.5">
+          {shortlist.map((artist) => {
+            const chosen = plan.groupId === artist.id
+            const links = LINK_NAMES.flatMap(([kind, name]) => {
+              const url = artist.links.find((l) => l.kind === kind)?.url
+              return url ? [{ name, url }] : []
+            })
+            const genreLine = artist.genres
+              .map((slug) => genres.find((g) => g.slug === slug)?.name.toLowerCase())
+              .filter(Boolean)
+              .join(' · ')
+            return (
+              // Name and genres in words, links as plain text links: the colour
+              // is kept for the one group that was chosen.
+              <li
+                key={artist.id}
+                className={`rounded-lg border px-2.5 py-2 ${chosen ? 'border-accent bg-accent-soft' : 'border-line'}`}
+              >
+                <div className="flex items-start gap-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-baseline gap-0.5 text-sm font-medium text-ink">
+                      <span className="truncate">{artist.name}</span>
+                      <AgentMark artist={artist} />
+                    </p>
+                    <p className="truncate text-xs text-ink-3">
+                      {artist.open_to_support === true && <span className="text-accent-ink">готовы на разогрев · </span>}
+                      {genreLine}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setPlan(city.id, chosen ? { groupId: null, status: '' } : { groupId: artist.id, status: '' })}
+                    aria-pressed={chosen}
+                    title={chosen ? 'Снять выбор' : 'Выбрать эту группу на разогрев'}
+                    className={`h-7 shrink-0 rounded-lg border px-2.5 text-xs ${
+                      chosen ? 'border-accent text-accent-ink' : 'border-line text-ink-2 hover:bg-raised-2 hover:text-ink'
+                    }`}
                   >
-                    {Object.entries(STATUS_LABELS).map(([value, label]) => (
-                      <option key={value} value={value} className="bg-surface-solid">
-                        {label}
-                      </option>
-                    ))}
-                  </select>
+                    {chosen ? 'Выбрана' : 'Выбрать'}
+                  </button>
+                </div>
+                <p className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 text-xs text-ink-2">
+                  {links.map((l) => (
+                    <a
+                      key={l.name}
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-line-strong underline-offset-2 hover:text-ink hover:decoration-current"
+                    >
+                      {l.name}
+                    </a>
+                  ))}
+                  {links.length === 0 && !artist.contact && <span className="text-ink-3">ссылок нет</span>}
+                  {artist.contact && <span>{artist.contact}</span>}
+                </p>
+                {chosen && (
+                  <label className="mt-2 flex items-center gap-2 text-xs text-ink-2">
+                    Переговоры
+                    <select
+                      value={plan.status}
+                      onChange={(e) => setPlan(city.id, { status: e.target.value as BookingStatus })}
+                      className="h-7 rounded-lg border border-line bg-surface-solid px-2 text-xs text-ink outline-none focus:border-accent"
+                    >
+                      {Object.entries(STATUS_LABELS).map(([value, label]) => (
+                        <option key={value} value={value} className="bg-surface-solid">
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 )}
-              </div>
-            </li>
-          ))}
+              </li>
+            )
+          })}
         </ul>
       )}
       {/* Required by law next to every name marked with an asterisk. */}

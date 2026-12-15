@@ -13,8 +13,13 @@ export type SheetStop = {
   city: City
   /** Null for the first stop. */
   kmFromPrevious: number | null
-  /** The groups founded in the city, most popular first. */
+  /**
+   * The support act: the one group the owner chose, or, while nothing is
+   * chosen, the candidates offered for the city.
+   */
   groups: Artist[]
+  /** True when `groups` is the owner's choice and not a list of candidates. */
+  decided: boolean
   /** The owner's date, venue, note and chosen group for this stop. */
   plan: StopPlan
 }
@@ -46,14 +51,26 @@ export async function loadSheet(
 ): Promise<TourSheet> {
   const lists = await Promise.all(stops.map((city) => queryClient.fetchQuery(cityArtistsQuery(city.id, genre))))
   const { title, plans } = useTourStore.getState()
-  const sheetStops = stops.map((city, i): SheetStop => ({
-    order: i + 1,
-    city,
-    kmFromPrevious: i === 0 ? null : distanceKm(stops[i - 1], city),
+  const sheetStops = stops.map((city, i): SheetStop => {
+    const plan = plans[city.id] ?? EMPTY_PLAN
     // Only groups: see the tour window for why solo artists are left out.
-    groups: lists[i].filter((a) => a.kind === 'group').slice(0, SHORTLIST),
-    plan: plans[city.id] ?? EMPTY_PLAN,
-  }))
+    const candidates = lists[i]
+      .filter((a) => a.kind === 'group')
+      .sort((a, b) => Number(b.open_to_support === true) - Number(a.open_to_support === true))
+      .slice(0, SHORTLIST)
+    // Once a group is chosen, the document names that group alone: the others
+    // were only suggestions. The choice may be missing from the list when the
+    // genre filter has changed since; then the candidates are shown again.
+    const chosen = plan.groupId === null ? undefined : lists[i].find((a) => a.id === plan.groupId)
+    return {
+      order: i + 1,
+      city,
+      kmFromPrevious: i === 0 ? null : distanceKm(stops[i - 1], city),
+      groups: chosen ? [chosen] : candidates,
+      decided: chosen !== undefined,
+      plan,
+    }
+  })
   const marked = sheetStops.flatMap((s) => s.groups).filter((a) => a.foreign_agent)
   return {
     title,
@@ -120,8 +137,8 @@ export function toCsv(sheet: TourSheet, genres: Genre[]): string {
         ...cityCells,
         exportName(group),
         // The status only means something for the group that was chosen.
-        group.id === stop.plan.groupId ? 'выбрана' : '',
-        group.id === stop.plan.groupId ? STATUS_LABELS[stop.plan.status] : '',
+        stop.decided ? 'выбрана' : 'кандидат',
+        stop.decided ? STATUS_LABELS[stop.plan.status] : '',
         group.genres.map(genreName).join(', '),
         ...LINK_COLUMNS.map(([kind]) => links[kind] ?? ''),
         group.contact,

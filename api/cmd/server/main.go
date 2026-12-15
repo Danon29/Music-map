@@ -36,8 +36,12 @@ func main() {
 		log.Print("assistant: no model set (LLM_BASE_URL, LLM_MODEL); the MCP server at /mcp works without one")
 	}
 
+	if os.Getenv("ADMIN_TOKEN") == "" {
+		log.Print("moderation: off (ADMIN_TOKEN is not set); applications are saved but cannot be published")
+	}
+
 	log.Printf("listening on :%s", port)
-	log.Fatal(http.ListenAndServe(":"+port, httpapi.New(st, os.Getenv("STATIC_DIR"), ai)))
+	log.Fatal(http.ListenAndServe(":"+port, httpapi.New(st, os.Getenv("STATIC_DIR"), ai, os.Getenv("ADMIN_TOKEN"))))
 }
 
 // loadDotEnv reads KEY=VALUE lines from a file into the environment, so the

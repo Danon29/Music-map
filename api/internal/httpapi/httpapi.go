@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -19,7 +20,8 @@ import (
 
 // New builds the router. If staticDir is not empty, the built frontend is
 // served from it, with index.html as the fallback for client-side routes.
-func New(st *store.Store, staticDir string, ai agent.Config) http.Handler {
+// adminToken guards the moderation of applications; empty turns moderation off.
+func New(st *store.Store, staticDir string, ai agent.Config, adminToken string) http.Handler {
 	r := chi.NewRouter()
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.Compress(5))
@@ -38,7 +40,7 @@ func New(st *store.Store, staticDir string, ai agent.Config) http.Handler {
 			respond(w, v, err)
 		})
 		r.Get("/years", func(w http.ResponseWriter, r *http.Request) {
-			v, err := st.Years(r.Context(), country(r))
+			v, err := st.Years(r.Context(), country(r), r.URL.Query().Get("genre"))
 			respond(w, v, err)
 		})
 		r.Get("/cities", func(w http.ResponseWriter, r *http.Request) {
@@ -103,6 +105,13 @@ func New(st *store.Store, staticDir string, ai agent.Config) http.Handler {
 	// assistant behind the chat window.
 	tools := agent.NewTools(st, ai.PublicURL)
 	chat := agent.NewChat(ai, tools)
+	// Artists' own applications to the map, and their moderation.
+	apps := &applications{st: st, adminToken: adminToken, hits: map[string][]time.Time{}}
+	r.Post("/api/applications", apps.create)
+	r.Get("/api/admin/applications", apps.moderator(apps.list))
+	r.Post("/api/admin/applications/{id}/approve", apps.moderator(apps.decide(true)))
+	r.Post("/api/admin/applications/{id}/reject", apps.moderator(apps.decide(false)))
+
 	r.HandleFunc("/mcp", tools.MCP)
 	r.Get("/api/chat/status", chat.Status)
 	r.Post("/api/chat", chat.Handle)

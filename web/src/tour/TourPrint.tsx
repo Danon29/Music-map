@@ -74,14 +74,12 @@ export default function TourPrint({
             </p>
           ) : (
             <>
-              <h3>На разогрев: группы, основанные в городе</h3>
+              <h3>{stop.decided ? 'Разогрев' : 'Кандидаты на разогрев (группа не выбрана)'}</h3>
               <ul>
                 {stop.groups.map((group) => (
                   <li key={group.id}>
                     <strong>{exportName(group)}</strong>
-                    {group.id === stop.plan.groupId && (
-                      <em> — выбрана на разогрев, статус: {STATUS_LABELS[stop.plan.status].toLowerCase()}</em>
-                    )}
+                    {stop.decided && <em> — переговоры: {STATUS_LABELS[stop.plan.status].toLowerCase()}</em>}
                     {group.genres.length > 0 && ` — ${group.genres.map(genreName).join(', ')}`}
                     {group.contact && <div>Контакт: {group.contact}</div>}
                     {group.links

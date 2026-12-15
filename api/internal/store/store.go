@@ -331,13 +331,16 @@ type Artist struct {
 	// Year the artist started: a group's founding year, a solo artist's
 	// first year of work. Nil when unknown.
 	Year *int `json:"year"`
+	// OpenToSupport is set by artists who applied themselves and are willing
+	// to open for a touring act.
+	OpenToSupport bool `json:"open_to_support"`
 }
 
 // scanTargets lists the fields in the order of artistColumns, so the two
 // queries that select an artist cannot drift apart.
 func (a *Artist) scanTargets() []any {
 	return []any{&a.ID, &a.Name, &a.Kind, &a.Description, &a.ImageURL, &a.Contact, &a.WikidataID,
-		&a.ForeignAgent, &a.LegalNote, &a.Genres, &a.Links, &a.Year}
+		&a.ForeignAgent, &a.LegalNote, &a.Genres, &a.Links, &a.Year, &a.OpenToSupport}
 }
 
 // Links to Instagram and Facebook are kept in the database but never sent
@@ -352,7 +355,7 @@ const artistColumns = `
 	COALESCE((SELECT json_agg(json_build_object('kind', l.kind, 'url', l.url) ORDER BY l.kind)
 	          FROM artist_links l
 	          WHERE l.artist_id = a.id AND l.kind NOT IN ('instagram', 'facebook')), '[]'::json),
-	a.year`
+	a.year, a.open_to_support`
 
 // CityArtists lists published artists of a city, most popular first. With a
 // year, only those who had started by then.
@@ -471,13 +474,20 @@ type Years struct {
 
 // Years tells what span of years the published artists of a country cover
 // and how many of them have no year at all.
-func (s *Store) Years(ctx context.Context, country string) (Years, error) {
+// With a genre filter (one slug or several joined with commas) only artists
+// of those genres are looked at, so the range starts where the chosen music
+// does and not at the oldest artist of the whole country.
+func (s *Store) Years(ctx context.Context, country, genre string) (Years, error) {
 	var y Years
 	err := s.Pool.QueryRow(ctx, `
 		SELECT min(a.year), max(a.year), count(a.year), count(*) - count(a.year)
 		FROM artists a
 		JOIN cities c ON c.id = a.city_id
-		WHERE c.country_code = $1 AND a.status = 'published'`, country).Scan(&y.Min, &y.Max, &y.Known, &y.Unknown)
+		WHERE c.country_code = $1 AND a.status = 'published'
+		  AND ($2 = '' OR EXISTS (
+				SELECT 1 FROM artist_genres ag
+				JOIN genres g ON g.id = ag.genre_id
+				WHERE ag.artist_id = a.id AND g.slug = ANY(string_to_array($2, ','))))`, country, genre).Scan(&y.Min, &y.Max, &y.Known, &y.Unknown)
 	return y, err
 }
 
