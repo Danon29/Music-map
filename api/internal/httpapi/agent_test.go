@@ -383,12 +383,12 @@ func TestChat(t *testing.T) {
 
 	t.Run("too many questions from one address are slowed down", func(t *testing.T) {
 		limited := false
-		for i := 0; i < 20 && !limited; i++ {
+		for i := 0; i < 80 && !limited; i++ {
 			rec := post(t, h, "/api/chat", `{"messages":[{"role":"user","content":"ещё"}]}`, nil)
 			limited = rec.Code == http.StatusTooManyRequests
 		}
 		if !limited {
-			t.Error("no limit after 20 requests")
+			t.Error("no limit after 80 requests")
 		}
 	})
 }

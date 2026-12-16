@@ -24,6 +24,7 @@ import (
 func New(st *store.Store, staticDir string, ai agent.Config, adminToken string) http.Handler {
 	r := chi.NewRouter()
 	r.Use(middleware.Recoverer)
+	r.Use(cors)
 	r.Use(middleware.Compress(5))
 
 	r.Route("/api", func(r chi.Router) {
@@ -120,6 +121,27 @@ func New(st *store.Store, staticDir string, ai agent.Config, adminToken string) 
 		r.NotFound(spa(staticDir))
 	}
 	return r
+}
+
+// cors lets a copy of the site served from another address call the API:
+// the frontend may live on a static hosting while this server runs
+// elsewhere. Nothing here depends on cookies, so any origin is allowed; the
+// moderation routes are guarded by their token, and /mcp checks the origin
+// itself.
+func cors(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/api/") {
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+			if r.Method == http.MethodOptions {
+				w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+				w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+				w.Header().Set("Access-Control-Max-Age", "600")
+				w.WriteHeader(http.StatusNoContent)
+				return
+			}
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 func country(r *http.Request) string {

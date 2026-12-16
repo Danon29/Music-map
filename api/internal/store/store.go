@@ -156,7 +156,7 @@ func (s *Store) Cities(ctx context.Context, country, genre string, year *int) ([
 		FROM cnt
 		JOIN cities c ON c.id = cnt.city_id
 		LEFT JOIN top ON top.city_id = c.id
-		ORDER BY cnt.n DESC, c.name`, country, genre, year)
+		ORDER BY cnt.n DESC, c.name, c.id`, country, genre, year)
 	if err != nil {
 		return nil, err
 	}
@@ -187,7 +187,7 @@ func (s *Store) Places(ctx context.Context, country string) ([]City, error) {
 		       c.population
 		FROM cities c
 		WHERE c.country_code = $1 AND c.population >= $2
-		ORDER BY c.population DESC, c.name`, country, MinPlacePopulation)
+		ORDER BY c.population DESC, c.name, c.id`, country, MinPlacePopulation)
 	if err != nil {
 		return nil, err
 	}
@@ -299,7 +299,7 @@ func (s *Store) CityVenues(ctx context.Context, cityID int64) (CityVenues, error
 		FROM venues
 		WHERE city_id = $1
 		ORDER BY array_position(ARRAY['music_venue','concert_hall','nightclub','events_venue','bar','arts_centre','community_centre','theatre'], kind),
-		         capacity DESC NULLS LAST, name`, cityID)
+		         capacity DESC NULLS LAST, name, id`, cityID)
 	if err != nil {
 		return out, err
 	}
@@ -369,7 +369,7 @@ func (s *Store) CityArtists(ctx context.Context, cityID int64, genre string, yea
 				SELECT 1 FROM artist_genres ag
 				JOIN genres g ON g.id = ag.genre_id
 				WHERE ag.artist_id = a.id AND g.slug = ANY(string_to_array($2, ','))))
-		ORDER BY a.popularity DESC, a.name`, cityID, genre, year)
+		ORDER BY a.popularity DESC, a.name, a.id`, cityID, genre, year)
 	if err != nil {
 		return nil, err
 	}
@@ -507,7 +507,7 @@ func (s *Store) SearchArtists(ctx context.Context, country, q string) ([]SearchH
 		JOIN cities c ON c.id = a.city_id
 		WHERE c.country_code = $1 AND a.status = 'published'
 		  AND a.name ILIKE '%' || $2 || '%'
-		ORDER BY (a.name ILIKE $2 || '%') DESC, a.popularity DESC, a.name
+		ORDER BY (a.name ILIKE $2 || '%') DESC, a.popularity DESC, a.name, a.id
 		LIMIT 20`, country, escapeLike(q))
 	if err != nil {
 		return nil, err

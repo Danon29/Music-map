@@ -1,5 +1,7 @@
 import { keepPreviousData, queryOptions, useQuery } from '@tanstack/react-query'
 // The store imports only types from this file, so the two modules do not depend on each other at run time.
+import { apiUrl, hasServer } from './backend'
+import { localGet } from './localData'
 import { useMapStore } from './store'
 
 export type Country = { code: string; name: string; lon: number; lat: number; zoom: number }
@@ -41,13 +43,25 @@ export type Artist = {
 }
 export type SearchHit = Artist & { city_id: number; city_name: string; lat: number; lon: number }
 
+/**
+ * One read from the API. With a server it is a request; without one (a
+ * static hosting, or the server being down) the same question is answered
+ * in the browser from the data files the site ships with.
+ */
 async function get<T>(path: string, params: Record<string, string | null | undefined> = {}): Promise<T> {
+  if (!(await hasServer())) return localGet<T>(path, params)
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(params)) {
     if (value) query.set(key, value)
   }
   const qs = query.toString()
-  const res = await fetch(`/api${path}${qs ? `?${qs}` : ''}`)
+  let res: Response
+  try {
+    res = await fetch(apiUrl(`/api${path}${qs ? `?${qs}` : ''}`))
+  } catch {
+    // The server was there when the page loaded and is gone now: the shipped data still answers.
+    return localGet<T>(path, params)
+  }
   if (!res.ok) throw new Error(`Запрос ${path} не выполнен: ${res.status}`)
   return res.json()
 }

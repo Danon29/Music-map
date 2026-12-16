@@ -39,7 +39,9 @@ const (
 	// A tool result longer than this is cut: small models lose the thread in long inputs.
 	maxToolResult = 6000
 
-	requestsPerWindow = 15
+	// Per address. Behind a tunnel every visitor arrives from the same local
+	// address, so the limit is shared and has to leave room for several people.
+	requestsPerWindow = 60
 	rateWindow        = 5 * time.Minute
 )
 

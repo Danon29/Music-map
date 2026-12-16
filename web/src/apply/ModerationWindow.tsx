@@ -6,6 +6,7 @@ import Window from '../panel/Window'
 import { plural } from '../plural'
 import { useMapStore } from '../store'
 import { LINK_KINDS } from './applyStore'
+import { apiUrl } from '../backend'
 
 // Read once, when the page loads: the map rewrites the address on every change
 // of genre, year or city, and the parameter does not survive that.
@@ -109,7 +110,7 @@ function Moderation({ onClose }: { onClose: () => void }) {
     setLoading(true)
     setNotice('')
     try {
-      const res = await fetch('/api/admin/applications', { headers: { Authorization: `Bearer ${withToken}` } })
+      const res = await fetch(apiUrl('/api/admin/applications'), { headers: { Authorization: `Bearer ${withToken}` } })
       if (res.status === 401) {
         signOut()
         return
@@ -148,7 +149,7 @@ function Moderation({ onClose }: { onClose: () => void }) {
     if (token === null) return ''
     let res: Response
     try {
-      res = await fetch(`/api/admin/applications/${id}/${action}`, {
+      res = await fetch(apiUrl(`/api/admin/applications/${id}/${action}`), {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       })

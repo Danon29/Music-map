@@ -37,7 +37,7 @@ function useBasemapSource() {
       if (!res.ok) throw new Error(`Подложка не загрузилась: ${res.status}`)
       const style: StyleSpecification = await res.json()
       // Without the outline file the map still works, as a plain world map.
-      const outline: GeoJSON.GeoJSON | null = await fetch('/russia.geojson').then(
+      const outline: GeoJSON.GeoJSON | null = await fetch(`${import.meta.env.BASE_URL}russia.geojson`).then(
         (r) => (r.ok ? r.json() : null),
         () => null,
       )

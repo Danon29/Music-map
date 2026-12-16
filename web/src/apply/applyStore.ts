@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { apiUrl, hasServer } from '../backend'
 
 /** The links a band can give, in the order they are asked for. `kind` is what the server stores. */
 export const LINK_KINDS = [
@@ -209,9 +210,16 @@ export const useApplyStore = create<ApplyState>((set, get) => {
 
       set({ sending: true, errors: {}, formError: '' })
       try {
+        // A copy of the site on a static hosting has no server to take the
+        // application, and such a hosting may answer any address with a page
+        // and status 200. That must never read as "sent".
+        if (!(await hasServer())) {
+          set({ formError: 'Эта копия карты работает без сервера и заявки не принимает. Попробуйте позже.' })
+          return null
+        }
         let res: Response
         try {
-          res = await fetch('/api/applications', {
+          res = await fetch(apiUrl('/api/applications'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body),

@@ -3,6 +3,7 @@ import { applyAction, type AppliedAction } from './actions'
 import { readEvents } from './stream'
 import { useTourStore } from '../tour/tourStore'
 import { useMapStore } from '../store'
+import { apiUrl } from '../backend'
 
 export const MAX_INPUT = 2000
 /**
@@ -109,7 +110,7 @@ export const useAssistantStore = create<AssistantState>((set, get) => {
       if (get().status === 'idle' || get().status === 'unavailable') set({ status: 'checking' })
       let next: Pick<AssistantState, 'status' | 'model'> = { status: 'unavailable', model: '' }
       try {
-        const res = await fetch('/api/chat/status')
+        const res = await fetch(apiUrl('/api/chat/status'))
         // A server built before the assistant answers 404.
         if (res.ok) {
           const data: unknown = await res.json()
@@ -148,7 +149,7 @@ export const useAssistantStore = create<AssistantState>((set, get) => {
       controller = abort
       let finished = false
       try {
-        const res = await fetch('/api/chat', {
+        const res = await fetch(apiUrl('/api/chat'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           // What is on screen, so "поставь даты на мой маршрут" has something to

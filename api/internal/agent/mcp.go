@@ -44,7 +44,7 @@ type rpcResponse struct {
 
 // MCP serves the Model Context Protocol endpoint.
 func (t *Tools) MCP(w http.ResponseWriter, r *http.Request) {
-	if !sameOrigin(r) {
+	if !sameOrigin(r, t.publicURL) {
 		// A web page on another site must not drive this server through the
 		// visitor's browser (DNS rebinding). Agents send no Origin header.
 		http.Error(w, "origin not allowed", http.StatusForbidden)
@@ -154,7 +154,9 @@ func writeRPC(w http.ResponseWriter, res rpcResponse) {
 
 // sameOrigin reports whether a request may come from where it says: no
 // Origin header (not a browser), the site itself, or a page on this machine.
-func sameOrigin(r *http.Request) bool {
+// The site is also known by its public address: behind a proxy or a tunnel
+// the Host header is the proxy's, not the one the visitor typed.
+func sameOrigin(r *http.Request, publicURL string) bool {
 	origin := r.Header.Get("Origin")
 	if origin == "" {
 		return true
@@ -164,6 +166,10 @@ func sameOrigin(r *http.Request) bool {
 		return false
 	}
 	if strings.EqualFold(u.Host, r.Host) {
+		return true
+	}
+	if public, err := url.Parse(publicURL); err == nil && public.Host != "" &&
+		strings.EqualFold(u.Host, public.Host) && u.Scheme == public.Scheme {
 		return true
 	}
 	host := u.Hostname()
